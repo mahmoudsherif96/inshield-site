@@ -4226,7 +4226,7 @@
       var isFull = op.id === 'full-set';
       return '<li class="kp-row' + (isFull ? ' is-full' : '') + '"><span class="kp-num" dir="ltr"></span>' +
         '<span class="kp-names"><span class="kp-ar">' + esc(op.ar) + '</span>' +
-        '<span class="kp-en" dir="ltr">' + esc(op.en) + '</span></span>' +
+        '<span class="kp-en" dir="ltr">' + esc(op.en || op.ar) + '</span></span>' +
         '<input class="kp-check" type="checkbox" checked data-slot="' + esc(op.id) + '" aria-label="' + esc(op.ar) + '"></li>';
     }).join('');
     /* صفحة مركّبة من غير سجل قطع: الرسم نفسه شايل ليجنده المطبوع، فقايمة

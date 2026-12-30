@@ -194,7 +194,7 @@ function modelBlock(brand, model, cards, wa, price, trim) {
     ? '<ul class="ssr-pieces">' + pickList.map((p) =>
         '<li class="kp-row"><span class="kp-num" dir="ltr"></span>' +
         '<span class="kp-names"><span class="kp-ar">' + esc(p.ar) + '</span>' +
-        '<span class="kp-en" dir="ltr">' + esc(p.en) + '</span></span></li>').join('') + '</ul>'
+        '<span class="kp-en" dir="ltr">' + esc(p.en || p.ar) + '</span></span></li>').join('') + '</ul>'
     : '';
 
   const handle = model.handle || '';
