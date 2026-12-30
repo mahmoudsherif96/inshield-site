@@ -39,6 +39,16 @@ const KIT_OPTIONS = [
    لأن ده اختيار للعميل مش قطعة. */
 const KIT_PARTS = KIT_OPTIONS.filter((p) => p.id !== 'full-set');
 
+/* قاعدة محمود (٣١ ديسمبر): الكارت ما يظهرش غير لما يكون فيه صورة صالون وكيت.
+   الصفحة نفسها بتفضل شغالة، اللي بيتشال هو الكارت من القوايم. */
+function visibleModel(m) {
+  if (!m) return false;
+  const hasPhoto = !!(m.interior && String(m.interior).trim());
+  const hasKit = m.status === 'has_diagram' || (m.kitRows && m.kitRows.length) || !!m.card;
+  return hasPhoto && hasKit;
+}
+function visModels(brand) { return ((brand && brand.models) || []).filter(visibleModel); }
+
 /* سنين الموديل: [[2026,2027]] أو من صفوف الكيت. */
 function yearsOf(m) {
   if (m && m.years && m.years.length) return m.years;
@@ -298,7 +308,7 @@ function modelBlock(brand, model, cards, wa, price, trim) {
 
 /* ---------- صفحة ماركة ---------- */
 function brandBlock(brand, wa) {
-  const models = (brand.models || []).slice();
+  const models = visModels(brand).slice();
   const ar = brand.ar || brand.name || '';
   const withPieces = models.filter((m) => (m.pieces || []).length).length;
   return pageOpen(
@@ -341,7 +351,7 @@ function brandsBlock(cat) {
     grid(brands.map((b) => '<a class="ssr-card" href="' + esc(brandPath(b.id)) + '">' +
       '<span class="ssr-ar">' + esc(b.ar || b.name || '') + '</span>' +
       '<span class="ssr-en" dir="ltr">' + esc(b.name || '') + '</span>' +
-      '<span class="ssr-n">' + ((b.models || []).length) + ' موديل</span></a>')) +
+      '<span class="ssr-n">' + visModels(b).length + ' موديل</span></a>')) +
     '<p class="ap-back"><a href="/models" data-i18n="work.allModels">كل الموديلات</a></p>'
   );
 }
@@ -349,7 +359,7 @@ function brandsBlock(cat) {
 function modelsBlock(cat) {
   const out = [];
   (cat.brands || []).forEach((b) => {
-    const list = (b.models || []).map((m) => modelCard(b, m));
+    const list = visModels(b).map((m) => modelCard(b, m));
     if (!list.length) return;
     out.push('<section class="block"><div class="m-head"><h2><a href="' + esc(brandPath(b.id)) + '">' + esc(b.ar || b.name || '') + '</a></h2></div>' +
       grid(list) + '</section>');
@@ -560,7 +570,7 @@ export function homeBlocks(opts) {
     return '<a class="brand-card ssr-card" href="' + esc(brandPath(b.id)) + '">' + mark +
       '<span class="ar">' + esc(b.ar || b.name || '') + '</span>' +
       '<span class="en" dir="ltr">' + esc(b.name || '') + '</span>' +
-      '<span class="cnt">' + (b.models || []).length + ' موديل</span></a>';
+      '<span class="cnt">' + visModels(b).length + ' موديل</span></a>';
   }).join('');
 
   /* سابقة الأعمال: أول تلاتة، وكلها بتودي على صفحة الشغل */

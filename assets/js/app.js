@@ -5918,6 +5918,16 @@
     Promise.all([logosReady, catReady])
       .then(function (both) { return both[1]; })
       .then(function (data) { CAT = absAssets(foldDeep(data));
+        /* قاعدة محمود (٣١ ديسمبر): مفيش كارت يظهر من غير صورة صالون ومن غير كيت.
+           الموديل اللي ناقصه واحد منهم بيتشال من القوايم مؤقتًا لحد ما يتكمّل،
+           وصفحته بتفضل شغالة. */
+        (CAT.brands || []).forEach(function (b) {
+          b.models = (b.models || []).filter(function (m) {
+            var hasPhoto = !!(m.interior && String(m.interior).trim());
+            var hasKit = m.status === 'has_diagram' || (m.kitRows && m.kitRows.length) || !!m.card;
+            return hasPhoto && hasKit;
+          });
+        });
         if (CAT.yearWindow && CAT.yearWindow.length === 2) WINDOW = CAT.yearWindow;
         return loadPages(); })
       .then(function () { BOOTED = true; init(); bindStage(); })
