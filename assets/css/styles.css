@@ -4856,3 +4856,7 @@ html[lang="ar"] .ki-en { display: none !important; }
 
 /* القطع للعِلم بس: نص عادي تحت قايمة الاختيار. */
 .kp-pieces-note { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 8px 0 0; }
+
+/* الوضع العربي: أسماء القطع عربي بس (مفيش إنجليزي جنبها). */
+html[lang="ar"] .kp-en,
+html[lang="ar"] .kp-list .kp-en { display: none !important; }
