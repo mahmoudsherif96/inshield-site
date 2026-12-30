@@ -1,0 +1,68 @@
+{
+ "note": "Cabins for six rows handed over by a lane without push access (their commit b79d2e4), re-applied on current main | plus two replacement cabins for rows whose served frames failed the right-car audit (wheel close-up on the Polo, dealer tag and visor labels on the Escalade).",
+ "count": 4,
+ "entries": [
+  {
+   "model": "infiniti-qx80-2018",
+   "file": "assets/img/interiors/infiniti-qx80-2018.jpg",
+   "title": "2018 Infiniti QX80 interior (front cabin from the passenger side), Infiniti USA press photo",
+   "artist": "INFINITI USA Newsroom",
+   "license": "manufacturer press image, credited",
+   "license_class": "press-gallery"
+  },
+  {
+   "model": "byd-qin-l-dm-i-2026-2027",
+   "file": "assets/img/interiors/byd-qin-l-dm-i-2026-2027.jpg",
+   "title": "秦L interior, Autohome series gallery",
+   "artist": "Autohome (汽车之家)",
+   "license": "press gallery, credited",
+   "license_class": "press-gallery"
+  },
+  {
+   "model": "forthing-s7-2025-2027",
+   "file": "assets/img/interiors/forthing-s7-2025-2027.jpg",
+   "title": "星海S7 interior, Autohome series gallery",
+   "artist": "Autohome (汽车之家)",
+   "license": "press gallery, credited",
+   "license_class": "press-gallery"
+  },
+  {
+   "model": "rox-adamas-2024-2027",
+   "file": "assets/img/interiors/rox-adamas-2024-2027.jpg",
+   "title": "极石ADAMAS interior, Autohome series gallery",
+   "artist": "Autohome (汽车之家)",
+   "license": "press gallery, credited",
+   "license_class": "press-gallery"
+  }
+ ],
+ "superseded_entries": [
+  {
+   "model": "cadillac-escalade-esv-2025",
+   "file": "assets/img/interiors/cadillac-escalade-esv-2025.jpg",
+   "title": "2025 Cadillac Escalade - interior (press photo 015)",
+   "artist": "Cadillac / General Motors",
+   "license": "Cadillac press photo (Cadillac Newsroom), editorial use",
+   "license_class": "press",
+   "source_page": "https://news.cadillac.com/newsroom.detail.html/Pages/news/us/en/2024/jul/0717-25escalade.html",
+   "evidence": "press-2025-escalade-interior",
+   "supersedes": true,
+   "duplicate_of_group": "group-1.json",
+   "duplicate_of_file": "assets/img/interiors/cadillac-escalade-esv-2025.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-1.json is the one that wires the row"
+  },
+  {
+   "model": "volkswagen-polo-type2-2020",
+   "file": "assets/img/interiors/volkswagen-polo-type2-2020.jpg",
+   "title": "The new Polo - cockpit (DB2017AU01239)",
+   "artist": "Volkswagen AG",
+   "license": "Volkswagen press photo (Volkswagen Newsroom), editorial use",
+   "license_class": "press",
+   "source_page": "https://www.volkswagen-newsroom.com/en/the-new-polo-driving-presentation-2574/instruments-and-infotainment-systems-become-one-2598",
+   "evidence": "press-kit-cockpit-aw",
+   "supersedes": true,
+   "duplicate_of_group": "group-2.json",
+   "duplicate_of_file": "assets/img/interiors/volkswagen-polo-type2-2020.jpg",
+   "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  }
+ ]
+}

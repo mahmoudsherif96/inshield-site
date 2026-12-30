@@ -1,0 +1,101 @@
+name: deploy-worker
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Order matters: interiors merge runs BEFORE any catalogue seed (KV or
+      # otherwise), so the wired `interior` fields are what gets seeded and
+      # deployed. Keep this step directly after setup-node.
+      - name: Merge staged interior photos into the catalogue
+        run: |
+          set -euo pipefail
+          node tools/merge-interiors.mjs
+      - name: Preflight checks
+        run: |
+          set -euo pipefail
+          test -f index.html
+          test -f assets/js/app.js
+          node -e "const fs=require('fs');const s=fs.readFileSync('assets/js/app.js','utf8');if(!s.includes('\u0627\u0644\u0637\u0642\u0645 \u0627\u0644\u0643\u0627\u0645\u0644')){console.error('app.js marker missing');process.exit(1)}console.log('app.js marker ok')"
+          echo preflight-ok
+      - name: Reject conflict markers
+        run: |
+          set -euo pipefail
+          bad=$(grep -rIl -e '^<<<<<<< ' -e '^>>>>>>> ' assets index.html credits.html 2>/dev/null || true)
+          if [ -n "$bad" ]; then
+            echo "::error::conflict markers found, refusing to deploy"
+            echo "$bad"
+            exit 1
+          fi
+          echo no-conflict-markers
+      - name: Validate every JSON file
+        run: |
+          set -euo pipefail
+          find assets -name '*.json' -print0 | while IFS= read -r -d '' f; do
+            if ! node -e "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'))" "$f"; then
+              echo "::error::invalid JSON: $f"
+              exit 1
+            fi
+          done
+          echo all-json-parses
+      - name: Seed KV from the repo (KV is a cache, the repo is the source of truth)
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          ACCT=05c8b21915ac24240b44db40dc84da85
+          NS=d042972394a3456b89aec26254e12010
+          seed() {
+            curl -sS -X PUT "https://api.cloudflare.com/client/v4/accounts/$ACCT/storage/kv/namespaces/$NS/values/$1" \
+              -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" --data-binary @"$2" > /dev/null
+            echo "seeded $1"
+          }
+          seed repo:catalogue assets/data/catalogue.json
+          seed repo:pages assets/data/pages-manifest.json
+          if [ -f assets/data/admin-models.json ]; then seed repo:admin-models assets/data/admin-models.json; fi
+          curl -sS -X DELETE "https://api.cloudflare.com/client/v4/accounts/$ACCT/storage/kv/namespaces/$NS/values/live:v1" \
+            -H "Authorization: Bearer $CF_TOKEN" > /dev/null || true
+          echo kv-seeded
+      - name: Stage site files
+        run: |
+          set -euo pipefail
+          rm -rf dist && mkdir -p dist
+          cp -R assets index.html credits.html dist/
+          if [ -f .nojekyll ]; then cp .nojekyll dist/; fi
+      # Card derivatives: any cabin photo without a 400px assets/img/interiors/s/NAME.webp
+      # gets one in dist, so wiring a photo never leaves a broken card. Never fails the deploy.
+      - name: Make missing card thumbnails
+        run: |
+          set +e
+          npm i --no-save --no-package-lock sharp >/dev/null 2>&1 || echo "sharp not installed"
+          node tools/make-card-thumbs.mjs dist || echo "card thumbs skipped"
+          exit 0
+      # عامل الشهادات الأول: الربط في wrangler.jsonc بيشاور عليه، وكلاودفلير
+      # بترفض نشر الموقع لو العامل مش موجود (10143). ولو الخطوة دي فشلت،
+      # نشر الموقع ما بيشتغلش، فالموقع بيفضل على نسخته القديمة الشغالة.
+      - name: Deploy the certificate worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 05c8b21915ac24240b44db40dc84da85
+          wranglerVersion: '4'
+          command: deploy -c wrangler-cert.jsonc
+      - name: Deploy to Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 05c8b21915ac24240b44db40dc84da85
+          wranglerVersion: '4'
+          command: deploy

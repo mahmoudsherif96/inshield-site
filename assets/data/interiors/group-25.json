@@ -1,0 +1,71 @@
+{
+ "note": "A-F slice of 17 Dec 2026, six cabins. Five photographs and one manufacturer CGI (BYD Qin Plus), recorded as such. Sizes are the delivered sizes, downscaled to the house 1200x800 where larger and never upscaled: Chery Tiggo 3 stays at its native 394x263.",
+ "count": 6,
+ "entries": [
+  {
+   "model": "cadillac-xt4-2024-2025",
+   "file": "assets/img/interiors/cadillac-xt4-2024-2025.jpg",
+   "title": "cadillac xt4 2024 2025 interior",
+   "artist": "manufacturer/importer asset",
+   "license": "GM press asset; redistribution licence not verified.",
+   "license_class": "manufacturer-press",
+   "interior_kind": "photo"
+  },
+  {
+   "model": "citroen-c5-2020-2022",
+   "file": "assets/img/interiors/citroen-c5-2020-2022.jpg",
+   "title": "citroen c5 2020 2022 interior",
+   "artist": "manufacturer/importer asset",
+   "license": "Stellantis/Citroen press asset; redistribution licence not verified.",
+   "license_class": "manufacturer-press",
+   "interior_kind": "photo"
+  },
+  {
+   "model": "byd-seal-07-2026-2027",
+   "file": "assets/img/interiors/byd-seal-07-2026-2027.jpg",
+   "title": "byd seal 07 2026 2027 interior",
+   "artist": "manufacturer/importer asset",
+   "license": "BYD manufacturer product image; redistribution licence not verified.",
+   "license_class": "manufacturer-press",
+   "interior_kind": "photo"
+  },
+  {
+   "model": "byd-yuan-plus-2024-2025",
+   "file": "assets/img/interiors/byd-yuan-plus-2024-2025.jpg",
+   "title": "byd yuan plus 2024 2025 interior",
+   "artist": "manufacturer/importer asset",
+   "license": "BYD manufacturer product image; redistribution licence not verified.",
+   "license_class": "manufacturer-press",
+   "interior_kind": "photo"
+  },
+  {
+   "model": "byd-qin-plus-2023-2025",
+   "file": "assets/img/interiors/byd-qin-plus-2023-2025.jpg",
+   "title": "2022 BYD Qin Plus EV (front).jpg",
+   "artist": "User3204",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "interior_kind": "photo",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:2022_BYD_Qin_Plus_EV_(front).jpg",
+   "kind": "real exterior photograph",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "md5": "2101d6aec9a84a742b7737835e07976d",
+   "bytes": 187499,
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 4.0), cropped to 3:2 and resized to 1200x800 for the model page and its card"
+  },
+  {
+   "model": "chery-tiggo-3-2020-2023",
+   "file": "assets/img/interiors/chery-tiggo-3-2020-2023.jpg",
+   "title": "chery tiggo 3 2020 2023 interior",
+   "artist": "manufacturer/importer asset",
+   "license": "Ghabbour (Egyptian Chery importer) brochure asset, hosted by El Rizk; redistribution licence not verified.",
+   "license_class": "manufacturer-press",
+   "interior_kind": "photo"
+  }
+ ]
+}

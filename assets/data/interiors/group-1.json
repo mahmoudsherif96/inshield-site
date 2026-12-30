@@ -1,0 +1,1217 @@
+{
+ "group": "group-1",
+ "brands": [
+  "audi",
+  "bmw",
+  "byd",
+  "chery",
+  "mercedes-benz",
+  "mg"
+ ],
+ "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
+ "count": 164,
+ "entries": [
+  {
+   "model": "audi-a3-2021-2027",
+   "file": "assets/img/interiors/audi-a3-2021-2027.jpg",
+   "title": "2022 Audi A3 interior.jpg",
+   "artist": "deathpallie325",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "title-year",
+   "years_hit": [
+    2022
+   ]
+  },
+  {
+   "model": "audi-a6-2019-2024",
+   "file": "assets/img/interiors/audi-a6-2019-2024.jpg",
+   "title": "2019 Audi A6 Avant TDi 40 Interior.jpg",
+   "artist": "Vauxford",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "title-year",
+   "years_hit": [
+    2019
+   ]
+  },
+  {
+   "model": "audi-q7-2020-2026",
+   "file": "assets/img/interiors/audi-q7-2020-2026.jpg",
+   "title": "2019 Audi Q7 facelift Interior.jpg",
+   "artist": "Vauxford",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Commons file names the model/generation (4M facelift)",
+   "years_hit": []
+  },
+  {
+   "model": "audi-q8-2019-2027",
+   "file": "assets/img/interiors/audi-q8-2019-2027.jpg",
+   "title": "2019 Audi Q8 TDi Quattro 50 Interior.jpg",
+   "artist": "Vauxford",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "title-year",
+   "years_hit": [
+    2019
+   ]
+  },
+  {
+   "model": "audi-rs-q8-2020-2027",
+   "file": "assets/img/interiors/audi-rs-q8-2020-2027.jpg",
+   "title": "2020 Audi RS Q8 Interior.jpg",
+   "artist": "Vauxford",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "title-year",
+   "years_hit": [
+    2020
+   ]
+  },
+  {
+   "model": "bmw-1-series-2020-2024",
+   "file": "assets/img/interiors/bmw-1-series-2020-2024.jpg",
+   "title": "BMW 118i M Sport (F40) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Commons file names generation code F40",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-7-series-2023-2025",
+   "file": "assets/img/interiors/bmw-7-series-2023-2025.jpg",
+   "title": "BMW G70's front Interior.jpg",
+   "artist": "RpM Tartar",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Commons file names the generation code (G70)",
+   "years_hit": [],
+   "name": "BMW 7 Series (G70)",
+   "years": "2023-2025",
+   "serve_as": "assets/img/interiors/bmw-7-series-2023-2025.jpg?v=2"
+  },
+  {
+   "model": "bmw-ix-2022-2025",
+   "file": "assets/img/interiors/bmw-ix-2022-2025.jpg",
+   "title": "BMW iX Dashboard CRI 04 2022 5612.jpg",
+   "artist": "Mariordo (Mario Roberto Durán Ortiz)",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "title-year",
+   "years_hit": [
+    2022
+   ]
+  },
+  {
+   "model": "bmw-x2-2018-2023",
+   "file": "assets/img/interiors/bmw-x2-2018-2023.jpg",
+   "title": "2018 BMW X2 xDrive 20d M Sport X Automatic 2.0 Interior.jpg",
+   "artist": "Vauxford",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "title-year",
+   "years_hit": [
+    2018
+   ]
+  },
+  {
+   "model": "bmw-x3-2018-2019",
+   "file": "assets/img/interiors/bmw-x3-2018-2019.jpg",
+   "title": "2018 BMW X3 xDrive 20d M Sport (Cockpit).jpg",
+   "artist": "Chanokchon",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "title-year",
+   "years_hit": [
+    2018
+   ]
+  },
+  {
+   "model": "bmw-xm-2023-2027",
+   "file": "assets/img/interiors/bmw-xm-2023-2027.jpg",
+   "title": "BMW XM by Kith Interior in der BMW Welt München 2025-04-15.jpg",
+   "artist": "Strubbl",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "title-year",
+   "years_hit": [
+    2025
+   ]
+  },
+  {
+   "model": "byd-dolphin-2025",
+   "file": "assets/img/interiors/byd-dolphin-2025.jpg",
+   "title": "2025 BYD Dolphin interior.png",
+   "artist": "iMoD Official",
+   "license": "CC BY 3.0",
+   "license_class": "licensed",
+   "evidence": "title-year",
+   "years_hit": [
+    2025
+   ]
+  },
+  {
+   "model": "byd-dolphin-surf-2025-2027",
+   "file": "assets/img/interiors/byd-dolphin-surf-2025-2027.jpg",
+   "title": "BYD Dolphin Surf interior (BYD Egypt model page)",
+   "artist": "BYD Egypt (official site)",
+   "license": "",
+   "license_class": "unclear",
+   "evidence": "file named for the model on the official BYD Egypt site; page title states the model",
+   "years_hit": []
+  },
+  {
+   "model": "byd-seal-05-2025",
+   "file": "assets/img/interiors/byd-seal-05-2025.jpg",
+   "title": "BYD Seal 5 DM-i Dynamic - interior view.jpg",
+   "artist": "Ethan Llamas",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Commons file names the model/generation (Seal 5 DM-i)",
+   "years_hit": []
+  },
+  {
+   "model": "byd-seal-u-dm-i-2024-2025",
+   "file": "assets/img/interiors/byd-seal-u-dm-i-2024-2025.jpg",
+   "title": "BYD Seal U DM-i interior (BYD Egypt model page)",
+   "artist": "BYD Egypt (official site)",
+   "license": "",
+   "license_class": "unclear",
+   "evidence": "file named for the model on the official BYD Egypt site; page title states the model",
+   "years_hit": []
+  },
+  {
+   "model": "byd-sealion-06-ev-2025-2027",
+   "file": "assets/img/interiors/byd-sealion-06-ev-2025-2027.jpg",
+   "title": "2025 BYD Sealion 06 EV interior.png",
+   "artist": "iMoD Official",
+   "license": "CC BY 3.0",
+   "license_class": "licensed",
+   "evidence": "Commons file names the model/generation (Sealion 06 EV)",
+   "years_hit": []
+  },
+  {
+   "model": "byd-tang-ev-interior-protection-kit-2022-2025",
+   "file": "assets/img/interiors/byd-tang-ev-interior-protection-kit-2022-2025.jpg",
+   "title": "BYD Tang EV - interior view.jpg",
+   "artist": "Ethan Llamas",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Commons file names the model/generation (Tang EV)",
+   "years_hit": []
+  },
+  {
+   "model": "chery-arrizo-5-2023-2027",
+   "file": "assets/img/interiors/chery-arrizo-5-2023-2027.jpg",
+   "title": "Arrizo 5 interior (Chery Egypt model page)",
+   "artist": "Chery Egypt / GB Auto",
+   "license": "",
+   "license_class": "unclear",
+   "evidence": "page title \"Arrizo 5 | Chery Egypt | GB Auto\"; current model page for the row's generation",
+   "years_hit": []
+  },
+  {
+   "model": "chery-arrizo-6-gt-2023-2027",
+   "file": "assets/img/interiors/chery-arrizo-6-gt-2023-2027.jpg",
+   "title": "Arrizo 6 GT interior (Chery Egypt model page)",
+   "artist": "Chery Egypt / GB Auto",
+   "license": "",
+   "license_class": "unclear",
+   "evidence": "page title \"Arrizo 6 GT | Chery Egypt | GB Auto\"; current model page for the row's generation",
+   "years_hit": []
+  },
+  {
+   "model": "chery-arrizo-8-2022-2027",
+   "file": "assets/img/interiors/chery-arrizo-8-2022-2027.jpg",
+   "title": "2025 Chery Arrizo 8 Ultra Black FWD interior.jpg",
+   "artist": "Throwawayacc222",
+   "license": "CC0",
+   "license_class": "licensed",
+   "evidence": "title-year",
+   "years_hit": [
+    2025
+   ]
+  },
+  {
+   "model": "chery-tiggo-4-pro-2022-2027",
+   "file": "assets/img/interiors/chery-tiggo-4-pro-2022-2027.jpg",
+   "title": "Tiggo 4 Pro interior (Chery Egypt model page)",
+   "artist": "Chery Egypt / GB Auto",
+   "license": "",
+   "license_class": "unclear",
+   "evidence": "page title \"Tiggo 4 Pro | Chery Egypt | GB Auto\"; current model page for the row's generation",
+   "years_hit": []
+  },
+  {
+   "model": "chery-tiggo-7-pro-2022-2026",
+   "file": "assets/img/interiors/chery-tiggo-7-pro-2022-2026.jpg",
+   "title": "Tiggo 7 Pro interior (Chery Egypt model page)",
+   "artist": "Chery Egypt / GB Auto",
+   "license": "",
+   "license_class": "unclear",
+   "evidence": "page title \"Tiggo 7 Pro | Chery Egypt | GB Auto\"; current model page for the row's generation",
+   "years_hit": []
+  },
+  {
+   "model": "chery-tiggo-7-pro-max-2024-2027",
+   "file": "assets/img/interiors/chery-tiggo-7-pro-max-2024-2027.jpg",
+   "title": "Tiggo 7 Pro Max interior (Chery Egypt model page)",
+   "artist": "Chery Egypt / GB Auto",
+   "license": "",
+   "license_class": "unclear",
+   "evidence": "page title \"Tiggo 7 Pro Max | Chery Egypt | GB Auto\"; current model page for the row's generation",
+   "years_hit": []
+  },
+  {
+   "model": "chery-tiggo-8-2024-2027",
+   "file": "assets/img/interiors/chery-tiggo-8-2024-2027.jpg",
+   "title": "2024 Chery New Tiggo 8 (China) interior.png",
+   "artist": "Autosdeprimera",
+   "license": "CC BY 3.0",
+   "license_class": "licensed",
+   "evidence": "title-year",
+   "years_hit": [
+    2024
+   ]
+  },
+  {
+   "model": "chery-tiggo-8-pro-2021-2024",
+   "file": "assets/img/interiors/chery-tiggo-8-pro-2021-2024.jpg",
+   "title": "Chery Tiggo 8 Pro, interior 20221028.jpg",
+   "artist": "Anhuicarspotter",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "title-year",
+   "years_hit": [
+    2022
+   ]
+  },
+  {
+   "model": "chery-tiggo-8-pro-max-2025-2027",
+   "file": "assets/img/interiors/chery-tiggo-8-pro-max-2025-2027.jpg",
+   "title": "Tiggo 8 Pro Max interior (Chery Egypt model page)",
+   "artist": "Chery Egypt / GB Auto",
+   "license": "",
+   "license_class": "unclear",
+   "evidence": "page title \"Tiggo 8 Pro Max | Chery Egypt | GB Auto\"; current model page for the row's generation",
+   "years_hit": []
+  },
+  {
+   "model": "chery-tiggo-9-2024-2027",
+   "file": "assets/img/interiors/chery-tiggo-9-2024-2027.jpg",
+   "title": "2024 Chery Tiggo 9 (global) interior.png",
+   "artist": "Autosdeprimera",
+   "license": "CC BY 3.0",
+   "license_class": "licensed",
+   "evidence": "title-year",
+   "years_hit": [
+    2024
+   ]
+  },
+  {
+   "model": "mercedes-benz-a-class-2024-2027",
+   "file": "assets/img/interiors/mercedes-benz-a-class-2024-2027.jpg",
+   "title": "Mercedes-Benz A 180 SEDAN (V177) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Commons file names generation code V177",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-c-class-w205-2018-2021",
+   "file": "assets/img/interiors/mercedes-benz-c-class-w205-2018-2021.jpg",
+   "title": "Mercedes-Benz C180 AVANTGARDE (W205) interior.JPG",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC0",
+   "license_class": "licensed",
+   "evidence": "Commons file names the model/generation (W205)",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-c-class-w206-2022-2026",
+   "file": "assets/img/interiors/mercedes-benz-c-class-w206-2022-2026.jpg",
+   "title": "Mercedes-AMG C63 S E PERFORMANCE (W206) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Commons file names generation W206 and the model",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-e-class-w213-2020-2023",
+   "file": "assets/img/interiors/mercedes-benz-e-class-w213-2020-2023.jpg",
+   "title": "Mercedes-Benz W213 (E-class) interior.jpg",
+   "artist": "Kārlis Dambrāns",
+   "license": "CC BY 2.0",
+   "license_class": "licensed",
+   "evidence": "Commons file names generation W213 and the model",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-gla-class-2020-2025",
+   "file": "assets/img/interiors/mercedes-benz-gla-class-2020-2025.jpg",
+   "title": "Mercedes-AMG GLA 35 4MATIC (H247) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Commons file names generation code H247",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-glb-class-2020-2024",
+   "file": "assets/img/interiors/mercedes-benz-glb-class-2020-2024.jpg",
+   "title": "Mercedes-Benz GLB 200d (X247) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Commons file names the model/generation (X247)",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-glc-class-2017-2022",
+   "file": "assets/img/interiors/mercedes-benz-glc-class-2017-2022.jpg",
+   "title": "Mercedes-Benz GLC 220d 4MATIC (X253) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Commons file names generation X253 and the model",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-gls-class-maybach-2020-2025",
+   "file": "assets/img/interiors/mercedes-benz-gls-class-maybach-2020-2025.jpg",
+   "title": "Mercedes-Maybach GLS 600 (X167) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC0",
+   "license_class": "licensed",
+   "evidence": "Commons file names generation code X167",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-s-class-2021-2026",
+   "file": "assets/img/interiors/mercedes-benz-s-class-2021-2026.jpg",
+   "title": "Mercedes-AMG S 63 E PERFORMANCE (W223) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Commons file names generation W223 and the model",
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/mercedes-benz-s-class-2021-2026.jpg?v=2"
+  },
+  {
+   "model": "mg-4-ev-2025",
+   "file": "assets/img/interiors/mg-4-ev-2025.jpg",
+   "title": "MG4 Urban front cabin (MG Egypt media library)",
+   "artist": "MG Egypt (official importer)",
+   "license": "",
+   "license_class": "unclear",
+   "evidence": "importer media library, file named for the model; page dated 2026-11/2026-12 upload folder",
+   "years_hit": []
+  },
+  {
+   "model": "mg-cyberster-2023-2025",
+   "file": "assets/img/interiors/mg-cyberster-2023-2025.jpg",
+   "title": "MIAS 2024 - 2024 MG Cyberster (interior).jpg",
+   "artist": "Ethan Llamas",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "title-year",
+   "years_hit": [
+    2024,
+    2024
+   ]
+  },
+  {
+   "model": "mg-zs-2022-2027",
+   "file": "assets/img/interiors/mg-zs-2022-2027.jpg",
+   "title": "All-new MG ZS interior (MG Egypt media library)",
+   "artist": "MG Egypt (official importer)",
+   "license": "",
+   "license_class": "unclear",
+   "evidence": "importer media library, file named for the model; page dated 2026-11/2026-12 upload folder",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-x5-2020-2023",
+   "file": "assets/img/interiors/bmw-x5-2020-2023.jpg",
+   "title": "2020 BMW X5 (G05) interior.jpg",
+   "artist": "User3204",
+   "license": "CC0",
+   "license_class": "licensed",
+   "evidence": "Commons file title carries generation code G05",
+   "years_hit": []
+  },
+  {
+   "model": "audi-q5-2025-2027",
+   "file": "assets/img/interiors/audi-q5-2025-2027.jpg",
+   "title": "AUDI Q5L (GU) INTERIOR.jpg",
+   "artist": "Dinkun Chen",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Commons file title carries generation code GU",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-cls-class-2019-2024",
+   "file": "assets/img/interiors/mercedes-benz-cls-class-2019-2024.jpg",
+   "title": "Mercedes-Benz CLS 220 d Sports (C257) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Commons file title carries generation code C257",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-sl-class-2022-2025",
+   "file": "assets/img/interiors/mercedes-benz-sl-class-2022-2025.jpg",
+   "title": "Mercedes-AMG SL43 (R232) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Commons file title carries generation code R232",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-amg-gt-2024-2027",
+   "file": "assets/img/interiors/mercedes-benz-amg-gt-2024-2027.jpg",
+   "title": "Mercedes-AMG GT 63 4MATIC+ Coupé (C192) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Commons file title carries generation code C192",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-cla-class-2020-2023",
+   "file": "assets/img/interiors/mercedes-benz-cla-class-2020-2023.jpg",
+   "title": "Mercedes-Benz CLA250 4MATIC Coupé (C118) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Commons file title carries generation code C118",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-eqa-class-2021-2026",
+   "file": "assets/img/interiors/mercedes-benz-eqa-class-2021-2026.jpg",
+   "title": "Mercedes-Benz EQA250 (H243) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Commons file title carries generation code H243",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-i7-2023-2025",
+   "file": "assets/img/interiors/bmw-i7-2023-2025.jpg",
+   "title": "BMW G70's front Interior.jpg",
+   "artist": "RpM Tartar",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Commons file names the generation code (G70) | shared cabin: i7 is the electric G70 7 Series; identical cabin generation",
+   "years_hit": [],
+   "name": "BMW i7 (G70)",
+   "years": "2023-2025"
+  },
+  {
+   "model": "bmw-3-series-2019-2022",
+   "file": "assets/img/interiors/bmw-3-series-2019-2022.jpg",
+   "title": "2019 BMW 320d xDrive M Sport 2.0 Interior.jpg",
+   "artist": "Vauxford",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "G20 pre-LCI (2019-2022) cabin, matches the row",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-x3-2020-2024",
+   "file": "assets/img/interiors/bmw-x3-2020-2024.jpg",
+   "title": "2018 BMW X3 xDrive 20d M Sport (Cockpit).jpg",
+   "artist": "Chanokchon",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "G01 pre-LCI cabin; the row starts at 2020, before the LCI dash",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-gle-class-2021-2026",
+   "file": "assets/img/interiors/mercedes-benz-gle-class-2021-2026.jpg",
+   "title": "Mercedes-Benz GLE300d 4MATIC (W167) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "W167 cabin (pre-facelift); same generation across the row",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-gls-class-2020-2025",
+   "file": "assets/img/interiors/mercedes-benz-gls-class-2020-2025.jpg",
+   "title": "2024 Mercedes-Benz X167 GLS 450 4MATIC dashboard, 06-26-2024.jpg",
+   "artist": "Ethan Llamas",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "X167 facelift cabin, dated 2024 in the file name",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-v-class-2024-2025",
+   "file": "assets/img/interiors/mercedes-benz-v-class-2024-2025.jpg",
+   "title": "Mercedes-Benz V220d AVANTGARDE long (W447) interior.JPG",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Commons file title carries generation code W447 | restored after 167px re-check",
+   "years_hit": [],
+   "name": "Mercedes-Benz V-Class (W447 facelift)",
+   "years": "2024-2025",
+   "serve_as": "assets/img/interiors/mercedes-benz-v-class-2024-2025.jpg?v=2"
+  },
+  {
+   "model": "bmw-z4-2020-2025",
+   "file": "assets/img/interiors/bmw-z4-2020-2025.jpg",
+   "title": "2019 BMW Z4 M40i Interior.jpg",
+   "artist": "Vauxford",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "G29 Z4 cabin; row covers 2020-2025",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-cle-class-2024-2027",
+   "file": "assets/img/interiors/mercedes-benz-cle-class-2024-2027.jpg",
+   "title": "Mercedes-AMG CLE 53 4MATIC+ Coupé (C236) interior.jpg",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "C236 generation code in the file title",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-s-class-580-2023-2026",
+   "file": "assets/img/interiors/mercedes-benz-s-class-580-2023-2026.jpg",
+   "title": "2023 Mercedes-Benz S-Class dashboard",
+   "artist": "Fletcher Jones Motorcars (dealer)",
+   "license": "dealer gallery image",
+   "license_class": "official",
+   "evidence": "dealer-gallery",
+   "years_hit": [],
+   "note": "W223 S-Class cockpit; own file, distinct from the S-Class 2021-2026 row",
+   "serve_as": "assets/img/interiors/mercedes-benz-s-class-580-2023-2026.jpg?v=2"
+  },
+  {
+   "model": "byd-seal-ev-2025",
+   "file": "assets/img/interiors/byd-seal-ev-2025.jpg"
+  },
+  {
+   "model": "byd-song-pro-interior-protection-kit-2024",
+   "file": "assets/img/interiors/byd-song-pro-2024.jpg"
+  },
+  {
+   "model": "byd-sealion-05-ev-2025",
+   "file": "assets/img/interiors/byd-sealion-05-ev-2025.jpg"
+  },
+  {
+   "model": "byd-atto-8-2025",
+   "file": "assets/img/interiors/byd-atto-8-2025.jpg"
+  },
+  {
+   "model": "byd-destroyer-05-2022",
+   "file": "assets/img/interiors/byd-destroyer-05-2022.jpg"
+  },
+  {
+   "model": "chery-tiggo-8-2022-2023",
+   "file": "assets/img/interiors/chery-tiggo-8-2022-2023.jpg"
+  },
+  {
+   "model": "chery-tiggo-4-2019-2023",
+   "file": "assets/img/interiors/chery-tiggo-4-2019-2023.jpg"
+  },
+  {
+   "model": "chery-arrizo-6-2022-2027",
+   "file": "assets/img/interiors/chery-arrizo-6-2022-2027.jpg"
+  },
+  {
+   "model": "chery-arrizo-5-gt-2023",
+   "file": "assets/img/interiors/chery-arrizo-5-gt-2023.jpg"
+  },
+  {
+   "model": "byd-ti7-2025-2027",
+   "file": "assets/img/interiors/byd-ti7-2025-2027.jpg"
+  },
+  {
+   "model": "byd-yuan-pro-2026-2027",
+   "file": "assets/img/interiors/byd-yuan-pro-2026-2027.jpg"
+  },
+  {
+   "model": "byd-yangwang-u8-2023",
+   "file": "assets/img/interiors/byd-yangwang-u8-2023.jpg"
+  },
+  {
+   "model": "byd-m9-2025",
+   "file": "assets/img/interiors/byd-m9-2025.jpg"
+  },
+  {
+   "model": "byd-han-l-interior-protection-kit-2025",
+   "file": "assets/img/interiors/byd-han-l-2025.jpg"
+  },
+  {
+   "model": "chery-tiggo-7-2024-2027",
+   "file": "assets/img/interiors/chery-tiggo-7-2024-2027.jpg"
+  },
+  {
+   "model": "chery-omoda-5-ev-2023",
+   "file": "assets/img/interiors/chery-omoda-5-ev-2023.jpg"
+  },
+  {
+   "model": "byd-seal-06-gt-ev-2024",
+   "file": "assets/img/interiors/byd-seal-06-gt-ev-2024.jpg"
+  },
+  {
+   "model": "byd-seal-06-dm-i-2024",
+   "file": "assets/img/interiors/byd-seal-06-dm-i-2024.jpg"
+  },
+  {
+   "model": "byd-shark-2025",
+   "file": "assets/img/interiors/byd-shark-2025.jpg"
+  },
+  {
+   "model": "byd-frigate-07-2023",
+   "file": "assets/img/interiors/byd-frigate-07-2023.jpg"
+  },
+  {
+   "model": "byd-leopard-8-interior-protection-kit-2024-2025",
+   "file": "assets/img/interiors/byd-leopard-8-2024-2025.jpg"
+  },
+  {
+   "model": "byd-atto-2-2026-2027",
+   "file": "assets/img/interiors/byd-atto-2-2026-2027.jpg"
+  },
+  {
+   "model": "chery-fulwin-t8-2025",
+   "file": "assets/img/interiors/chery-fulwin-t8-2025.jpg"
+  },
+  {
+   "model": "chery-fulwin-a9l-2025",
+   "file": "assets/img/interiors/chery-fulwin-a9l-2025.jpg"
+  },
+  {
+   "model": "chery-ant-2025",
+   "file": "assets/img/interiors/chery-ant-2025.jpg"
+  },
+  {
+   "model": "mg-mgs5-ev-2025-2027",
+   "file": "assets/img/interiors/mg-mgs5-ev-2025-2027.jpg"
+  },
+  {
+   "model": "byd-tang-l-interior-protection-kit-2025",
+   "file": "assets/img/interiors/byd-tang-l-2025.jpg"
+  },
+  {
+   "model": "chery-tiggo-8-pro-2025-2027",
+   "file": "assets/img/interiors/chery-tiggo-8-pro-2025-2027.jpg"
+  },
+  {
+   "model": "byd-qin-l-dm-i-2024",
+   "file": "assets/img/interiors/byd-qin-l-dm-i-2024.jpg"
+  },
+  {
+   "model": "byd-sea-lion-05-dm-i-2024-2025",
+   "file": "assets/img/interiors/byd-sea-lion-05-dm-i-2024-2025.jpg"
+  },
+  {
+   "model": "byd-sealion-7-i-2024-2025",
+   "file": "assets/img/interiors/byd-sealion-7-i-2024-2025.jpg"
+  },
+  {
+   "model": "byd-song-ev-plus-interior-protection-kit-2023-2025",
+   "file": "assets/img/interiors/byd-song-ev-plus-2023-2025.jpg"
+  },
+  {
+   "model": "byd-song-l-2024-2025",
+   "file": "assets/img/interiors/byd-song-l-2024-2025.jpg"
+  },
+  {
+   "model": "byd-song-plus-interior-protection-kit-2020-2022",
+   "file": "assets/img/interiors/byd-song-plus-2020-2022.jpg"
+  },
+  {
+   "model": "chery-fulwin-t11-2026-2027",
+   "file": "assets/img/interiors/chery-fulwin-t11-2026-2027.jpg"
+  },
+  {
+   "model": "chery-omoda-c5-2022-2024",
+   "file": "assets/img/interiors/chery-omoda-c5-2022-2024.jpg"
+  },
+  {
+   "model": "chery-tiggo-7-pro-2027",
+   "file": "assets/img/interiors/chery-tiggo-7-pro-2027.jpg"
+  },
+  {
+   "model": "baojun-yep-plus-2024",
+   "file": "assets/img/interiors/baojun-yep-plus-2024.jpg",
+   "serve_as": "assets/img/interiors/baojun-yep-plus-2024.jpg"
+  },
+  {
+   "model": "byd-seagull-2023-2025",
+   "file": "assets/img/interiors/byd-seagull-2023-2025.jpg"
+  },
+  {
+   "model": "byd-ultra-ev-2026-2027",
+   "file": "assets/img/interiors/byd-ultra-ev-2026-2027.jpg"
+  },
+  {
+   "model": "byd-yuan-up-2024",
+   "file": "assets/img/interiors/byd-yuan-up-2024.jpg"
+  },
+  {
+   "model": "chery-arrizo-8-pro-2025",
+   "file": "assets/img/interiors/chery-arrizo-8-pro-2025.jpg"
+  },
+  {
+   "model": "chery-tiggo-5x-2025",
+   "file": "assets/img/interiors/chery-tiggo-5x-2025.jpg"
+  },
+  {
+   "model": "chery-tiggo-9-pro-2025",
+   "file": "assets/img/interiors/chery-tiggo-9-pro-2025.jpg"
+  },
+  {
+   "model": "mg-7-2023-2027",
+   "file": "assets/img/interiors/mg-7-2023-2027.jpg"
+  },
+  {
+   "model": "roewe-d5x-2024",
+   "file": "assets/img/interiors/roewe-d5x-2024.jpg",
+   "serve_as": "assets/img/interiors/roewe-d5x-2024.jpg"
+  },
+  {
+   "model": "mg-pilot-2021",
+   "file": "assets/img/interiors/mg-pilot-2021.jpg"
+  },
+  {
+   "model": "mg-rx5-2022-2027",
+   "file": "assets/img/interiors/mg-rx5-2022-2027.jpg"
+  },
+  {
+   "model": "chery-exeed-tx-2020",
+   "file": "assets/img/interiors/chery-exeed-tx-2020.jpg"
+  },
+  {
+   "model": "chery-fulwin-3x-2025",
+   "file": "assets/img/interiors/chery-fulwin-3x-2025.jpg"
+  },
+  {
+   "model": "chery-fulwin-a8l-2025",
+   "file": "assets/img/interiors/chery-fulwin-a8l-2025.jpg"
+  },
+  {
+   "model": "chery-fulwin-t10-2024",
+   "file": "assets/img/interiors/chery-fulwin-t10-2024.jpg"
+  },
+  {
+   "model": "chery-tiggo-9x-2026-2027",
+   "file": "assets/img/interiors/chery-tiggo-9x-2026-2027.jpg"
+  },
+  {
+   "model": "mg-3-2026-2027",
+   "file": "assets/img/interiors/mg-3-2026-2027.jpg"
+  },
+  {
+   "model": "mg-rx5-max-2022",
+   "file": "assets/img/interiors/mg-rx5-max-2022.jpg"
+  },
+  {
+   "model": "baojun-yep-2023",
+   "file": "assets/img/interiors/baojun-yep-2023.jpg",
+   "serve_as": "assets/img/interiors/baojun-yep-2023.jpg"
+  },
+  {
+   "model": "byd-e9-2023",
+   "file": "assets/img/interiors/byd-e9-2023.jpg"
+  },
+  {
+   "model": "byd-qin-l-ev-2025",
+   "file": "assets/img/interiors/byd-qin-l-ev-2025.jpg"
+  },
+  {
+   "model": "byd-seal-2024-2025",
+   "file": "assets/img/interiors/byd-seal-2024-2025.jpg"
+  },
+  {
+   "model": "chery-tiggo-5x-2020",
+   "file": "assets/img/interiors/chery-tiggo-5x-2020.jpg"
+  },
+  {
+   "model": "chery-tiggo-8-pro-max-2022-2024",
+   "file": "assets/img/interiors/chery-tiggo-8-pro-max-2022-2024.jpg"
+  },
+  {
+   "model": "mg-5-mg5-2020-2027",
+   "file": "assets/img/interiors/mg-5-mg5-2020-2027.jpg"
+  },
+  {
+   "model": "mg-cloud-2023-2027",
+   "file": "assets/img/interiors/mg-cloud-2023-2027.jpg"
+  },
+  {
+   "model": "mg-mulan-2023",
+   "file": "assets/img/interiors/mg-mulan-2023.jpg"
+  },
+  {
+   "model": "chery-fulwin-t6-2024",
+   "file": "assets/img/interiors/chery-fulwin-t6-2024.jpg"
+  },
+  {
+   "model": "mg-hs-2025-2027",
+   "file": "assets/img/interiors/mg-hs-2025-2027.jpg"
+  },
+  {
+   "model": "mg-marvel-r-2021",
+   "file": "assets/img/interiors/mg-marvel-r-2021.jpg"
+  },
+  {
+   "model": "mg-one-mg-1-2022-2027",
+   "file": "assets/img/interiors/mg-one-mg-1-2022-2027.jpg"
+  },
+  {
+   "model": "chery-tiggo-8l-2024",
+   "file": "assets/img/interiors/chery-tiggo-8l-2024.jpg"
+  },
+  {
+   "model": "chery-fulwin-a8-2024",
+   "file": "assets/img/interiors/chery-fulwin-a8-2024.jpg"
+  },
+  {
+   "model": "bmw-m4-2021-2024",
+   "file": "assets/img/interiors/bmw-m4-2021-2024.jpg",
+   "title": "BMW G82 M4 Competition interior, Kyalami Orange Merino leather",
+   "artist": "Wikimedia Commons contributor",
+   "license": "CC BY-SA 4.0",
+   "license_class": "cc",
+   "evidence": "Commons file names the G82 M4 Competition; dashboard, centre console and both front seats, BMW roundel on the wheel",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-gle-class-coupe-2015-2018",
+   "file": "assets/img/interiors/mercedes-benz-gle-class-coupe-2015-2018.jpg",
+   "title": "Mercedes-AMG GLE 43 4MATIC Coupé (C292) interior",
+   "artist": "Wikimedia Commons contributor",
+   "license": "CC BY-SA 4.0",
+   "license_class": "cc",
+   "evidence": "Commons file names the C292 GLE Coupé; cropped below the windscreen line to remove showroom bystanders, leaving dashboard, console and front seats",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-ix1-2023-2027",
+   "file": "assets/img/interiors/bmw-ix1-2023-2027.jpg",
+   "title": "BMW U11 iX1 xDrive30 M Sport interior",
+   "artist": "Wikimedia Commons contributor",
+   "license": "CC BY-SA 4.0",
+   "license_class": "cc",
+   "evidence": "Commons file names the U11 iX1 xDrive30; dashboard, console and both front seats, BMW roundel on the wheel",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-2-series-2019-2023",
+   "file": "assets/img/interiors/bmw-2-series-2019-2023.jpg",
+   "title": "BMW F44 220i Gran Coupé M Sport interior",
+   "artist": "Wikimedia Commons contributor",
+   "license": "CC BY-SA 4.0",
+   "license_class": "cc",
+   "evidence": "Commons file names the F44 2 Series Gran Coupé; dashboard, console and front seats, BMW roundel on the wheel",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-m5-2025",
+   "file": "assets/img/interiors/bmw-m5-2025.jpg",
+   "title": "BMW G90 M5 First Edition interior, Kyalami Orange",
+   "artist": "Wikimedia Commons contributor",
+   "license": "CC BY-SA 4.0",
+   "license_class": "cc",
+   "evidence": "Commons file names the G90 M5; cropped below the windscreen line to drop showroom bystanders, leaving dashboard, console and both front seats, BMW roundel on the wheel",
+   "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-gt-class-2024-2025",
+   "file": "assets/img/interiors/mercedes-benz-gt-class-2024-2025.jpg",
+   "title": "Mercedes-AMG GT 63 4MATIC+ Coupe (C192) interior",
+   "artist": "Wikimedia Commons contributor",
+   "license": "CC BY-SA 4.0",
+   "license_class": "cc",
+   "evidence": "Commons file names the C192 GT 63; left edge with the photographer credit cropped off, dashboard, console and front seats, Mercedes star on the wheel",
+   "years_hit": []
+  },
+  {
+   "model": "aion-s-max-2024",
+   "file": "assets/img/interiors/aion-s-max-2024.jpg",
+   "title": "Aion S Max interior (user-supplied photo)",
+   "artist": "InShield (user photo)",
+   "license": "User-supplied",
+   "license_class": "own",
+   "evidence": "Photo supplied by the user for this row; AION badge on the wheel, centre screen, light grey cabin",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-m3-2023-2024",
+   "file": "assets/img/interiors/bmw-m3-2023-2024.jpg",
+   "title": "BMW M3 Sedan (G80 LCI) interior, BMW Group PressClub P90551017",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press image",
+   "license_class": "press",
+   "evidence": "Pack is the M3 sedan LCI; BMW roundel on the wheel, full dash and console",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-m8-2020-2025",
+   "file": "assets/img/interiors/bmw-m8-2020-2025.jpg",
+   "title": "BMW M8 Competition Coupé interior, BMW Group PressClub P90448613",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press image",
+   "license_class": "press",
+   "evidence": "Pack is the M8 Competition Coupé; BMW roundel on the wheel, dash, screen and console in frame",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-ix3-2022-2024",
+   "file": "assets/img/interiors/bmw-ix3-2022-2024.jpg",
+   "title": "BMW iX3 (G08) interior, BMW Group PressClub P90432183",
+   "artist": "BMW Group PressClub",
+   "license": "BMW Group press image",
+   "license_class": "press",
+   "evidence": "Pack is the BMW iX3; full dash, wheel and console in frame",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-x6-2020-2023",
+   "file": "assets/img/interiors/bmw-x6-2020-2023.jpg",
+   "title": "2019 BMW X6 M50d interior (G06)",
+   "artist": "Wikimedia Commons contributor",
+   "license": "CC BY-SA 4.0",
+   "license_class": "cc",
+   "evidence": "Commons file names the G06 X6 M50d; windscreen band cropped off (showroom people), BMW roundel on the wheel",
+   "years_hit": []
+  },
+  {
+   "model": "bmw-4-series-m4-cs-2024-2025",
+   "name": "BMW M4 CS",
+   "years": "2024-2025",
+   "file": "assets/img/interiors/bmw-4-series-m4-cs-2024-2025.jpg"
+  },
+  {
+   "model": "bmw-m4-cs-2025",
+   "name": "BMW M4 CS",
+   "years": "2025",
+   "file": "assets/img/interiors/bmw-m4-cs-2025.jpg"
+  },
+  {
+   "model": "bmw-m3-cs-2023-2024",
+   "name": "BMW M3 CS",
+   "years": "2023-2024",
+   "file": "assets/img/interiors/bmw-m3-cs-2023-2024.jpg"
+  },
+  {
+   "model": "bmw-i3-2023-2025",
+   "name": "BMW i3 (G28 sedan)",
+   "years": "2023-2025",
+   "file": "assets/img/interiors/bmw-i3-2023-2025.jpg"
+  },
+  {
+   "model": "bmw-x4-2022-2025",
+   "name": "BMW X4 (G02)",
+   "years": "2022-2025",
+   "file": "assets/img/interiors/bmw-x4-2022-2025.jpg"
+  },
+  {
+   "model": "bmw-2-series-2024-2027",
+   "name": "BMW 2 Series Coupé (G42)",
+   "years": "2024-2027",
+   "file": "assets/img/interiors/bmw-2-series-2024-2027.jpg"
+  },
+  {
+   "model": "bmw-m4-2025",
+   "name": "BMW M4 Competition",
+   "years": "2025",
+   "file": "assets/img/interiors/bmw-m4-2025.jpg"
+  },
+  {
+   "model": "bmw-x1-2019-2022",
+   "name": "BMW X1 (F48 LCI)",
+   "years": "2019-2022",
+   "file": "assets/img/interiors/bmw-x1-2019-2022.jpg",
+   "serve_as": "assets/img/interiors/bmw-x1-2019-2022.jpg?v=2"
+  },
+  {
+   "model": "mercedes-benz-a-class-2019-2022",
+   "name": "Mercedes-Benz A-Class (W177)",
+   "years": "2019-2022",
+   "file": "assets/img/interiors/mercedes-benz-a-class-2019-2022.jpg",
+   "serve_as": "assets/img/interiors/mercedes-benz-a-class-2019-2022.jpg?v=2"
+  },
+  {
+   "model": "mercedes-benz-cla-class-2024-2025",
+   "name": "Mercedes-Benz CLA (C118)",
+   "years": "2024-2025",
+   "file": "assets/img/interiors/mercedes-benz-cla-class-2024-2025.jpg"
+  },
+  {
+   "model": "mercedes-benz-sprinter-2022-2024",
+   "name": "Mercedes-Benz Sprinter (VS30)",
+   "years": "2022-2024",
+   "file": "assets/img/interiors/mercedes-benz-sprinter-2022-2024.jpg"
+  },
+  {
+   "model": "mercedes-benz-x-2018",
+   "name": "Mercedes-Benz X-Class (W470)",
+   "years": "2018",
+   "file": "assets/img/interiors/mercedes-benz-x-2018.jpg"
+  },
+  {
+   "model": "mercedes-benz-gle-class-2027",
+   "name": "Mercedes-Benz GLE (V167 facelift)",
+   "years": "2026-2027",
+   "file": "assets/img/interiors/mercedes-benz-gle-class-2027.jpg"
+  },
+  {
+   "model": "mercedes-benz-eqe-class-2023-2027",
+   "name": "Mercedes-Benz EQE",
+   "years": "2023-2027",
+   "file": "assets/img/interiors/mercedes-benz-eqe-class-2023-2027.jpg"
+  },
+  {
+   "model": "mercedes-benz-eqs-class-2024-2026",
+   "name": "Mercedes-Benz EQS",
+   "years": "2024-2026",
+   "file": "assets/img/interiors/mercedes-benz-eqs-class-2024-2026.jpg"
+  },
+  {
+   "model": "mercedes-benz-gt-class-2019-2023",
+   "name": "Mercedes-AMG GT 4-Door (X290)",
+   "years": "2019-2023",
+   "file": "assets/img/interiors/mercedes-benz-gt-class-2019-2023.jpg"
+  },
+  {
+   "model": "audi-rs7-interior-protection-kit-2021-2024",
+   "name": "Audi RS7 Sportback (C8)",
+   "years": "2021-2024",
+   "file": "assets/img/interiors/audi-rs7-interior-protection-kit-2021-2024.jpg"
+  },
+  {
+   "model": "audi-rs6-interior-protection-kit-2020-2025",
+   "name": "Audi RS6 Avant (C8)",
+   "years": "2020-2025",
+   "file": "assets/img/interiors/audi-rs6-interior-protection-kit-2020-2025.jpg"
+  },
+  {
+   "model": "mercedes-benz-g-class-2025-2027",
+   "name": "Mercedes-Benz G-Class (W463 facelift)",
+   "years": "2025-2027",
+   "file": "assets/img/interiors/mercedes-benz-g-class-2025-2027.jpg"
+  },
+  {
+   "model": "mercedes-benz-marco-polo-2024-2025",
+   "name": "Mercedes-Benz Marco Polo (V-Class based)",
+   "years": "2024-2025",
+   "file": "assets/img/interiors/mercedes-benz-marco-polo-2024-2025.jpg"
+  },
+  {
+   "model": "audi-rs3-interior-protection-kit-2022-2024",
+   "name": "Audi RS3 (8Y)",
+   "years": "2022-2024",
+   "file": "assets/img/interiors/audi-rs3-interior-protection-kit-2022-2024.jpg"
+  },
+  {
+   "model": "audi-rs5-interior-protection-kit-2021-2024",
+   "name": "Audi RS5 (B9)",
+   "years": "2021-2024",
+   "file": "assets/img/interiors/audi-rs5-interior-protection-kit-2021-2024.jpg"
+  },
+  {
+   "model": "audi-sq5-interior-protection-kit-2021-2024",
+   "name": "Audi SQ5 (B9)",
+   "years": "2021-2024",
+   "file": "assets/img/interiors/audi-sq5-interior-protection-kit-2021-2024.jpg"
+  },
+  {
+   "model": "audi-q4-interior-protection-kit-2023-2025",
+   "name": "Audi Q4 e-tron",
+   "years": "2023-2025",
+   "file": "assets/img/interiors/audi-q4-interior-protection-kit-2023-2025.jpg"
+  },
+  {
+   "model": "audi-q8-e-tron-interior-protection-kit-2023-2024",
+   "name": "Audi Q8 e-tron",
+   "years": "2023-2024",
+   "file": "assets/img/interiors/audi-q8-e-tron-interior-protection-kit-2023-2024.jpg"
+  },
+  {
+   "model": "volkswagen-polo-2018",
+   "file": "assets/img/interiors/volkswagen-polo-2018.jpg",
+   "title": "2018 Volkswagen Polo (AW) interior",
+   "artist": "Bauersecure press image library",
+   "license": "manufacturer press image",
+   "license_class": "official",
+   "source_url": "https://car-images.bauersecure.com/wp-images/2178/vw-polo-2018-05.jpg",
+   "evidence": "official-press",
+   "years_hit": [
+    2018
+   ],
+   "note": "Polo VI (AW) cabin, plaid seats, separate frame from the Polo Type 2 row"
+  },
+  {
+   "model": "cadillac-escalade-esv-2025",
+   "file": "assets/img/interiors/cadillac-escalade-esv-2025.jpg",
+   "title": "2025 Cadillac Escalade Sport Platinum cockpit (press photo)",
+   "artist": "GM Authority (GM press photo)",
+   "license": "manufacturer press image",
+   "license_class": "official",
+   "evidence": "official-press",
+   "years_hit": [],
+   "note": "2025 Escalade cockpit press frame; ESV row keeps its own file so the two rows never share an image",
+   "serve_as": "assets/img/interiors/cadillac-escalade-esv-2025.jpg?v=2"
+  },
+  {
+   "model": "audi-a4-2019-2024",
+   "file": "assets/img/interiors/audi-a4-2019-2024.jpg",
+   "title": "2019 Audi A4 S Line 40 TDi Quattro S-Tronic facelift 2.0 Interior.jpg",
+   "artist": "Vauxford",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_url": "",
+   "evidence": "title-year; cropped re-add by the audit lane at 02:50, delivered in review bundle ab1e1ca. The frame is the same licensed photograph, cropped; provenance carried over from the pulled record unchanged.",
+   "years_hit": [
+    2019
+   ],
+   "serve_as": "assets/img/interiors/audi-a4-2019-2024.jpg?v=2"
+  }
+ ],
+ "pulled": [
+  {
+   "model": "mercedes-benz-vito-2024-2025",
+   "file": "assets/img/interiors/mercedes-benz-vito-2024-2025.jpg",
+   "md5": "24da275bc17b336a75fab8d8f7648e0b",
+   "date": "2026-12-17",
+   "why": "photo is the pre-facelift W447 Vito: pre-2020 three-spoke wheel with the old button clusters, older instrument cluster and centre stack. The 2024 Vito facelift has a 10.25-inch MBUX screen, a 5.5-inch colour cluster and a new wheel (Parkers 2024 Vito; carsales/paultan 2024 Vito-V-Class launch)."
+  },
+  {
+   "model": "audi-a4-2019-2024",
+   "file": "assets/img/interiors/audi-a4-2019-2024.jpg",
+   "md5": "acd21c78f99be0bf8c34372a935f03ec",
+   "date": "2026-12-17",
+   "why": "pulled by the audit lane at 02:41; the lane may crop and re-add a licensed frame later, which would arrive as a new file and supersede this pull",
+   "title": "2019 Audi A4 S Line 40 TDi Quattro S-Tronic facelift 2.0 Interior.jpg",
+   "artist": "Vauxford",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2019_Audi_A4_S_Line_40_TDi_Quattro_S-Tronic_facelift_2.0_Interior.jpg",
+   "years_hit": [
+    2019
+   ],
+   "evidence": "title-year",
+   "superseded_by": "assets/img/interiors/audi-a4-2019-2024.jpg",
+   "superseded_note": "cropped re-add of the same licensed frame landed in bundle ab1e1ca; the pull record stays as history"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "group": "group-31",
+ "note": "The twelve cabin photos shipped in packs 1-7 on 18 December. Each had its file and its catalogue value but no ledger entry, so a ledger rebuild would have dropped them. Provenance comes from the fill.json each pack shipped with.",
+ "count": 5,
+ "entries": [
+  {
+   "model": "skoda-octavia-a8-2021-2026",
+   "file": "assets/img/interiors/skoda-octavia-a8-2021-2026.jpg",
+   "title": "Skoda Octavia Mk4 interior (OCTAVIA_060)",
+   "artist": "Skoda Auto press kit via Skoda Storyboard",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "evidence": "Manufacturer press photo from the Octavia Mk4 press kit, 1920x1280: two-spoke wheel, 10.25in cluster, 10in centre screen. LHD, unoccupied, no overlay. Covers the A8 generation the row names.",
+   "pixels": [
+    1200,
+    800
+   ],
+   "note": "Cabin pack 1 of 18 December; the entry is written from the provenance the pack shipped with (fill.json), not from memory."
+  },
+  {
+   "model": "peugeot-3008-2019-2023",
+   "file": "assets/img/interiors/peugeot-3008-2019-2023.jpg",
+   "title": "Peugeot 3008 facelift interior (i-Cockpit)",
+   "artist": "Stellantis/Peugeot media library",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "evidence": "Peugeot press album for the 2020 3008 facelift, the same album as this row's exterior: i-Cockpit, 10in centre screen, LHD, unoccupied. The 2019-2020 part of the row had the 8in screen; the dash and cabin are the same generation.",
+   "years_hit": [
+    2020
+   ],
+   "pixels": [
+    1200,
+    800
+   ],
+   "note": "Cabin pack 2 of 18 December; the entry is written from the provenance the pack shipped with (fill.json), not from memory."
+  },
+  {
+   "model": "peugeot-5008-2019-2023",
+   "file": "assets/img/interiors/peugeot-5008-2019-2023.jpg",
+   "title": "Peugeot 5008 facelift interior (i-Cockpit)",
+   "artist": "Stellantis/Peugeot media library",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "evidence": "Peugeot press album for the 2020 5008 facelift, the same album as this row's exterior: i-Cockpit with the wood trim, LHD, unoccupied.",
+   "years_hit": [
+    2020
+   ],
+   "pixels": [
+    1200,
+    800
+   ],
+   "note": "Cabin pack 2 of 18 December; the entry is written from the provenance the pack shipped with (fill.json), not from memory."
+  },
+  {
+   "model": "peugeot-508-2020-2024",
+   "file": "assets/img/interiors/peugeot-508-2020-2024.jpg",
+   "title": "Peugeot 508 Mk2 interior",
+   "artist": "Stellantis/Peugeot media library",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "evidence": "Peugeot press album for the 508 Mk2 (the 2018 508 and 508 SW set, same album as this row's exterior): centred dash, 8in screen with piano-key toggles, LHD, unoccupied. That is the pre-facelift cabin covering 2020-2022 of the row; the 2023 facelift changed the screen and the switches.",
+   "years_hit": [
+    2018
+   ],
+   "pixels": [
+    1200,
+    800
+   ],
+   "note": "Cabin pack 2 of 18 December; the entry is written from the provenance the pack shipped with (fill.json), not from memory."
+  },
+  {
+   "model": "mg-hs-2020-2024",
+   "file": "assets/img/interiors/mg-hs-2020-2024.jpg",
+   "title": "MG HS interior (official studio set)",
+   "artist": "MG (SAIC) official studio images via autohome album 4868",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "evidence": "Official MG studio cabin from the 4868 album (official-image set): LHD, unoccupied, plain sky through the glass, shot from between the rear seats. The spec shown is the 2019 Trophy; the HS cabin did not change before the second generation, so it covers the gen1 years of the row, not the 2024 tail.",
+   "years_hit": [
+    2019
+   ],
+   "pixels": [
+    1200,
+    800
+   ],
+   "note": "Cabin pack 4 of 18 December; the entry is written from the provenance the pack shipped with (fill.json), not from memory."
+  }
+ ]
+}
