@@ -2402,7 +2402,7 @@ async function serveKit(env, request, path) {
       const obj = rng ? await env.MEDIA.get(key, { range: request.headers }) : await env.MEDIA.get(key);
       if (!obj) return new Response('not found', { status: 404 });
       const ext = (file.split('.').pop() || '').toLowerCase();
-      const type = ext === 'mp4' ? 'video/mp4' : ext === 'webm' ? 'video/webm' : 'application/octet-stream';
+      const type = ext === 'mp4' ? 'video/mp4' : ext === 'webm' ? 'video/webm' : ext === 'mov' ? 'video/quicktime' : 'application/octet-stream';
       const h = { 'content-type': type, 'cache-control': 'public, max-age=86400', 'accept-ranges': 'bytes', 'access-control-allow-origin': '*' };
       if (rng && obj.range) {
         const off = obj.range.offset || 0;
@@ -2811,23 +2811,41 @@ async function api(request, env, url, ctx) {
   if (path === 'upload' && method === 'POST') {
     const type = String(request.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
     const ext = type === 'image/png' ? 'png' : type === 'image/jpeg' ? 'jpg' : type === 'image/svg+xml' ? 'svg' : type === 'image/webp' ? 'webp'
-      : type === 'video/mp4' ? 'mp4' : type === 'video/webm' ? 'webm' : '';
-    if (!ext) return jsonResp({ ok: false, error: 'الملف لازم يكون صورة أو فيديو mp4/webm' }, 415);
-    const isVideo = ext === 'mp4' || ext === 'webm';
-    const buf = await request.arrayBuffer();
-    if (!buf.byteLength) return jsonResp({ ok: false, error: 'الملف فاضي' }, 400);
-    /* الفيديو لـR2 (١٠٠ ميجا سقف عملي للرفع من الموبايل)، والصورة لـKV. */
+      : type === 'video/mp4' ? 'mp4' : type === 'video/webm' ? 'webm'
+      /* فيديو الآيفون بيطلع mov — كان بيترفض برسالة مش مفهومة */
+      : (type === 'video/quicktime' || type === 'video/x-m4v' || type === 'video/mov' || type === 'video/m4v') ? 'mov' : '';
+    if (!ext) return jsonResp({ ok: false, error: 'الملف لازم يكون صورة أو فيديو (MP4 / MOV / WebM)' }, 415);
+    const isVideo = ext === 'mp4' || ext === 'webm' || ext === 'mov';
+    /* الفيديو لـR2 (١٠٠ ميجا سقف عملي للرفع من الموبايل)، والصورة لـKV.
+       الفيديو بيتبعت لـR2 كستريم من غير ما يتحمّل في ذاكرة الـworker،
+       عشان فيديو الموبايل الكبير مايفشلش بـ1102. */
     const toR2 = isVideo && !!env.MEDIA;
     /* سقف KV الفعلي ٢٥ ميجا للقيمة؛ بنحط السقف العملي ٢٠ ميجا عشان الهامش. */
     const cap = toR2 ? 100 * 1024 * 1024 : isVideo ? 20 * 1024 * 1024 : MAX_UPLOAD;
-    if (buf.byteLength > cap) return jsonResp({
+    const tooBig = () => jsonResp({
       ok: false,
       tooBig: true,
       maxMB: Math.round(cap / (1024 * 1024)),
-      error: toR2 ? 'الفيديو كبير، خليه أقل من ١٠٠ ميجا'
+      error: toR2 ? 'الفيديو كبير (أكبر من ١٠٠ ميجا). قصّ المقطع أو صغّر الجودة وجرّب تاني.'
         : isVideo ? 'الفيديو كبير (أكبر من ٢٠ ميجا). اختار مقطع أقصر أو جودة أقل، وبعدين ارفعه تاني.'
         : 'الصورة كبيرة، خليها أقل من ٦ ميجا'
     }, 413);
+    const declared = parseInt(request.headers.get('content-length') || '0', 10) || 0;
+    if (declared && declared > cap) return tooBig();
+    if (toR2) {
+      const stampV = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+      const fileV = 'v-' + stampV + '.' + ext;
+      const ctypeV = ext === 'mp4' ? 'video/mp4' : ext === 'webm' ? 'video/webm' : 'video/quicktime';
+      try {
+        await env.MEDIA.put('media/' + fileV, request.body, { httpMetadata: { contentType: ctypeV } });
+      } catch (e) {
+        return jsonResp({ ok: false, error: 'الرفع وقف في النص. اتأكد من النت وجرّب تاني.' }, 502);
+      }
+      return jsonResp({ ok: true, file: fileV, bytes: declared, storage: 'r2', url: '/assets/media/' + fileV, path: 'assets/media/' + fileV });
+    }
+    const buf = await request.arrayBuffer();
+    if (!buf.byteLength) return jsonResp({ ok: false, error: 'الملف فاضي' }, 400);
+    if (buf.byteLength > cap) return tooBig();
     const head = new Uint8Array(buf.slice(0, 16));
     const okPng = head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4e && head[3] === 0x47;
     const okJpg = head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff;
@@ -2836,17 +2854,13 @@ async function api(request, env, url, ctx) {
     const okMp4 = String.fromCharCode(...head.slice(4, 8)) === 'ftyp';
     const okWebm = head[0] === 0x1a && head[1] === 0x45 && head[2] === 0xdf && head[3] === 0xa3;
     if (isVideo) {
-      if (!(ext === 'mp4' ? okMp4 : okWebm)) return jsonResp({ ok: false, error: 'ملف الفيديو مش صالح' }, 415);
+      if (!(ext === 'webm' ? okWebm : okMp4)) return jsonResp({ ok: false, error: 'ملف الفيديو مش صالح' }, 415);
     } else if (!(okPng || okJpg || okWebp || okSvg)) return jsonResp({ ok: false, error: 'الملف مش صورة صالحة' }, 415);
     const destParam = url.searchParams.get('dest');
     const dest = destParam === 'hero' ? 'hero' : destParam === 'gallery' ? 'gallery' : destParam === 'interior' ? 'interior' : destParam === 'brand' ? 'brand' : destParam === 'banner' ? 'banner' : 'pages';
     const stamp = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
     const file = (toR2 ? 'v-' : 'admin-') + stamp + '.' + ext;
-    if (toR2) {
-      await env.MEDIA.put('media/' + file, buf, { httpMetadata: { contentType: ext === 'mp4' ? 'video/mp4' : 'video/webm' } });
-    } else {
-      await env.CATALOGUE_KV.put('img:' + file, buf);
-    }
+    await env.CATALOGUE_KV.put('img:' + file, buf);
     return jsonResp({
       ok: true, file: file, bytes: buf.byteLength, storage: toR2 ? 'r2' : 'kv',
       url: dest === 'hero' ? '/assets/img/hero/' + file : dest === 'gallery' ? '/assets/media/' + file : dest === 'interior' ? '/assets/img/interiors/' + file : dest === 'brand' ? '/assets/img/brands/' + file : dest === 'banner' ? '/assets/img/banners/' + file : '/assets/img/pages/' + file,
@@ -6116,6 +6130,9 @@ async function handleRequest(request, env, ctx) {
       if (path.startsWith('/assets/img/brands/admin-')) return await serveKit(env, request, path);
       /* بانرات رفعها من اللوحة: نفس التخزين، بادئة لوحدها. */
       if (path.startsWith('/assets/img/banners/admin-')) return await serveKit(env, request, path);
+      /* فيديوهات اللوحة (mp4/mov/webm) في R2 ببادئة v- — بتتخدم بنفس الدالة
+         عشان الـRange يشتغل على الموبايل، من أي مسار اتحفظ عليه. */
+      if (path.startsWith('/assets/media/v-') || path.startsWith('/assets/img/banners/v-') || path.startsWith('/assets/img/hero/v-')) return await serveKit(env, request, path);
       if (path === '/assets/data/catalogue.json') return await mergedCatalogue(env, request, memo);
       if (path === '/assets/data/brand-logos.json') return await mergedBrandLogos(env, request, memo);
       if (path === '/assets/data/gallery.json') return await mergedPublished(env, request, 'gallery', memo);

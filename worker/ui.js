@@ -2880,19 +2880,43 @@ document.getElementById('bscope').addEventListener('change',function(){
   document.getElementById('bsomepages').hidden=this.value!=='some';
 });
 document.getElementById('bdrop').addEventListener('click',function(){document.getElementById('bfile').click();});
-document.getElementById('bfile').addEventListener('change',async function(){
+document.getElementById('bfile').addEventListener('change',function(){
   var f=this.files&&this.files[0];if(!f)return;
-  var isVid=/^video\//.test(f.type||'');
-  var busy=document.getElementById('bbusy');busy.textContent=isVid?'برفع الفيديو…':'برفع الصورة…';
-  var r,j;
-  try{r=await fetch('/api/admin/upload?dest=banner',{method:'POST',headers:{'x-inshield':'1','content-type':f.type||'image/png'},body:f});j=await r.json();}catch(e){j=null;}
-  busy.textContent='';
-  if(!j||!j.ok){document.getElementById('berr').textContent=(j&&j.error)||'الرفع فشل';return;}
-  B.file=j.file;B.isVideo=isVid;
+  var isVid=/^video\//.test(f.type||'')||/\.(mp4|mov|webm|m4v)$/i.test(f.name||'');
+  var busy=document.getElementById('bbusy'),err=document.getElementById('berr');
   var vp=document.getElementById('bvidprev'),cr=document.getElementById('bcrop');
-  if(isVid){cr.hidden=true;if(vp){vp.hidden=false;vp.src=j.url;}}
-  else{if(vp){vp.hidden=true;vp.removeAttribute('src');}document.getElementById('bcropimg').src=j.url;cr.hidden=false;}
-  document.getElementById('berr').textContent='';
+  err.textContent='';
+  /* معاينة فورية من الملف نفسه قبل ما يرفع — المستخدم يشوف الفيديو على طول */
+  if(isVid&&vp){cr.hidden=true;vp.hidden=false;vp.src=URL.createObjectURL(f);vp.muted=true;vp.playsInline=true;}
+  var capMB=isVid?100:6;
+  var mb=Math.round(f.size/1048576*10)/10;
+  if(f.size>capMB*1048576){
+    busy.textContent='';
+    err.textContent='الملف '+mb+' ميجا، والمسموح '+capMB+' ميجا. '+(isVid?'قصّر المقطع أو اختار جودة أقل.':'صغّر الصورة.');
+    return;
+  }
+  var x=new XMLHttpRequest();
+  x.open('POST','/api/admin/upload?dest=banner');
+  x.setRequestHeader('x-inshield','1');
+  x.setRequestHeader('content-type',f.type||(isVid?'video/mp4':'image/png'));
+  x.upload.onprogress=function(e){
+    if(e.lengthComputable){var pc=Math.round(e.loaded*100/e.total);busy.textContent=(isVid?'برفع الفيديو… ':'برفع الصورة… ')+pc+'%';}
+  };
+  x.onload=function(){
+    busy.textContent='';
+    var j=null;try{j=JSON.parse(x.responseText);}catch(e2){}
+    if(!j||!j.ok){
+      err.textContent=(j&&j.error)||('الرفع فشل ('+x.status+'). اتأكد من النت وجرّب تاني.');
+      return;
+    }
+    B.file=j.file;B.isVideo=isVid;
+    if(isVid){cr.hidden=true;if(vp){vp.hidden=false;vp.src=j.url;}}
+    else{if(vp){vp.hidden=true;vp.removeAttribute('src');}document.getElementById('bcropimg').src=j.url;cr.hidden=false;}
+    err.textContent='';
+  };
+  x.onerror=function(){busy.textContent='';err.textContent='الرفع فشل — اتأكد من النت وجرّب تاني.';};
+  busy.textContent=isVid?'برفع الفيديو… 0%':'برفع الصورة… 0%';
+  x.send(f);
 });
 document.getElementById('bposterfile').addEventListener('change',async function(){
   var f=this.files&&this.files[0];if(!f)return;
@@ -4427,7 +4451,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
       </div>
       <div id="gvidRow" hidden>
         <label>ارفع الفيديو من الموبايل أو الكمبيوتر</label>
-        <div class="drop2" id="gvidDrop">دوس واختار فيديو (لغاية ٢٠ ميجا)<input id="gvidFile" type="file" accept="video/*" hidden></div>
+        <div class="drop2" id="gvidDrop">دوس واختار فيديو (MP4 / MOV / WebM — لغاية ١٠٠ ميجا)<input id="gvidFile" type="file" accept="video/*" hidden></div>
         <div id="gvidProg" hidden style="margin-top:8px">
           <div style="height:8px;border-radius:99px;background:rgba(0,0,0,.12);overflow:hidden">
             <i id="gvidFill" style="display:block;height:100%;width:0;background:var(--green,#95CB73);transition:width .15s"></i>
@@ -4539,7 +4563,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
       </div>
       <div style="margin-top:8px">
         <label>الصورة</label>
-        <div class="drop2" id="bdrop">دوس هنا واختار صورة أو فيديو البانر (PNG / JPG / WebP / MP4 / WebM)<input id="bfile" type="file" accept="image/*,video/mp4,video/webm" hidden></div>
+        <div class="drop2" id="bdrop">دوس هنا واختار صورة أو فيديو البانر (PNG / JPG / WebP / MP4 / WebM)<input id="bfile" type="file" accept="image/*,video/mp4,video/webm,video/quicktime,.mov" hidden></div>
       <div style="margin-top:8px"><label for="bposterfile">صورة الغلاف للفيديو (اختياري)</label><input id="bposterfile" type="file" accept="image/*"></div>
         <video id="bvidprev" hidden controls muted playsinline style="width:100%;max-width:420px;border-radius:12px;display:block;margin:10px 0"></video>
         <div class="cropframe is-d" id="bcrop" hidden style="margin-top:10px"><img id="bcropimg" alt=""><div class="cropdot" id="bcropdot" style="left:50%;top:50%"></div></div>
