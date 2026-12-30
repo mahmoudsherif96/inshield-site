@@ -1587,7 +1587,8 @@ const SCREENS_CSS = `
 .screens-parts li{border:1px solid #dbe7df;border-radius:12px;padding:10px 12px}
 .screens-parts label{display:flex;align-items:center;gap:8px;cursor:pointer}
 .scr-pick{max-width:760px;margin:22px auto 8px;background:#fff;border:1px solid #dbe7df;border-radius:18px;padding:18px}
-.scr-pick-in{display:grid;grid-template-columns:1fr;gap:10px}
+.scr-pick-in{display:grid;grid-template-columns:1fr;gap:14px}
+.scr-f{display:flex;flex-direction:column;gap:6px}
 @media(min-width:700px){.scr-pick-in{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}.scr-go{grid-column:1/-1}}
 .scr-lab{font-size:13px;font-weight:700;color:#4b5b52}
 .scr-sel{width:100%;font:inherit;padding:10px 12px;border:1px solid #dbe7df;border-radius:12px;background:#fff}
@@ -1662,15 +1663,15 @@ function screensBody(doc, en) {
     return { b: c.brand, bn: c.brandName || c.brand, m: c.model, id: c.modelId, y: ys };
   });
   out += '<div class="scr-pick"><div class="scr-pick-in">' +
-    '<label class="scr-lab" for="scrBrand">' + T.brand + '</label>' +
+    '<div class="scr-f"><label class="scr-lab" for="scrBrand">' + T.brand + '</label>' +
     '<select id="scrBrand" class="scr-sel"><option value="">' + T.pick + '</option>' +
     Array.from(new Set(data.map(function (d) { return d.bn; }))).sort(function (a, b) { return String(a).localeCompare(String(b), 'en'); })
       .map(function (bn) { return '<option value="' + esc(bn) + '">' + esc(bn) + '</option>'; }).join('') +
-    '</select>' +
-    '<label class="scr-lab" for="scrModel">' + T.model + '</label>' +
-    '<select id="scrModel" class="scr-sel" disabled><option value="">' + T.pick + '</option></select>' +
-    '<label class="scr-lab" for="scrYear">' + T.year + '</label>' +
-    '<select id="scrYear" class="scr-sel" disabled><option value="">' + T.pick + '</option></select>' +
+    '</select></div>' +
+    '<div class="scr-f"><label class="scr-lab" for="scrModel">' + T.model + '</label>' +
+    '<select id="scrModel" class="scr-sel" disabled><option value="">' + T.pick + '</option></select></div>' +
+    '<div class="scr-f"><label class="scr-lab" for="scrYear">' + T.year + '</label>' +
+    '<select id="scrYear" class="scr-sel" disabled><option value="">' + T.pick + '</option></select></div>' +
     '<button type="button" id="scrGo" class="btn btn-green scr-go" disabled>' + T.go + '</button>' +
     '</div></div>' +
     '<script type="application/json" id="scrData">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>' +
