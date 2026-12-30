@@ -237,11 +237,7 @@ function modelBlock(brand, model, cards, wa, price, trim) {
     ? '<figure class="ap-art"><img src="' + esc(card) + '" alt="' + esc(imgAlt) + '" width="2200" height="1400" loading="lazy" decoding="async"></figure>'
     : (model.status === 'no_diagram'
       ? askArt
-      : (photo ? '<figure class="ap-photo"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async">' +
-        (model.photoCredit && (model.photoCredit.ar || model.photoCredit.en)
-          ? '<figcaption class="ap-credit"><a href="' + esc(model.photoCredit.url || '') + '" target="_blank" rel="noopener nofollow">' +
-            esc(model.photoCredit.ar || model.photoCredit.en) + '</a></figcaption>'
-          : '') + '</figure>'
+      : (photo ? '<figure class="ap-photo"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async">' + + '</figure>'
         : (ext ? '<figure class="ap-photo is-ext"><img src="' + esc(ext) + '" alt="' + esc(extAlt) + '" width="' + (model.exteriorSize ? model.exteriorSize[0] : 1200) + '" height="' + (model.exteriorSize ? model.exteriorSize[1] : 800) + '" loading="lazy" decoding="async"><figcaption>العربية</figcaption></figure>'
         : '')));
 
