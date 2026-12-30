@@ -2,7 +2,7 @@
  "version": 1,
  "updated": "2026-12-30",
  "note": "كروت الشاشات والعدادات. handle هنا هو مفتاح الصورة في assets/img/screens2/.",
- "count": 512,
+ "count": 502,
  "cards": [
   {
    "handle": "acura-adx-2025-2027-screen",
@@ -519,22 +519,6 @@
    "image": "/assets/img/screens2/audi-a8-interior-protection-360-2019-2027-screen.webp",
    "labelScore": 0.00029,
    "interior": "/assets/img/interiors/audi-a8-2019-2027.jpg",
-   "parts": []
-  },
-  {
-   "handle": "audi-a8-interior-screen",
-   "brand": "audi",
-   "brandName": "Audi",
-   "model": "A8",
-   "modelId": "audi-a8-2019-2027",
-   "years": [
-    [
-     2019,
-     2027
-    ]
-   ],
-   "image": "/assets/img/screens2/audi-a8-interior-screen.webp",
-   "labelScore": 0.00086,
    "parts": []
   },
   {
@@ -1187,35 +1171,6 @@
    "image": "/assets/img/screens2/bentley-bentayga-interior-protection-2021-2024-screen.webp",
    "labelScore": 0.00029,
    "interior": "/assets/img/interiors/bentley-bentayga-2021-2024.jpg",
-   "parts": [
-    {
-     "ar": "الشاشة",
-     "en": "Screen"
-    },
-    {
-     "ar": "العداد",
-     "en": "Gauges"
-    },
-    {
-     "ar": "الشاشة الخلفية",
-     "en": "Rear Screen"
-    }
-   ]
-  },
-  {
-   "handle": "bentley-bentayga-interior-screen",
-   "brand": "bentley",
-   "brandName": "Bentley",
-   "model": "Bentayga",
-   "modelId": "bentley-bentayga-2021-2024",
-   "years": [
-    [
-     2021,
-     2024
-    ]
-   ],
-   "image": "/assets/img/screens2/bentley-bentayga-interior-screen.webp",
-   "labelScore": 0.00086,
    "parts": [
     {
      "ar": "الشاشة",
@@ -2014,31 +1969,6 @@
    "image": "/assets/img/screens2/bmw-x7-interior-protection-2019-2022-screen.webp",
    "labelScore": 0.00028,
    "interior": "/assets/img/interiors/bmw-x7-2019-2022.jpg",
-   "parts": [
-    {
-     "ar": "الشاشة",
-     "en": "Screen"
-    },
-    {
-     "ar": "العداد",
-     "en": "Gauges"
-    }
-   ]
-  },
-  {
-   "handle": "bmw-x7-interior-screen",
-   "brand": "bmw",
-   "brandName": "BMW",
-   "model": "X7",
-   "modelId": "bmw-x7-2019-2022",
-   "years": [
-    [
-     2019,
-     2022
-    ]
-   ],
-   "image": "/assets/img/screens2/bmw-x7-interior-screen.webp",
-   "labelScore": 0.00086,
    "parts": [
     {
      "ar": "الشاشة",
@@ -5429,32 +5359,6 @@
    "parts": []
   },
   {
-   "handle": "haval-h9-interior-protection-kit-2024-screen",
-   "brand": "haval",
-   "brandName": "Haval",
-   "model": "H9",
-   "modelId": "haval-h9-interior-protection-kit-2024",
-   "years": [
-    [
-     2024,
-     2024
-    ]
-   ],
-   "image": "/assets/img/screens2/haval-h9-interior-protection-kit-2024-screen.webp",
-   "labelScore": 0.001,
-   "interior": "/assets/img/interiors/haval-h9-interior-protection-kit-2024.jpg",
-   "parts": [
-    {
-     "ar": "الشاشة",
-     "en": "Screen"
-    },
-    {
-     "ar": "العدادات",
-     "en": "Gauges"
-    }
-   ]
-  },
-  {
    "handle": "haval-h9-screen",
    "brand": "haval",
    "brandName": "Haval",
@@ -7192,27 +7096,6 @@
    ]
   },
   {
-   "handle": "lexus-gx-interior-screen",
-   "brand": "lexus",
-   "brandName": "Lexus",
-   "model": "GX",
-   "modelId": "lexus-gx-2022-2023",
-   "years": [
-    [
-     2022,
-     2023
-    ]
-   ],
-   "image": "/assets/img/screens2/lexus-gx-interior-screen.webp",
-   "labelScore": 0.00086,
-   "parts": [
-    {
-     "ar": "الشاشة",
-     "en": "Screen"
-    }
-   ]
-  },
-  {
    "handle": "lexus-is-2021-2024-screen",
    "brand": "lexus",
    "brandName": "Lexus",
@@ -7343,27 +7226,6 @@
    "image": "/assets/img/screens2/lexus-rx-interior-protection-2020-2022-screen.webp",
    "labelScore": 0.00029,
    "interior": "/assets/img/interiors/lexus-rx-2020-2022.jpg",
-   "parts": [
-    {
-     "ar": "الشاشة",
-     "en": "Screen"
-    }
-   ]
-  },
-  {
-   "handle": "lexus-rx-interior-screen",
-   "brand": "lexus",
-   "brandName": "Lexus",
-   "model": "RX",
-   "modelId": "lexus-rx-2020-2022",
-   "years": [
-    [
-     2020,
-     2022
-    ]
-   ],
-   "image": "/assets/img/screens2/lexus-rx-interior-screen.webp",
-   "labelScore": 0.00086,
    "parts": [
     {
      "ar": "الشاشة",
@@ -7689,22 +7551,6 @@
    "parts": []
   },
   {
-   "handle": "mazda-cx-5-interior-screen",
-   "brand": "mazda",
-   "brandName": "Mazda",
-   "model": "CX-5",
-   "modelId": "mazda-cx-5-2019-2026",
-   "years": [
-    [
-     2019,
-     2026
-    ]
-   ],
-   "image": "/assets/img/screens2/mazda-cx-5-interior-screen.webp",
-   "labelScore": 0.00086,
-   "parts": []
-  },
-  {
    "handle": "mazda-cx-9-interior-protection-2016-2021-screen",
    "brand": "mazda",
    "brandName": "Mazda",
@@ -7722,22 +7568,6 @@
    "parts": []
   },
   {
-   "handle": "mazda-cx-9-interior-screen",
-   "brand": "mazda",
-   "brandName": "Mazda",
-   "model": "CX-9",
-   "modelId": "mazda-cx-9-2016-2021",
-   "years": [
-    [
-     2016,
-     2021
-    ]
-   ],
-   "image": "/assets/img/screens2/mazda-cx-9-interior-screen.webp",
-   "labelScore": 0.00086,
-   "parts": []
-  },
-  {
    "handle": "mazda-xc-30-interior-protection-2020-2024-screen",
    "brand": "mazda",
    "brandName": "Mazda",
@@ -7752,22 +7582,6 @@
    "image": "/assets/img/screens2/mazda-xc-30-interior-protection-2020-2024-screen.webp",
    "labelScore": 0.00028,
    "interior": "/assets/img/interiors/mazda-xc-30-2020-2024.jpg",
-   "parts": []
-  },
-  {
-   "handle": "mazda-xc-30-interior-screen",
-   "brand": "mazda",
-   "brandName": "Mazda",
-   "model": "CX-30",
-   "modelId": "mazda-xc-30-2020-2024",
-   "years": [
-    [
-     2020,
-     2024
-    ]
-   ],
-   "image": "/assets/img/screens2/mazda-xc-30-interior-screen.webp",
-   "labelScore": 0.00085,
    "parts": []
   },
   {
@@ -9340,28 +9154,6 @@
     {
      "ar": "العدادات",
      "en": "Gauges"
-    }
-   ]
-  },
-  {
-   "handle": "porsche-macan-screen",
-   "brand": "porsche",
-   "brandName": "Porsche",
-   "model": "Macan",
-   "modelId": "porsche-macan-protection-kit-2019-2021",
-   "years": [
-    [
-     2019,
-     2021
-    ]
-   ],
-   "image": "/assets/img/screens2/porsche-macan-screen.webp",
-   "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/porsche-macan-protection-kit-2019-2021.jpg",
-   "parts": [
-    {
-     "ar": "الشاشة",
-     "en": "Screen"
     }
    ]
   },

@@ -482,7 +482,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/bmw-x3-2027-2026-interior-protection-kit.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -528,11 +528,8 @@
       }
      ],
      "piecesEditedAt": "2026-12-17T14:56:34.483Z",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "bmw-4-series-m4-cs-2024-2025",
@@ -689,7 +686,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/bmw-4-series-2024-2027-interior-protection-kit.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -722,11 +719,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "bmw-3-series-2019-2022",
@@ -1188,7 +1182,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/bmw-x3-2025-interior-protection-kit.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -1226,11 +1220,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "bmw-m8-2020-2025",
@@ -1847,7 +1838,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/bmw-m2-2023-2025-interior-protection-kit.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -1892,11 +1883,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "bmw-ix2-2024",
@@ -1932,7 +1920,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/bmw-ix2-2024-interior-protection-kit.webp",
+     "interior": "",
      "ownPageOnly": true,
      "pieces": [
       {
@@ -1942,11 +1930,8 @@
        "canonical": "Screen"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "bmw-i3-2023-2025",
@@ -2257,7 +2242,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/bmw-x2-interior-protection-kit-2024-2027.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -2308,11 +2293,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "bmw-ix1-2023-2027",
@@ -2626,7 +2608,7 @@
       }
      ],
      "ownPageOnly": true,
-     "interior": "assets/img/cards2/bmw-x6-interior-protection-kit-2024-2027.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -2677,11 +2659,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "bmw-i5-2024-2027",
@@ -2735,7 +2714,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/bmw-i5-2024-2027-interior-protection-kit.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -2762,11 +2741,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "bmw-x5-2024-2025",
@@ -2839,7 +2815,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/bmw-x5-interior-protection-kit-2024.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -2884,11 +2860,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "bmw-7-series-2023-2025",
@@ -3111,7 +3084,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/bmw-5-series-interior-protection-kit-2024-2027.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -3162,11 +3135,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "bmw-2-series-2024-2027",
@@ -3591,7 +3561,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/bmw-i4-interior-protection-kit-2022-2025.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -3630,11 +3600,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "bmw-x1-2023-2027",
@@ -3697,7 +3664,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/bmw-x1-interior-protection-kit-2023-2027.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -3730,11 +3697,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "bmw-3-series-2023-2027",
@@ -3803,7 +3767,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/bmw-3-series-interior-protection-kit-2023-2027.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -3842,11 +3806,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "bmw-ix-2022-2025",
@@ -7325,7 +7286,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/byd-e2-2023-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -7348,11 +7309,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "byd-dolphin-surf-2025-2027",
@@ -9462,12 +9420,9 @@
        "canonical": "Steering Wheel Button"
       }
      ],
-     "interior": "assets/img/cards2/chery-omoda-s5-interior-protection-kit-2022-2024.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "chery-omoda-s5-gt-2023",
@@ -9593,12 +9548,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/chery-omoda-s5-gt-2023-interior-protection-kit-pre-cut-film.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "chery-tiggo-8l-2024",
@@ -14570,7 +14522,7 @@
        "piecesFrom": "mercedes.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/mercedes-benz-e-class-interior-protection-kit-2024-2027.webp",
+     "interior": "",
      "ownPageOnly": true,
      "pieces": [
       {
@@ -14619,11 +14571,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "mercedes-benz-eqe-class-2023-2027",
@@ -14792,7 +14741,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/mercedes-benz-glc-class-interior-protection-kit-2023-2027.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -14835,11 +14784,8 @@
        "ar": "فتحة التكييف الخلفية"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "mercedes-benz-s-class-580-2023-2026",
@@ -15891,7 +15837,7 @@
       }
      ],
      "ownPageOnly": true,
-     "interior": "assets/img/cards2/mercedes-g-class-interior-protection-2019-2024.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -15929,11 +15875,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "mercedes-benz-eqc-class-2020-2024",
@@ -15987,7 +15930,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/mercedes-eqc-class-interior-protection-2020-2024.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -16015,11 +15958,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "mercedes-benz-e-class-w213-2020-2023",
@@ -16971,7 +16911,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/audi-s6-e-tron-2025-2027-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -17009,11 +16949,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "audi-sq8-e-tron-2023-2024",
@@ -17077,7 +17014,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/audi-sq8-e-tron-2023-2024-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -17115,11 +17052,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "audi-rs7-interior-protection-kit-2021-2024",
@@ -17340,7 +17274,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/audi-sq5-2025-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -17353,11 +17287,8 @@
        "ar": "شاشة الراكب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "audi-sq5-interior-protection-kit-2021-2024",
@@ -17507,7 +17438,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/audi-s7-2025-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -17540,11 +17471,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "audi-s6-2025",
@@ -17603,7 +17531,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/audi-s6-2025-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -17636,11 +17564,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "audi-s5-2025-2027",
@@ -17679,7 +17604,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/audi-s5-2025-2027-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1-2",
@@ -17692,11 +17617,8 @@
        "ar": "الكونسول"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "audi-s4-2020-2024",
@@ -17745,7 +17667,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/audi-s4-2024-2020-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -17768,11 +17690,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "audi-s3-2022-2025",
@@ -17826,7 +17745,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/audi-s3-2025-2022-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -17854,11 +17773,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "audi-rs6-interior-protection-kit-2020-2025",
@@ -17988,7 +17904,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/audi-rs5-sportback-2025-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -18011,11 +17927,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "audi-rs5-interior-protection-kit-2021-2024",
@@ -18213,7 +18126,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/audi-q3-2026-2027-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -18236,11 +18149,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "audi-e5-2026-2027",
@@ -18299,7 +18209,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/audi-e5-2026-2027-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -18332,11 +18242,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "audi-sq7-2020-2026",
@@ -18385,7 +18292,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/audi-sq7-2020-2024-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -18408,11 +18315,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "audi-sq8-2020-2027",
@@ -18466,7 +18370,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/audi-sq8-2027-2020-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -18494,11 +18398,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "audi-sq6-e-tron-2025-2027",
@@ -18562,7 +18463,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/audi-sq6-e-tron-2025-2027-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -18600,11 +18501,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "audi-rs-q8-2020-2027",
@@ -18739,7 +18637,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/audi-q6-e-tron-2025-2027-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -18777,11 +18675,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "audi-q5-2025-2027",
@@ -18868,7 +18763,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/audi-q2-2017-2024-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -18876,11 +18771,8 @@
        "ar": "الشاشة"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "audi-a5-2025-2027",
@@ -18952,7 +18844,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/audi-a5-2025-2027-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -18995,11 +18887,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "audi-a3-2021-2027",
@@ -19162,7 +19051,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/audi-q4-e-tron-2023-2027-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -19195,11 +19084,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "audi-q4-interior-protection-kit-2023-2025",
@@ -19615,7 +19501,7 @@
       }
      ],
      "ownPageOnly": true,
-     "interior": "assets/img/cards2/audi-a8-interior-protection-360-2019-2027.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -19683,11 +19569,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "audi-a4-2019-2024",
@@ -22012,12 +21895,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/cadillac-escalade-2021-2024-interior-protection-kit-pre-cut-film.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "cadillac-xt4-2019-2023",
@@ -22131,12 +22011,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/cadillac-xt4-interior-protection-kit-2019-2023.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "cadillac-ct4-2020-2024",
@@ -22543,7 +22420,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/cadillac-vistiq-2026-2027-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -22564,11 +22441,8 @@
        "canonical": "Rear Screen"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "cadillac-optiq-2025-2027",
@@ -23158,12 +23032,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/cadillac-ct5-2020-2024-interior-protection-kit-pre-cut-film.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "cadillac-ct5-2025-2027",
@@ -23482,13 +23353,10 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/volkswagen-passat-interior-protection-kit-2025-2027.webp",
+     "interior": "",
      "nameAr": "باسات",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "volkswagen-tayron-interior-protection-kit-2025-2027",
@@ -23731,12 +23599,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/volkswagen-teramont-interior-protection-kit-2024-2025.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "volkswagen-tiguan-interior-protection-kit-2024-2027",
@@ -24085,13 +23950,10 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/volkswagen-passat-interior-protection-kit-2019-2024.webp",
+     "interior": "",
      "nameAr": "باسات",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "volkswagen-t-roc-interior-protection-kit-2018-2024",
@@ -24824,12 +24686,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/volkswagen-touareg-interior-protection-kit-2019-2026.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "volkswagen-teramont-atlas-2018-2023",
@@ -25904,7 +25763,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/vwt-interior-protection-kit-2020-2023.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -25950,11 +25809,8 @@
       }
      ],
      "nameAr": "تيجوان",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     }
    ]
   },
@@ -26217,7 +26073,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/haval-dargo-2022-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -26251,11 +26107,8 @@
       }
      ],
      "nameAr": "دارجو",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "haval-f7-interior-protection-kit-2024",
@@ -26522,7 +26375,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/haval-h5-interior-protection-kit-2020.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -26560,11 +26413,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "haval-h6-interior-protection-kit-2021",
@@ -26623,7 +26473,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/haval-h6-interior-protection-kit-2023.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -26656,11 +26506,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "haval-h9-interior-protection-kit-2021-2024",
@@ -26731,7 +26578,7 @@
      ],
      "pageAlias": "haval-h9-interior-protection-kit-2024",
      "pageAliasNote": "year ranges overlap; recorded so the page is not lost, pending the sheet title-band review",
-     "interior": "assets/img/cards2/haval-h9-interior-protection-kit-2020-2022.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -26774,123 +26621,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
-    },
-    {
-     "id": "haval-h9-interior-protection-kit-2024",
-     "name": "H9",
-     "ar": "طقم الحماية الداخلية لسيارة هافال H9 موديل 2024",
-     "years": [
-      [
-       2024,
-       2024
-      ]
-     ],
-     "trims": [],
-     "handle": "haval-h9-interior-protection-kit-2024",
-     "status": "has_diagram",
-     "gap": "",
-     "kitRows": [
-      {
-       "v": "",
-       "yf": 2024,
-       "yt": 2024,
-       "draw": [],
-       "conf": [],
-       "handle": "haval-h9-interior-protection-kit-2024",
-       "pieces": [
-        {
-         "n": "1",
-         "en": "Screen",
-         "ar": "الشاشة"
-        },
-        {
-         "n": "2",
-         "en": "Gauges",
-         "ar": "العداد"
-        },
-        {
-         "n": "3",
-         "en": "AC Control",
-         "ar": "التكييف"
-        },
-        {
-         "n": "4",
-         "en": "Center Console",
-         "ar": "الكونسول"
-        },
-        {
-         "n": "5",
-         "en": "Steering Wheel Button",
-         "ar": "أزرار التحكم"
-        },
-        {
-         "n": "6-7",
-         "en": "Air Vents",
-         "ar": "فتحات التهوية"
-        },
-        {
-         "n": "8",
-         "en": "Rear AC",
-         "ar": "فتحة التكييف الخلفية"
-        },
-        {
-         "n": "9-16",
-         "en": "Door Trim",
-         "ar": "البيانو بلاك في الأبواب"
-        }
-       ],
-       "piecesFrom": "drawing.legends.json"
-      }
-     ],
-     "interior": "assets/img/interiors/haval-h9-interior-protection-kit-2024.jpg",
-     "interiorKind": "studio",
-     "pieces": [
-      {
-       "n": "1",
-       "en": "Screen",
-       "ar": "الشاشة"
-      },
-      {
-       "n": "2",
-       "en": "Gauges",
-       "ar": "العداد"
-      },
-      {
-       "n": "3",
-       "en": "AC Control",
-       "ar": "التكييف"
-      },
-      {
-       "n": "4",
-       "en": "Center Console",
-       "ar": "الكونسول"
-      },
-      {
-       "n": "5",
-       "en": "Steering Wheel Button",
-       "ar": "أزرار التحكم"
-      },
-      {
-       "n": "6-7",
-       "en": "Air Vents",
-       "ar": "فتحات التهوية"
-      },
-      {
-       "n": "8",
-       "en": "Rear AC",
-       "ar": "فتحة التكييف الخلفية"
-      },
-      {
-       "n": "9-16",
-       "en": "Door Trim",
-       "ar": "البيانو بلاك في الأبواب"
-      }
-     ]
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "haval-m6-interior-protection-kit-2023",
@@ -27121,7 +26853,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/haval-shenshou-interior-protection-kit-2022.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -27144,11 +26876,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "haval-xiolmax-interior-protection-kit-2023",
@@ -27278,7 +27007,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/haval-h7-interior-protection-kit-2025-2027.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -27301,11 +27030,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "haval-h6-interior-protection-kit-2026-2027",
@@ -28376,7 +28102,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/changan-uni-v-2022-2026-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "ownPageOnly": true,
      "pieces": [
       {
@@ -28410,11 +28136,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "changan-eado-plus-2024-2027",
@@ -28752,7 +28475,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/cangan-cs75-2018-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -28780,11 +28503,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "changan-eado-2024-2027",
@@ -28913,7 +28633,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/changan-uni-t-interior-protection-kit-2022-2023.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -28931,11 +28651,8 @@
        "ar": "الكونسول"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "changan-cs85-interior-protection-kit-2022",
@@ -29288,7 +29005,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/changan-cs35-plus-interior-protection-kit-2019-2021.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -29321,11 +29038,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     }
    ]
   },
@@ -29751,7 +29465,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/kia-sportage-interior-protection-kit-2019-2021.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -29767,11 +29481,8 @@
       }
      ],
      "nameAr": "سبورتاج",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "kia-sorento-interior-protection-kit-2021-2023",
@@ -29847,7 +29558,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/copy-of-kia-sorento-interior-protection-kit-2021-2023.webp",
+     "interior": "",
      "ownPageOnly": true,
      "pageDroppedNote": "The band printed inside the borrowed page reads \"Kia Sorento Prime 2018-2021\"; this row is 2021-2023, so that drawing is a different car's years. Dropped 2026-12-16.",
      "pieces": [
@@ -29901,11 +29612,8 @@
       }
      ],
      "nameAr": "سورينتو",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "kia-stinger-gt-interior-protection-kit-2021-2023",
@@ -30145,12 +29853,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/kia-stinger-interior-protection-kit-2019-2020.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "kia-soul-2020-2022",
@@ -30553,7 +30258,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/kia-carnival-interior-protection-kit-2021-2024.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -30604,11 +30309,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "kia-xceed-2021-2025",
@@ -30666,7 +30368,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/kia-xceed-interior-protection-kit-2021-2024.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -30699,11 +30401,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "kia-grand-cerato-2022-2023",
@@ -31116,7 +30815,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/geely-coolray-2027-interior-protection-kit.webp",
+     "interior": "",
      "ownPageOnly": true,
      "pieces": [
       {
@@ -31156,11 +30855,8 @@
       }
      ],
      "nameAr": "كول راي",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "geely-ex5-2024-2027",
@@ -31607,7 +31303,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/geely-cityray-interior-protection-kit-2025-2027.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -31640,11 +31336,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "geely-okavango-interior-protection-kit-2024-2025",
@@ -31693,7 +31386,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/geely-okavango-interior-protection-kit-2024-2025.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -31717,11 +31410,8 @@
       }
      ],
      "nameAr": "أوكافانجو",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "geely-starray-interior-protection-kit-2023-2025",
@@ -32059,7 +31749,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/geely-okavango-interior-protection-kit-2020-2022.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -32078,11 +31768,8 @@
       }
      ],
      "nameAr": "أوكافانجو",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "geely-coolray-interior-protection-kit-2020-2022",
@@ -32228,7 +31915,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/geely-atlas-pro-interior-protection-kit-2021-2023.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -32270,11 +31957,8 @@
      "exterior": "assets/img/exteriors/geely-atlas-pro-2021-2023.jpg",
      "exteriorKind": "photo",
      "exteriorNote": "Geely's own model page for the Atlas Pro (geely-motors.com, Russian market site), studio/lifestyle press set. Silver Atlas Pro, front three-quarter, parked, whole car in frame, no people. Manufacturer material, correct generation for the 2021-2023 row (Atlas Pro is the 2021-on facelifted Atlas). 3000x1346 source, 3:2 centre crop.",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     }
    ]
   },
@@ -32510,12 +32194,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/land-rover-range-rover-vogue-interior-protection-kit-2013-2016.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "land-rover-range-rover-sport-2013-2016",
@@ -32653,12 +32334,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/land-rover-range-rover-sport-interior-protection-kit-2018-2022.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "land-rover-range-rover-interior-protection-kit-2023-2024",
@@ -32820,13 +32498,10 @@
        "canonical": "Door Handle"
       }
      ],
-     "interior": "assets/img/cards2/land-rover-range-rover-interior-protection-kit-2023-2024.webp",
+     "interior": "",
      "nameAr": "رينج روفر",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "land-rover-range-rover-sport-2023-2027",
@@ -33789,12 +33464,9 @@
        "canonical": "Cabin Light"
       }
      ],
-     "interior": "assets/img/cards2/beijing-212-2024-interior-protection-kit.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "baic-beijing-bj40-2024",
@@ -34479,12 +34151,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/baic-bj40c-2024-2025-interior-protection-kit-copy.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "baic-bj30-2024-2027",
@@ -34601,12 +34270,9 @@
        "canonical": "Cabin Light"
       }
      ],
-     "interior": "assets/img/cards2/baic-bj30-2024-2027-interior-protection-kit-pre-cut-film.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "baic-x55-2023-2027",
@@ -35020,96 +34686,6 @@
      "interiorKind": "studio"
     },
     {
-     "id": "chevrolet-corvette-interior-protection-kit-2026",
-     "name": "Corvette",
-     "ar": "طقم حماية داخلية شيفروليه كورفيت موديل 2026",
-     "years": [
-      [
-       2026,
-       2026
-      ]
-     ],
-     "trims": [],
-     "handle": "chevrolet-corvette-interior-protection-kit-2026",
-     "status": "has_diagram",
-     "gap": "",
-     "kitRows": [
-      {
-       "v": "",
-       "yf": 2026,
-       "yt": 2026,
-       "draw": [],
-       "conf": [],
-       "handle": "chevrolet-corvette-interior-protection-kit-2026",
-       "pieces": [
-        {
-         "n": "1-2",
-         "en": "Screen",
-         "ar": "الشاشة",
-         "canonical": "Screen"
-        },
-        {
-         "n": "3",
-         "en": "AC Control",
-         "ar": "التكييف",
-         "canonical": "AC Control"
-        },
-        {
-         "n": "4",
-         "en": "Center Console",
-         "ar": "الكونسول",
-         "canonical": "Center Console"
-        },
-        {
-         "n": "5-6",
-         "en": "Dashboard Trim",
-         "ar": "التابلوه",
-         "canonical": "Dashboard Trim"
-        },
-        {
-         "n": "7-8",
-         "en": "Door Trim",
-         "ar": "البيانو بلاك في الأبواب",
-         "canonical": "Door Trim"
-        }
-       ]
-      }
-     ],
-     "pieces": [
-      {
-       "n": "1-2",
-       "en": "Screen",
-       "ar": "الشاشة",
-       "canonical": "Screen"
-      },
-      {
-       "n": "3",
-       "en": "AC Control",
-       "ar": "التكييف",
-       "canonical": "AC Control"
-      },
-      {
-       "n": "4",
-       "en": "Center Console",
-       "ar": "الكونسول",
-       "canonical": "Center Console"
-      },
-      {
-       "n": "5-6",
-       "en": "Dashboard Trim",
-       "ar": "التابلوه",
-       "canonical": "Dashboard Trim"
-      },
-      {
-       "n": "7-8",
-       "en": "Door Trim",
-       "ar": "البيانو بلاك في الأبواب",
-       "canonical": "Door Trim"
-      }
-     ],
-     "interior": "assets/img/interiors/chevrolet-corvette-interior-protection-kit-2026.jpg?v=2"
-    },
-    {
      "id": "chevrolet-corvette-interior-protection-kit-2025-2026",
      "name": "Corvette",
      "ar": "طقم حماية داخلية شيفروليه كورفيت موديلات 2025-2026",
@@ -35321,7 +34897,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/chevrolet-colorado-interior-protection-kit-2023-2024.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -35342,11 +34918,8 @@
        "canonical": "Center Console"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "chevrolet-camaro-interior-protection-kit-2023-2024",
@@ -35434,7 +35007,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/chevrolet-blazer-interior-protection-kit-2023-2024.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -35443,11 +35016,8 @@
        "canonical": "Screen"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "chevrolet-blazer-ev-2024",
@@ -35984,12 +35554,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/porsche-panamera-type-2-protection-kit-2017-2023.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "porsche-cayenne-2024-2025",
@@ -36115,110 +35682,10 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/porsche-cayenne-interior-protection-kit-2024.webp",
+     "interior": "",
      "nameAr": "كايين",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
-    },
-    {
-     "id": "porsche-macan-protection-kit-2019-2021",
-     "name": "Macan",
-     "ar": "طقم حماية المقصورة الداخلية لسيارة بورشه ماكان موديلات 2019-2021",
-     "years": [
-      [
-       2019,
-       2021
-      ]
-     ],
-     "trims": [],
-     "handle": "porsche-macan-protection-kit-2019-2021",
-     "status": "has_diagram",
-     "gap": "",
-     "kitRows": [
-      {
-       "v": "",
-       "yf": 2019,
-       "yt": 2021,
-       "draw": [],
-       "conf": [],
-       "handle": "porsche-macan-protection-kit-2019-2021",
-       "pieces": [
-        {
-         "n": "1",
-         "en": "Screen",
-         "ar": "الشاشة",
-         "canonical": "Screen"
-        },
-        {
-         "n": "2",
-         "en": "Center Console",
-         "ar": "الكونسول",
-         "canonical": "Center Console"
-        },
-        {
-         "n": "3-5",
-         "en": "Dashboard Trim",
-         "ar": "التابلوه",
-         "canonical": "Dashboard Trim"
-        },
-        {
-         "n": "6",
-         "en": "Cabin Light",
-         "ar": "إضاءة الصالون",
-         "canonical": "Cabin Light"
-        },
-        {
-         "n": "7-10",
-         "en": "Door Trim",
-         "ar": "البيانو بلاك في الأبواب",
-         "canonical": "Door Trim"
-        }
-       ]
-      }
-     ],
-     "pieces": [
-      {
-       "n": "1",
-       "en": "Screen",
-       "ar": "الشاشة",
-       "canonical": "Screen"
-      },
-      {
-       "n": "2",
-       "en": "Center Console",
-       "ar": "الكونسول",
-       "canonical": "Center Console"
-      },
-      {
-       "n": "3-5",
-       "en": "Dashboard Trim",
-       "ar": "التابلوه",
-       "canonical": "Dashboard Trim"
-      },
-      {
-       "n": "6",
-       "en": "Cabin Light",
-       "ar": "إضاءة الصالون",
-       "canonical": "Cabin Light"
-      },
-      {
-       "n": "7-10",
-       "en": "Door Trim",
-       "ar": "البيانو بلاك في الأبواب",
-       "canonical": "Door Trim"
-      }
-     ],
-     "interior": "assets/img/cards2/porsche-macan-protection-kit-2019-2021.webp",
-     "pageDroppedNote": null,
-     "nameAr": "ماكان",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "porsche-panamera-type-1-protection-kit-2017-2023",
@@ -36565,13 +36032,10 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/porsche-macan-protection-kit-2021-2024.webp",
+     "interior": "",
      "nameAr": "ماكان",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "porsche-cayenne-2019-2023",
@@ -36661,13 +36125,10 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/porsche-cayenne-protection-kit-2019-2023.webp",
+     "interior": "",
      "nameAr": "كايين",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "porsche-718-protection-kit-2017-2024",
@@ -38833,12 +38294,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/zeekr-001-fr-2024-interior-protection-kit-pre-cut-film.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "zeekr-007-2024",
@@ -39177,7 +38635,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/zeekr-001-2025-2027-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -39228,11 +38686,8 @@
      "plateBandStatus": "band_caveat",
      "plateBandNote": "OCR noise in the band phrase; the model name reads correctly",
      "plateSource": "redrawn for this row (batch A)",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "zeekr-009-2023",
@@ -39314,7 +38769,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/zeekr-009-2023-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -39376,11 +38831,8 @@
      "exteriorNote": "Zeekr global model page imagery for the 009 MPV. Black 009, front three-quarter studio render on the light backdrop the brand publishes. No people, no plate. Render rather than a location photograph, recorded as such.",
      "plateBandStatus": "band_exact",
      "plateSource": "redrawn for this row (batch A)",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     }
    ]
   },
@@ -39676,7 +39128,7 @@
       }
      ],
      "ownPageOnly": true,
-     "interior": "assets/img/cards2/citroen-c5-interior-protection-kit-2023-2026.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -39699,11 +39151,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "citroen-grand-c4-2022-2027",
@@ -41078,12 +40527,9 @@
        "canonical": "Cabin Light"
       }
      ],
-     "interior": "assets/img/cards2/peugeot-5008-interior-protection-kit-2025-2027.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "peugeot-3008-interior-protection-kit-2025-2027",
@@ -41479,12 +40925,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/peugeot-2008-protection-kit-2020-2026.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "peugeot-3008-2019-2023",
@@ -42282,7 +41725,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/toyota-highlander-interior-protection-kit-2021-2024.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -42321,11 +41764,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "toyota-fortuner-2019-2026",
@@ -42385,7 +41825,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/toyota-fortuner-interior-protection-kit-2019-2023.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -42419,11 +41859,8 @@
       }
      ],
      "nameAr": "فورتشنر",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "toyota-corolla-2020-2022",
@@ -42493,7 +41930,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/toyota-corolla-interior-protection-kit-2019-2022.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -42533,11 +41970,8 @@
       }
      ],
      "nameAr": "كورولا",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "toyota-c-hr-2019-2024",
@@ -44670,7 +44104,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/hongqi-h5-2023-interior-protection-kit.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -44693,11 +44127,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "hongqi-h9-2021",
@@ -46304,7 +45735,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/lynk-co-z20-2025-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -46337,11 +45768,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "lynk-co-07-2024",
@@ -46395,8 +45823,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/lynk-co-07-2024-interior-protection-kit-pre-cut-film.webp",
-     "interiorKind": "kit",
+     "interior": "",
+     "interiorKind": "",
      "pieces": [
       {
        "n": "1",
@@ -46424,10 +45852,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorCaption": ""
     },
     {
      "id": "lynk-co-06-2024",
@@ -46786,7 +46211,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/lynk-co-02-2021-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -46831,11 +46256,8 @@
      "plateBandStatus": "band_caveat",
      "plateBandNote": "OCR noise in the band phrase; the model name reads correctly",
      "plateSource": "redrawn for this row (batch A)",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "lynk-co-z10-2024",
@@ -46911,7 +46333,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/lynk-co-z10-2024-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -46964,11 +46386,8 @@
      ],
      "plateBandStatus": "band_exact",
      "plateSource": "redrawn for this row (batch A)",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     }
    ]
   },
@@ -47054,12 +46473,9 @@
        "canonical": "Dashboard Trim"
       }
      ],
-     "interior": "assets/img/cards2/aston-martin-vantage-2025-2027-interior-protection-kit-pre-cut-film.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "aston-martin-db12-interior-protection-kit-2024-2025",
@@ -47386,12 +46802,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/aston-martin-dbx-interior-protection-kit-2022-2024.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "aston-martin-dbs-2018-2023",
@@ -47505,12 +46918,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/aston-martin-dbs-interior-protection-kit-2018-2023.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "aston-martin-db11-2018-2023",
@@ -47615,13 +47025,10 @@
        "pieces": []
       }
      ],
-     "interior": "assets/img/cards2/aston-martin-dbx-2021-interior-protection-kit.webp",
+     "interior": "",
      "pieces": [],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "aston-martin-vanquish-2025",
@@ -47648,13 +47055,10 @@
        "pieces": []
       }
      ],
-     "interior": "assets/img/cards2/aston-martin-vanquish-2025-interior-protection-kit.webp",
+     "interior": "",
      "pieces": [],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     }
    ]
   },
@@ -47976,12 +47380,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/honda-pilot-interior-protection-kit-2018-2022.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "honda-e-np1-2022-2024",
@@ -51032,7 +50433,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/arcfox-alfa-t1-2025-2027-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -51060,11 +50461,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "arcfox-alfa-s5-2024-2027",
@@ -51962,7 +51360,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/hyundai-tucson-interior-protection-kit-2025-2027.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -52002,11 +51400,8 @@
       }
      ],
      "nameAr": "توسان",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "hyundai-tucson-2020-2024",
@@ -52066,7 +51461,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/hyundai-tucson-interior-protection-kit-2020-2024.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -52094,11 +51489,8 @@
       }
      ],
      "nameAr": "توسان",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "hyundai-staria-2021",
@@ -53205,7 +52597,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/nissan-qashqai-protection-kit-2027-2022.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -53221,11 +52613,8 @@
       }
      ],
      "nameAr": "قشقاي",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "nissan-juke-2021-2026",
@@ -54066,12 +53455,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/xpeng-g9-2023-2025-interior-protection-kit.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "xpeng-g6-2025",
@@ -54325,12 +53711,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/xpeng-p7-plus-2024-2027-interior-protection-kit.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "xpeng-mona-mo3-2024-2027",
@@ -55047,7 +54430,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/exceed-vx-interior-protection-kit-2020-2023.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -55098,11 +54481,8 @@
      "plateBandStatus": "band_exact",
      "plateBandNote": "reference band reads \"Exeed VX\"; Exeed is the brand's correct spelling",
      "plateSource": "redrawn for this row (batch D)",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     }
    ]
   },
@@ -55370,8 +54750,8 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/jac-js6-interior-protection-kit-2020-2024.webp",
-     "interiorKind": "kit",
+     "interior": "",
+     "interiorKind": "",
      "pieces": [
       {
        "n": "1",
@@ -55399,10 +54779,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorCaption": ""
     },
     {
      "id": "jac-js4-2020-2025",
@@ -56605,7 +55982,7 @@
        "piecesFrom": "lane-f.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/subaru-crosstrek-2025-2027-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -56618,11 +55995,8 @@
        "ar": "الكونسول"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "subaru-outback-protection-kit-2020-2024",
@@ -57267,7 +56641,7 @@
        "piecesFrom": "lane-f.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/tesla-model-y-protection-kit-2020-2023.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -57291,11 +56665,8 @@
       }
      ],
      "nameAr": "موديل Y",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "tesla-model-x-protection-kit-2020-2024",
@@ -58343,7 +57714,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/avatr-07-2025-2027-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -58386,11 +57757,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "avatr-12-2024-2025",
@@ -58447,7 +57815,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/avatr-12-2024-2025-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -58475,11 +57843,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "avatr-11-2023-2025",
@@ -59166,7 +58531,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/forthing-m4-interior-protection-kit-2023-2024.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -59184,11 +58549,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     }
    ]
   },
@@ -59334,12 +58696,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/infiniti-qx80-interior-protection-kit-2020.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "infiniti-qx80-2018",
@@ -59753,7 +59112,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/cards2/jaguar-xj-interior-protection-kit-2016.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -59791,11 +59150,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "jaguar-i-pace-2021-2024",
@@ -60835,12 +60191,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/icar-v27-2026-2027-interior-protection-kit-pre-cut-film.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "icar-v23-2025",
@@ -60930,12 +60283,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/chery-icar-v23-interior-protection-kit-2025.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "icar-03-2024",
@@ -62779,12 +62129,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/lexus-ls-interior-protection-2022-2023.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "lexus-lx-2022-2024",
@@ -63695,7 +63042,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/cards2/alfa-romeo-giulia-navigation-screen-protector-2016-2024.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -63703,11 +63050,8 @@
        "ar": "الشاشة"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "alfa-romeo-giulia-2025",
@@ -63734,13 +63078,10 @@
        "pieces": []
       }
      ],
-     "interior": "assets/img/cards2/alfa-romeo-giulia-2025-interior-protection-kit.webp",
+     "interior": "",
      "pieces": [],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "alfa-romeo-stelvio-2017",
@@ -63767,13 +63108,10 @@
        "pieces": []
       }
      ],
-     "interior": "assets/img/cards2/alfa-romeo-stelvio-2017-interior-protection-kit.webp",
+     "interior": "",
      "pieces": [],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "alfa-romeo-stelvio-2024",
@@ -63800,13 +63138,10 @@
        "pieces": []
       }
      ],
-     "interior": "assets/img/cards2/alfa-romeo-stelvio-2024-interior-protection-kit.webp",
+     "interior": "",
      "pieces": [],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     }
    ]
   },
@@ -63869,7 +63204,7 @@
       }
      ],
      "ownPageOnly": true,
-     "interior": "assets/img/cards2/alpine-eur-a110-interior-protection-kit-pre-cut-film.webp",
+     "interior": "",
      "pieces": [
       {
        "n": "1",
@@ -63897,11 +63232,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     }
    ]
   },
@@ -64687,7 +64019,7 @@
        ]
       }
      ],
-     "interior": "assets/img/cards2/lamborghini-urus-interior-protection-kit-2019-2023.webp",
+     "interior": "",
      "photoCredit": {
       "ar": "صورة: Y.Leclercq / ويكيميديا كومنز / CC BY-SA 4.0",
       "en": "Photo: Y.Leclercq / Wikimedia Commons / CC BY-SA 4.0",
@@ -64751,11 +64083,8 @@
      ],
      "plateBandStatus": "band_exact",
      "plateSource": "redrawn for this row (batch A)",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     }
    ]
   },
@@ -66419,12 +65748,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/cards2/mg-yunhai-2024-interior-protection-kit-pre-cut-film.webp",
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interior": "",
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "baojun-xiangjing-2025",
@@ -67222,13 +66548,10 @@
        "pieces": []
       }
      ],
-     "interior": "assets/img/cards2/saic-h5-2026-interior-protection-kit.webp",
+     "interior": "",
      "pieces": [],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     },
     {
      "id": "saic-z7-2026",
@@ -67255,13 +66578,10 @@
        "pieces": []
       }
      ],
-     "interior": "assets/img/cards2/saic-z7-2026-interior-protection-kit.webp",
+     "interior": "",
      "pieces": [],
-     "interiorKind": "kit",
-     "interiorCaption": {
-      "ar": "رسمة الكيت",
-      "en": "Kit diagram"
-     }
+     "interiorKind": "",
+     "interiorCaption": ""
     }
    ]
   }
