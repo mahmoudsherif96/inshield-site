@@ -1589,9 +1589,9 @@ const SCREENS_CSS = `
 .screens-tools{margin:18px 0 8px}
 .screens-search{display:flex;flex-direction:column;gap:6px;border:1px solid #dbe7df;border-radius:18px;padding:10px 14px;background:#fff;max-width:760px}
 .screens-search input{width:100%;border:0;outline:0;padding:6px 2px;font:inherit;background:transparent}
-.screens-az{display:flex;flex-wrap:nowrap;gap:1px;justify-content:space-between;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.screens-az{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:center;gap:1px;overflow:hidden;width:100%;scrollbar-width:none}
 .screens-az::-webkit-scrollbar{display:none}
-.screens-az .az{border:0;background:transparent;color:#4b5b52;border-radius:6px;min-width:18px;padding:2px 2px;font:inherit;font-size:.75rem;cursor:pointer;line-height:1;flex:0 0 auto}
+.screens-az .az{border:0;background:transparent;color:#4b5b52;border-radius:6px;min-width:0;padding:2px 0;font:inherit;font-size:.68rem;cursor:pointer;line-height:1;text-align:center}
 .screens-az .az.on{background:#0b7a3b;color:#fff}
 `;
 
