@@ -1586,6 +1586,14 @@ const SCREENS_CSS = `
 @media(min-width:700px){.screens-parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .screens-parts li{border:1px solid #dbe7df;border-radius:12px;padding:10px 12px}
 .screens-parts label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.scr-pick{max-width:760px;margin:22px auto 8px;background:#fff;border:1px solid #dbe7df;border-radius:18px;padding:18px}
+.scr-pick-in{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:700px){.scr-pick-in{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}.scr-go{grid-column:1/-1}}
+.scr-lab{font-size:13px;font-weight:700;color:#4b5b52}
+.scr-sel{width:100%;font:inherit;padding:10px 12px;border:1px solid #dbe7df;border-radius:12px;background:#fff}
+.scr-sel:disabled{opacity:.55}
+.scr-go{width:100%;padding:12px;border-radius:12px;border:0;background:#0b7a3b;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.scr-go:disabled{opacity:.5;cursor:default}
 .screens-tools{margin:18px 0 8px}
 .screens-search{display:flex;flex-direction:column;gap:6px;border:1px solid #dbe7df;border-radius:18px;padding:10px 14px;background:#fff;max-width:760px}
 .screens-search input{width:100%;border:0;outline:0;padding:6px 2px;font:inherit;background:transparent}
@@ -1640,33 +1648,58 @@ const SCREENS_JS = String.raw`(function(){
 
 function screensBody(doc, en) {
   const cards = (doc && Array.isArray(doc.cards)) ? doc.cards : [];
-  const t = en
-    ? { h1: 'Screens &amp; gauges', p: 'Pre-cut TPU protectors for the touchscreen, the digital cluster and the piano-black surfaces. Pick your model to open its kit page.', empty: 'Screen cards are being added now. Check back shortly.' }
-    : { h1: 'الشاشات والعدادات', p: 'أفيلم TPU مقصوصة لحماية شاشة اللمس والعدادات الرقمية والبيانو بلاك. اختار موديلك تفتح صفحة الكيت بتاعه.', empty: 'كروت الشاشات بتتضاف دلوقتي. ارجع لنا بعد شوية.' };
-  let out = '<article class="guide screens-page"><h1>' + t.h1 + '</h1><p>' + t.p + '</p>';
-  if (!cards.length) return out + '<p class="muted">' + t.empty + '</p></article>';
-  const byBrand = {};
-  for (const c of cards) { const k = c.brandName || c.brand || ''; (byBrand[k] = byBrand[k] || []).push(c); }
-  const brandKeys = Object.keys(byBrand).sort(function (a, b) { return a.localeCompare(b, 'en'); });
-  const letters = [];
-  for (const k of brandKeys) { const L = k.trim().charAt(0).toUpperCase(); if (letters.indexOf(L) < 0) letters.push(L); }
-  out += '<div class="screens-tools"><div class="screens-search">' +
-    '<input id="scrq" type="search" autocomplete="off" placeholder="' + (en ? 'Search brand or model' : 'ابحث بالماركة أو الموديل') + '" aria-label="' + (en ? 'Search brand or model' : 'ابحث بالماركة أو الموديل') + '">' +
-    '<div class="screens-az" id="scrAZ">' + letters.map(function (L) { return '<button type="button" class="az" data-letter="' + L + '">' + L + '</button>'; }).join('') + '</div>' +
-    '</div><p class="muted" id="scrCount"></p></div>';
-  for (const brand of brandKeys) {
-    out += '<section class="screens-brandblock" data-brand="' + esc(normAscii(brand)) + '"><h2 class="screens-brand">' + esc(brand) + '</h2><div class="screens-grid">';
-    const sortedCards = byBrand[brand].slice().sort(function (a, b) { return String(a.model).localeCompare(String(b.model), 'en', { numeric: true }); });
-    for (const c of sortedCards) {
-      const yrs = (c.years || []).map(function (s) { return Array.isArray(s) ? (s[0] === s[1] ? String(s[0]) : s[0] + '-' + s[1]) : s; }).join(' · ');
-      out += '<a class="screens-card" data-name="' + esc(normAscii(brand + ' ' + c.model)) + '" href="/screens/' + encodeURIComponent(c.brand) + '/' + encodeURIComponent(c.modelId) + '">' +
-        '<img src="' + c.image + '" alt="' + esc((brand + ' ' + c.model + ' ' + (en ? 'screen protector' : 'حماية الشاشة')).trim()) + '" loading="lazy" decoding="async">' +
-        '<span class="screens-name">' + esc((brand + ' ' + c.model).trim()) + '</span>' +
-        (yrs ? '<span class="screens-years">' + esc(yrs) + '</span>' : '') +
-        (c.interior ? '<img class="screens-interior" src="' + c.interior + '" alt="' + esc((brand + ' ' + c.model + ' ' + (en ? 'interior' : 'الصالون')).trim()) + '" loading="lazy" decoding="async">' : '') + '</a>';
-    }
-    out += '</div></section>';
-  }
+  const T = en
+    ? { h1: 'Screens & gauges', p: 'Pre-cut TPU protectors for the touchscreen, the digital cluster and the piano-black surfaces. Pick your model to open its screen page.',
+        brand: 'Brand', model: 'Model', year: 'Year', go: 'Show', pick: 'Choose', empty: 'Screen cards are being added now. Check back shortly.' }
+    : { h1: 'الشاشات والعدادات', p: 'فيلم TPU مقصوص لحماية شاشة اللمس والعدادات الرقمية والبيانو بلاك. اختار موديلك تفتح صفحة الشاشة بتاعته.',
+        brand: 'الماركة', model: 'الموديل', year: 'السنة', go: 'اعرض', pick: 'اختار', empty: 'كروت الشاشات بتتضاف دلوقتي. ارجع لنا بعد شوية.' };
+  let out = '<article class="guide screens-page"><h1>' + T.h1 + '</h1><p>' + T.p + '</p>';
+  if (!cards.length) return out + '<p class="muted">' + T.empty + '</p></article>';
+  /* بحث واحد بالماركة والموديل والسنة، بنفس شكل بحث الرئيسية (طلب محمود، ٣١ ديسمبر).
+     مفيش شبكة كروت ولا شريط حروف. الاختيار بيفتح صفحة الشاشة على طول. */
+  const data = cards.map(function (c) {
+    const ys = (c.years || []).map(function (r) { return Array.isArray(r) ? r : [r, r]; });
+    return { b: c.brand, bn: c.brandName || c.brand, m: c.model, id: c.modelId, y: ys };
+  });
+  out += '<div class="scr-pick"><div class="scr-pick-in">' +
+    '<label class="scr-lab" for="scrBrand">' + T.brand + '</label>' +
+    '<select id="scrBrand" class="scr-sel"><option value="">' + T.pick + '</option>' +
+    Array.from(new Set(data.map(function (d) { return d.bn; }))).sort(function (a, b) { return String(a).localeCompare(String(b), 'en'); })
+      .map(function (bn) { return '<option value="' + esc(bn) + '">' + esc(bn) + '</option>'; }).join('') +
+    '</select>' +
+    '<label class="scr-lab" for="scrModel">' + T.model + '</label>' +
+    '<select id="scrModel" class="scr-sel" disabled><option value="">' + T.pick + '</option></select>' +
+    '<label class="scr-lab" for="scrYear">' + T.year + '</label>' +
+    '<select id="scrYear" class="scr-sel" disabled><option value="">' + T.pick + '</option></select>' +
+    '<button type="button" id="scrGo" class="btn btn-green scr-go" disabled>' + T.go + '</button>' +
+    '</div></div>' +
+    '<script type="application/json" id="scrData">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>' +
+    `<script>(function(){
+var D=JSON.parse(document.getElementById('scrData').textContent);
+var B=document.getElementById('scrBrand'),M=document.getElementById('scrModel'),Y=document.getElementById('scrYear'),G=document.getElementById('scrGo');
+var cur=[],PICK='${T.pick}';
+function opt(v,t){var o=document.createElement('option');o.value=v;o.textContent=t;return o;}
+function fillModels(){
+  cur=D.filter(function(d){return d.bn===B.value});
+  M.innerHTML='';M.appendChild(opt('',PICK));
+  cur.forEach(function(d,i){M.appendChild(opt(String(i),d.m))});
+  M.disabled=!cur.length;Y.innerHTML='';Y.appendChild(opt('',PICK));Y.disabled=true;G.disabled=true;
+}
+B.addEventListener('change',fillModels);
+M.addEventListener('change',function(){
+  var d=cur[+M.value];
+  if(!d){Y.disabled=true;G.disabled=true;return}
+  var ys=[];d.y.forEach(function(r){for(var y=r[0];y<=r[1];y++)ys.push(y)});
+  ys=ys.filter(function(v,i){return ys.indexOf(v)===i}).sort();
+  Y.innerHTML='';Y.appendChild(opt('',PICK));
+  ys.forEach(function(y){Y.appendChild(opt(String(y),String(y)))});
+  Y.disabled=!ys.length;G.disabled=false;
+});
+G.addEventListener('click',function(){
+  var d=cur[+M.value];if(!d)return;
+  location.href='/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(d.id);
+});
+})();</script>`;
   return out + '</article>';
 }
 
