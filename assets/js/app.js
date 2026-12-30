@@ -2485,7 +2485,7 @@
     function fillTrims() {
       if (!st) return;
       if (!sm.value) {
-        st.innerHTML = '<option value="">' + bi('اختار الموديل الأول', 'Choose the model first') + '</option>';
+        st.innerHTML = '<option value="">' + bi('اختار الفئة', 'Choose the trim') + '</option>';
         st.disabled = true; st.value = '';
         return;
       }
