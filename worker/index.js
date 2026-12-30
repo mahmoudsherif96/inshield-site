@@ -1587,12 +1587,12 @@ const SCREENS_CSS = `
 .screens-parts li{border:1px solid #dbe7df;border-radius:12px;padding:10px 12px}
 .screens-parts label{display:flex;align-items:center;gap:8px;cursor:pointer}
 .screens-tools{margin:18px 0 8px}
-.screens-search{display:flex;align-items:center;gap:8px;border:1px solid #dbe7df;border-radius:999px;padding:6px 10px;background:#fff;max-width:760px}
-.screens-search input{flex:1 1 auto;min-width:120px;border:0;outline:0;padding:8px 6px;font:inherit;background:transparent}
-.screens-az{display:flex;flex-wrap:wrap;gap:2px;justify-content:flex-end}
-.screens-az .az{border:0;background:transparent;color:#4b5b52;border-radius:6px;min-width:20px;padding:2px 3px;font:inherit;font-size:.78rem;cursor:pointer;line-height:1}
+.screens-search{display:flex;flex-direction:column;gap:6px;border:1px solid #dbe7df;border-radius:18px;padding:10px 14px;background:#fff;max-width:760px}
+.screens-search input{width:100%;border:0;outline:0;padding:6px 2px;font:inherit;background:transparent}
+.screens-az{display:flex;flex-wrap:nowrap;gap:1px;justify-content:space-between;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.screens-az::-webkit-scrollbar{display:none}
+.screens-az .az{border:0;background:transparent;color:#4b5b52;border-radius:6px;min-width:18px;padding:2px 2px;font:inherit;font-size:.75rem;cursor:pointer;line-height:1;flex:0 0 auto}
 .screens-az .az.on{background:#0b7a3b;color:#fff}
-@media(max-width:520px){.screens-search{flex-wrap:wrap;border-radius:16px}.screens-az{justify-content:center;width:100%}}
 `;
 
 function normAscii(v) {
@@ -1614,7 +1614,7 @@ const SCREENS_JS = String.raw`(function(){
       var on=okT&&okL;c.style.display=on?'':'none';if(on)shown++;
     });
     blocks.forEach(function(b){var any=[].slice.call(b.querySelectorAll('.screens-card')).some(function(c){return c.style.display!=='none';});b.style.display=any?'':'none';});
-    if(cnt) cnt.textContent=shown?(shown+' '+'${''}'):'';
+    if(cnt) cnt.textContent=shown?(shown+(document.documentElement.lang==='en'?' models':' موديل')):'';
   }
   var wa=document.getElementById('scrwa');
   if(wa){
