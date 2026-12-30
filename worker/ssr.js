@@ -185,8 +185,13 @@ function modelBlock(brand, model, cards, wa, price, trim) {
   const line = 'كيت حماية داخلية لـ ' + ar + (yrs ? ' ' + yrs : '') + ': كيت مقصوص على المقاس' +
     (piecesNote ? ' زي ' + piecesNote : '') + '. فيلم TPU شفاف بيحمي من الخدوش.';
 
+  /* الخيارات من قطع الموديل نفسه (طلب محمود، ٣١ ديسمبر) بدل التلاتة الثابتة. */
+  const modelPieces = (model && model.pieces && model.pieces.length)
+    ? model.pieces.map((p) => ({ ar: p.ar || p.en || '', en: p.en || p.ar || '' }))
+    : null;
+  const pickList = [{ ar: 'الطقم الكامل', en: 'Full set' }].concat(modelPieces || KIT_OPTIONS.filter((p) => p.id !== 'full-set'));
   const pieceList = n
-    ? '<ul class="ssr-pieces">' + KIT_OPTIONS.map((p) =>
+    ? '<ul class="ssr-pieces">' + pickList.map((p) =>
         '<li class="kp-row"><span class="kp-num" dir="ltr"></span>' +
         '<span class="kp-names"><span class="kp-ar">' + esc(p.ar) + '</span>' +
         '<span class="kp-en" dir="ltr">' + esc(p.en) + '</span></span></li>').join('') + '</ul>'
@@ -291,7 +296,6 @@ function modelBlock(brand, model, cards, wa, price, trim) {
     '</section>' +
     (sibs.length ? '<section class="block"><div class="m-head"><h2>موديلات تانية من ' + esc(brand.ar || brand.name || '') + '</h2></div>' +
       grid(sibs) + '</section>' : '') +
-    enBlock +
     jsonld + webpageLd
   );
 }

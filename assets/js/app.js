@@ -4216,7 +4216,13 @@
        أي خيار تاني (أزرار التحكم، إضاءة الصالون، فتحة التكييف الخلفية...) مش
        بيتعرض، والطقم الكامل مش خيار رابع. قطع الشيت نفسها في البيانات زي ما
        هي؛ اللي اتغيّر هو اللي بيتعرض للعميل بس. */
-    var rows = KIT_OPTIONS.map(function (op) {
+    /* الخيارات بقت من قطع الموديل نفسه (طلب محمود، ٣١ ديسمبر) بدل التلاتة
+       الثابتة. الطقم الكامل بيفضل أول سطر، وبعده قطع الشيت زي ما هي. */
+    var PICKOPTS = [{ id: 'full-set', ar: '\u0627\u0644\u0637\u0642\u0645 \u0627\u0644\u0643\u0627\u0645\u0644', en: 'Full set' }]
+      .concat((all || []).filter(function (o) { return o && o.id; }));
+    if (PICKOPTS.length < 2) PICKOPTS = KIT_OPTIONS.slice();
+    LAST_PICKOPTS = PICKOPTS;
+    var rows = PICKOPTS.map(function (op) {
       var isFull = op.id === 'full-set';
       return '<li class="kp-row' + (isFull ? ' is-full' : '') + '"><span class="kp-num" dir="ltr"></span>' +
         '<span class="kp-names"><span class="kp-ar">' + esc(op.ar) + '</span>' +
@@ -4523,7 +4529,8 @@
     if (customBtn) {
       customBtn.addEventListener('click', function (e) {
         var names = picked().map(function (id) {
-          for (var i = 0; i < KIT_OPTIONS.length; i++) if (KIT_OPTIONS[i].id === id) return KIT_OPTIONS[i].ar;
+          for (var i = 0; i < LAST_PICKOPTS.length; i++) if (LAST_PICKOPTS[i].id === id) return LAST_PICKOPTS[i].ar;
+          for (var j = 0; j < KIT_OPTIONS.length; j++) if (KIT_OPTIONS[j].id === id) return KIT_OPTIONS[j].ar;
           return '';
         }).filter(Boolean);
         var h = waHref(customMessage(nameAr + ' ' + m.name + ' · ' + trimAr + ' · ' + yearAr,
@@ -5753,6 +5760,7 @@
   /* خيارات القطع اللي بتتعرض على صفحة الكيت: تلاتة بس في كل موديل وكل فئة
      (قرار محمود، ٣٠ ديسمبر). الكونسول وفرش الأبواب داخلين في البيانو بلاك.
      قطع الشيت نفسها في البيانات زي ما هي، ومحدش بيتبعت للعميل غير التلاتة. */
+  var LAST_PICKOPTS = [];
   var KIT_OPTIONS = [
     { id: 'full-set', ar: 'الطقم الكامل', en: 'Full set' },
     { id: 'screens', ar: 'الشاشة', en: 'Screen' },
