@@ -190,7 +190,7 @@ function modelBlock(brand, model, cards, wa, price, trim) {
     ? model.pieces.map((p) => ({ ar: p.ar || p.en || '', en: p.en || p.ar || '' }))
     : null;
   /* اختيار واحد بس (قرار محمود، ٣١ ديسمبر): الطقم الكامل. */
-  const pickList = [{ ar: 'الطقم الكامل' + ((modelPieces && modelPieces.length) ? ' (' + modelPieces.length + ' قطع)' : ''), en: 'Full set' + ((modelPieces && modelPieces.length) ? ' (' + modelPieces.length + ' pieces)' : '') }];
+  const pickList = [{ ar: 'الطقم الكامل', en: 'Full set' }];
   const pieceList = n
     ? '<ul class="ssr-pieces">' + pickList.map((p) =>
         '<li class="kp-row"><span class="kp-num" dir="ltr"></span>' +

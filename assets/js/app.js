@@ -4434,12 +4434,8 @@
         nameAr + ' · ' + yearAr
       ];
       if (kitRows && kitRows.length > 1) lines.push('كيت فئة ' + trimAr);
-      if (rows.length && rows.length === total) lines.push('الكيت كامل');
-      rows.forEach(function (r) {
-        if (!r.num) { lines.push(r.ar); return; }
-        var lab = (r.num.replace(/[^0-9]/g, '').length > 1) ? 'أرقام' : 'رقم';
-        lines.push(r.ar + ' · ' + lab + ' ' + r.num);
-      });
+      /* اختيار واحد بس، ومن غير أي رقم قطع (قرار محمود، ٣١ ديسمبر). */
+      lines.push('الطقم الكامل');
       modes.lines().forEach(function (l) { lines.push(l); });
       lines.push(location.href);
       /* علامات الاتجاه الخفية بتتبعت في واتساب كحروف غريبة، فبتتشال من النص. */
