@@ -1,8 +1,8 @@
 {
- "version": 1,
+ "version": 4,
  "updated": "2026-12-30",
  "note": "كروت الشاشات والعدادات. handle هنا هو مفتاح الصورة في assets/img/screens2/.",
- "count": 502,
+ "count": 504,
  "cards": [
   {
    "handle": "acura-adx-2025-2027-screen",
@@ -1803,6 +1803,58 @@
     },
     {
      "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
+  },
+  {
+   "handle": "bmw-x3-2018-2019-screen",
+   "brand": "bmw",
+   "brandName": "BMW",
+   "model": "X3",
+   "modelId": "bmw-x3-2018-2019",
+   "years": [
+    [
+     2018,
+     2019
+    ]
+   ],
+   "image": "/assets/img/screens2/bmw-x3-2018-2019-screen.webp",
+   "labelScore": 0.001,
+   "interior": "/assets/img/interiors/bmw-x3-2018-2019.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العدادات",
+     "en": "Gauges"
+    }
+   ]
+  },
+  {
+   "handle": "bmw-x3-2025-screen",
+   "brand": "bmw",
+   "brandName": "BMW",
+   "model": "X3",
+   "modelId": "bmw-x3-2025",
+   "years": [
+    [
+     2025,
+     2025
+    ]
+   ],
+   "image": "/assets/img/screens2/bmw-x3-2025-screen.webp",
+   "labelScore": 0.001,
+   "interior": "",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العدادات",
      "en": "Gauges"
     }
    ]

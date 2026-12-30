@@ -1,8 +1,8 @@
 {
- "version": 4,
+ "version": 7,
  "updated": "2026-12-30",
  "note": "كروت الكيت الجديدة (ستايل ٣٠ ديسمبر). الـhandle هنا هو الوحيد اللي بيعرض كارت على صفحة الموديل. الملف: assets/img/cards2/<handle>.webp",
- "count": 521,
+ "count": 524,
  "handles": [
   "acura-integra-2023-2027-interior-protection-kit",
   "acura-mdx-2022-2027-interior-protection-kit",
@@ -105,6 +105,8 @@
   "bmw-x3-interior-protection-2019-2024",
   "bmw-x3-interior-protection-kit-2022-2024",
   "bmw-x4-interior-protection-2020-2025",
+  "bmw-x5-interior-protection-2020-2023",
+  "bmw-x5-interior-protection-kit-2024",
   "bmw-x6-interior-protection-2020-2023",
   "bmw-x6-interior-protection-kit-2024-2027",
   "bmw-x7-interior-protection-2019-2022",
@@ -322,6 +324,7 @@
   "kia-carnival-interior-protection-kit-2021-2024",
   "kia-ceed-interior-protection-kit-2019",
   "kia-ceed-interior-protection-kit-2020-2023",
+  "kia-grand-cerato-interior-protection-kit-2020-2023",
   "kia-k4-2026-2027-interior-protection-kit-pre-cut-film",
   "kia-seltos-interior-protection-kit-2020-2023",
   "kia-seltos-interior-protection-kit-2024-2026",
