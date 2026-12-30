@@ -476,7 +476,6 @@
     'cred.rev.1': ['الآراء اللي على الموقع آراء عملاء حقيقيين على خرائط Google، منشورة زي ما كتبوها من غير تعديل ولا قص.', 'The reviews on this site are real customers’ reviews on Google Maps, printed as they wrote them, with no edits or trimming.'],
     'cred.mark.h': ['أسماء الماركات وشعاراتها', 'Brand names and logos'],
     'cred.mark.1': ['أسماء الماركات وشعاراتها ملك أصحابها، ومستعملة هنا للتعريف بالعربية بس. مفيش بينا وبين أي ماركة علاقة رعاية أو اعتماد، ومفيش ماركة بتراجع أو بتقر الموقع ده.', 'Brand names and logos belong to their owners and are used here only to identify the car. No manufacturer sponsors, endorses or approves this site.'],
-    'cred.mark.2': ['', ''],
 
     'rows.screen.h': ['الشاشة', 'The screen'],
     'rows.screen.p': ['مع إن شيلد يمكنك الحفاظ على شاشات اللمس والأسطح الداخلية لتبدو وكأنها جديدة وخالية من الخدوش ولا عيوب', 'With InShield you can keep the touch screens and the interior surfaces looking new, with no scratches and no defects.'],

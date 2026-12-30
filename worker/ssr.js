@@ -428,13 +428,9 @@ const CRED_SECTIONS = [
   /* كروت الكيت: قسم مستقل قبل صور الكابينة، لأن الكروت دي حاجة إحنا عملناها
      مش صورة من مصدر خارجي. محمود طلب السطر ده بنصه. */
   ['cred.kits.h', ['cred.kits.1']],
-  ['cred.cabin.h', [
-    'cred.cabin.1',
-    'cred.cabin.3',
-    'cred.cabin.4'
-  ]],
+  ['cred.cabin.h', ['cred.cabin.1']],
   ['cred.rev.h', ['cred.rev.1']],
-  ['cred.mark.h', ['cred.mark.1', 'cred.mark.2']]
+  ['cred.mark.h', ['cred.mark.1']]
 ];
 const CRED_AR = {
   'cred.kits.h': 'كروت الكيت والرسومات',
@@ -466,7 +462,7 @@ function creditsBlock() {
   return pageOpen(
     crumb([['/', 'الرئيسية', 'crumb.home'], [null, 'حقوق الصور', 'cred.h1']]) +
     '<div class="m-head"><h1 data-i18n="cred.h1">حقوق الصور</h1></div>' +
-    '<p class="cred-intro" data-i18n="cred.intro">الصور اللي على الموقع جاية من مصادر مختلفة، وده بيان بها.</p>' +
+
     body +
     '<p class="ap-back"><a href="/" data-i18n="crumb.home">الرئيسية</a> · <a href="/models" data-i18n="ev.modelAll">كل الموديلات</a></p>',
     'credits'
