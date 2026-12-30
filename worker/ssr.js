@@ -251,8 +251,12 @@ function modelBlock(brand, model, cards, wa, price, trim) {
         : (ext ? '<figure class="ap-photo is-ext"><img src="' + esc(ext) + '" alt="' + esc(extAlt) + '" width="' + (model.exteriorSize ? model.exteriorSize[0] : 1200) + '" height="' + (model.exteriorSize ? model.exteriorSize[1] : 800) + '" loading="lazy" decoding="async"><figcaption>العربية</figcaption></figure>'
         : '')));
 
-  const waText = 'السلام عليكم، عايز كيت حماية ' + ar + (yrs ? ' ' + yrs : '')
-    + (trim ? '\nالفئة: ' + trim : '');
+  /* رسالة الواتساب من صفحة الموديل: العربية والسنين والفئة والطقم الكامل،
+     ونفس السطور اللي الكلاينت بيضيفها (الشحن/التركيب) لما يختارها العميل. */
+  const waText = 'السلام عليكم، عايز كيت حماية داخلية'
+    + '\n' + ar + (yrs ? ' · ' + yrs : '')
+    + (trim ? '\nكيت فئة ' + trim : '')
+    + '\nالطقم الكامل';
 
   const sibs = siblings(brand, model, 12);
   /* العنوان الإنجليزي موجود في app.js من زمان، بس جوجل مش بيشوفه لأن التبديل
