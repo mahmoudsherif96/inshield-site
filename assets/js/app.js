@@ -4219,9 +4219,12 @@
        هي؛ اللي اتغيّر هو اللي بيتعرض للعميل بس. */
     /* الخيارات بقت من قطع الموديل نفسه (طلب محمود، ٣١ ديسمبر) بدل التلاتة
        الثابتة. الطقم الكامل بيفضل أول سطر، وبعده قطع الشيت زي ما هي. */
-    var PICKOPTS = [{ id: 'full-set', ar: '\u0627\u0644\u0637\u0642\u0645 \u0627\u0644\u0643\u0627\u0645\u0644', en: 'Full set' }]
-      .concat((all || []).filter(function (o) { return o && o.id; }));
-    if (PICKOPTS.length < 2) PICKOPTS = KIT_OPTIONS.slice();
+    /* اختيار واحد بس (قرار محمود، ٣١ ديسمبر): الطقم الكامل. القطع الفردية
+       بتتعرض تحته كنص للمعرفة، من غير checkboxes. */
+    var PIECE_N = (m.pieces || []).length;
+    var FULL_LABEL_AR = '\u0627\u0644\u0637\u0642\u0645 \u0627\u0644\u0643\u0627\u0645\u0644' + (PIECE_N ? ' (' + PIECE_N + ' \u0642\u0637\u0639)' : '');
+    var FULL_LABEL_EN = 'Full set' + (PIECE_N ? ' (' + PIECE_N + ' pieces)' : '');
+    var PICKOPTS = [{ id: 'full-set', ar: FULL_LABEL_AR, en: FULL_LABEL_EN }];
     LAST_PICKOPTS = PICKOPTS;
     var rows = PICKOPTS.map(function (op) {
       var isFull = op.id === 'full-set';
@@ -4262,24 +4265,12 @@
         esc((b.ar + ' ' + (m.nameAr || m.name)).trim()) + '" width="1200" height="800" loading="lazy" decoding="async">';
       photoIsArt = true;
     } else if (!art) {
-      var PIN = function (n, x, y) {
-        return '<span class="kp-pin" style="--x:' + x + '%;--y:' + y + '%">' + n + '</span>';
-      };
-      var PIECES = [
-        ['\u0634\u0627\u0634\u0627\u062a', 'Screens'],
-        ['\u0639\u062f\u0627\u062f\u0627\u062a', 'Gauges'],
-        ['\u0628\u064a\u0627\u0646\u0648 \u0628\u0644\u0627\u0643', 'Piano black']
-      ];
+      /* صورة الصالون نضيفة (طلب محمود، ٣١ ديسمبر): مفيش أرقام ولا دواير
+         ولا تظليل أخضر. الصورة لوحدها وعليها لوجو إن شيلد. */
       art = '<div class="kp-stage">' +
         '<img class="kp-stage-img" src="/assets/img/hero/car-1.jpg" alt="" width="1080" height="1920">' +
-        PIN(1, 68, 28) + PIN(2, 35, 25) + PIN(3, 55, 50) +
-        '</div>' +
-        '<ol class="kp-legend3">' +
-        PIECES.map(function (p2, k) {
-          return '<li><span class="kpn">' + (k + 1) + '</span>' + bi(p2[0], p2[1]) + '</li>';
-        }).join('') +
-        '</ol>';
-      stagePins = true;
+        '</div>';
+      stagePins = false;
     }
     /* صفحة مركّبة من غير سجل قطع: الرسم شايل ليجنده المطبوع، وقايمة من
        خريطة المواضع هتطلع أسماء وأرقام مش اللي على الرسم. مفيش قايمة أحسن. */
@@ -4297,6 +4288,10 @@
         '</p>' : '') +
       '<p class="kp-count" id="kpCount"></p>' +
       '<p class="kp-warn" id="kpWarn" hidden>' + bi('\u0627\u062e\u062a\u0627\u0631 \u062e\u064a\u0627\u0631 \u0648\u0627\u062d\u062f \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.', 'Tick at least one option.') + '</p>';
+    /* القطع للعِلم بس: نص عادي تحت الصورة، من غير اختيار. */
+    var piecesText = (m.pieces && m.pieces.length)
+      ? '<p class="kp-pieces-note">' + esc(bi('القطع: ', 'Pieces: ') + m.pieces.map(function (p) { return LANG === 'en' ? (p.en || p.ar) : (p.ar || p.en); }).join(LANG === 'en' ? ', ' : '\u060c ')) + '</p>'
+      : '';
 
 
     host.innerHTML =
@@ -4344,6 +4339,7 @@
             : esc(fullSet.ar) + ' \u00b7 <span dir="ltr">' + esc(yearAr) + '</span> \u00b7 ' + esc(trimAr))) +
       '</p>' +
       piecesBlock +
+      piecesText +
       modeBlockHTML() +
       '<div class="ki-contacts">' +
       '<a class="ki-act is-wa" id="kiWa" href="#" rel="noopener" target="_blank" aria-label="' + esc(t('cta.whatsapp')) + '">' + ICON.wa + '</a>' +
