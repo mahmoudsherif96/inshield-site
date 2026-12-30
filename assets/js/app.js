@@ -4077,8 +4077,7 @@
       '<div class="kit-head">' +
       '<h1 class="ki-name">' + (LANG === 'en'
         ? '<span class="ki-en" dir="ltr">' + esc(latLine(b, m)) + '</span>'
-        : '<span class="ki-ar">' + esc(arLine(b, m)) + '</span>' +
-          '<span class="ki-lat" dir="ltr">' + esc(latLine(b, m)) + '</span>') + '</h1>' +
+        : '<span class="ki-ar">' + esc(arLine(b, m)) + '</span>') + '</h1>' +
       (note ? '<p class="ki-note">' + note + '</p>' : '') +
       '<p class="ki-meta">' + (yrs ? '<span dir="ltr">' + esc(yrs) + '</span>'
         : bi('\u0627\u0644\u0633\u0646\u0629: \u0645\u0634 \u0645\u0648\u062b\u0642\u0629', 'Year: not documented')) + '</p>' +
@@ -4098,7 +4097,7 @@
       /* نفس بلوك الإنجليزي اللي السيرفر بيبعته. من غيره الصفحة اللي جوجل
          بيرسمها بالجافاسكريبت بتفقد النص الإنجليزي، لأن الراوتر بيستبدل
          صفحة السيرفر بالكامل بالـview ده. */
-      kitEnBlock(b, m, pieceTotal(m.pieces), yrs) +
+      '' +
       '</div>';
   }
 
@@ -4318,8 +4317,7 @@
       '<div class="kit-info">' +
       '<h1 class="ki-name">' + (LANG === 'en'
         ? '<span class="ki-en" dir="ltr">' + esc(latLine(b, m)) + '</span>'
-        : '<span class="ki-ar">' + esc(arLine(b, m)) + '</span>' +
-          '<span class="ki-lat" dir="ltr">' + esc(latLine(b, m)) + '</span>') + '</h1>' +
+        : '<span class="ki-ar">' + esc(arLine(b, m)) + '</span>') + '</h1>' +
       /* موديل في القايمة ومش قادرين نأكده: الباب هو واتساب جاهز باسمه، مش ليبل «اسألنا» */
       (!modelYearsOf(m).length
         ? '<div class="escape escape-kit"><span class="escape-t">' + bi(
@@ -4345,7 +4343,7 @@
       '<a class="ki-act" id="kiTel" data-tel href="#" aria-label="' + esc(t('cta.call')) + '">' + ICON.call + '</a>' +
       '<a class="ki-act" id="kiFb" data-fb href="#" rel="noopener" target="_blank" aria-label="' + esc(t('cta.facebook')) + '">' + ICON.fb + '</a>' +
       '</div>' +
-      kitEnBlock(b, m, pieceTotal(m.pieces), yearsLabel(m)) +
+      '' +
       '</div></div></div>';
 
     /* ---- عدد القطع المختارة + رسالة واتساب من الاختيار لحظة الضغط ---- */

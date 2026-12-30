@@ -4847,3 +4847,9 @@ html.km-zoom-open, html.km-zoom-open body { overflow: hidden; }
 /* صفحة «اسألنا» لما يبقى معاها كارت: الكارت ياخد العرض كله بدل عمود ٣٠٠px */
 .ask-panel.is-cardart { grid-template-columns: minmax(0, 1fr); max-width: 780px; }
 .ask-panel.is-cardart .ap-art img { width: 100%; }
+
+/* وضع اللغة: القطع والعناوين بتظهر بلغة واحدة بس. قبل كده كانت أسماء القطع
+   العربية بتفضل ظاهرة في الوضع الإنجليزي. */
+html[lang="en"] .kp-ar,
+html[lang="en"] .ki-ar { display: none !important; }
+html[lang="ar"] .ki-en { display: none !important; }
