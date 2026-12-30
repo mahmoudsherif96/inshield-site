@@ -4309,7 +4309,6 @@
 
       '<div class="kit-media' + (cardSrcFor(m) ? ' is-cardart' : '') + '">' +
       '<div class="km-main' + (drawOff ? ' is-nodraw' : '') + (kmCard ? ' has-card' : '') + (photoIsArt ? ' is-photo' : '') + (cardSrcFor(m) ? ' is-cardart' : '') + '" id="kmMain">' +
-      (kmCard ? '<div class="km-card-head" style="display:block;width:100%;padding:9px 10px 7px;background:#0b7a37;background:linear-gradient(180deg,#2fb45a,#0b7a37)"><span class="km-card-title" dir="ltr" style="display:block;width:100%;text-align:center;background:transparent;color:#fff;font-weight:700;font-size:12.5px">' + esc(kmCardTitle) + '</span></div>' : '') +
       (kmCard ? '<span class="km-card-body">' + art + (photoIsArt ? WM : '') + '</span>' : art + (photoIsArt ? WM : '')) + '</div>' +
       /* كارت الصالون تحت الرسمة بنفس العرض ونفس البلاطة، ومش بيظهر لو مفيش صورة */
       (photoIsArt ? '' : cabinCardHTML(b, m)) +

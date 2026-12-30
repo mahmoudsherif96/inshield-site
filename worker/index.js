@@ -5060,7 +5060,9 @@ async function faviconIco(env, request) {
 }
 
 function robotsTxt(url) {
-  const base = url.origin;
+  /* العنوان الرسمي دايمًا، حتى لو الطلب جاي من دومين workers.dev — عشان
+     مايطلعش في robots أو sitemap عنوان تاني للموقع. */
+  const base = 'https://inshieldprotection.com';
   return new Response(
     'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: ' + base + '/sitemap.xml\n',
     { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600' } }
@@ -5101,7 +5103,7 @@ function sitemapRoutes(data, base, sections, guidePaths, screenCards) {
 }
 
 async function sitemapXml(env, request, url, memo) {
-  const base = url.origin;
+  const base = 'https://inshieldprotection.com';
   let data = {};
   try {
     const res = await mergedCatalogue(env, request, memo);
