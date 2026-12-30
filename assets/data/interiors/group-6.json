@@ -22,17 +22,6 @@
    "serve_as": "assets/img/interiors/lexus-es-2026-2027.jpg?v=2"
   },
   {
-   "model": "chevrolet-corvette-interior-protection-kit-2026",
-   "file": "assets/img/interiors/chevrolet-corvette-interior-protection-kit-2026.jpg",
-   "title": "科尔维特 2024款 Stingray",
-   "artist": "汽车之家 autohome (third-party photo)",
-   "license": "unclear",
-   "license_class": "unclear",
-   "evidence": "autohome 中控方向盘 gallery for 科尔维特, page title names the series; 2024款 Stingray cabin; Chevrolet Corvette C8 Stingray badge on the wheel; no people, no overlay",
-   "years_hit": [],
-   "serve_as": "assets/img/interiors/chevrolet-corvette-interior-protection-kit-2026.jpg?v=2"
-  },
-  {
    "model": "land-rover-range-rover-discovery-2019-2023-sport-2019-2023",
    "file": "assets/img/interiors/land-rover-range-rover-discovery-2019-2023-sport-2019-2023.jpg",
    "title": "发现运动 2025款 249PS",
@@ -127,5 +116,5 @@
    "supersedes": true
   }
  ],
- "count": 11
+ "count": 10
 }
