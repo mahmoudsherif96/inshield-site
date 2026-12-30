@@ -284,7 +284,6 @@ function modelBlock(brand, model, cards, wa, price, trim) {
         /* عنوان واحد للصفحة. السطر الإنجليزي كان جوه نفس الـh1، فالصفحة
            كانت بتتقري كعنوانين واحد ورا التاني. نزل لسطر نص تحت العنوان. */
         '<h1 class="ap-name"><span class="ap-ar">' + esc(head) + '</span></h1>' +
-        '<p class="ap-en" dir="ltr">' + esc('InShield interior protection kit for ' + en + (yrs ? ' ' + yrs : '')) + '</p>' +
         (yrs ? '<p class="ap-years">' + esc(yrs) + '</p>' : '') +
         '<p class="ap-line">' + esc(line) + '</p>' +
         pieceList +
