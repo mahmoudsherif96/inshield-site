@@ -1609,42 +1609,40 @@ function normAscii(v) {
 }
 
 const SCREENS_JS = String.raw`(function(){
-  var q=document.getElementById('scrq'),az=document.getElementById('scrAZ'),cnt=document.getElementById('scrCount');
-  if(!q) return;
-  var blocks=[].slice.call(document.querySelectorAll('.screens-brandblock'));
-  var cards=[].slice.call(document.querySelectorAll('.screens-card'));
-  var letter='';
-  function apply(){
-    var t=(q.value||'').trim().toLowerCase();var shown=0;
-    cards.forEach(function(c){
-      var name=c.getAttribute('data-name')||'';var block=c.closest('.screens-brandblock');
-      var okT=!t||name.indexOf(t)>-1;
-      var okL=!letter||(block&&block.getAttribute('data-brand').charAt(0).toUpperCase()===letter);
-      var on=okT&&okL;c.style.display=on?'':'none';if(on)shown++;
-    });
-    blocks.forEach(function(b){var any=[].slice.call(b.querySelectorAll('.screens-card')).some(function(c){return c.style.display!=='none';});b.style.display=any?'':'none';});
-    if(cnt) cnt.textContent=shown?(shown+(document.documentElement.lang==='en'?' models':' موديل')):'';
+  var D=null;
+  var raw=document.getElementById('scrData');
+  if(!raw) return;
+  try{ D=JSON.parse(raw.textContent); }catch(e){ return; }
+  var B=document.getElementById('scrBrand'),M=document.getElementById('scrModel'),Y=document.getElementById('scrYear'),G=document.getElementById('scrGo');
+  if(!B||!M||!Y||!G) return;
+  var en=document.documentElement.lang==='en';
+  var PICK=en?'Choose':'اختار';
+  var cur=[];
+  function opt(v,t){var o=document.createElement('option');o.value=v;o.textContent=t;return o;}
+  function fillModels(){
+    cur=D.filter(function(d){return d.bn===B.value});
+    M.innerHTML='';M.appendChild(opt('',PICK));
+    cur.forEach(function(d,i){M.appendChild(opt(String(i),d.m))});
+    M.disabled=!cur.length;
+    Y.innerHTML='';Y.appendChild(opt('',PICK));Y.disabled=true;
+    G.disabled=true;
   }
-  var wa=document.getElementById('scrwa');
-  if(wa){
-    var boxes=[].slice.call(document.querySelectorAll('.scr-part'));
-    function rebuild(){
-      var picked=boxes.filter(function(b){return b.checked;}).map(function(b){return b.value;});
-      var msg=(document.documentElement.lang==='en'?'Hi, I want the screen protector for ':'أهلاً، عايز حماية الشاشة لـ')+wa.getAttribute('data-model');
-      if(picked.length) msg+=(document.documentElement.lang==='en'?' — pieces: ':' — القطع: ')+picked.join(', ');
-      wa.setAttribute('href','https://wa.me/201147020100?text='+encodeURIComponent(msg));
-    }
-    boxes.forEach(function(b){b.addEventListener('change',rebuild);});
-    rebuild();
+  function fillYears(){
+    var d=cur[+M.value];
+    Y.innerHTML='';Y.appendChild(opt('',PICK));
+    if(!d){Y.disabled=true;G.disabled=true;return}
+    var ys=[];
+    (d.y||[]).forEach(function(r){for(var y=r[0];y<=r[1];y++)ys.push(y)});
+    ys=ys.filter(function(v,i){return ys.indexOf(v)===i}).sort();
+    ys.forEach(function(y){Y.appendChild(opt(String(y),String(y)))});
+    Y.disabled=!ys.length;G.disabled=false;
   }
-  q.addEventListener('input',apply);
-  if(az) az.addEventListener('click',function(e){
-    var b=e.target.closest('.az');if(!b) return;
-    var L=b.getAttribute('data-letter');letter=(letter===L)?'':L;
-    [].slice.call(az.querySelectorAll('.az')).forEach(function(x){x.classList.toggle('on',x.getAttribute('data-letter')===letter);});
-    apply();
+  B.addEventListener('change',fillModels);
+  M.addEventListener('change',fillYears);
+  G.addEventListener('click',function(){
+    var d=cur[+M.value];if(!d)return;
+    location.href='/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(d.id);
   });
-  apply();
 })();`;
 
 function screensBody(doc, en) {
@@ -1675,32 +1673,7 @@ function screensBody(doc, en) {
     '<button type="button" id="scrGo" class="btn btn-green scr-go" disabled>' + T.go + '</button>' +
     '</div></div>' +
     '<script type="application/json" id="scrData">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>' +
-    `<script>(function(){
-var D=JSON.parse(document.getElementById('scrData').textContent);
-var B=document.getElementById('scrBrand'),M=document.getElementById('scrModel'),Y=document.getElementById('scrYear'),G=document.getElementById('scrGo');
-var cur=[],PICK='${T.pick}';
-function opt(v,t){var o=document.createElement('option');o.value=v;o.textContent=t;return o;}
-function fillModels(){
-  cur=D.filter(function(d){return d.bn===B.value});
-  M.innerHTML='';M.appendChild(opt('',PICK));
-  cur.forEach(function(d,i){M.appendChild(opt(String(i),d.m))});
-  M.disabled=!cur.length;Y.innerHTML='';Y.appendChild(opt('',PICK));Y.disabled=true;G.disabled=true;
-}
-B.addEventListener('change',fillModels);
-M.addEventListener('change',function(){
-  var d=cur[+M.value];
-  if(!d){Y.disabled=true;G.disabled=true;return}
-  var ys=[];d.y.forEach(function(r){for(var y=r[0];y<=r[1];y++)ys.push(y)});
-  ys=ys.filter(function(v,i){return ys.indexOf(v)===i}).sort();
-  Y.innerHTML='';Y.appendChild(opt('',PICK));
-  ys.forEach(function(y){Y.appendChild(opt(String(y),String(y)))});
-  Y.disabled=!ys.length;G.disabled=false;
-});
-G.addEventListener('click',function(){
-  var d=cur[+M.value];if(!d)return;
-  location.href='/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(d.id);
-});
-})();</script>`;
+    '<script src="/screens.js" defer></script>';
   return out + '</article>';
 }
 
