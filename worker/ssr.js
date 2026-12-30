@@ -43,7 +43,7 @@ const KIT_PARTS = KIT_OPTIONS.filter((p) => p.id !== 'full-set');
    الصفحة نفسها بتفضل شغالة، اللي بيتشال هو الكارت من القوايم. */
 function visibleModel(m) {
   if (!m) return false;
-  const hasPhoto = !!(m.interior && String(m.interior).trim());
+  const hasPhoto = !!((m.interior && String(m.interior).trim()) || (m.exterior && String(m.exterior).trim()));
   const hasKit = m.status === 'has_diagram' || (m.kitRows && m.kitRows.length) || !!m.card;
   return hasPhoto && hasKit;
 }

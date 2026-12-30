@@ -5923,7 +5923,7 @@
            وصفحته بتفضل شغالة. */
         (CAT.brands || []).forEach(function (b) {
           b.models = (b.models || []).filter(function (m) {
-            var hasPhoto = !!(m.interior && String(m.interior).trim());
+            var hasPhoto = !!((m.interior && String(m.interior).trim()) || (m.exterior && String(m.exterior).trim()));
             var hasKit = m.status === 'has_diagram' || (m.kitRows && m.kitRows.length) || !!m.card;
             return hasPhoto && hasKit;
           });

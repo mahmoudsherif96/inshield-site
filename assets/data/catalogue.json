@@ -46943,7 +46943,7 @@
      ],
      "trims": [],
      "handle": "aston-martin-dbx-2021-interior-protection-kit",
-     "status": "",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -46959,7 +46959,8 @@
      "interior": "",
      "pieces": [],
      "interiorKind": "",
-     "interiorCaption": ""
+     "interiorCaption": "",
+     "exterior": "assets/img/exteriors/aston-martin-dbx-2021.jpg"
     },
     {
      "id": "aston-martin-vanquish-2025",
@@ -46973,7 +46974,7 @@
      ],
      "trims": [],
      "handle": "aston-martin-vanquish-2025-interior-protection-kit",
-     "status": "",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -62971,7 +62972,7 @@
      ],
      "trims": [],
      "handle": "alfa-romeo-giulia-2025-interior-protection-kit",
-     "status": "",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -63001,7 +63002,7 @@
      ],
      "trims": [],
      "handle": "alfa-romeo-stelvio-2017-interior-protection-kit",
-     "status": "",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -63031,7 +63032,7 @@
      ],
      "trims": [],
      "handle": "alfa-romeo-stelvio-2024-interior-protection-kit",
-     "status": "",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
