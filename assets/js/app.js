@@ -4222,8 +4222,8 @@
     /* اختيار واحد بس (قرار محمود، ٣١ ديسمبر): الطقم الكامل. القطع الفردية
        بتتعرض تحته كنص للمعرفة، من غير checkboxes. */
     var PIECE_N = (m.pieces || []).length;
-    var FULL_LABEL_AR = '\u0627\u0644\u0637\u0642\u0645 \u0627\u0644\u0643\u0627\u0645\u0644' + (PIECE_N ? ' (' + PIECE_N + ' \u0642\u0637\u0639)' : '');
-    var FULL_LABEL_EN = 'Full set' + (PIECE_N ? ' (' + PIECE_N + ' pieces)' : '');
+    var FULL_LABEL_AR = '\u0627\u0644\u0637\u0642\u0645 \u0627\u0644\u0643\u0627\u0645\u0644';
+    var FULL_LABEL_EN = 'Full set';
     var PICKOPTS = [{ id: 'full-set', ar: FULL_LABEL_AR, en: FULL_LABEL_EN }];
     LAST_PICKOPTS = PICKOPTS;
     var rows = PICKOPTS.map(function (op) {
@@ -4287,10 +4287,11 @@
         (hasVary ? '<span><i class="kp-dot is-trim"></i>' + bi('حسب الفئة', 'depends on the trim') + '</span>' : '') +
         '</p>' : '') +
       '<p class="kp-count" id="kpCount"></p>' +
-      '<p class="kp-warn" id="kpWarn" hidden>' + bi('\u0627\u062e\u062a\u0627\u0631 \u062e\u064a\u0627\u0631 \u0648\u0627\u062d\u062f \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.', 'Tick at least one option.') + '</p>';
+      '';
     /* القطع للعِلم بس: نص عادي تحت الصورة، من غير اختيار. */
     var piecesText = (m.pieces && m.pieces.length)
-      ? '<p class="kp-pieces-note">' + esc(bi('القطع: ', 'Pieces: ') + m.pieces.map(function (p) { return LANG === 'en' ? (p.en || p.ar) : (p.ar || p.en); }).join(LANG === 'en' ? ', ' : '\u060c ')) + '</p>'
+      ? '<p class="kp-pieces-note">' + bi('القطع: ', 'Pieces: ') +
+        esc(m.pieces.map(function (p) { return LANG === 'en' ? (p.en || p.ar) : (p.ar || p.en); }).join(LANG === 'en' ? ', ' : '\u060c ')) + '</p>'
       : '';
 
 
@@ -4380,20 +4381,12 @@
       return nums && nums.length ? nums.length : 1;
     }
     function paintCount() {
-      if (!countEl || !warnEl || !waBtn) return;
-      /* العدّاد بقى بيعدّ الخيارات المختارة (تلاتة بالكتير)، مش قطع الشيت:
-         القايمة كلها تلات خيارات، واللي بيتحسب هو اللي العميل علّمه. */
-      var reals = realChecks();
-      syncFullSet();
-      var n = reals.filter(function (c) { return c.checked; }).length;
-      countEl.innerHTML = bi(n === 1 ? '\u062e\u064a\u0627\u0631 \u0648\u0627\u062d\u062f \u0645\u062e\u062a\u0627\u0631'
-        : (n === 0 ? '\u0645\u0641\u064a\u0634 \u062e\u064a\u0627\u0631\u0627\u062a \u0645\u062e\u062a\u0627\u0631\u0629' : '\u0627\u0644\u062a\u0644\u0627\u062a \u062e\u064a\u0627\u0631\u0627\u062a \u0645\u062e\u062a\u0627\u0631\u0629'),
-        n === 1 ? '1 option selected' : (n === 0 ? 'No options selected' : 'All 3 options selected'));
+      /* اختيار واحد بس (الطقم الكامل)، فمفيش عدّاد خيارات ولا تحذير
+         «اختار خيار واحد» — الاتنين كانوا بيغلطوا بعد ما القايمة اتقلّت. */
       if (modes) modes.paint();
-      warnEl.hidden = n > 0;
-      var ready = n > 0 && (!modes || modes.ready());
-      /* زرار واتساب بيتبني من الاختيار نفسه: كان href="#" ومفيش حاجة بتحطه،
-         فالزرار ما كانش بيعمل حاجة على أي صفحة كيت. */
+      if (countEl) countEl.innerHTML = '';
+      if (!waBtn) return;
+      var ready = (!modes || modes.ready());
       waBtn.setAttribute('href', ready ? (waHref(buildMessage()) || '#') : '#');
       waBtn.classList.toggle('is-off', !ready);
     }
@@ -4537,7 +4530,7 @@
     }
 
     waBtn.addEventListener('click', function (e) {
-      if (!picked().length || !modes.ready()) { e.preventDefault(); return; }
+      if (!modes.ready()) { e.preventDefault(); return; }
       var href = waHref(buildMessage());
       if (href) { waBtn.setAttribute('href', href); } else { e.preventDefault(); }
     });
