@@ -47,6 +47,7 @@
     'hs4.cta': ['اختار عربيتك وقولنا المكان', 'Choose your car and tell us the place'],
     'hs5.h': ['قسم خاص بالسيارات الكهربائية', 'A section for electric cars'],
     'hs5.cta': ['اختار عربيتك', 'Choose your car'],
+    'hs6.h': ['الشاشات والعدادات', 'Screens and gauges'],
     'ev.h': ['قسم السيارات الكهربائية', 'Electric cars'],
     'ev.ph': ['دور في العربيات الكهربائية بس…', 'Search electric cars only…'],
     'ev.count': ['عربية كهربائية', 'electric cars'],
@@ -5861,7 +5862,10 @@
     { ar: 'شحن لجميع المحافظات', en: 'hs3.h', href: '#/models',
       m: '/assets/img/hero/ship-m.jpg', d: '/assets/img/hero/ship-d.jpg' },
     { ar: 'تركيب عند المنزل أو في الفرع', en: 'hs4.h', href: '#/models',
-      m: '/assets/img/hero/home-m.jpg', d: '/assets/img/hero/home-d.jpg' }
+      m: '/assets/img/hero/home-m.jpg', d: '/assets/img/hero/home-d.jpg' },
+    /* قسم الشاشات والعدادات (طلب محمود، ٣١ ديسمبر): الباب لصفحة /screens. */
+    { ar: 'الشاشات والعدادات', en: 'hs6.h', href: '/screens',
+      m: '/assets/img/screens2/audi-a6-2019-2024-screen.webp', d: '/assets/img/screens2/audi-a6-2019-2024-screen.webp' }
   ];
 
   function buildCats() {
