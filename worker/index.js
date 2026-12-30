@@ -2475,9 +2475,11 @@ async function api(request, env, url, ctx) {
 
   if (path === 'login' && method === 'POST') {
     const ip = clientIp(request);
-    if (globalLocked()) return jsonResp({ ok: false, error: 'الدخول مقفول مؤقتاً بعد محاولات كتير. جرّب بعد ساعة.' }, 429);
     const loginKey = 'lock:login:' + ip;
-    if (tooManyFails(ip) || (await sharedFailCount(env, loginKey)) >= FAIL_LIMIT) return jsonResp({ ok: false, error: 'محاولات كتير. استنى ربع ساعة.' }, 429);
+    /* القفل بيمنع التخمين، مش بيمنع صاحب الحساب. بنتحقق من الباسورد الأول،
+       والقفل بيتطبّق على المحاولة الغلط بس. كده صاحب الحساب بيدخل في أي وقت
+       حتى لو حد تاني قفل الـIP أو قفل الدخول كله بمحاولات فاشلة. */
+    const locked = tooManyFails(ip) || (await sharedFailCount(env, loginKey)) >= FAIL_LIMIT;
     let body = {};
     try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
     const user = String(body.u || '').trim();
@@ -2499,6 +2501,7 @@ async function api(request, env, url, ctx) {
       noteGlobalFail();
       await noteSharedFail(env, loginKey);
       await new Promise((r) => setTimeout(r, 350));
+      if (locked) return jsonResp({ ok: false, error: 'محاولات كتير. استنى ربع ساعة وجرّب تاني.' }, 429);
       return jsonResp({ ok: false, error: 'الاسم أو كلمة المرور غلط' }, 401);
     }
     fails.delete(ip);
@@ -5917,17 +5920,8 @@ async function handleRequest(request, env, ctx) {
            وبتتقفل بعد حد، والزائر العادي اللي بيفتح اللوجين مش محاولة فاشلة. */
         const adminIp = clientIp(request);
         const adminKey = 'lock:admin:' + adminIp;
-        if (tooManyFails(adminIp) || (await sharedFailCount(env, adminKey)) >= FAIL_LIMIT) {
-          return new Response(plainPage('محاولات كتير', 'محاولات كتير', 'استنى ربع ساعة وجرّب تاني.'), {
-            status: 429,
-            headers: {
-              'content-type': 'text/html; charset=utf-8',
-              'cache-control': 'no-store',
-              'retry-after': '900',
-              'x-robots-tag': 'noindex, nofollow'
-            }
-          });
-        }
+        /* صفحة الدخول بتتفتح دايمًا. القفل بيتطبّق على محاولة الدخول نفسها،
+           عشان مايحصلش إن صاحب الحساب يفتح /admin ويلاقي صفحة قفل بدل الفورم. */
         if (request.headers.get('authorization')) {
           noteFail(adminIp);
           await noteSharedFail(env, adminKey);
