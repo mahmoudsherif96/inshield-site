@@ -1489,14 +1489,14 @@
     if (!hit.png && (!items || !items.length)) return null;
     /* مكان صور الصفحات: ملفات محلية في الموقع (الافتراضي)، أو درايف لما
        الفولدر يكون متشارك بلينك. مفتاح واحد بيقلب الاتنين. */
-    var png = hit.png ? ('/assets/img/pages/' + hit.png) : (hit.png_path || null);
+    var png = hit.png ? ('/assets/img/drawings/' + hit.png) : (hit.png_path || null);
     if (PAGES_MODE === 'remote' && hit.file_id) {
       png = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(hit.file_id) + '&sz=w1200';
     }
     var sprite = (PAGES_MODE === 'sprite' && hit.sprite)
       ? { file: hit.sprite, cx: hit.cx || 0, cy: hit.cy || 0, cols: hit.cols || 1, rows: hit.rows || 1 }
       : null;
-    if (sprite) png = '/assets/img/pages/' + sprite.file;
+    if (sprite) png = '/assets/img/drawings/' + sprite.file;
     return { entry: hit, items: items, png: png, sprite: sprite };
   }
   /* كل مسار صورة جوه البيانات لازم يبدأ بـ/ . الصفحة بقت على

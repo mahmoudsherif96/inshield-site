@@ -3,7 +3,7 @@
      - a signed-cookie admin session (no password ever lives in this file)
      - the admin panel at /admin
      - an overlay of panel-published models on catalogue.json, pages-manifest.json
-       and the uploaded kit drawings under /assets/img/pages/admin-*
+       and the uploaded kit drawings under /assets/img/drawings/admin-*
    Secrets used: ADMIN_USER, ADMIN_PASS_HASH, SESSION_SECRET.
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
@@ -2065,7 +2065,7 @@ async function mergedPages(env, request, memo) {
     for (const p of (data.pages || [])) {
       const h = hand[p.handle];
       if (!h) continue;
-      if (h.art) { p.png = '/assets/img/pages/' + h.art; p.handArt = true; }
+      if (h.art) { p.png = '/assets/img/drawings/' + h.art; p.handArt = true; }
       if (h.photo) { p.photo = h.photo; p.handPhoto = true; }
     }
   } catch (e) { /* لو التعارض ده وقع، المانيفست بيتخدم زي ما هو */ }
@@ -2771,8 +2771,8 @@ async function api(request, env, url, ctx) {
       staticCount,
       platedCount,
       brands,
-      draft: draft.models.map((r) => ({ id: r.id, brandName: r.brandName, name: r.name, ar: r.ar, years: yearsOf(r), file: r.file || null, url: r.file ? '/assets/img/pages/' + r.file : null })),
-      live: allRows.map((r) => ({ id: r.id, handle: r.handle, brandId: r.brandId, name: r.name, ar: r.ar, url: r.file ? '/assets/img/pages/' + r.file : null })),
+      draft: draft.models.map((r) => ({ id: r.id, brandName: r.brandName, name: r.name, ar: r.ar, years: yearsOf(r), file: r.file || null, url: r.file ? '/assets/img/drawings/' + r.file : null })),
+      live: allRows.map((r) => ({ id: r.id, handle: r.handle, brandId: r.brandId, name: r.name, ar: r.ar, url: r.file ? '/assets/img/drawings/' + r.file : null })),
       overrides
     });
   }
@@ -2821,7 +2821,7 @@ async function api(request, env, url, ctx) {
     draft.models.push(row);
     draft.updatedAt = new Date().toISOString();
     await env.CATALOGUE_KV.put('draft:v1', JSON.stringify(draft));
-    return jsonResp({ ok: true, row: { id: row.id, handle, name, ar, url: '/assets/img/pages/' + file } });
+    return jsonResp({ ok: true, row: { id: row.id, handle, name, ar, url: '/assets/img/drawings/' + file } });
   }
 
   if (path === 'delete' && method === 'POST') {
@@ -2897,8 +2897,8 @@ async function api(request, env, url, ctx) {
     await env.CATALOGUE_KV.put('img:' + file, buf);
     return jsonResp({
       ok: true, file: file, bytes: buf.byteLength, storage: toR2 ? 'r2' : 'kv',
-      url: dest === 'hero' ? '/assets/img/hero/' + file : dest === 'gallery' ? '/assets/media/' + file : dest === 'interior' ? '/assets/img/interiors/' + file : dest === 'brand' ? '/assets/img/brands/' + file : dest === 'banner' ? '/assets/img/banners/' + file : '/assets/img/pages/' + file,
-      path: dest === 'hero' ? 'assets/img/hero/' + file : dest === 'gallery' ? 'assets/media/' + file : dest === 'interior' ? 'assets/img/interiors/' + file : dest === 'brand' ? 'assets/img/brands/' + file : dest === 'banner' ? 'assets/img/banners/' + file : 'assets/img/pages/' + file
+      url: dest === 'hero' ? '/assets/img/hero/' + file : dest === 'gallery' ? '/assets/media/' + file : dest === 'interior' ? '/assets/img/interiors/' + file : dest === 'brand' ? '/assets/img/brands/' + file : dest === 'banner' ? '/assets/img/banners/' + file : '/assets/img/drawings/' + file,
+      path: dest === 'hero' ? 'assets/img/hero/' + file : dest === 'gallery' ? 'assets/media/' + file : dest === 'interior' ? 'assets/img/interiors/' + file : dest === 'brand' ? 'assets/img/brands/' + file : dest === 'banner' ? 'assets/img/banners/' + file : 'assets/img/drawings/' + file
     });
   }
 
@@ -2918,7 +2918,7 @@ async function api(request, env, url, ctx) {
       const gone = repoDoc.models.find((r) => r.handle === handle);
       const kept = repoDoc.models.filter((r) => r.handle !== handle);
       const files = [{ path: 'assets/data/admin-models.json', content: JSON.stringify({ version: 1, updated: new Date().toISOString(), models: kept }, null, 2) + '\n' }];
-      if (gone && gone.file && !kept.some((r) => r.file === gone.file)) files.push({ path: 'assets/img/pages/' + gone.file, content: null });
+      if (gone && gone.file && !kept.some((r) => r.file === gone.file)) files.push({ path: 'assets/img/drawings/' + gone.file, content: null });
       try { commit = await commitFiles(env, 'InShield admin: remove ' + (gone && gone.name ? gone.name : handle) + ' from the catalogue', files); }
       catch (e) { commitError = String((e && e.message) || e); }
     }
@@ -2954,7 +2954,7 @@ async function api(request, env, url, ctx) {
     }];
     for (const r of draft.models) {
       const buf = await env.CATALOGUE_KV.get('img:' + r.file, 'arrayBuffer');
-      if (buf) files.push({ path: 'assets/img/pages/' + r.file, content: new Uint8Array(buf) });
+      if (buf) files.push({ path: 'assets/img/drawings/' + r.file, content: new Uint8Array(buf) });
     }
     const names = draft.models.map((r) => r.name).join(', ');
     /* الصفوف بتتنشر في التخزين الأول: الموقع بيقراها من هناك على طول، والكوميت
@@ -2981,7 +2981,7 @@ async function api(request, env, url, ctx) {
       commitError,
       publishedAt: publishedAt,
       count: models.length,
-      links: draft.models.map((r) => ({ name: r.name, ar: r.ar, url: '/#/kit/' + r.brandId + '/' + r.handle, image: '/assets/img/pages/' + r.file }))
+      links: draft.models.map((r) => ({ name: r.name, ar: r.ar, url: '/#/kit/' + r.brandId + '/' + r.handle, image: '/assets/img/drawings/' + r.file }))
     });
   }
 
@@ -6152,7 +6152,7 @@ async function handleRequest(request, env, ctx) {
       }
       /* رسمة رفعها صاحب الموقع بإيده: نفس مسار التخزين بتاع اللوحة، وبادئة
          مختلفة عشان تتقرا وتتشال لوحدها. */
-      if (path.startsWith('/assets/img/pages/admin-') || path.startsWith('/assets/img/pages/hand-')) return await serveKit(env, request, path);
+      if (path.startsWith('/assets/img/drawings/admin-') || path.startsWith('/assets/img/drawings/hand-')) return await serveKit(env, request, path);
       /* صور الصالون اللي بترفع من اللوحة بتتحفظ في التخزين، فبتتخدم من هناك
          لحد ما الديبلوي يشيلها. لو مش موجودة في التخزين بنروح للملف. */
       if (path.startsWith('/assets/img/interiors/admin-')) return await serveKit(env, request, path);
