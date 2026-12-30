@@ -478,7 +478,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-x3-2026-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -524,7 +524,7 @@
       }
      ],
      "piecesEditedAt": "2026-12-17T14:56:34.483Z",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -682,7 +682,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-4-series-2024-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -715,7 +715,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -1178,7 +1178,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-x3-2025.jpg",
      "pieces": [
       {
        "n": "1",
@@ -1216,7 +1216,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -1834,7 +1834,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-m2-2023-2025.jpg",
      "pieces": [
       {
        "n": "1",
@@ -1879,7 +1879,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -1916,7 +1916,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-ix2-2024.jpg",
      "ownPageOnly": true,
      "pieces": [
       {
@@ -1926,7 +1926,7 @@
        "canonical": "Screen"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -2238,7 +2238,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-x2-2024-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -2289,7 +2289,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -2604,7 +2604,7 @@
       }
      ],
      "ownPageOnly": true,
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-x6-2024-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -2655,7 +2655,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -2710,7 +2710,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-i5-2024-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -2737,7 +2737,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -2811,7 +2811,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-x5-2024-2025.jpg",
      "pieces": [
       {
        "n": "1",
@@ -2856,7 +2856,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -3080,7 +3080,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-5-series-2024-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -3131,7 +3131,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -3557,7 +3557,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-i4-2022-2025.jpg",
      "pieces": [
       {
        "n": "1",
@@ -3596,7 +3596,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -3660,7 +3660,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-x1-2023-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -3693,7 +3693,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -3763,7 +3763,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/bmw-3-series-2023-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -3802,7 +3802,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -7282,7 +7282,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/byd-e2-2023.jpg",
      "pieces": [
       {
        "n": "1",
@@ -7305,7 +7305,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -9411,8 +9411,8 @@
        "canonical": "Steering Wheel Button"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/chery-omoda-s5-2023.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -9539,8 +9539,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/chery-omoda-s5-gt-2023.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -14513,7 +14513,7 @@
        "piecesFrom": "mercedes.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/mercedes-benz-e-class-2024-2027.jpg",
      "ownPageOnly": true,
      "pieces": [
       {
@@ -14562,7 +14562,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -14732,7 +14732,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/mercedes-benz-glc-class-2023-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -14775,7 +14775,7 @@
        "ar": "فتحة التكييف الخلفية"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -15828,7 +15828,7 @@
       }
      ],
      "ownPageOnly": true,
-     "interior": "",
+     "interior": "assets/img/interiors/mercedes-benz-g-class-2019-2024.jpg",
      "pieces": [
       {
        "n": "1",
@@ -15866,7 +15866,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -15921,7 +15921,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/mercedes-benz-eqc-class-2020-2024.jpg",
      "pieces": [
       {
        "n": "1",
@@ -15949,7 +15949,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -16902,7 +16902,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/audi-s6-e-tron-2025-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -16940,7 +16940,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -17005,7 +17005,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/audi-sq8-e-tron-2023-2024.jpg",
      "pieces": [
       {
        "n": "1",
@@ -17043,7 +17043,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -17265,7 +17265,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/audi-sq5-2025.jpg",
      "pieces": [
       {
        "n": "1",
@@ -17278,7 +17278,7 @@
        "ar": "شاشة الراكب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -17429,7 +17429,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/audi-s7-2025.jpg",
      "pieces": [
       {
        "n": "1",
@@ -17462,7 +17462,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -17522,7 +17522,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/audi-s6-2025.jpg",
      "pieces": [
       {
        "n": "1",
@@ -17555,7 +17555,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -17595,7 +17595,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/audi-s5-2025-2027.jpg",
      "pieces": [
       {
        "n": "1-2",
@@ -17608,7 +17608,7 @@
        "ar": "الكونسول"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -17658,7 +17658,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/audi-s4-2020-2024.jpg",
      "pieces": [
       {
        "n": "1",
@@ -17681,7 +17681,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -17736,7 +17736,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/audi-s3-2022-2025.jpg",
      "pieces": [
       {
        "n": "1",
@@ -17764,7 +17764,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -17895,7 +17895,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/audi-rs5-sportback-2025.jpg",
      "pieces": [
       {
        "n": "1",
@@ -17918,7 +17918,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -18117,7 +18117,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/audi-q3-2026-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -18140,7 +18140,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -18200,7 +18200,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/audi-e5-2026-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -18233,7 +18233,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -18283,7 +18283,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/audi-sq7-2020-2026.jpg",
      "pieces": [
       {
        "n": "1",
@@ -18306,7 +18306,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -18361,7 +18361,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/audi-sq8-2020-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -18389,7 +18389,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -18454,7 +18454,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/audi-sq6-e-tron-2025-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -18492,7 +18492,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -18628,7 +18628,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/audi-q6-e-tron-2025-2025-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -18666,7 +18666,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -18754,7 +18754,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/audi-q2-2017-2026.jpg",
      "pieces": [
       {
        "n": "1",
@@ -18762,7 +18762,7 @@
        "ar": "الشاشة"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -18835,7 +18835,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/audi-a5-2025-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -18878,7 +18878,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -19042,7 +19042,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/audi-q4-e-tron-2023-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -19075,7 +19075,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -19492,7 +19492,7 @@
       }
      ],
      "ownPageOnly": true,
-     "interior": "",
+     "interior": "assets/img/interiors/audi-a8-2019-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -19560,7 +19560,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -21886,8 +21886,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/cadillac-escalade-2021-2024.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -22002,8 +22002,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/cadillac-xt4-2019-2023.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -22411,7 +22411,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/cadillac-vistiq-2026-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -22432,7 +22432,7 @@
        "canonical": "Rear Screen"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -23023,8 +23023,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/cadillac-ct5-2020-2024.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -23344,9 +23344,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/volkswagen-passat-interior-protection-kit-2025-2027.jpg",
      "nameAr": "باسات",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -23590,8 +23590,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/volkswagen-teramont-interior-protection-kit-2024-2025.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -23941,9 +23941,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/volkswagen-passat-interior-protection-kit-2020-2024.jpg",
      "nameAr": "باسات",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -24677,8 +24677,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/volkswagen-touareg-2019-2026.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -25754,7 +25754,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/volkswagen-tiguan-2020-2023.jpg",
      "pieces": [
       {
        "n": "1",
@@ -25800,7 +25800,7 @@
       }
      ],
      "nameAr": "تيجوان",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     }
    ]
@@ -26064,7 +26064,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/haval-dargo-2022.jpg",
      "pieces": [
       {
        "n": "1",
@@ -26098,7 +26098,7 @@
       }
      ],
      "nameAr": "دارجو",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -26366,7 +26366,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/haval-h5-interior-protection-kit-2020.jpg",
      "pieces": [
       {
        "n": "1",
@@ -26404,7 +26404,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -26464,7 +26464,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/haval-h6-interior-protection-kit-2021.jpg",
      "pieces": [
       {
        "n": "1",
@@ -26497,7 +26497,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -26569,7 +26569,7 @@
      ],
      "pageAlias": "haval-h9-interior-protection-kit-2024",
      "pageAliasNote": "year ranges overlap; recorded so the page is not lost, pending the sheet title-band review",
-     "interior": "",
+     "interior": "assets/img/interiors/haval-h9-interior-protection-kit-2021-2024.jpg",
      "pieces": [
       {
        "n": "1",
@@ -26612,7 +26612,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -26844,7 +26844,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/haval-shenshou-interior-protection-kit-2022.jpg",
      "pieces": [
       {
        "n": "1",
@@ -26867,7 +26867,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -26998,7 +26998,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/haval-h7-interior-protection-kit-2025-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -27021,7 +27021,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -28083,7 +28083,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/changan-uni-v-2022-2026-pre-cut-film.jpg",
      "ownPageOnly": true,
      "pieces": [
       {
@@ -28117,7 +28117,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -28614,7 +28614,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/changan-uni-t-interior-protection-kit-2023-2025.jpg",
      "pieces": [
       {
        "n": "1",
@@ -28632,7 +28632,7 @@
        "ar": "الكونسول"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -28986,7 +28986,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/changan-cs35-plus-interior-protection-kit-2019-2021.jpg",
      "pieces": [
       {
        "n": "1",
@@ -29019,7 +29019,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     }
    ]
@@ -29446,7 +29446,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/kia-sportage-2019-2021.jpg",
      "pieces": [
       {
        "n": "1",
@@ -29462,7 +29462,7 @@
       }
      ],
      "nameAr": "سبورتاج",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -29539,7 +29539,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/kia-sorento-interior-protection-kit-2021-2023.jpg",
      "ownPageOnly": true,
      "pageDroppedNote": "The band printed inside the borrowed page reads \"Kia Sorento Prime 2018-2021\"; this row is 2021-2023, so that drawing is a different car's years. Dropped 2026-12-16.",
      "pieces": [
@@ -29593,7 +29593,7 @@
       }
      ],
      "nameAr": "سورينتو",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -29834,8 +29834,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/kia-stinger-gt-interior-protection-kit-2018-2020.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -30239,7 +30239,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/kia-carnival-2022-2024.jpg",
      "pieces": [
       {
        "n": "1",
@@ -30290,7 +30290,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -30349,7 +30349,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/kia-xceed-2021-2025.jpg",
      "pieces": [
       {
        "n": "1",
@@ -30382,7 +30382,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -30796,7 +30796,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/geely-coolray-2027.jpg",
      "ownPageOnly": true,
      "pieces": [
       {
@@ -30836,7 +30836,7 @@
       }
      ],
      "nameAr": "كول راي",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -31284,7 +31284,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/geely-cityray-interior-protection-kit-2025-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -31317,7 +31317,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -31367,7 +31367,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/geely-okavango-interior-protection-kit-2024-2025.jpg",
      "pieces": [
       {
        "n": "1",
@@ -31391,7 +31391,7 @@
       }
      ],
      "nameAr": "أوكافانجو",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -31730,7 +31730,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/geely-okavango-interior-protection-kit-2020-2023.jpg",
      "pieces": [
       {
        "n": "1",
@@ -31749,7 +31749,7 @@
       }
      ],
      "nameAr": "أوكافانجو",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -31896,7 +31896,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/geely-atlas-pro-2021-2023.jpg",
      "pieces": [
       {
        "n": "1",
@@ -31938,7 +31938,7 @@
      "exterior": "assets/img/exteriors/geely-atlas-pro-2021-2023.jpg",
      "exteriorKind": "photo",
      "exteriorNote": "Geely's own model page for the Atlas Pro (geely-motors.com, Russian market site), studio/lifestyle press set. Silver Atlas Pro, front three-quarter, parked, whole car in frame, no people. Manufacturer material, correct generation for the 2021-2023 row (Atlas Pro is the 2021-on facelifted Atlas). 3000x1346 source, 3:2 centre crop.",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     }
    ]
@@ -32175,8 +32175,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/land-rover-range-rover-vogue-2013-2016.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -32315,8 +32315,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/land-rover-range-rover-sport-2013-2016.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -32479,9 +32479,9 @@
        "canonical": "Door Handle"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/land-rover-range-rover-interior-protection-kit-2023-2024.jpg",
      "nameAr": "رينج روفر",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -33445,8 +33445,8 @@
        "canonical": "Cabin Light"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/baic-beijing-bj30-2024.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -34132,8 +34132,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/baic-bj40c-2023-2025.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -34251,8 +34251,8 @@
        "canonical": "Cabin Light"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/baic-bj30-2024-2027.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -34878,7 +34878,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/chevrolet-colorado-interior-protection-kit-2023-2024.jpg",
      "pieces": [
       {
        "n": "1",
@@ -34899,7 +34899,7 @@
        "canonical": "Center Console"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -34988,7 +34988,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/chevrolet-blazer-interior-protection-kit-2023-2024.jpg",
      "pieces": [
       {
        "n": "1",
@@ -34997,7 +34997,7 @@
        "canonical": "Screen"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -35535,8 +35535,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/porsche-panamera-type-2-protection-kit-2017-2023.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -35663,9 +35663,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/porsche-cayenne-2024-2025.jpg",
      "nameAr": "كايين",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -36013,9 +36013,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/porsche-macan-2021-2026.jpg",
      "nameAr": "ماكان",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -36106,9 +36106,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/porsche-cayenne-2019-2023.jpg",
      "nameAr": "كايين",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -38275,8 +38275,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/zeekr-001-fr-2024.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -38616,7 +38616,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/zeekr-001-2025-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -38667,7 +38667,7 @@
      "plateBandStatus": "band_caveat",
      "plateBandNote": "OCR noise in the band phrase; the model name reads correctly",
      "plateSource": "redrawn for this row (batch A)",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -38750,7 +38750,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/zeekr-009-2023.jpg",
      "pieces": [
       {
        "n": "1",
@@ -38812,7 +38812,7 @@
      "exteriorNote": "Zeekr global model page imagery for the 009 MPV. Black 009, front three-quarter studio render on the light backdrop the brand publishes. No people, no plate. Render rather than a location photograph, recorded as such.",
      "plateBandStatus": "band_exact",
      "plateSource": "redrawn for this row (batch A)",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     }
    ]
@@ -39109,7 +39109,7 @@
       }
      ],
      "ownPageOnly": true,
-     "interior": "",
+     "interior": "assets/img/interiors/citroen-c5-2023-2026.jpg",
      "pieces": [
       {
        "n": "1",
@@ -39132,7 +39132,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -40508,8 +40508,8 @@
        "canonical": "Cabin Light"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/peugeot-5008-interior-protection-kit-2025-2027.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -40906,8 +40906,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/peugeot-peugeot-2008-2021-2026-interior-protection-kit-pre-cut-film-2008-2026.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -41706,7 +41706,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/toyota-highlander-2021-2024.jpg",
      "pieces": [
       {
        "n": "1",
@@ -41745,7 +41745,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -41806,7 +41806,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/toyota-fortuner-2019-2026.jpg",
      "pieces": [
       {
        "n": "1",
@@ -41840,7 +41840,7 @@
       }
      ],
      "nameAr": "فورتشنر",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -41911,7 +41911,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/toyota-corolla-2020-2022.jpg",
      "pieces": [
       {
        "n": "1",
@@ -41951,7 +41951,7 @@
       }
      ],
      "nameAr": "كورولا",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -44080,7 +44080,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/hongqi-h5-2023.jpg",
      "pieces": [
       {
        "n": "1",
@@ -44103,7 +44103,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -45579,8 +45579,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/lynk-co-03-2023-2027.jpg",
+     "interiorKind": "photo",
      "pieces": [
       {
        "n": "1",
@@ -45676,7 +45676,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/lynk-co-z20-2025.jpg",
      "pieces": [
       {
        "n": "1",
@@ -45709,7 +45709,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -45764,8 +45764,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/lynk-co-07-2024.jpg",
+     "interiorKind": "photo",
      "pieces": [
       {
        "n": "1",
@@ -46142,7 +46142,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/lynk-co-02-2021.jpg",
      "pieces": [
       {
        "n": "1",
@@ -46187,7 +46187,7 @@
      "plateBandStatus": "band_caveat",
      "plateBandNote": "OCR noise in the band phrase; the model name reads correctly",
      "plateSource": "redrawn for this row (batch A)",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -46264,7 +46264,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/lynk-co-z10-2024.jpg",
      "pieces": [
       {
        "n": "1",
@@ -46317,7 +46317,7 @@
      ],
      "plateBandStatus": "band_exact",
      "plateSource": "redrawn for this row (batch A)",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     }
    ]
@@ -46404,8 +46404,8 @@
        "canonical": "Dashboard Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/aston-martin-vantage-2025-2027.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -46733,8 +46733,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/aston-martin-dbx-interior-protection-kit-2022-2024.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -46849,8 +46849,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/aston-martin-dbs-2018-2023.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -47311,8 +47311,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/honda-pilot-2018-2022.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -50364,7 +50364,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/arcfox-alfa-t1-2025-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -50392,7 +50392,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -51291,7 +51291,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/hyundai-tucson-2025-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -51331,7 +51331,7 @@
       }
      ],
      "nameAr": "توسان",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -51392,7 +51392,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/hyundai-tucson-2020-2024.jpg",
      "pieces": [
       {
        "n": "1",
@@ -51420,7 +51420,7 @@
       }
      ],
      "nameAr": "توسان",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -52528,7 +52528,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/nissan-qashqai-2022-2026.jpg",
      "pieces": [
       {
        "n": "1",
@@ -52544,7 +52544,7 @@
       }
      ],
      "nameAr": "قشقاي",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -53381,8 +53381,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/xpeng-g9-2023-2025.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -53637,8 +53637,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/xpeng-p7-2024-2027.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -54351,7 +54351,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/exeed-vx-2020-2023.jpg",
      "pieces": [
       {
        "n": "1",
@@ -54402,7 +54402,7 @@
      "plateBandStatus": "band_exact",
      "plateBandNote": "reference band reads \"Exeed VX\"; Exeed is the brand's correct spelling",
      "plateSource": "redrawn for this row (batch D)",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     }
    ]
@@ -54666,8 +54666,8 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/jac-js6-2020-2026.jpg",
+     "interiorKind": "photo",
      "pieces": [
       {
        "n": "1",
@@ -55898,7 +55898,7 @@
        "piecesFrom": "lane-f.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/subaru-crosstrek-2025-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -55911,7 +55911,7 @@
        "ar": "الكونسول"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -56557,7 +56557,7 @@
        "piecesFrom": "lane-f.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/tesla-model-y-protection-kit-2020-2024.jpg",
      "pieces": [
       {
        "n": "1",
@@ -56581,7 +56581,7 @@
       }
      ],
      "nameAr": "موديل Y",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -57630,7 +57630,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/avatr-07-2025-2027.jpg",
      "pieces": [
       {
        "n": "1",
@@ -57673,7 +57673,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -57731,7 +57731,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/avatr-12-2024-2025.jpg",
      "pieces": [
       {
        "n": "1",
@@ -57759,7 +57759,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -58442,7 +58442,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/forthing-m4-2023-2024.jpg",
      "pieces": [
       {
        "n": "1",
@@ -58460,7 +58460,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     }
    ]
@@ -58607,8 +58607,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/infiniti-qx80-2020.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -59023,7 +59023,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/jaguar-xj-2016.jpg",
      "pieces": [
       {
        "n": "1",
@@ -59061,7 +59061,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -60102,8 +60102,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/icar-v27-2026-2027.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -60194,8 +60194,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/icar-v23-2025.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -62035,8 +62035,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/lexus-ls-2022-2023.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -62948,7 +62948,7 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/alfa-romeo-giulia-2016-2024.jpg",
      "pieces": [
       {
        "n": "1",
@@ -62956,7 +62956,7 @@
        "ar": "الشاشة"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -63110,7 +63110,7 @@
       }
      ],
      "ownPageOnly": true,
-     "interior": "",
+     "interior": "assets/img/interiors/alpine-a110-2018-2024.jpg",
      "pieces": [
       {
        "n": "1",
@@ -63138,7 +63138,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     }
    ]
@@ -63925,7 +63925,7 @@
        ]
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/lamborghini-urus-2018-2023.jpg",
      "pieces": [
       {
        "n": "1",
@@ -63984,7 +63984,7 @@
      ],
      "plateBandStatus": "band_exact",
      "plateSource": "redrawn for this row (batch A)",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     }
    ]
@@ -65644,8 +65644,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/baojun-yunhai-2024.jpg",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
