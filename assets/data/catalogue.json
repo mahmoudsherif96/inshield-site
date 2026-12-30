@@ -745,7 +745,7 @@
       "xDrive"
      ],
      "handle": "bmw-3-series-interior-protection-kit-2019-2022",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -1244,7 +1244,7 @@
      ],
      "trims": [],
      "handle": "bmw-m8-202-2025-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -2328,7 +2328,7 @@
       "eDrive20 M Sport"
      ],
      "handle": "bmw-ix1-interior-protection-kit-2023-2027",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -2697,7 +2697,7 @@
       "eDrive40 M Sport"
      ],
      "handle": "bmw-i5-2024-2027-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -2783,7 +2783,7 @@
       "M60i"
      ],
      "handle": "bmw-x5-interior-protection-kit-2024",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -4235,7 +4235,7 @@
       "M60i"
      ],
      "handle": "bmw-x5-interior-protection-2020-2023",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -5113,7 +5113,7 @@
       "Luxury 4WD"
      ],
      "handle": "byd-ti7-2027-2025-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -5355,7 +5355,7 @@
      ],
      "trims": [],
      "handle": "byd-yuan-pro-2026-2027-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -5408,7 +5408,7 @@
      ],
      "trims": [],
      "handle": "yangwang-u8-2024-2025-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -5637,7 +5637,7 @@
      ],
      "trims": [],
      "handle": "byd-tang-l-interior-protection-kit-2025",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -5878,7 +5878,7 @@
      ],
      "trims": [],
      "handle": "byd-shark-2025-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -6927,7 +6927,7 @@
       "Luxury"
      ],
      "handle": "byd-m9-2025-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -8383,7 +8383,7 @@
      ],
      "trims": [],
      "handle": "byd-leopard-8-interior-protection-kit-2024-2025",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -11137,7 +11137,7 @@
      ],
      "trims": [],
      "handle": "chery-exeed-tx-interior-protection-kit-2020",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -12436,7 +12436,7 @@
       "1.6T 6DCT Flagship"
      ],
      "handle": "chery-tiggo-7-pro-max-2027-2025-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -13231,7 +13231,7 @@
      ],
      "trims": [],
      "handle": "mercedes-benz-glc-class-electric-ev-hyperscreen-2027-interior-protection-kit",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -13476,7 +13476,7 @@
      ],
      "trims": [],
      "handle": "mercedes-benz-sprinter-2024-2022-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -13782,7 +13782,7 @@
      ],
      "trims": [],
      "handle": "mercedes-benz-vito-2025-2024-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -14007,7 +14007,7 @@
      ],
      "trims": [],
      "handle": "mercedes-benz-marco-polo-interior-protection-kit-2024-2025",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -14226,7 +14226,7 @@
      ],
      "trims": [],
      "handle": "mercedes-benz-gt-class-interior-protection-kit-2024-2025",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -15068,7 +15068,7 @@
      ],
      "trims": [],
      "handle": "mercedes-benz-gt-class-interior-protection-kit-2019-2023",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -15663,7 +15663,7 @@
       "2.0 A/T AMG Coupe"
      ],
      "handle": "mercedes-glc-class-interior-protection-2019-2022",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -18350,7 +18350,7 @@
      ],
      "trims": [],
      "handle": "audi-sq7-2020-2024-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -18848,7 +18848,7 @@
       "S-line"
      ],
      "handle": "audi-q2-2017-2024-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -19016,7 +19016,7 @@
       "Sedan S-Line"
      ],
      "handle": "audi-a3-2021-2027-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -20395,7 +20395,7 @@
      ],
      "trims": [],
      "handle": "mg-mgs5-ev-2025-2027-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -20675,7 +20675,7 @@
      ],
      "trims": [],
      "handle": "mg-3-2026-2027-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -20955,7 +20955,7 @@
       "Luxury"
      ],
      "handle": "mg-gt-2025-2027-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -21472,7 +21472,7 @@
      ],
      "trims": [],
      "handle": "mg5-interior-protection-kit-2020-2027",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -24436,7 +24436,7 @@
      ],
      "trims": [],
      "handle": "volkswagen-id-4corzz-interior-protection-kit-2023-2024",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -24574,7 +24574,7 @@
      ],
      "trims": [],
      "handle": "volkswagen-id-4x-interior-protection-kit-2023-2024",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -24957,7 +24957,7 @@
      ],
      "trims": [],
      "handle": "volkswagen-taos-interior-protection-kit-2020-2023",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -25059,7 +25059,7 @@
      ],
      "trims": [],
      "handle": "volkswagen-t6-interior-protection-kit-2018-2024",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -25719,7 +25719,7 @@
      ],
      "trims": [],
      "handle": "volkswagen-arteon-interior-protection-kit-2020-2023",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -25979,7 +25979,7 @@
       "Plug-in hybrid AWD"
      ],
      "handle": "haval-v7-2026-2027-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -26578,7 +26578,7 @@
      ],
      "trims": [],
      "handle": "haval-h6-interior-protection-kit-2023",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -28432,7 +28432,7 @@
       "Flagship"
      ],
      "handle": "changan-eado-plus-2024-2027-interior-protection-kit-pre-cut-film",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -28801,7 +28801,7 @@
       "Flagship"
      ],
      "handle": "changan-eado-2024-2027-interior-protection-kit-pre-cut-film",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -30033,7 +30033,7 @@
      ],
      "trims": [],
      "handle": "kia-stinger-interior-protection-kit-2019-2020",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -30717,7 +30717,7 @@
      ],
      "trims": [],
      "handle": "kia-grand-cerato-interior-protection-kit-2020-2023",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -30944,7 +30944,7 @@
      ],
      "trims": [],
      "handle": "kia-sportage-interior-protection-kit-2023-2025",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -31562,7 +31562,7 @@
      ],
      "trims": [],
      "handle": "geely-cityray-interior-protection-kit-2025-2027",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -32296,7 +32296,7 @@
      ],
      "trims": [],
      "handle": "land-rover-range-rover-evoque-2026-2024-interior-protection-kit-pre-cut-film",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -32386,7 +32386,7 @@
      ],
      "trims": [],
      "handle": "land-rover-range-rover-vogue-interior-protection-kit-2013-2016",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -32529,7 +32529,7 @@
      ],
      "trims": [],
      "handle": "land-rover-range-rover-sport-interior-protection-kit-2018-2022",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -32672,7 +32672,7 @@
      ],
      "trims": [],
      "handle": "land-rover-range-rover-interior-protection-kit-2023-2024",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -32840,7 +32840,7 @@
      ],
      "trims": [],
      "handle": "land-rover-range-rover-sport-interior-protection-kit-2023-2027",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -32966,7 +32966,7 @@
      ],
      "trims": [],
      "handle": "land-rover-range-rover-discovery-sport-interior-protection-kit-2019-2023",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -33092,7 +33092,7 @@
      ],
      "trims": [],
      "handle": "land-rover-range-rover-discovery-interior-protection-kit-2021-2027",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -33246,7 +33246,7 @@
       "2.0 A/T P300 R Dynamic HSE"
      ],
      "handle": "land-rover-velar-interior-protection-2019-2023",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -33373,7 +33373,7 @@
      ],
      "trims": [],
      "handle": "land-rover-sport-interior-protection-2018-2022",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -33511,7 +33511,7 @@
      ],
      "trims": [],
      "handle": "land-rover-evoque-interior-protection-2020-2023",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -33613,7 +33613,7 @@
      ],
      "trims": [],
      "handle": "land-rover-defender-interior-protection-2020-2024",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -33688,7 +33688,7 @@
      ],
      "trims": [],
      "handle": "beijing-212-2024-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -33808,7 +33808,7 @@
      ],
      "trims": [],
      "handle": "beijing-212-2024-interior-protection-kit-copy-copy",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -33923,7 +33923,7 @@
      ],
      "trims": [],
      "handle": "beijing-212-2024-interior-protection-kit-copy",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -34037,7 +34037,7 @@
      ],
      "trims": [],
      "handle": "beijing-bj60-2022-2027-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -34151,7 +34151,7 @@
      ],
      "trims": [],
      "handle": "beijing-bj60e-2024-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -34403,7 +34403,7 @@
      ],
      "trims": [],
      "handle": "baic-bj40c-2024-2025-interior-protection-kit-copy",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -35360,7 +35360,7 @@
      ],
      "trims": [],
      "handle": "chevrolet-camaro-interior-protection-kit-2023-2024",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -35677,7 +35677,7 @@
      ],
      "trims": [],
      "handle": "chevrolet-volt-interior-protection-kit-2015",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -35767,7 +35767,7 @@
      ],
      "trims": [],
      "handle": "chevrolet-captiva-interior-protection-kit-2019-2022",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -36772,7 +36772,7 @@
      ],
      "trims": [],
      "handle": "porsche-cayenne-type2-protection-kit-2020-2023",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -37287,7 +37287,7 @@
      ],
      "trims": [],
      "handle": "skoda-rapid-interior-protection-kit-2020",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -37378,7 +37378,7 @@
      ],
      "trims": [],
      "handle": "skoda-fabia-interior-protection-kit-2015-2023",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -37602,7 +37602,7 @@
      ],
      "trims": [],
      "handle": "skoda-kamiq-protection-kit-2020-2024",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -37663,7 +37663,7 @@
      ],
      "trims": [],
      "handle": "skoda-scala-protection-kit-2019-2027",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -37968,7 +37968,7 @@
       "Sportline"
      ],
      "handle": "protection-kit-2020-2024",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -39402,7 +39402,7 @@
      ],
      "trims": [],
      "handle": "citroen-c3-2027-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -39443,7 +39443,7 @@
      ],
      "trims": [],
      "handle": "citroen-berlingo-interior-protection-kit-2024-2025",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -39599,7 +39599,7 @@
      ],
      "trims": [],
      "handle": "citroen-c3-interior-protection-kit-2020-2024",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -39717,7 +39717,7 @@
      ],
      "trims": [],
      "handle": "citroen-c4-new-protection-kit-2022-2027",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -40214,7 +40214,7 @@
      ],
      "trims": [],
      "handle": "gac-gn8-2022-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -40778,7 +40778,7 @@
      ],
      "trims": [],
      "handle": "gac-emzoom-2023-2027-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -40876,7 +40876,7 @@
      ],
      "trims": [],
      "handle": "peugeot-3008-interior-protection-kit-2026",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -41617,7 +41617,7 @@
      ],
      "trims": [],
      "handle": "peugeot-5008-protection-kit-2020-2023",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -43722,7 +43722,7 @@
      ],
      "trims": [],
      "handle": "deepal-sl03-2022-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -43824,7 +43824,7 @@
      ],
      "trims": [],
      "handle": "deepal-s09-2026-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -43951,7 +43951,7 @@
      ],
      "trims": [],
      "handle": "deepal-s07-2026-2027-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -44077,7 +44077,7 @@
      ],
      "trims": [],
      "handle": "deepal-s07-2024-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -44167,7 +44167,7 @@
      ],
      "trims": [],
      "handle": "deepal-s05-2024-2027-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -44269,7 +44269,7 @@
      ],
      "trims": [],
      "handle": "deepal-l07-2024-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -44354,7 +44354,7 @@
      ],
      "trims": [],
      "handle": "deepal-l06-2026-2027-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -44444,7 +44444,7 @@
      ],
      "trims": [],
      "handle": "deepal-g318-2024-2027-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -46152,7 +46152,7 @@
      ],
      "trims": [],
      "handle": "lynk-co-03-2023-2027-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -46259,7 +46259,7 @@
      ],
      "trims": [],
      "handle": "lynk-co-z20-2025-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -46355,7 +46355,7 @@
      ],
      "trims": [],
      "handle": "lynk-co-07-2024-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -46441,7 +46441,7 @@
      ],
      "trims": [],
      "handle": "lynk-co-06-2024-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -46528,7 +46528,7 @@
      ],
      "trims": [],
      "handle": "lynk-co-08-2024-2027-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -46625,7 +46625,7 @@
      ],
      "trims": [],
      "handle": "lynk-co-900-2025-2027-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -46736,7 +46736,7 @@
      ],
      "trims": [],
      "handle": "lynk-co-02-2021-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -46849,7 +46849,7 @@
      ],
      "trims": [],
      "handle": "lynk-co-z10-2024-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -46990,7 +46990,7 @@
      ],
      "trims": [],
      "handle": "aston-martin-vantage-2025-2027-interior-protection-kit-pre-cut-film",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -47073,7 +47073,7 @@
      ],
      "trims": [],
      "handle": "aston-martin-db12-interior-protection-kit-2024",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -47128,7 +47128,7 @@
      ],
      "trims": [],
      "handle": "aston-martin-vantage-interior-protection-kit-2019-2023",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -47207,7 +47207,7 @@
      ],
      "trims": [],
      "handle": "aston-martin-dbx-2025-2027-interior-protection-kit-pre-cut-film",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -47309,7 +47309,7 @@
      ],
      "trims": [],
      "handle": "aston-martin-dbx-interior-protection-kit-2022-2024",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -47405,7 +47405,7 @@
      ],
      "trims": [],
      "handle": "aston-martin-dbs-interior-protection-kit-2018-2023",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -47524,7 +47524,7 @@
      ],
      "trims": [],
      "handle": "aston-martin-db11type2-interior-protector-advanced-kit-2018-2023",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -47602,7 +47602,7 @@
      ],
      "trims": [],
      "handle": "aston-martin-dbx-2021-interior-protection-kit",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -47635,7 +47635,7 @@
      ],
      "trims": [],
      "handle": "aston-martin-vanquish-2025-interior-protection-kit",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -47778,7 +47778,7 @@
      ],
      "trims": [],
      "handle": "honda-stepwgn-2022-2027-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -47887,7 +47887,7 @@
      ],
      "trims": [],
      "handle": "honda-pilot-interior-protection-kit-2018-2022",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -47995,7 +47995,7 @@
      ],
      "trims": [],
      "handle": "honda-e-np1-interior-protection-kit-2023-2024",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -48085,7 +48085,7 @@
      ],
      "trims": [],
      "handle": "honda-e-ns1-interior-protection-kit-2023-2024",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -48280,7 +48280,7 @@
       "Espirit Alpine"
      ],
      "handle": "renault-austral-2026-2024-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -48612,7 +48612,7 @@
      ],
      "trims": [],
      "handle": "renault-austral-interior-protection-kit-2024",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -48733,7 +48733,7 @@
      ],
      "trims": [],
      "handle": "renault-kadjar-protection-kit-2019-2022",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -48794,7 +48794,7 @@
      ],
      "trims": [],
      "handle": "renault-megane-series-5-4-3-2-facelift-protection-kit-2027-2020",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -48866,7 +48866,7 @@
       "FR"
      ],
      "handle": "seat-arona-2019-2022-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -48924,7 +48924,7 @@
       "FR Facelift"
      ],
      "handle": "seat-ibiza-2026-2027-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -48976,7 +48976,7 @@
      ],
      "trims": [],
      "handle": "seat-tarraco-interior-protection-kit-2020-2023",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -49058,7 +49058,7 @@
      ],
      "trims": [],
      "handle": "seat-leon-protection-kit-2021-2027",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -49161,7 +49161,7 @@
      ],
      "trims": [],
      "handle": "seat-leon-protection-kit-2019-2020",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -49223,7 +49223,7 @@
      ],
      "trims": [],
      "handle": "seat-ibiza-protection-kit-2020-2024",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -49275,7 +49275,7 @@
      ],
      "trims": [],
      "handle": "seat-ateca-interior-protection-kit-2020-2024",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -49384,7 +49384,7 @@
       "Ultra Twin Motor"
      ],
      "handle": "volvo-ex30-2025-2027-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -50285,7 +50285,7 @@
      ],
      "trims": [],
      "handle": "acura-adx-2025-2027-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -50478,7 +50478,7 @@
      ],
      "trims": [],
      "handle": "acura-nsx-interior-protection-kit-2022-2023",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -51310,7 +51310,7 @@
      ],
      "trims": [],
      "handle": "dongfeng-700-e007-2024-2027-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -51436,7 +51436,7 @@
      ],
      "trims": [],
      "handle": "dongfeng-e008-2024-2027-interior-protection-kit-pre-cut-film",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -51577,7 +51577,7 @@
       "Sport"
      ],
      "handle": "dongfeng-shine-2025-2027-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -51724,7 +51724,7 @@
       "430"
      ],
      "handle": "dongfeng-box-2025-2027-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -52220,7 +52220,7 @@
       "HEV Calligraphy AWD"
      ],
      "handle": "hyundai-santa-fe-interior-protection-kit-2021-2023",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -52684,7 +52684,7 @@
      ],
      "trims": [],
      "handle": "im-5-2025-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -52992,7 +52992,7 @@
      ],
      "trims": [],
      "handle": "nissan-qashqai-type2-protection-kit-2019-2021",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -53082,7 +53082,7 @@
      ],
      "trims": [],
      "handle": "nissan-qashqai-type1-protection-kit-2019-2021",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -53243,7 +53243,7 @@
       "Tekna N-Design"
      ],
      "handle": "nissan-juke-interior-protection-2020-2026",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -53306,7 +53306,7 @@
      ],
      "trims": [],
      "handle": "soueast-s08-2026-2027-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -53423,7 +53423,7 @@
       "Highline"
      ],
      "handle": "soueast-s05-2027-2024-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -53532,7 +53532,7 @@
       "Smart"
      ],
      "handle": "soueast-s06-2027-2024-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -53659,7 +53659,7 @@
      ],
      "trims": [],
      "handle": "soueast-dx8s-2025-2023-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -53740,7 +53740,7 @@
       "Highline"
      ],
      "handle": "soueast-s07-2027-2024-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -53858,7 +53858,7 @@
       "Premium"
      ],
      "handle": "soueast-s09-2025-2027-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -54087,7 +54087,7 @@
       "RWD Flagship"
      ],
      "handle": "xpeng-g6-2025-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -54344,7 +54344,7 @@
      ],
      "trims": [],
      "handle": "xpeng-mona-mo3-2024-2025-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -55124,7 +55124,7 @@
      ],
      "trims": [],
      "handle": "jac-j8-2024-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -55236,7 +55236,7 @@
       "1.5 A/T ULTIMATE"
      ],
      "handle": "jac-j7-2023-2024-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -55416,7 +55416,7 @@
      ],
      "trims": [],
      "handle": "jac-js4-interior-protection-kit-2020-2025",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -55764,7 +55764,7 @@
      ],
      "trims": [],
      "handle": "mazda-6-interior-protection-2018",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -56798,7 +56798,7 @@
      ],
      "trims": [],
      "handle": "subaru-xv-protection-kit-2019-2024",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -56889,7 +56889,7 @@
      ],
      "trims": [],
      "handle": "subaru-impreza-protection-kit-2020-2023",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -58582,7 +58582,7 @@
      ],
      "trims": [],
      "handle": "cupra-terramar-protection-kit-2025-2027",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -58663,7 +58663,7 @@
      ],
      "trims": [],
      "handle": "cupra-ateca-interior-protection-kit-2021-2024",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -58850,7 +58850,7 @@
       "1.5 eTSI"
      ],
      "handle": "cupra-formentor-protection-kit-2021-2027",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -58960,7 +58960,7 @@
      ],
      "trims": [],
      "handle": "forthing-friday-interior-protection-kit-2023-2025",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -59024,7 +59024,7 @@
       "REEV"
      ],
      "handle": "forthing-s7-2025-2027-interior-protection-kit-pre-cut-film-copy",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -59136,7 +59136,7 @@
      ],
      "trims": [],
      "handle": "forthing-m4-interior-protection-kit-2023-2024",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -59703,7 +59703,7 @@
      ],
      "trims": [],
      "handle": "jaguar-xj-interior-protection-kit-2016",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -60135,7 +60135,7 @@
       "1.5 A/T Premium Line"
      ],
      "handle": "mitsubishi-destinator-2025-2027-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -61068,7 +61068,7 @@
      ],
      "trims": [],
      "handle": "jaecoo-5-2026-2027-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -61211,7 +61211,7 @@
       "SHS"
      ],
      "handle": "jaecoo-j7-interior-protection-kit-2027-2026",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -61708,7 +61708,7 @@
       "PHEV"
      ],
      "handle": "kaiyi-x7-2025-2027-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -61783,7 +61783,7 @@
       "Flagship"
      ],
      "handle": "kaiyi-x3-pro-2023-2027-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -61875,7 +61875,7 @@
      ],
      "trims": [],
      "handle": "kaiyi-x3-2022-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -63439,7 +63439,7 @@
       "Topline+"
      ],
      "handle": "keep-your-opel-grandland-2027-2025-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -63510,7 +63510,7 @@
      ],
      "trims": [],
      "handle": "opel-insignia-protection-kit-2018-2023",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -63561,7 +63561,7 @@
      ],
      "trims": [],
      "handle": "opel-mokka-protection-kit-2022-2026",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -63631,7 +63631,7 @@
      ],
      "trims": [],
      "handle": "alfa-romeo-tonale-interior-protection-kit-2023-2024",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -63675,7 +63675,7 @@
       "Veloce"
      ],
      "handle": "alfa-romeo-giulia-navigation-screen-protector-2016-2024",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -63721,7 +63721,7 @@
      ],
      "trims": [],
      "handle": "alfa-romeo-giulia-2025-interior-protection-kit",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -63754,7 +63754,7 @@
      ],
      "trims": [],
      "handle": "alfa-romeo-stelvio-2017-interior-protection-kit",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -63787,7 +63787,7 @@
      ],
      "trims": [],
      "handle": "alfa-romeo-stelvio-2024-interior-protection-kit",
-     "status": "has_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -63923,7 +63923,7 @@
      ],
      "trims": [],
      "handle": "alpine-abarth-600e-2024-2027-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -64184,7 +64184,7 @@
       "REEV"
      ],
      "handle": "dfsk-e5-2026-2027-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -64257,7 +64257,7 @@
       "REEV"
      ],
      "handle": "dfsk-e5-plus-2025-2027-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -64316,7 +64316,7 @@
      ],
      "trims": [],
      "handle": "ford-expedition-2022-2024-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -64365,7 +64365,7 @@
      ],
      "trims": [],
      "handle": "great-wall-poer-2025-2027-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -64416,7 +64416,7 @@
      ],
      "trims": [],
      "handle": "great-wall-poer-2022-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -64619,7 +64619,7 @@
      ],
      "trims": [],
      "handle": "lamborghini-urus-interior-protection-kit-2019-2023",
-     "status": "no_diagram",
+     "status": "has_diagram",
      "gap": "",
      "kitRows": [
       {
@@ -64962,7 +64962,7 @@
       "6 Seaters"
      ],
      "handle": "rox-adamas-2024-2027-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -65197,7 +65197,7 @@
      ],
      "trims": [],
      "handle": "ssangyong-torres-2025",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -65286,7 +65286,7 @@
      ],
      "trims": [],
      "handle": "bugatti-chiron-interior-protection-kit-2020-2023",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -65445,7 +65445,7 @@
      ],
      "trims": [],
      "handle": "ds7-interior-protection-kit-2019-2025",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -65644,7 +65644,7 @@
       "1.4 AT Cross"
      ],
      "handle": "fiat-500x-2024-2026-interior-protection-kit",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -65979,7 +65979,7 @@
      ],
      "trims": [],
      "handle": "mg-er6-2021-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -66113,7 +66113,7 @@
      ],
      "trims": [],
      "handle": "mg-d7-2023-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -66221,7 +66221,7 @@
      ],
      "trims": [],
      "handle": "mg-d5x-2024-interior-protection-kit-pre-cut-film",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
@@ -66706,7 +66706,7 @@
      ],
      "trims": [],
      "handle": "dodge-ram1500-interior-protection-kit-2021-2023",
-     "status": "no_diagram",
+     "status": "",
      "gap": "",
      "kitRows": [
       {
