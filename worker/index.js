@@ -1580,11 +1580,19 @@ const SCREENS_CSS = `
 .screens-specs dt{font-size:.8rem;opacity:.65;margin:0 0 4px}
 .screens-specs dd{margin:0;font-weight:600;font-size:.95rem}
 .screens-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.screens-tools{margin:18px 0 8px;display:flex;flex-direction:column;gap:10px}
-.screens-tools input{width:100%;max-width:420px;padding:12px 14px;border:1px solid #dbe7df;border-radius:10px;font:inherit}
-.screens-az{display:flex;flex-wrap:wrap;gap:6px}
-.screens-az .az{border:1px solid #dbe7df;background:#fff;border-radius:8px;min-width:34px;padding:6px 8px;font:inherit;cursor:pointer}
-.screens-az .az.on{background:#0b7a3b;color:#fff;border-color:#0b7a3b}
+.screens-pick{margin:18px 0}
+.screens-pick h2{font-size:1rem;margin:0 0 8px}
+.screens-parts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:700px){.screens-parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.screens-parts li{border:1px solid #dbe7df;border-radius:12px;padding:10px 12px}
+.screens-parts label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.screens-tools{margin:18px 0 8px}
+.screens-search{display:flex;align-items:center;gap:8px;border:1px solid #dbe7df;border-radius:999px;padding:6px 10px;background:#fff;max-width:760px}
+.screens-search input{flex:1 1 auto;min-width:120px;border:0;outline:0;padding:8px 6px;font:inherit;background:transparent}
+.screens-az{display:flex;flex-wrap:wrap;gap:2px;justify-content:flex-end}
+.screens-az .az{border:0;background:transparent;color:#4b5b52;border-radius:6px;min-width:20px;padding:2px 3px;font:inherit;font-size:.78rem;cursor:pointer;line-height:1}
+.screens-az .az.on{background:#0b7a3b;color:#fff}
+@media(max-width:520px){.screens-search{flex-wrap:wrap;border-radius:16px}.screens-az{justify-content:center;width:100%}}
 `;
 
 function normAscii(v) {
@@ -1608,6 +1616,18 @@ const SCREENS_JS = String.raw`(function(){
     blocks.forEach(function(b){var any=[].slice.call(b.querySelectorAll('.screens-card')).some(function(c){return c.style.display!=='none';});b.style.display=any?'':'none';});
     if(cnt) cnt.textContent=shown?(shown+' '+'${''}'):'';
   }
+  var wa=document.getElementById('scrwa');
+  if(wa){
+    var boxes=[].slice.call(document.querySelectorAll('.scr-part'));
+    function rebuild(){
+      var picked=boxes.filter(function(b){return b.checked;}).map(function(b){return b.value;});
+      var msg=(document.documentElement.lang==='en'?'Hi, I want the screen protector for ':'أهلاً، عايز حماية الشاشة لـ')+wa.getAttribute('data-model');
+      if(picked.length) msg+=(document.documentElement.lang==='en'?' — pieces: ':' — القطع: ')+picked.join(', ');
+      wa.setAttribute('href','https://wa.me/201147020100?text='+encodeURIComponent(msg));
+    }
+    boxes.forEach(function(b){b.addEventListener('change',rebuild);});
+    rebuild();
+  }
   q.addEventListener('input',apply);
   if(az) az.addEventListener('click',function(e){
     var b=e.target.closest('.az');if(!b) return;
@@ -1630,10 +1650,14 @@ function screensBody(doc, en) {
   const brandKeys = Object.keys(byBrand).sort(function (a, b) { return a.localeCompare(b, 'en'); });
   const letters = [];
   for (const k of brandKeys) { const L = k.trim().charAt(0).toUpperCase(); if (letters.indexOf(L) < 0) letters.push(L); }
-  out += '<div class="screens-tools"><input id="scrq" type="search" autocomplete="off" placeholder="' + (en ? 'Search brand or model' : 'ابحث بالماركة أو الموديل') + '" aria-label="' + (en ? 'Search brand or model' : 'ابحث بالماركة أو الموديل') + '"><div class="screens-az" id="scrAZ">' + letters.map(function (L) { return '<button type="button" class="az" data-letter="' + L + '">' + L + '</button>'; }).join('') + '</div><p class="muted" id="scrCount"></p></div>';
+  out += '<div class="screens-tools"><div class="screens-search">' +
+    '<input id="scrq" type="search" autocomplete="off" placeholder="' + (en ? 'Search brand or model' : 'ابحث بالماركة أو الموديل') + '" aria-label="' + (en ? 'Search brand or model' : 'ابحث بالماركة أو الموديل') + '">' +
+    '<div class="screens-az" id="scrAZ">' + letters.map(function (L) { return '<button type="button" class="az" data-letter="' + L + '">' + L + '</button>'; }).join('') + '</div>' +
+    '</div><p class="muted" id="scrCount"></p></div>';
   for (const brand of brandKeys) {
     out += '<section class="screens-brandblock" data-brand="' + esc(normAscii(brand)) + '"><h2 class="screens-brand">' + esc(brand) + '</h2><div class="screens-grid">';
-    for (const c of byBrand[brand]) {
+    const sortedCards = byBrand[brand].slice().sort(function (a, b) { return String(a.model).localeCompare(String(b.model), 'en', { numeric: true }); });
+    for (const c of sortedCards) {
       const yrs = (c.years || []).map(function (s) { return Array.isArray(s) ? (s[0] === s[1] ? String(s[0]) : s[0] + '-' + s[1]) : s; }).join(' · ');
       out += '<a class="screens-card" data-name="' + esc(normAscii(brand + ' ' + c.model)) + '" href="/screens/' + encodeURIComponent(c.brand) + '/' + encodeURIComponent(c.modelId) + '">' +
         '<img src="' + c.image + '" alt="' + esc((brand + ' ' + c.model + ' ' + (en ? 'screen protector' : 'حماية الشاشة')).trim()) + '" loading="lazy" decoding="async">' +
@@ -1668,8 +1692,18 @@ function screenItemBody(card, en) {
     '<div><dt>' + t.warranty + '</dt><dd>' + t.warrantyV + '</dd></div>' +
     '<div><dt>' + t.fit + '</dt><dd>' + t.fitV + '</dd></div>' +
     '</dl>';
+  const parts = Array.isArray(card.parts) ? card.parts : [];
+  if (parts.length) {
+    h += '<div class="screens-pick"><h2>' + (en ? 'What do you want covered?' : 'تحب نغطّي إيه؟') + '</h2><ul class="screens-parts">';
+    for (const pt of parts) {
+      const label = en ? (pt.en || pt.ar) : (pt.ar || pt.en);
+      if (!label) continue;
+      h += '<li><label><input type="checkbox" class="scr-part" checked value="' + esc(label) + '"> <span>' + esc(label) + '</span></label></li>';
+    }
+    h += '</ul></div>';
+  }
   h += '<div class="screens-cta">' +
-    '<a class="btn" href="' + wa + '" target="_blank" rel="noopener">' + t.wa + '</a>' +
+    '<a class="btn" id="scrwa" data-base="' + esc(wa) + '" data-model="' + esc(brand + ' ' + card.model + (yrs ? ' ' + yrs : '')) + '" href="' + wa + '" target="_blank" rel="noopener">' + t.wa + '</a>' +
     '<a class="btn ghost" href="/#shipping">' + t.ship + '</a>' +
     '<a class="btn ghost" href="/#contact">' + t.fit2 + '</a>' +
     '</div>';

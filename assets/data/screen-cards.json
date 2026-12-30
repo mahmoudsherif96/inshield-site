@@ -18,7 +18,13 @@
    ],
    "image": "/assets/img/screens2/lynk-co-02-2021-screen.webp",
    "labelScore": 0.00079,
-   "interior": "/assets/img/interiors/lynk-co-02-2021.jpg"
+   "interior": "/assets/img/interiors/lynk-co-02-2021.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "lynk-co-03-2023-2027-screen",
@@ -34,7 +40,8 @@
    ],
    "image": "/assets/img/screens2/lynk-co-03-2023-2027-screen.webp",
    "labelScore": 0.00078,
-   "interior": "/assets/img/interiors/lynk-co-03-2023-2027.jpg"
+   "interior": "/assets/img/interiors/lynk-co-03-2023-2027.jpg",
+   "parts": []
   },
   {
    "handle": "lynk-co-07-2024-screen",
@@ -50,7 +57,8 @@
    ],
    "image": "/assets/img/screens2/lynk-co-07-2024-screen.webp",
    "labelScore": 0.00078,
-   "interior": "/assets/img/interiors/lynk-co-07-2024.jpg"
+   "interior": "/assets/img/interiors/lynk-co-07-2024.jpg",
+   "parts": []
   },
   {
    "handle": "lynk-co-08-2024-2027-screen",
@@ -66,7 +74,8 @@
    ],
    "image": "/assets/img/screens2/lynk-co-08-2024-2027-screen.webp",
    "labelScore": 0.00078,
-   "interior": "/assets/img/interiors/lynk-co-08-2024-2027.jpg"
+   "interior": "/assets/img/interiors/lynk-co-08-2024-2027.jpg",
+   "parts": []
   },
   {
    "handle": "lynk-co-900-2025-2027-screen",
@@ -82,7 +91,8 @@
    ],
    "image": "/assets/img/screens2/lynk-co-900-2025-2027-screen.webp",
    "labelScore": 0.00079,
-   "interior": "/assets/img/interiors/lynk-co-900-2025-2027.jpg"
+   "interior": "/assets/img/interiors/lynk-co-900-2025-2027.jpg",
+   "parts": []
   },
   {
    "handle": "lynk-co-z10-2024-screen",
@@ -98,7 +108,21 @@
    ],
    "image": "/assets/img/screens2/lynk-co-z10-2024-screen.webp",
    "labelScore": 0.00079,
-   "interior": "/assets/img/interiors/lynk-co-z10-2024.jpg"
+   "interior": "/assets/img/interiors/lynk-co-z10-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "lynk-co-z20-2025-screen",
@@ -114,7 +138,8 @@
    ],
    "image": "/assets/img/screens2/lynk-co-z20-2025-screen.webp",
    "labelScore": 0.00078,
-   "interior": "/assets/img/interiors/lynk-co-z20-2025.jpg"
+   "interior": "/assets/img/interiors/lynk-co-z20-2025.jpg",
+   "parts": []
   },
   {
    "handle": "audi-a3-2021-2027-screen",
@@ -130,7 +155,8 @@
    ],
    "image": "/assets/img/screens2/audi-a3-2021-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/audi-a3-2021-2027.jpg"
+   "interior": "/assets/img/interiors/audi-a3-2021-2027.jpg",
+   "parts": []
   },
   {
    "handle": "audi-a5-2025-2027-screen",
@@ -146,7 +172,8 @@
    ],
    "image": "/assets/img/screens2/audi-a5-2025-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/audi-a5-2025-2027.jpg"
+   "interior": "/assets/img/interiors/audi-a5-2025-2027.jpg",
+   "parts": []
   },
   {
    "handle": "audi-a8-interior-protection-360-2019-2027-screen",
@@ -162,7 +189,8 @@
    ],
    "image": "/assets/img/screens2/audi-a8-interior-protection-360-2019-2027-screen.webp",
    "labelScore": 0.00029,
-   "interior": "/assets/img/interiors/audi-a8-2019-2027.jpg"
+   "interior": "/assets/img/interiors/audi-a8-2019-2027.jpg",
+   "parts": []
   },
   {
    "handle": "audi-q3-2026-2027-screen",
@@ -178,7 +206,8 @@
    ],
    "image": "/assets/img/screens2/audi-q3-2026-2027-screen.webp",
    "labelScore": 0.00085,
-   "interior": "/assets/img/interiors/audi-q3-2026-2027.jpg"
+   "interior": "/assets/img/interiors/audi-q3-2026-2027.jpg",
+   "parts": []
   },
   {
    "handle": "audi-q5-2027-2025-screen",
@@ -194,7 +223,8 @@
    ],
    "image": "/assets/img/screens2/audi-q5-2027-2025-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/audi-q5-2025-2027.jpg"
+   "interior": "/assets/img/interiors/audi-q5-2025-2027.jpg",
+   "parts": []
   },
   {
    "handle": "audi-q6-e-tron-2025-2027-screen",
@@ -210,7 +240,8 @@
    ],
    "image": "/assets/img/screens2/audi-q6-e-tron-2025-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/audi-q6-e-tron-2025-2025-2027.jpg"
+   "interior": "/assets/img/interiors/audi-q6-e-tron-2025-2025-2027.jpg",
+   "parts": []
   },
   {
    "handle": "audi-q8-e-tron-screen",
@@ -226,7 +257,8 @@
    ],
    "image": "/assets/img/screens2/audi-q8-e-tron-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/audi-q8-e-tron-interior-protection-kit-2023-2024.jpg"
+   "interior": "/assets/img/interiors/audi-q8-e-tron-interior-protection-kit-2023-2024.jpg",
+   "parts": []
   },
   {
    "handle": "audi-rs-q8-2020-2027-screen",
@@ -242,7 +274,8 @@
    ],
    "image": "/assets/img/screens2/audi-rs-q8-2020-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/audi-rs-q8-2020-2027.jpg"
+   "interior": "/assets/img/interiors/audi-rs-q8-2020-2027.jpg",
+   "parts": []
   },
   {
    "handle": "audi-rs5-screen",
@@ -258,7 +291,8 @@
    ],
    "image": "/assets/img/screens2/audi-rs5-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/audi-rs5-interior-protection-kit-2021-2024.jpg"
+   "interior": "/assets/img/interiors/audi-rs5-interior-protection-kit-2021-2024.jpg",
+   "parts": []
   },
   {
    "handle": "audi-rs7-screen",
@@ -274,7 +308,8 @@
    ],
    "image": "/assets/img/screens2/audi-rs7-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/audi-rs7-interior-protection-kit-2021-2024.jpg"
+   "interior": "/assets/img/interiors/audi-rs7-interior-protection-kit-2021-2024.jpg",
+   "parts": []
   },
   {
    "handle": "audi-s3-2025-2022-screen",
@@ -290,7 +325,8 @@
    ],
    "image": "/assets/img/screens2/audi-s3-2025-2022-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/audi-s3-2022-2025.jpg"
+   "interior": "/assets/img/interiors/audi-s3-2022-2025.jpg",
+   "parts": []
   },
   {
    "handle": "audi-s4-2024-2020-screen",
@@ -306,7 +342,8 @@
    ],
    "image": "/assets/img/screens2/audi-s4-2024-2020-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/audi-s4-2020-2024.jpg"
+   "interior": "/assets/img/interiors/audi-s4-2020-2024.jpg",
+   "parts": []
   },
   {
    "handle": "audi-s5-2025-2027-screen",
@@ -322,7 +359,8 @@
    ],
    "image": "/assets/img/screens2/audi-s5-2025-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/audi-s5-2025-2027.jpg"
+   "interior": "/assets/img/interiors/audi-s5-2025-2027.jpg",
+   "parts": []
   },
   {
    "handle": "audi-s6-e-tron-2025-2027-screen",
@@ -338,7 +376,8 @@
    ],
    "image": "/assets/img/screens2/audi-s6-e-tron-2025-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/audi-s6-e-tron-2025-2027.jpg"
+   "interior": "/assets/img/interiors/audi-s6-e-tron-2025-2027.jpg",
+   "parts": []
   },
   {
    "handle": "audi-sq8-2027-2020-screen",
@@ -354,7 +393,8 @@
    ],
    "image": "/assets/img/screens2/audi-sq8-2027-2020-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/audi-sq8-2020-2027.jpg"
+   "interior": "/assets/img/interiors/audi-sq8-2020-2027.jpg",
+   "parts": []
   },
   {
    "handle": "bentley-bentayga-interior-protection-2021-2024-screen",
@@ -370,7 +410,21 @@
    ],
    "image": "/assets/img/screens2/bentley-bentayga-interior-protection-2021-2024-screen.webp",
    "labelScore": 0.00029,
-   "interior": "/assets/img/interiors/bentley-bentayga-2021-2024.jpg"
+   "interior": "/assets/img/interiors/bentley-bentayga-2021-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "bmw-2-series-interior-protection-2019-2021-screen",
@@ -386,7 +440,17 @@
    ],
    "image": "/assets/img/screens2/bmw-2-series-interior-protection-2019-2021-screen.webp",
    "labelScore": 0.00028,
-   "interior": "/assets/img/interiors/bmw-2-series-2019-2023.jpg"
+   "interior": "/assets/img/interiors/bmw-2-series-2019-2023.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "bmw-3-series-screen",
@@ -402,7 +466,17 @@
    ],
    "image": "/assets/img/screens2/bmw-3-series-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/bmw-3-series-2019-2022.jpg"
+   "interior": "/assets/img/interiors/bmw-3-series-2019-2022.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "bmw-4-series-2024-2027-screen",
@@ -418,7 +492,13 @@
    ],
    "image": "/assets/img/screens2/bmw-4-series-2024-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/bmw-4-series-2024-2027.jpg"
+   "interior": "/assets/img/interiors/bmw-4-series-2024-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "bmw-i4-screen",
@@ -434,7 +514,13 @@
    ],
    "image": "/assets/img/screens2/bmw-i4-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/bmw-i4-2022-2025.jpg"
+   "interior": "/assets/img/interiors/bmw-i4-2022-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "bmw-i7-screen",
@@ -450,7 +536,13 @@
    ],
    "image": "/assets/img/screens2/bmw-i7-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/bmw-i7-2023-2025.jpg"
+   "interior": "/assets/img/interiors/bmw-i7-2023-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "bmw-ix-screen",
@@ -466,7 +558,13 @@
    ],
    "image": "/assets/img/screens2/bmw-ix-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/bmw-ix-2022-2025.jpg"
+   "interior": "/assets/img/interiors/bmw-ix-2022-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "bmw-ix2-2024-screen",
@@ -482,7 +580,13 @@
    ],
    "image": "/assets/img/screens2/bmw-ix2-2024-screen.webp",
    "labelScore": 0.00085,
-   "interior": "/assets/img/interiors/bmw-ix2-2024.jpg"
+   "interior": "/assets/img/interiors/bmw-ix2-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "bmw-x3-screen",
@@ -498,7 +602,17 @@
    ],
    "image": "/assets/img/screens2/bmw-x3-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/bmw-ix3-2022-2024.jpg"
+   "interior": "/assets/img/interiors/bmw-ix3-2022-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "bmw-m2-2023-2025-screen",
@@ -514,7 +628,13 @@
    ],
    "image": "/assets/img/screens2/bmw-m2-2023-2025-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/bmw-m2-2023-2025.jpg"
+   "interior": "/assets/img/interiors/bmw-m2-2023-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "bmw-m3-screen",
@@ -530,7 +650,13 @@
    ],
    "image": "/assets/img/screens2/bmw-m3-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/bmw-m3-2023-2024.jpg"
+   "interior": "/assets/img/interiors/bmw-m3-2023-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "bmw-m4-2025-screen",
@@ -546,7 +672,13 @@
    ],
    "image": "/assets/img/screens2/bmw-m4-2025-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/bmw-m4-2025.jpg"
+   "interior": "/assets/img/interiors/bmw-m4-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "bmw-x1-screen",
@@ -562,7 +694,13 @@
    ],
    "image": "/assets/img/screens2/bmw-x1-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/bmw-x1-2023-2027.jpg"
+   "interior": "/assets/img/interiors/bmw-x1-2023-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "bmw-x2-screen",
@@ -578,7 +716,17 @@
    ],
    "image": "/assets/img/screens2/bmw-x2-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/bmw-x2-2024-2027.jpg"
+   "interior": "/assets/img/interiors/bmw-x2-2024-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "bmw-x7-interior-protection-2019-2022-screen",
@@ -594,7 +742,17 @@
    ],
    "image": "/assets/img/screens2/bmw-x7-interior-protection-2019-2022-screen.webp",
    "labelScore": 0.00028,
-   "interior": "/assets/img/interiors/bmw-x7-2019-2022.jpg"
+   "interior": "/assets/img/interiors/bmw-x7-2019-2022.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "bmw-xm-screen",
@@ -610,7 +768,13 @@
    ],
    "image": "/assets/img/screens2/bmw-xm-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/bmw-xm-2023-2027.jpg"
+   "interior": "/assets/img/interiors/bmw-xm-2023-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "cadillac-ct4-screen",
@@ -626,7 +790,13 @@
    ],
    "image": "/assets/img/screens2/cadillac-ct4-screen.webp",
    "labelScore": 0.00085,
-   "interior": "/assets/img/interiors/cadillac-ct4-2020-2024.jpg"
+   "interior": "/assets/img/interiors/cadillac-ct4-2020-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "cadillac-ct5-2020-2024-screen",
@@ -642,7 +812,13 @@
    ],
    "image": "/assets/img/screens2/cadillac-ct5-2020-2024-screen.webp",
    "labelScore": 0.00085,
-   "interior": "/assets/img/interiors/cadillac-ct5-2020-2024.jpg"
+   "interior": "/assets/img/interiors/cadillac-ct5-2020-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "cadillac-vistiq-2026-2027-screen",
@@ -658,7 +834,17 @@
    ],
    "image": "/assets/img/screens2/cadillac-vistiq-2026-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/cadillac-vistiq-2026-2027.jpg"
+   "interior": "/assets/img/interiors/cadillac-vistiq-2026-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "cadillac-xt6-screen",
@@ -674,7 +860,8 @@
    ],
    "image": "/assets/img/screens2/cadillac-xt6-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/cadillac-xt6-2020-2025.jpg"
+   "interior": "/assets/img/interiors/cadillac-xt6-2020-2025.jpg",
+   "parts": []
   },
   {
    "handle": "changan-cs55-screen",
@@ -690,7 +877,17 @@
    ],
    "image": "/assets/img/screens2/changan-cs55-screen.webp",
    "labelScore": 0.00036,
-   "interior": "/assets/img/interiors/changan-cs55-plus-2023-2027.jpg"
+   "interior": "/assets/img/interiors/changan-cs55-plus-2023-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "changan-cs85-screen",
@@ -706,7 +903,8 @@
    ],
    "image": "/assets/img/screens2/changan-cs85-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/changan-cs85-interior-protection-kit-2022.jpg"
+   "interior": "/assets/img/interiors/changan-cs85-interior-protection-kit-2022.jpg",
+   "parts": []
   },
   {
    "handle": "changan-qiyuan-a06-2026-2027-screen",
@@ -722,7 +920,8 @@
    ],
    "image": "/assets/img/screens2/changan-qiyuan-a06-2026-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/changan-qiyuan-a06-2026-2027.jpg"
+   "interior": "/assets/img/interiors/changan-qiyuan-a06-2026-2027.jpg",
+   "parts": []
   },
   {
    "handle": "changan-qiyuan-a07-2023-screen",
@@ -738,7 +937,8 @@
    ],
    "image": "/assets/img/screens2/changan-qiyuan-a07-2023-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/changan-qiyuan-a07-2023.jpg"
+   "interior": "/assets/img/interiors/changan-qiyuan-a07-2023.jpg",
+   "parts": []
   },
   {
    "handle": "changan-qiyuan-q07-2025-screen",
@@ -754,7 +954,8 @@
    ],
    "image": "/assets/img/screens2/changan-qiyuan-q07-2025-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/changan-qiyuan-q07-2025.jpg"
+   "interior": "/assets/img/interiors/changan-qiyuan-q07-2025.jpg",
+   "parts": []
   },
   {
    "handle": "chevrolet-blazer-screen",
@@ -770,7 +971,13 @@
    ],
    "image": "/assets/img/screens2/chevrolet-blazer-screen.webp",
    "labelScore": 0.00087,
-   "interior": "/assets/img/interiors/chevrolet-blazer-interior-protection-kit-2023-2024.jpg"
+   "interior": "/assets/img/interiors/chevrolet-blazer-interior-protection-kit-2023-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "chevrolet-colorado-screen",
@@ -786,7 +993,17 @@
    ],
    "image": "/assets/img/screens2/chevrolet-colorado-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/chevrolet-colorado-interior-protection-kit-2023-2024.jpg"
+   "interior": "/assets/img/interiors/chevrolet-colorado-interior-protection-kit-2023-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "فريم الشاشة",
+     "en": "Screen Frame"
+    }
+   ]
   },
   {
    "handle": "chevrolet-equinox-plus-screen",
@@ -802,7 +1019,17 @@
    ],
    "image": "/assets/img/screens2/chevrolet-equinox-plus-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/chevrolet-equinox-plus-interior-protection-kit-2024.jpg"
+   "interior": "/assets/img/interiors/chevrolet-equinox-plus-interior-protection-kit-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "chevrolet-tahoe-screen",
@@ -818,7 +1045,21 @@
    ],
    "image": "/assets/img/screens2/chevrolet-tahoe-screen.webp",
    "labelScore": 0.00082,
-   "interior": "/assets/img/interiors/chevrolet-tahoe-interior-protection-kit-2014.jpg"
+   "interior": "/assets/img/interiors/chevrolet-tahoe-interior-protection-kit-2014.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "gac-gs8-2023-screen",
@@ -834,7 +1075,21 @@
    ],
    "image": "/assets/img/screens2/gac-gs8-2023-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/gac-gs8-2023.jpg"
+   "interior": "/assets/img/interiors/gac-gs8-2023.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "gac-m8-2024-screen",
@@ -850,7 +1105,17 @@
    ],
    "image": "/assets/img/screens2/gac-m8-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/gac-m8-2024.jpg"
+   "interior": "/assets/img/interiors/gac-m8-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "geely-atlas-pro-screen",
@@ -866,7 +1131,17 @@
    ],
    "image": "/assets/img/screens2/geely-atlas-pro-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/geely-atlas-pro-2021-2023.jpg"
+   "interior": "/assets/img/interiors/geely-atlas-pro-2021-2023.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "hongqi-e-hs9-2020-screen",
@@ -882,7 +1157,13 @@
    ],
    "image": "/assets/img/screens2/hongqi-e-hs9-2020-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/hongqi-e-hs9-2020.jpg"
+   "interior": "/assets/img/interiors/hongqi-e-hs9-2020.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "hongqi-h9-2021-screen",
@@ -898,7 +1179,8 @@
    ],
    "image": "/assets/img/screens2/hongqi-h9-2021-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/hongqi-h9-2021.jpg"
+   "interior": "/assets/img/interiors/hongqi-h9-2021.jpg",
+   "parts": []
   },
   {
    "handle": "hongqi-hq9-2022-screen",
@@ -914,7 +1196,8 @@
    ],
    "image": "/assets/img/screens2/hongqi-hq9-2022-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/hongqi-hq9-2022.jpg"
+   "interior": "/assets/img/interiors/hongqi-hq9-2022.jpg",
+   "parts": []
   },
   {
    "handle": "im-l6-2024-screen",
@@ -930,7 +1213,17 @@
    ],
    "image": "/assets/img/screens2/im-l6-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/im-l6-2024-2025.jpg"
+   "interior": "/assets/img/interiors/im-l6-2024-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "شاشة الكونسول",
+     "en": "Console Screen"
+    }
+   ]
   },
   {
    "handle": "im-ls7-2023-2027-screen",
@@ -946,7 +1239,13 @@
    ],
    "image": "/assets/img/screens2/im-ls7-2023-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/im-ls7-2023-2027.jpg"
+   "interior": "/assets/img/interiors/im-ls7-2023-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "im-ls8-2026-2027-screen",
@@ -962,7 +1261,21 @@
    ],
    "image": "/assets/img/screens2/im-ls8-2026-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/im-ls8-2026-2027.jpg"
+   "interior": "/assets/img/interiors/im-ls8-2026-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "شاشة الراكب",
+     "en": "Passenger Screen"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "jetour-dashing-screen",
@@ -978,7 +1291,8 @@
    ],
    "image": "/assets/img/screens2/jetour-dashing-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/jetour-dashing-2023-2027.jpg"
+   "interior": "/assets/img/interiors/jetour-dashing-2023-2027.jpg",
+   "parts": []
   },
   {
    "handle": "jetour-t1-screen",
@@ -994,7 +1308,8 @@
    ],
    "image": "/assets/img/screens2/jetour-t1-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/jetour-t1-2025-2026.jpg"
+   "interior": "/assets/img/interiors/jetour-t1-2025-2026.jpg",
+   "parts": []
   },
   {
    "handle": "jetour-t2-screen",
@@ -1010,7 +1325,8 @@
    ],
    "image": "/assets/img/screens2/jetour-t2-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/jetour-t2-2023-2027.jpg"
+   "interior": "/assets/img/interiors/jetour-t2-2023-2027.jpg",
+   "parts": []
   },
   {
    "handle": "jetour-x50-2024-screen",
@@ -1026,7 +1342,8 @@
    ],
    "image": "/assets/img/screens2/jetour-x50-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/jetour-x50-2024.jpg"
+   "interior": "/assets/img/interiors/jetour-x50-2024.jpg",
+   "parts": []
   },
   {
    "handle": "jetour-x70-plus-screen",
@@ -1042,7 +1359,8 @@
    ],
    "image": "/assets/img/screens2/jetour-x70-plus-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/jetour-x70-2022-2024.jpg"
+   "interior": "/assets/img/interiors/jetour-x70-2022-2024.jpg",
+   "parts": []
   },
   {
    "handle": "jetour-x90-plus-screen",
@@ -1058,7 +1376,8 @@
    ],
    "image": "/assets/img/screens2/jetour-x90-plus-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/jetour-x90-plus-2021-2027.jpg"
+   "interior": "/assets/img/interiors/jetour-x90-plus-2021-2027.jpg",
+   "parts": []
   },
   {
    "handle": "jetour-x95-screen",
@@ -1074,7 +1393,8 @@
    ],
    "image": "/assets/img/screens2/jetour-x95-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/jetour-x95-2020-2024.jpg"
+   "interior": "/assets/img/interiors/jetour-x95-2020-2024.jpg",
+   "parts": []
   },
   {
    "handle": "lexus-es-2026-2027-screen",
@@ -1090,7 +1410,17 @@
    ],
    "image": "/assets/img/screens2/lexus-es-2026-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/lexus-es-2026-2027.jpg"
+   "interior": "/assets/img/interiors/lexus-es-2026-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "lexus-gx-interior-protection-2022-2023-screen",
@@ -1106,7 +1436,13 @@
    ],
    "image": "/assets/img/screens2/lexus-gx-interior-protection-2022-2023-screen.webp",
    "labelScore": 0.00029,
-   "interior": "/assets/img/interiors/lexus-gx-2022-2023.jpg"
+   "interior": "/assets/img/interiors/lexus-gx-2022-2023.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "lexus-is-2021-2024-screen",
@@ -1122,7 +1458,13 @@
    ],
    "image": "/assets/img/screens2/lexus-is-2021-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/lexus-is-2021-2024.jpg"
+   "interior": "/assets/img/interiors/lexus-is-2021-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "lexus-lx-2017-2021-screen",
@@ -1138,7 +1480,17 @@
    ],
    "image": "/assets/img/screens2/lexus-lx-2017-2021-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/lexus-lx-2017-2021.jpg"
+   "interior": "/assets/img/interiors/lexus-lx-2017-2021.jpg",
+   "parts": [
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "lexus-rx-interior-protection-2020-2022-screen",
@@ -1154,7 +1506,13 @@
    ],
    "image": "/assets/img/screens2/lexus-rx-interior-protection-2020-2022-screen.webp",
    "labelScore": 0.00029,
-   "interior": "/assets/img/interiors/lexus-rx-2020-2022.jpg"
+   "interior": "/assets/img/interiors/lexus-rx-2020-2022.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "mazda-3-interior-protection-2020-2024-screen",
@@ -1170,7 +1528,8 @@
    ],
    "image": "/assets/img/screens2/mazda-3-interior-protection-2020-2024-screen.webp",
    "labelScore": 0.00028,
-   "interior": "/assets/img/interiors/mazda-3-2020-2024.jpg"
+   "interior": "/assets/img/interiors/mazda-3-2020-2024.jpg",
+   "parts": []
   },
   {
    "handle": "mazda-xc-30-interior-protection-2020-2024-screen",
@@ -1186,7 +1545,8 @@
    ],
    "image": "/assets/img/screens2/mazda-xc-30-interior-protection-2020-2024-screen.webp",
    "labelScore": 0.00028,
-   "interior": "/assets/img/interiors/mazda-xc-30-2020-2024.jpg"
+   "interior": "/assets/img/interiors/mazda-xc-30-2020-2024.jpg",
+   "parts": []
   },
   {
    "handle": "mazda-cx-5-interior-protection-2019-2024-screen",
@@ -1202,7 +1562,8 @@
    ],
    "image": "/assets/img/screens2/mazda-cx-5-interior-protection-2019-2024-screen.webp",
    "labelScore": 0.00029,
-   "interior": "/assets/img/interiors/mazda-cx-5-2019-2026.jpg"
+   "interior": "/assets/img/interiors/mazda-cx-5-2019-2026.jpg",
+   "parts": []
   },
   {
    "handle": "mazda-cx-9-interior-protection-2016-2021-screen",
@@ -1218,7 +1579,8 @@
    ],
    "image": "/assets/img/screens2/mazda-cx-9-interior-protection-2016-2021-screen.webp",
    "labelScore": 0.00029,
-   "interior": "/assets/img/interiors/mazda-cx-9-2016-2021.jpg"
+   "interior": "/assets/img/interiors/mazda-cx-9-2016-2021.jpg",
+   "parts": []
   },
   {
    "handle": "peugeot-408-screen",
@@ -1234,7 +1596,13 @@
    ],
    "image": "/assets/img/screens2/peugeot-408-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/peugeot-408-interior-protection-kit-2023-2027.jpg"
+   "interior": "/assets/img/interiors/peugeot-408-interior-protection-kit-2023-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "peugeot-5008-screen",
@@ -1250,7 +1618,21 @@
    ],
    "image": "/assets/img/screens2/peugeot-5008-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/peugeot-5008-interior-protection-kit-2025-2027.jpg"
+   "interior": "/assets/img/interiors/peugeot-5008-interior-protection-kit-2025-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "شاشة التكييف",
+     "en": "AC Screen"
+    },
+    {
+     "ar": "شاشة التكييف الخلفية",
+     "en": "Rear AC Screen"
+    }
+   ]
   },
   {
    "handle": "peugeot-508-screen",
@@ -1266,7 +1648,17 @@
    ],
    "image": "/assets/img/screens2/peugeot-508-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/peugeot-508-2020-2024.jpg"
+   "interior": "/assets/img/interiors/peugeot-508-2020-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "porsche-718-screen",
@@ -1282,7 +1674,8 @@
    ],
    "image": "/assets/img/screens2/porsche-718-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/porsche-718-protection-kit-2017-2024.jpg"
+   "interior": "/assets/img/interiors/porsche-718-protection-kit-2017-2024.jpg",
+   "parts": []
   },
   {
    "handle": "porsche-cayenne-screen",
@@ -1298,7 +1691,17 @@
    ],
    "image": "/assets/img/screens2/porsche-cayenne-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/porsche-cayenne-2024-2025.jpg"
+   "interior": "/assets/img/interiors/porsche-cayenne-2024-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "porsche-macan-screen",
@@ -1314,7 +1717,13 @@
    ],
    "image": "/assets/img/screens2/porsche-macan-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/porsche-macan-protection-kit-2019-2021.jpg"
+   "interior": "/assets/img/interiors/porsche-macan-protection-kit-2019-2021.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "renault-austral-screen",
@@ -1330,7 +1739,13 @@
    ],
    "image": "/assets/img/screens2/renault-austral-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/renault-arkana-2023-2024.jpg"
+   "interior": "/assets/img/interiors/renault-arkana-2023-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "renault-koleos-2026-2027-screen",
@@ -1346,7 +1761,17 @@
    ],
    "image": "/assets/img/screens2/renault-koleos-2026-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/renault-koleos-2026-2027.jpg"
+   "interior": "/assets/img/interiors/renault-koleos-2026-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "rolls-royce-spectre-2024-2027-screen",
@@ -1362,7 +1787,8 @@
    ],
    "image": "/assets/img/screens2/rolls-royce-spectre-2024-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/rolls-royce-spectre-2024-2027.jpg"
+   "interior": "/assets/img/interiors/rolls-royce-spectre-2024-2027.jpg",
+   "parts": []
   },
   {
    "handle": "rox-01-2024-2027-screen",
@@ -1378,7 +1804,8 @@
    ],
    "image": "/assets/img/screens2/rox-01-2024-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/rox-01-2024-2027.jpg"
+   "interior": "/assets/img/interiors/rox-01-2024-2027.jpg",
+   "parts": []
   },
   {
    "handle": "saic-h5-2026-screen",
@@ -1393,7 +1820,8 @@
     ]
    ],
    "image": "/assets/img/screens2/saic-h5-2026-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "saic-z7-2026-screen",
@@ -1408,7 +1836,8 @@
     ]
    ],
    "image": "/assets/img/screens2/saic-z7-2026-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "skoda-karoq-screen",
@@ -1424,7 +1853,8 @@
    ],
    "image": "/assets/img/screens2/skoda-karoq-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/skoda-karoq-protection-kit-2018-2026.jpg"
+   "interior": "/assets/img/interiors/skoda-karoq-protection-kit-2018-2026.jpg",
+   "parts": []
   },
   {
    "handle": "subaru-crosstrek-2025-2027-screen",
@@ -1440,7 +1870,8 @@
    ],
    "image": "/assets/img/screens2/subaru-crosstrek-2025-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/subaru-crosstrek-2025-2027.jpg"
+   "interior": "/assets/img/interiors/subaru-crosstrek-2025-2027.jpg",
+   "parts": []
   },
   {
    "handle": "tesla-model-3-screen",
@@ -1456,7 +1887,8 @@
    ],
    "image": "/assets/img/screens2/tesla-model-3-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/tesla-model-3-protection-kit-2021-2024.jpg"
+   "interior": "/assets/img/interiors/tesla-model-3-protection-kit-2021-2024.jpg",
+   "parts": []
   },
   {
    "handle": "tesla-model-s-screen",
@@ -1472,7 +1904,8 @@
    ],
    "image": "/assets/img/screens2/tesla-model-s-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/tesla-model-s-protection-kit-2016-2021.jpg"
+   "interior": "/assets/img/interiors/tesla-model-s-protection-kit-2016-2021.jpg",
+   "parts": []
   },
   {
    "handle": "tesla-model-s-plaid-screen",
@@ -1488,7 +1921,8 @@
    ],
    "image": "/assets/img/screens2/tesla-model-s-plaid-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/tesla-model-s-plaid-protection-kit-2021-2023.jpg"
+   "interior": "/assets/img/interiors/tesla-model-s-plaid-protection-kit-2021-2023.jpg",
+   "parts": []
   },
   {
    "handle": "tesla-model-x-screen",
@@ -1504,7 +1938,8 @@
    ],
    "image": "/assets/img/screens2/tesla-model-x-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/tesla-model-x-protection-kit-2020-2024.jpg"
+   "interior": "/assets/img/interiors/tesla-model-x-protection-kit-2020-2024.jpg",
+   "parts": []
   },
   {
    "handle": "tesla-model-y-screen",
@@ -1520,7 +1955,8 @@
    ],
    "image": "/assets/img/screens2/tesla-model-y-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/tesla-model-y-protection-kit-2020-2024.jpg"
+   "interior": "/assets/img/interiors/tesla-model-y-protection-kit-2020-2024.jpg",
+   "parts": []
   },
   {
    "handle": "volvo-ex30-2025-2027-screen",
@@ -1536,7 +1972,17 @@
    ],
    "image": "/assets/img/screens2/volvo-ex30-2025-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/volvo-ex30-2025-2027.jpg"
+   "interior": "/assets/img/interiors/volvo-ex30-2025-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "acura-mdx-2022-2027-screen",
@@ -1552,7 +1998,8 @@
    ],
    "image": "/assets/img/screens2/acura-mdx-2022-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/acura-mdx-2022-2027.jpg"
+   "interior": "/assets/img/interiors/acura-mdx-2022-2027.jpg",
+   "parts": []
   },
   {
    "handle": "acura-tlx-screen",
@@ -1568,7 +2015,8 @@
    ],
    "image": "/assets/img/screens2/acura-tlx-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/acura-tlx-2021-2024.jpg"
+   "interior": "/assets/img/interiors/acura-tlx-2021-2024.jpg",
+   "parts": []
   },
   {
    "handle": "equation-leopard-8-2024-screen",
@@ -1584,7 +2032,8 @@
    ],
    "image": "/assets/img/screens2/equation-leopard-8-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/aion-s-max-2024.jpg"
+   "interior": "/assets/img/interiors/aion-s-max-2024.jpg",
+   "parts": []
   },
   {
    "handle": "aion-ut-2025-screen",
@@ -1600,7 +2049,8 @@
    ],
    "image": "/assets/img/screens2/aion-ut-2025-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/aion-ut-2025.jpg"
+   "interior": "/assets/img/interiors/aion-ut-2025.jpg",
+   "parts": []
   },
   {
    "handle": "aion-v-2024-screen",
@@ -1616,7 +2066,8 @@
    ],
    "image": "/assets/img/screens2/aion-v-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/aion-v-2024.jpg"
+   "interior": "/assets/img/interiors/aion-v-2024.jpg",
+   "parts": []
   },
   {
    "handle": "aion-i60-2027-2026-screen",
@@ -1632,7 +2083,8 @@
    ],
    "image": "/assets/img/screens2/aion-i60-2027-2026-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/aion-i60-2026-2027.jpg"
+   "interior": "/assets/img/interiors/aion-i60-2026-2027.jpg",
+   "parts": []
   },
   {
    "handle": "aito-m9-2024-screen",
@@ -1648,7 +2100,8 @@
    ],
    "image": "/assets/img/screens2/aito-m9-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/aito-m9-2024.jpg"
+   "interior": "/assets/img/interiors/aito-m9-2024.jpg",
+   "parts": []
   },
   {
    "handle": "aito-m7-2024-screen",
@@ -1664,7 +2117,8 @@
    ],
    "image": "/assets/img/screens2/aito-m7-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/aito-m7-2024.jpg"
+   "interior": "/assets/img/interiors/aito-m7-2024.jpg",
+   "parts": []
   },
   {
    "handle": "alfa-romeo-stelvio-2017-screen",
@@ -1679,7 +2133,8 @@
     ]
    ],
    "image": "/assets/img/screens2/alfa-romeo-stelvio-2017-screen.webp",
-   "labelScore": 0.00085
+   "labelScore": 0.00085,
+   "parts": []
   },
   {
    "handle": "alfa-romeo-giulia-navigation-screen-protector-2016-2024-screen",
@@ -1695,7 +2150,8 @@
    ],
    "image": "/assets/img/screens2/alfa-romeo-giulia-navigation-screen-protector-2016-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/alfa-romeo-giulia-2016-2024.jpg"
+   "interior": "/assets/img/interiors/alfa-romeo-giulia-2016-2024.jpg",
+   "parts": []
   },
   {
    "handle": "alpine-eur-a110-screen",
@@ -1711,7 +2167,8 @@
    ],
    "image": "/assets/img/screens2/alpine-eur-a110-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/alpine-a110-2018-2024.jpg"
+   "interior": "/assets/img/interiors/alpine-a110-2018-2024.jpg",
+   "parts": []
   },
   {
    "handle": "arcfox-alfa-s-2021-2027-screen",
@@ -1727,7 +2184,8 @@
    ],
    "image": "/assets/img/screens2/arcfox-alfa-s-2021-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/arcfox-alfa-s-2021-2027.jpg"
+   "interior": "/assets/img/interiors/arcfox-alfa-s-2021-2027.jpg",
+   "parts": []
   },
   {
    "handle": "arcfox-alfa-s5-2024-2027-screen",
@@ -1743,7 +2201,8 @@
    ],
    "image": "/assets/img/screens2/arcfox-alfa-s5-2024-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/arcfox-alfa-s5-2024-2027.jpg"
+   "interior": "/assets/img/interiors/arcfox-alfa-s5-2024-2027.jpg",
+   "parts": []
   },
   {
    "handle": "arcfox-alfa-t5-2023-2027-screen",
@@ -1759,7 +2218,8 @@
    ],
    "image": "/assets/img/screens2/arcfox-alfa-t5-2023-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/arcfox-alfa-t5-2023-2027.jpg"
+   "interior": "/assets/img/interiors/arcfox-alfa-t5-2023-2027.jpg",
+   "parts": []
   },
   {
    "handle": "arcfox-alfa-t-2024-screen",
@@ -1775,7 +2235,8 @@
    ],
    "image": "/assets/img/screens2/arcfox-alfa-t-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/arcfox-alfa-t-2024.jpg"
+   "interior": "/assets/img/interiors/arcfox-alfa-t-2024.jpg",
+   "parts": []
   },
   {
    "handle": "arcfox-kaola-2023-2026-screen",
@@ -1791,7 +2252,8 @@
    ],
    "image": "/assets/img/screens2/arcfox-kaola-2023-2026-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/arcfox-kaola-2023.jpg"
+   "interior": "/assets/img/interiors/arcfox-kaola-2023.jpg",
+   "parts": []
   },
   {
    "handle": "avatr-06-2025-2024-screen",
@@ -1807,7 +2269,8 @@
    ],
    "image": "/assets/img/screens2/avatr-06-2025-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/avatr-06-2025.jpg"
+   "interior": "/assets/img/interiors/avatr-06-2025.jpg",
+   "parts": []
   },
   {
    "handle": "baic-u5-plus-2023-2027-screen",
@@ -1823,7 +2286,13 @@
    ],
    "image": "/assets/img/screens2/baic-u5-plus-2023-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/baic-u5-plus-2023-2027.jpg"
+   "interior": "/assets/img/interiors/baic-u5-plus-2023-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "baic-bj30-2024-2027-screen",
@@ -1839,7 +2308,17 @@
    ],
    "image": "/assets/img/screens2/baic-bj30-2024-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/baic-bj30-2024-2027.jpg"
+   "interior": "/assets/img/interiors/baic-bj30-2024-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "baic-bj40-2024-screen",
@@ -1855,7 +2334,17 @@
    ],
    "image": "/assets/img/screens2/baic-bj40-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/baic-bj40-2024.jpg"
+   "interior": "/assets/img/interiors/baic-bj40-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "mg-yep-2023-screen",
@@ -1871,7 +2360,17 @@
    ],
    "image": "/assets/img/screens2/mg-yep-2023-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/baojun-yep-2023.jpg"
+   "interior": "/assets/img/interiors/baojun-yep-2023.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "فريم الشاشة",
+     "en": "Screen Frame"
+    }
+   ]
   },
   {
    "handle": "mg-xiangjing-2025-screen",
@@ -1887,7 +2386,8 @@
    ],
    "image": "/assets/img/screens2/mg-xiangjing-2025-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/baojun-xiangjing-2025.jpg"
+   "interior": "/assets/img/interiors/baojun-xiangjing-2025.jpg",
+   "parts": []
   },
   {
    "handle": "mg-yep-plus-2024-screen",
@@ -1903,7 +2403,17 @@
    ],
    "image": "/assets/img/screens2/mg-yep-plus-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/baojun-yep-plus-2024.jpg"
+   "interior": "/assets/img/interiors/baojun-yep-plus-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "bmw-m5-cs-2025-screen",
@@ -1919,7 +2429,17 @@
    ],
    "image": "/assets/img/screens2/bmw-m5-cs-2025-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/bmw-m5-2025.jpg"
+   "interior": "/assets/img/interiors/bmw-m5-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "cupra-formentor-screen",
@@ -1935,7 +2455,8 @@
    ],
    "image": "/assets/img/screens2/cupra-formentor-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/cupra-formentor-2021-2027.jpg"
+   "interior": "/assets/img/interiors/cupra-formentor-2021-2027.jpg",
+   "parts": []
   },
   {
    "handle": "cupra-leon-screen",
@@ -1951,7 +2472,8 @@
    ],
    "image": "/assets/img/screens2/cupra-leon-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/cupra-leon-protection-kit-2021-2027.jpg"
+   "interior": "/assets/img/interiors/cupra-leon-protection-kit-2021-2027.jpg",
+   "parts": []
   },
   {
    "handle": "dongfeng-nammi-2024-2027-screen",
@@ -1967,7 +2489,17 @@
    ],
    "image": "/assets/img/screens2/dongfeng-nammi-2024-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/dongfeng-nammi-2024-2027.jpg"
+   "interior": "/assets/img/interiors/dongfeng-nammi-2024-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "infiniti-qx50-screen",
@@ -1983,7 +2515,17 @@
    ],
    "image": "/assets/img/screens2/infiniti-qx50-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/infiniti-qx50-2018-2024.jpg"
+   "interior": "/assets/img/interiors/infiniti-qx50-2018-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "jaguar-f-pace-screen",
@@ -1999,7 +2541,8 @@
    ],
    "image": "/assets/img/screens2/jaguar-f-pace-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/jaguar-f-pace-2020-2024.jpg"
+   "interior": "/assets/img/interiors/jaguar-f-pace-2020-2024.jpg",
+   "parts": []
   },
   {
    "handle": "jeep-grand-cherokee-screen",
@@ -2015,7 +2558,21 @@
    ],
    "image": "/assets/img/screens2/jeep-grand-cherokee-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/jeep-grand-cherokee-2020-2024.jpg"
+   "interior": "/assets/img/interiors/jeep-grand-cherokee-2020-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "kgm-actyon-2027-2024-screen",
@@ -2031,7 +2588,8 @@
    ],
    "image": "/assets/img/screens2/kgm-actyon-2027-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/kgm-actyon-2024-2027.jpg"
+   "interior": "/assets/img/interiors/kgm-actyon-2024-2027.jpg",
+   "parts": []
   },
   {
    "handle": "acura-adx-2025-2027-screen",
@@ -2047,7 +2605,8 @@
    ],
    "image": "/assets/img/screens2/acura-adx-2025-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/acura-adx-2025-2027.jpg"
+   "interior": "/assets/img/interiors/acura-adx-2025-2027.jpg",
+   "parts": []
   },
   {
    "handle": "acura-integra-2023-2027-screen",
@@ -2063,7 +2622,8 @@
    ],
    "image": "/assets/img/screens2/acura-integra-2023-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/acura-integra-2023-2027.jpg"
+   "interior": "/assets/img/interiors/acura-integra-2023-2027.jpg",
+   "parts": []
   },
   {
    "handle": "aston-martin-vanquish-2025-screen",
@@ -2078,7 +2638,8 @@
     ]
    ],
    "image": "/assets/img/screens2/aston-martin-vanquish-2025-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "aston-martin-vantage-2025-2027-screen",
@@ -2094,7 +2655,17 @@
    ],
    "image": "/assets/img/screens2/aston-martin-vantage-2025-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/aston-martin-vantage-2025-2027.jpg"
+   "interior": "/assets/img/interiors/aston-martin-vantage-2025-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "bmw-x5-screen",
@@ -2110,7 +2681,13 @@
    ],
    "image": "/assets/img/screens2/bmw-x5-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/bmw-x5-2024-2025.jpg"
+   "interior": "/assets/img/interiors/bmw-x5-2024-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "byd-atto-8-2025-screen",
@@ -2126,7 +2703,17 @@
    ],
    "image": "/assets/img/screens2/byd-atto-8-2025-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/byd-atto-8-2025.jpg"
+   "interior": "/assets/img/interiors/byd-atto-8-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "byd-destroyer-05-2022-screen",
@@ -2142,7 +2729,8 @@
    ],
    "image": "/assets/img/screens2/byd-destroyer-05-2022-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/byd-destroyer-05-2022.jpg"
+   "interior": "/assets/img/interiors/byd-destroyer-05-2022.jpg",
+   "parts": []
   },
   {
    "handle": "byd-dolphin-2025-screen",
@@ -2158,7 +2746,8 @@
    ],
    "image": "/assets/img/screens2/byd-dolphin-2025-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/byd-dolphin-2025.jpg"
+   "interior": "/assets/img/interiors/byd-dolphin-2025.jpg",
+   "parts": []
   },
   {
    "handle": "byd-e2-2023-screen",
@@ -2174,7 +2763,8 @@
    ],
    "image": "/assets/img/screens2/byd-e2-2023-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/byd-e2-2023.jpg"
+   "interior": "/assets/img/interiors/byd-e2-2023.jpg",
+   "parts": []
   },
   {
    "handle": "byd-frigate-07-2023-screen",
@@ -2190,7 +2780,8 @@
    ],
    "image": "/assets/img/screens2/byd-frigate-07-2023-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/byd-frigate-07-2023.jpg"
+   "interior": "/assets/img/interiors/byd-frigate-07-2023.jpg",
+   "parts": []
   },
   {
    "handle": "byd-han-screen",
@@ -2206,7 +2797,17 @@
    ],
    "image": "/assets/img/screens2/byd-han-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/byd-han-l-2025.jpg"
+   "interior": "/assets/img/interiors/byd-han-l-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "byd-qin-l-dm-i-2026-2027-screen",
@@ -2222,7 +2823,13 @@
    ],
    "image": "/assets/img/screens2/byd-qin-l-dm-i-2026-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/byd-qin-l-dm-i-2026-2027.jpg"
+   "interior": "/assets/img/interiors/byd-qin-l-dm-i-2026-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "byd-qin-l-ev-2025-screen",
@@ -2238,7 +2845,13 @@
    ],
    "image": "/assets/img/screens2/byd-qin-l-ev-2025-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/byd-qin-l-ev-2025.jpg"
+   "interior": "/assets/img/interiors/byd-qin-l-ev-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "byd-seal-05-2025-screen",
@@ -2254,7 +2867,8 @@
    ],
    "image": "/assets/img/screens2/byd-seal-05-2025-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/byd-seal-05-2025.jpg"
+   "interior": "/assets/img/interiors/byd-seal-05-2025.jpg",
+   "parts": []
   },
   {
    "handle": "seal-06-gt-ev-2024-screen",
@@ -2270,7 +2884,17 @@
    ],
    "image": "/assets/img/screens2/seal-06-gt-ev-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/byd-seal-06-gt-ev-2024.jpg"
+   "interior": "/assets/img/interiors/byd-seal-06-gt-ev-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "byd-seal-07-2026-2027-screen",
@@ -2286,7 +2910,13 @@
    ],
    "image": "/assets/img/screens2/byd-seal-07-2026-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/byd-seal-07-2026-2027.jpg"
+   "interior": "/assets/img/interiors/byd-seal-07-2026-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "seal-ev-2025-screen",
@@ -2302,7 +2932,13 @@
    ],
    "image": "/assets/img/screens2/seal-ev-2025-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/byd-seal-ev-2025.jpg"
+   "interior": "/assets/img/interiors/byd-seal-ev-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "byd-seal-2025-2024-screen",
@@ -2318,7 +2954,17 @@
    ],
    "image": "/assets/img/screens2/byd-seal-2025-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/byd-seal-2024-2025.jpg"
+   "interior": "/assets/img/interiors/byd-seal-2024-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "sealion-05-ev-2025-screen",
@@ -2334,7 +2980,13 @@
    ],
    "image": "/assets/img/screens2/sealion-05-ev-2025-screen.webp",
    "labelScore": 0.00087,
-   "interior": "/assets/img/interiors/byd-sealion-05-ev-2025.jpg"
+   "interior": "/assets/img/interiors/byd-sealion-05-ev-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "byd-sealion-06-ev-2025-2027-screen",
@@ -2350,7 +3002,13 @@
    ],
    "image": "/assets/img/screens2/byd-sealion-06-ev-2025-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/byd-sealion-06-ev-2025-2027.jpg"
+   "interior": "/assets/img/interiors/byd-sealion-06-ev-2025-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "byd-shark-2025-screen",
@@ -2366,7 +3024,8 @@
    ],
    "image": "/assets/img/screens2/byd-shark-2025-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/byd-shark-2025.jpg"
+   "interior": "/assets/img/interiors/byd-shark-2025.jpg",
+   "parts": []
   },
   {
    "handle": "byd-song-l-2025-2024-screen",
@@ -2382,7 +3041,17 @@
    ],
    "image": "/assets/img/screens2/byd-song-l-2025-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/byd-song-l-2024-2025.jpg"
+   "interior": "/assets/img/interiors/byd-song-l-2024-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "byd-song-pro-screen",
@@ -2398,7 +3067,13 @@
    ],
    "image": "/assets/img/screens2/byd-song-pro-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/byd-song-pro-2024.jpg"
+   "interior": "/assets/img/interiors/byd-song-pro-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "byd-tang-l-screen",
@@ -2414,7 +3089,17 @@
    ],
    "image": "/assets/img/screens2/byd-tang-l-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/byd-tang-l-2025.jpg"
+   "interior": "/assets/img/interiors/byd-tang-l-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "byd-tang-ev-screen",
@@ -2430,7 +3115,17 @@
    ],
    "image": "/assets/img/screens2/byd-tang-ev-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/byd-tang-ev-interior-protection-kit-2022-2025.jpg"
+   "interior": "/assets/img/interiors/byd-tang-ev-interior-protection-kit-2022-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "byd-yuan-pro-2026-2027-screen",
@@ -2446,7 +3141,8 @@
    ],
    "image": "/assets/img/screens2/byd-yuan-pro-2026-2027-screen.webp",
    "labelScore": 0.00085,
-   "interior": "/assets/img/interiors/byd-yuan-pro-2026-2027.jpg"
+   "interior": "/assets/img/interiors/byd-yuan-pro-2026-2027.jpg",
+   "parts": []
   },
   {
    "handle": "cadillac-xt4-screen",
@@ -2462,7 +3158,13 @@
    ],
    "image": "/assets/img/screens2/cadillac-xt4-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/cadillac-xt4-2019-2023.jpg"
+   "interior": "/assets/img/interiors/cadillac-xt4-2019-2023.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "changan-uni-t-screen",
@@ -2478,7 +3180,8 @@
    ],
    "image": "/assets/img/screens2/changan-uni-t-screen.webp",
    "labelScore": 0.00049,
-   "interior": "/assets/img/interiors/changan-uni-t-interior-protection-kit-2023-2025.jpg"
+   "interior": "/assets/img/interiors/changan-uni-t-interior-protection-kit-2023-2025.jpg",
+   "parts": []
   },
   {
    "handle": "chery-ant-screen",
@@ -2494,7 +3197,17 @@
    ],
    "image": "/assets/img/screens2/chery-ant-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/chery-ant-2025.jpg"
+   "interior": "/assets/img/interiors/chery-ant-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "chery-arrizo-8-2022-2027-screen",
@@ -2510,7 +3223,13 @@
    ],
    "image": "/assets/img/screens2/chery-arrizo-8-2022-2027-screen.webp",
    "labelScore": 0.00085,
-   "interior": "/assets/img/interiors/chery-arrizo-8-2022-2027.jpg"
+   "interior": "/assets/img/interiors/chery-arrizo-8-2022-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "chery-arrizo-8-pro-screen",
@@ -2526,7 +3245,17 @@
    ],
    "image": "/assets/img/screens2/chery-arrizo-8-pro-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/chery-arrizo-8-pro-2025.jpg"
+   "interior": "/assets/img/interiors/chery-arrizo-8-pro-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "chery-fulwin-a8-screen",
@@ -2542,7 +3271,13 @@
    ],
    "image": "/assets/img/screens2/chery-fulwin-a8-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/chery-fulwin-a8-2024.jpg"
+   "interior": "/assets/img/interiors/chery-fulwin-a8-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "chery-fulwin-a8-l-screen",
@@ -2558,7 +3293,17 @@
    ],
    "image": "/assets/img/screens2/chery-fulwin-a8-l-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/chery-fulwin-a8l-2025.jpg"
+   "interior": "/assets/img/interiors/chery-fulwin-a8l-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "chery-fulwin-a9l-screen",
@@ -2574,7 +3319,17 @@
    ],
    "image": "/assets/img/screens2/chery-fulwin-a9l-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/chery-fulwin-a9l-2025.jpg"
+   "interior": "/assets/img/interiors/chery-fulwin-a9l-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "chery-fulwin-t10-screen",
@@ -2590,7 +3345,13 @@
    ],
    "image": "/assets/img/screens2/chery-fulwin-t10-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/chery-fulwin-t10-2024.jpg"
+   "interior": "/assets/img/interiors/chery-fulwin-t10-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "chery-fulwin-t11-2026-2027-screen",
@@ -2606,7 +3367,17 @@
    ],
    "image": "/assets/img/screens2/chery-fulwin-t11-2026-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/chery-fulwin-t11-2026-2027.jpg"
+   "interior": "/assets/img/interiors/chery-fulwin-t11-2026-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "chery-fulwin-t6-screen",
@@ -2622,7 +3393,17 @@
    ],
    "image": "/assets/img/screens2/chery-fulwin-t6-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/chery-fulwin-t6-2024.jpg"
+   "interior": "/assets/img/interiors/chery-fulwin-t6-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "chery-fulwin-t8-screen",
@@ -2638,7 +3419,17 @@
    ],
    "image": "/assets/img/screens2/chery-fulwin-t8-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/chery-fulwin-t8-2025.jpg"
+   "interior": "/assets/img/interiors/chery-fulwin-t8-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "chery-omoda-c5-screen",
@@ -2654,7 +3445,13 @@
    ],
    "image": "/assets/img/screens2/chery-omoda-c5-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/chery-omoda-c5-2022-2024.jpg"
+   "interior": "/assets/img/interiors/chery-omoda-c5-2022-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "chery-omoda-s5-gt-2023-screen",
@@ -2670,7 +3467,13 @@
    ],
    "image": "/assets/img/screens2/chery-omoda-s5-gt-2023-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/chery-omoda-s5-gt-2023.jpg"
+   "interior": "/assets/img/interiors/chery-omoda-s5-gt-2023.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "chery-tiggo-4-pro-2027-2022-screen",
@@ -2686,7 +3489,8 @@
    ],
    "image": "/assets/img/screens2/chery-tiggo-4-pro-2027-2022-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/chery-tiggo-4-pro-2022-2027.jpg"
+   "interior": "/assets/img/interiors/chery-tiggo-4-pro-2022-2027.jpg",
+   "parts": []
   },
   {
    "handle": "chery-tiggo-5x-screen",
@@ -2702,7 +3506,13 @@
    ],
    "image": "/assets/img/screens2/chery-tiggo-5x-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/chery-tiggo-5x-2025.jpg"
+   "interior": "/assets/img/interiors/chery-tiggo-5x-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "chery-tiggo-7-pro-max-2027-2025-screen",
@@ -2718,7 +3528,13 @@
    ],
    "image": "/assets/img/screens2/chery-tiggo-7-pro-max-2027-2025-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/chery-tiggo-7-pro-max-2024-2027.jpg"
+   "interior": "/assets/img/interiors/chery-tiggo-7-pro-max-2024-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "chery-tiggo-8l-screen",
@@ -2734,7 +3550,17 @@
    ],
    "image": "/assets/img/screens2/chery-tiggo-8l-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/chery-tiggo-8l-2024.jpg"
+   "interior": "/assets/img/interiors/chery-tiggo-8l-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "chery-tiggo-9-2024-2027-screen",
@@ -2750,7 +3576,17 @@
    ],
    "image": "/assets/img/screens2/chery-tiggo-9-2024-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/chery-tiggo-9-2024-2027.jpg"
+   "interior": "/assets/img/interiors/chery-tiggo-9-2024-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "chery-tiggo-9x-2026-2027-screen",
@@ -2766,7 +3602,17 @@
    ],
    "image": "/assets/img/screens2/chery-tiggo-9x-2026-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/chery-tiggo-9x-2026-2027.jpg"
+   "interior": "/assets/img/interiors/chery-tiggo-9x-2026-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "haval-chitu-screen",
@@ -2782,7 +3628,8 @@
    ],
    "image": "/assets/img/screens2/haval-chitu-screen.webp",
    "labelScore": 0.00085,
-   "interior": "/assets/img/interiors/haval-chitu-interior-protection-kit-2021.jpg"
+   "interior": "/assets/img/interiors/haval-chitu-interior-protection-kit-2021.jpg",
+   "parts": []
   },
   {
    "handle": "haval-cool-dog-screen",
@@ -2798,7 +3645,17 @@
    ],
    "image": "/assets/img/screens2/haval-cool-dog-screen.webp",
    "labelScore": 0.00085,
-   "interior": "/assets/img/interiors/haval-cool-dog-2023.jpg"
+   "interior": "/assets/img/interiors/haval-cool-dog-2023.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "haval-f7-screen",
@@ -2814,7 +3671,8 @@
    ],
    "image": "/assets/img/screens2/haval-f7-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/haval-f7-interior-protection-kit-2024.jpg"
+   "interior": "/assets/img/interiors/haval-f7-interior-protection-kit-2024.jpg",
+   "parts": []
   },
   {
    "handle": "haval-h3-2024-screen",
@@ -2830,7 +3688,8 @@
    ],
    "image": "/assets/img/screens2/haval-h3-2024-screen.webp",
    "labelScore": 0.00085,
-   "interior": "/assets/img/interiors/haval-h3-2024.jpg"
+   "interior": "/assets/img/interiors/haval-h3-2024.jpg",
+   "parts": []
   },
   {
    "handle": "haval-h9-screen",
@@ -2846,7 +3705,8 @@
    ],
    "image": "/assets/img/screens2/haval-h9-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/haval-h9-interior-protection-kit-2021-2024.jpg"
+   "interior": "/assets/img/interiors/haval-h9-interior-protection-kit-2021-2024.jpg",
+   "parts": []
   },
   {
    "handle": "haval-jolion-screen",
@@ -2862,7 +3722,17 @@
    ],
    "image": "/assets/img/screens2/haval-jolion-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/haval-jolion-2021-2027.jpg"
+   "interior": "/assets/img/interiors/haval-jolion-2021-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "haval-menglong-screen",
@@ -2878,7 +3748,8 @@
    ],
    "image": "/assets/img/screens2/haval-menglong-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/haval-menglong-2023.jpg"
+   "interior": "/assets/img/interiors/haval-menglong-2023.jpg",
+   "parts": []
   },
   {
    "handle": "haval-shenshou-screen",
@@ -2894,7 +3765,8 @@
    ],
    "image": "/assets/img/screens2/haval-shenshou-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/haval-shenshou-interior-protection-kit-2022.jpg"
+   "interior": "/assets/img/interiors/haval-shenshou-interior-protection-kit-2022.jpg",
+   "parts": []
   },
   {
    "handle": "haval-xiolmax-screen",
@@ -2910,7 +3782,8 @@
    ],
    "image": "/assets/img/screens2/haval-xiolmax-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/haval-xiolmax-interior-protection-kit-2023.jpg"
+   "interior": "/assets/img/interiors/haval-xiolmax-interior-protection-kit-2023.jpg",
+   "parts": []
   },
   {
    "handle": "hyundai-palisade-screen",
@@ -2926,7 +3799,17 @@
    ],
    "image": "/assets/img/screens2/hyundai-palisade-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/hyundai-palisade-2023-2024.jpg"
+   "interior": "/assets/img/interiors/hyundai-palisade-2023-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "فريم الشاشة",
+     "en": "Screen Frame"
+    }
+   ]
   },
   {
    "handle": "hyundai-santa-fe-screen",
@@ -2942,7 +3825,13 @@
    ],
    "image": "/assets/img/screens2/hyundai-santa-fe-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/hyundai-santa-fe-2024-2025.jpg"
+   "interior": "/assets/img/interiors/hyundai-santa-fe-2024-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "hyundai-staria-screen",
@@ -2958,7 +3847,17 @@
    ],
    "image": "/assets/img/screens2/hyundai-staria-screen.webp",
    "labelScore": 0.00085,
-   "interior": "/assets/img/interiors/hyundai-staria-2021.jpg"
+   "interior": "/assets/img/interiors/hyundai-staria-2021.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "kia-seltos-screen",
@@ -2974,7 +3873,17 @@
    ],
    "image": "/assets/img/screens2/kia-seltos-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/kia-seltos-2024-2026.jpg"
+   "interior": "/assets/img/interiors/kia-seltos-2024-2026.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "kia-sorento-screen",
@@ -2990,7 +3899,13 @@
    ],
    "image": "/assets/img/screens2/kia-sorento-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/kia-sorento-interior-protection-kit-2024-2027.jpg"
+   "interior": "/assets/img/interiors/kia-sorento-interior-protection-kit-2024-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "kia-sportage-2026-2027-screen",
@@ -3006,7 +3921,13 @@
    ],
    "image": "/assets/img/screens2/kia-sportage-2026-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/kia-sportage-2026-2027.jpg"
+   "interior": "/assets/img/interiors/kia-sportage-2026-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "kia-xceed-screen",
@@ -3022,7 +3943,17 @@
    ],
    "image": "/assets/img/screens2/kia-xceed-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/kia-xceed-2021-2025.jpg"
+   "interior": "/assets/img/interiors/kia-xceed-2021-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "lamborghini-aventador-screen",
@@ -3038,7 +3969,21 @@
    ],
    "image": "/assets/img/screens2/lamborghini-aventador-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/lamborghini-aventador-2019-2023.jpg"
+   "interior": "/assets/img/interiors/lamborghini-aventador-2019-2023.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "فريم الشاشة",
+     "en": "Screen Frame"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "land-rover-defender-interior-screen",
@@ -3054,7 +3999,17 @@
    ],
    "image": "/assets/img/screens2/land-rover-defender-interior-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/land-rover-range-rover-defender-2020-2024.jpg"
+   "interior": "/assets/img/interiors/land-rover-range-rover-defender-2020-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "land-rover-range-rover-discovery-sport-screen",
@@ -3070,7 +4025,17 @@
    ],
    "image": "/assets/img/screens2/land-rover-range-rover-discovery-sport-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/land-rover-range-rover-discovery-2019-2023-sport-2019-2023.jpg"
+   "interior": "/assets/img/interiors/land-rover-range-rover-discovery-2019-2023-sport-2019-2023.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "land-rover-range-rover-screen",
@@ -3086,7 +4051,21 @@
    ],
    "image": "/assets/img/screens2/land-rover-range-rover-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/land-rover-range-rover-interior-protection-kit-2023-2024.jpg"
+   "interior": "/assets/img/interiors/land-rover-range-rover-interior-protection-kit-2023-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "land-rover-range-rover-evoque-2026-2024-screen",
@@ -3102,7 +4081,13 @@
    ],
    "image": "/assets/img/screens2/land-rover-range-rover-evoque-2026-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/land-rover-range-rover-evoque-2024-2026.jpg"
+   "interior": "/assets/img/interiors/land-rover-range-rover-evoque-2024-2026.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "land-rover-velar-interior-screen",
@@ -3118,7 +4103,21 @@
    ],
    "image": "/assets/img/screens2/land-rover-velar-interior-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/land-rover-range-rover-velar-2019-2023.jpg"
+   "interior": "/assets/img/interiors/land-rover-range-rover-velar-2019-2023.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "شاشة التابلوه",
+     "en": "Dashboard Screen"
+    },
+    {
+     "ar": "شاشة التكييف",
+     "en": "AC Screen"
+    }
+   ]
   },
   {
    "handle": "li-i6-2025-screen",
@@ -3134,7 +4133,8 @@
    ],
    "image": "/assets/img/screens2/li-i6-2025-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/li-i6-2025.jpg"
+   "interior": "/assets/img/interiors/li-i6-2025.jpg",
+   "parts": []
   },
   {
    "handle": "li-l6-2024-screen",
@@ -3150,7 +4150,8 @@
    ],
    "image": "/assets/img/screens2/li-l6-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/li-l6-2024.jpg"
+   "interior": "/assets/img/interiors/li-l6-2024.jpg",
+   "parts": []
   },
   {
    "handle": "lotus-eletre-2023-2027-screen",
@@ -3166,7 +4167,25 @@
    ],
    "image": "/assets/img/screens2/lotus-eletre-2023-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/lotus-eletre-2023-2027.jpg"
+   "interior": "/assets/img/interiors/lotus-eletre-2023-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    },
+    {
+     "ar": "فريم الشاشة",
+     "en": "Screen Frame"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "mercedes-benz-a-class-2024-2027-screen",
@@ -3182,7 +4201,8 @@
    ],
    "image": "/assets/img/screens2/mercedes-benz-a-class-2024-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/mercedes-benz-a-class-2024-2027.jpg"
+   "interior": "/assets/img/interiors/mercedes-benz-a-class-2024-2027.jpg",
+   "parts": []
   },
   {
    "handle": "mercedes-benz-g-class-screen",
@@ -3198,7 +4218,8 @@
    ],
    "image": "/assets/img/screens2/mercedes-benz-g-class-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/mercedes-benz-g-class-2025-2027.jpg"
+   "interior": "/assets/img/interiors/mercedes-benz-g-class-2025-2027.jpg",
+   "parts": []
   },
   {
    "handle": "mercedes-s-class-interior-screen",
@@ -3214,7 +4235,8 @@
    ],
    "image": "/assets/img/screens2/mercedes-s-class-interior-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/mercedes-benz-s-class-2021-2026.jpg"
+   "interior": "/assets/img/interiors/mercedes-benz-s-class-2021-2026.jpg",
+   "parts": []
   },
   {
    "handle": "mg-6-screen",
@@ -3230,7 +4252,17 @@
    ],
    "image": "/assets/img/screens2/mg-6-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/mg-6-2020-2024.jpg"
+   "interior": "/assets/img/interiors/mg-6-2020-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "شاشة التابلوه",
+     "en": "Dashboard Screen"
+    }
+   ]
   },
   {
    "handle": "mg-cyberster-2023-2025-screen",
@@ -3246,7 +4278,13 @@
    ],
    "image": "/assets/img/screens2/mg-cyberster-2023-2025-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/mg-cyberster-2023-2025.jpg"
+   "interior": "/assets/img/interiors/mg-cyberster-2023-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "mg-marvel-r-2021-screen",
@@ -3262,7 +4300,17 @@
    ],
    "image": "/assets/img/screens2/mg-marvel-r-2021-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/mg-marvel-r-2021.jpg"
+   "interior": "/assets/img/interiors/mg-marvel-r-2021.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "mg-mulan-2023-screen",
@@ -3278,7 +4326,17 @@
    ],
    "image": "/assets/img/screens2/mg-mulan-2023-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/mg-mulan-2023.jpg"
+   "interior": "/assets/img/interiors/mg-mulan-2023.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "mg-one-screen",
@@ -3294,7 +4352,13 @@
    ],
    "image": "/assets/img/screens2/mg-one-screen.webp",
    "labelScore": 0.00085,
-   "interior": "/assets/img/interiors/mg-one-mg-1-2022-2027.jpg"
+   "interior": "/assets/img/interiors/mg-one-mg-1-2022-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "mg-pilot-2021-screen",
@@ -3310,7 +4374,17 @@
    ],
    "image": "/assets/img/screens2/mg-pilot-2021-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/mg-pilot-2021.jpg"
+   "interior": "/assets/img/interiors/mg-pilot-2021.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "mg-rx5-screen",
@@ -3326,7 +4400,17 @@
    ],
    "image": "/assets/img/screens2/mg-rx5-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/mg-rx5-2022-2027.jpg"
+   "interior": "/assets/img/interiors/mg-rx5-2022-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "mg-rx5-max-2022-screen",
@@ -3342,7 +4426,13 @@
    ],
    "image": "/assets/img/screens2/mg-rx5-max-2022-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/mg-rx5-max-2022.jpg"
+   "interior": "/assets/img/interiors/mg-rx5-max-2022.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "mg-rx9-2023-2027-screen",
@@ -3358,7 +4448,13 @@
    ],
    "image": "/assets/img/screens2/mg-rx9-2023-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/mg-rx9-2023-2027.jpg"
+   "interior": "/assets/img/interiors/mg-rx9-2023-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "mg-cloud-2023-2027-screen",
@@ -3374,7 +4470,17 @@
    ],
    "image": "/assets/img/screens2/mg-cloud-2023-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/mg-cloud-2023-2027.jpg"
+   "interior": "/assets/img/interiors/mg-cloud-2023-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "mitsubishi-outlander-screen",
@@ -3390,7 +4496,8 @@
    ],
    "image": "/assets/img/screens2/mitsubishi-outlander-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/mitsubishi-outlander-interior-protection-kit-2022-2024.jpg"
+   "interior": "/assets/img/interiors/mitsubishi-outlander-interior-protection-kit-2022-2024.jpg",
+   "parts": []
   },
   {
    "handle": "nissan-n7-2025-2027-screen",
@@ -3406,7 +4513,17 @@
    ],
    "image": "/assets/img/screens2/nissan-n7-2025-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/nissan-n7-2025-2027.jpg"
+   "interior": "/assets/img/interiors/nissan-n7-2025-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "nissan-patrol-2025-2027-screen",
@@ -3422,7 +4539,8 @@
    ],
    "image": "/assets/img/screens2/nissan-patrol-2025-2027-screen.webp",
    "labelScore": 0.00085,
-   "interior": "/assets/img/interiors/nissan-patrol-2025-2027.jpg"
+   "interior": "/assets/img/interiors/nissan-patrol-2025-2027.jpg",
+   "parts": []
   },
   {
    "handle": "nissan-qashqai-screen",
@@ -3438,7 +4556,17 @@
    ],
    "image": "/assets/img/screens2/nissan-qashqai-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/nissan-qashqai-2022-2026.jpg"
+   "interior": "/assets/img/interiors/nissan-qashqai-2022-2026.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "toyota-c-hr-screen",
@@ -3454,7 +4582,21 @@
    ],
    "image": "/assets/img/screens2/toyota-c-hr-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/toyota-c-hr-2019-2024.jpg"
+   "interior": "/assets/img/interiors/toyota-c-hr-2019-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "فريم الشاشة",
+     "en": "Screen Frame"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "toyota-camry-screen",
@@ -3470,7 +4612,17 @@
    ],
    "image": "/assets/img/screens2/toyota-camry-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/toyota-camry-2021-2024.jpg"
+   "interior": "/assets/img/interiors/toyota-camry-2021-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "toyota-corolla-screen",
@@ -3486,7 +4638,17 @@
    ],
    "image": "/assets/img/screens2/toyota-corolla-screen.webp",
    "labelScore": 0.00085,
-   "interior": "/assets/img/interiors/toyota-corolla-2023-2027.jpg"
+   "interior": "/assets/img/interiors/toyota-corolla-2023-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "toyota-fortuner-screen",
@@ -3502,7 +4664,17 @@
    ],
    "image": "/assets/img/screens2/toyota-fortuner-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/toyota-fortuner-2019-2026.jpg"
+   "interior": "/assets/img/interiors/toyota-fortuner-2019-2026.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "toyota-highlander-screen",
@@ -3518,7 +4690,21 @@
    ],
    "image": "/assets/img/screens2/toyota-highlander-screen.webp",
    "labelScore": 0.00085,
-   "interior": "/assets/img/interiors/toyota-highlander-2021-2024.jpg"
+   "interior": "/assets/img/interiors/toyota-highlander-2021-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "فريم الشاشة",
+     "en": "Screen Frame"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "toyota-hilux-screen",
@@ -3534,7 +4720,17 @@
    ],
    "image": "/assets/img/screens2/toyota-hilux-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/toyota-hilux-2020-2022.jpg"
+   "interior": "/assets/img/interiors/toyota-hilux-2020-2022.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "toyota-rav4-screen",
@@ -3550,7 +4746,13 @@
    ],
    "image": "/assets/img/screens2/toyota-rav4-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/toyota-rav4-2019-2024.jpg"
+   "interior": "/assets/img/interiors/toyota-rav4-2019-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "volkswagen-arteon-screen",
@@ -3566,7 +4768,17 @@
    ],
    "image": "/assets/img/screens2/volkswagen-arteon-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/volkswagen-arteon-2018-2020.jpg"
+   "interior": "/assets/img/interiors/volkswagen-arteon-2018-2020.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "volkswagen-multivan-screen",
@@ -3582,7 +4794,17 @@
    ],
    "image": "/assets/img/screens2/volkswagen-multivan-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/volkswagen-multivan-2018-2020.jpg"
+   "interior": "/assets/img/interiors/volkswagen-multivan-2018-2020.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "volkswagen-polo-screen",
@@ -3598,7 +4820,21 @@
    ],
    "image": "/assets/img/screens2/volkswagen-polo-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/volkswagen-polo-2018.jpg"
+   "interior": "/assets/img/interiors/volkswagen-polo-2018.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "فريم الشاشة",
+     "en": "Screen Frame"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "volkswagen-t-roc-screen",
@@ -3614,7 +4850,17 @@
    ],
    "image": "/assets/img/screens2/volkswagen-t-roc-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/volkswagen-t-roc-interior-protection-kit-2018-2024.jpg"
+   "interior": "/assets/img/interiors/volkswagen-t-roc-interior-protection-kit-2018-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "volkswagen-touareg-screen",
@@ -3630,7 +4876,17 @@
    ],
    "image": "/assets/img/screens2/volkswagen-touareg-screen.webp",
    "labelScore": 0.00085,
-   "interior": "/assets/img/interiors/volkswagen-touareg-2019-2026.jpg"
+   "interior": "/assets/img/interiors/volkswagen-touareg-2019-2026.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "xpeng-g7-2027-2025-screen",
@@ -3646,7 +4902,17 @@
    ],
    "image": "/assets/img/screens2/xpeng-g7-2027-2025-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/xpeng-g7-2025-2027.jpg"
+   "interior": "/assets/img/interiors/xpeng-g7-2025-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "xpeng-g9-2023-2025-screen",
@@ -3662,7 +4928,17 @@
    ],
    "image": "/assets/img/screens2/xpeng-g9-2023-2025-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/xpeng-g9-2023-2025.jpg"
+   "interior": "/assets/img/interiors/xpeng-g9-2023-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "xpeng-x9-2024-screen",
@@ -3678,7 +4954,21 @@
    ],
    "image": "/assets/img/screens2/xpeng-x9-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/xpeng-x9-2024-oem.jpg"
+   "interior": "/assets/img/interiors/xpeng-x9-2024-oem.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "zeekr-001-2022-2024-screen",
@@ -3694,7 +4984,17 @@
    ],
    "image": "/assets/img/screens2/zeekr-001-2022-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/zeekr-001-2022-2024.jpg"
+   "interior": "/assets/img/interiors/zeekr-001-2022-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "zeekr-007-2024-screen",
@@ -3710,7 +5010,17 @@
    ],
    "image": "/assets/img/screens2/zeekr-007-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/zeekr-007-2024.jpg"
+   "interior": "/assets/img/interiors/zeekr-007-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "zeekr-009-2023-screen",
@@ -3726,7 +5036,21 @@
    ],
    "image": "/assets/img/screens2/zeekr-009-2023-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/zeekr-009-2023.jpg"
+   "interior": "/assets/img/interiors/zeekr-009-2023.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "zeekr-7x-2024-2027-screen",
@@ -3742,7 +5066,21 @@
    ],
    "image": "/assets/img/screens2/zeekr-7x-2024-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/zeekr-7x-2024-2027.jpg"
+   "interior": "/assets/img/interiors/zeekr-7x-2024-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "zeekr-9x-2025-2027-screen",
@@ -3758,7 +5096,17 @@
    ],
    "image": "/assets/img/screens2/zeekr-9x-2025-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/zeekr-9x-2025-2027.jpg"
+   "interior": "/assets/img/interiors/zeekr-9x-2025-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "zeekr-x-2023-2027-screen",
@@ -3774,7 +5122,8 @@
    ],
    "image": "/assets/img/screens2/zeekr-x-2023-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/zeekr-x-2023-2027.jpg"
+   "interior": "/assets/img/interiors/zeekr-x-2023-2027.jpg",
+   "parts": []
   },
   {
    "handle": "chery-icar-03-2024-screen",
@@ -3790,7 +5139,8 @@
    ],
    "image": "/assets/img/screens2/chery-icar-03-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/icar-03-2024.jpg"
+   "interior": "/assets/img/interiors/icar-03-2024.jpg",
+   "parts": []
   },
   {
    "handle": "icar-03t-2024-screen",
@@ -3806,7 +5156,17 @@
    ],
    "image": "/assets/img/screens2/icar-03t-2024-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/icar-03t-2024.jpg"
+   "interior": "/assets/img/interiors/icar-03t-2024.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "chery-icar-v23-screen",
@@ -3822,7 +5182,13 @@
    ],
    "image": "/assets/img/screens2/chery-icar-v23-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/icar-v23-2025.jpg"
+   "interior": "/assets/img/interiors/icar-v23-2025.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "icar-v27-2026-2027-screen",
@@ -3838,7 +5204,17 @@
    ],
    "image": "/assets/img/screens2/icar-v27-2026-2027-screen.webp",
    "labelScore": 0.00086,
-   "interior": "/assets/img/interiors/icar-v27-2026-2027.jpg"
+   "interior": "/assets/img/interiors/icar-v27-2026-2027.jpg",
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "acura-rdx-screen",
@@ -3853,7 +5229,8 @@
     ]
    ],
    "image": "/assets/img/screens2/acura-rdx-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "aito-m8-2025-screen",
@@ -3868,7 +5245,8 @@
     ]
    ],
    "image": "/assets/img/screens2/aito-m8-2025-screen.webp",
-   "labelScore": 0.00085
+   "labelScore": 0.00085,
+   "parts": []
   },
   {
    "handle": "arcfox-alfa-t1-2025-2027-screen",
@@ -3883,7 +5261,8 @@
     ]
    ],
    "image": "/assets/img/screens2/arcfox-alfa-t1-2025-2027-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "aston-martin-db12-screen",
@@ -3898,7 +5277,13 @@
     ]
    ],
    "image": "/assets/img/screens2/aston-martin-db12-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "audi-a4-interior-screen",
@@ -3913,7 +5298,8 @@
     ]
    ],
    "image": "/assets/img/screens2/audi-a4-interior-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "audi-a6-2019-2024-screen",
@@ -3928,7 +5314,8 @@
     ]
    ],
    "image": "/assets/img/screens2/audi-a6-2019-2024-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "audi-a8-interior-screen",
@@ -3943,7 +5330,8 @@
     ]
    ],
    "image": "/assets/img/screens2/audi-a8-interior-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "audi-e5-2026-2027-screen",
@@ -3958,7 +5346,8 @@
     ]
    ],
    "image": "/assets/img/screens2/audi-e5-2026-2027-screen.webp",
-   "labelScore": 0.00085
+   "labelScore": 0.00085,
+   "parts": []
   },
   {
    "handle": "audi-q4-screen",
@@ -3973,7 +5362,8 @@
     ]
    ],
    "image": "/assets/img/screens2/audi-q4-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "audi-q4-e-tron-2023-2027-screen",
@@ -3988,7 +5378,8 @@
     ]
    ],
    "image": "/assets/img/screens2/audi-q4-e-tron-2023-2027-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "audi-q7-type2-interior-screen",
@@ -4003,7 +5394,8 @@
     ]
    ],
    "image": "/assets/img/screens2/audi-q7-type2-interior-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "audi-rs3-screen",
@@ -4018,7 +5410,8 @@
     ]
    ],
    "image": "/assets/img/screens2/audi-rs3-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "audi-rs5-sportback-2025-screen",
@@ -4033,7 +5426,8 @@
     ]
    ],
    "image": "/assets/img/screens2/audi-rs5-sportback-2025-screen.webp",
-   "labelScore": 0.00066
+   "labelScore": 0.00066,
+   "parts": []
   },
   {
    "handle": "audi-s6-2025-screen",
@@ -4048,7 +5442,8 @@
     ]
    ],
    "image": "/assets/img/screens2/audi-s6-2025-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "audi-sq5-2025-screen",
@@ -4063,7 +5458,8 @@
     ]
    ],
    "image": "/assets/img/screens2/audi-sq5-2025-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "avatr-07-2025-2027-screen",
@@ -4078,7 +5474,8 @@
     ]
    ],
    "image": "/assets/img/screens2/avatr-07-2025-2027-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "avatr-11-2023-2025-screen",
@@ -4093,7 +5490,8 @@
     ]
    ],
    "image": "/assets/img/screens2/avatr-11-2023-2025-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "baic-x55-2023-2027-screen",
@@ -4108,7 +5506,17 @@
     ]
    ],
    "image": "/assets/img/screens2/baic-x55-2023-2027-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "baic-x7-2023-2027-screen",
@@ -4123,7 +5531,17 @@
     ]
    ],
    "image": "/assets/img/screens2/baic-x7-2023-2027-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "التكييف",
+     "en": "AC Control"
+    }
+   ]
   },
   {
    "handle": "bentley-bentayga-interior-screen",
@@ -4138,7 +5556,21 @@
     ]
    ],
    "image": "/assets/img/screens2/bentley-bentayga-interior-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "bentley-flying-spur-screen",
@@ -4153,7 +5585,21 @@
     ]
    ],
    "image": "/assets/img/screens2/bentley-flying-spur-screen.webp",
-   "labelScore": 0.00036
+   "labelScore": 0.00036,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "bentley-flying-spur-type2-screen",
@@ -4168,7 +5614,21 @@
     ]
    ],
    "image": "/assets/img/screens2/bentley-flying-spur-type2-screen.webp",
-   "labelScore": 0.00036
+   "labelScore": 0.00036,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "bestune-t99-2025-2022-screen",
@@ -4183,7 +5643,8 @@
     ]
    ],
    "image": "/assets/img/screens2/bestune-t99-2025-2022-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "bmw-4-series-m4-cs-2024-2025-screen",
@@ -4198,7 +5659,13 @@
     ]
    ],
    "image": "/assets/img/screens2/bmw-4-series-m4-cs-2024-2025-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "bmw-m3-cs-2023-2024-screen",
@@ -4213,7 +5680,13 @@
     ]
    ],
    "image": "/assets/img/screens2/bmw-m3-cs-2023-2024-screen.webp",
-   "labelScore": 0.0007
+   "labelScore": 0.0007,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "bmw-x6-screen",
@@ -4228,7 +5701,13 @@
     ]
    ],
    "image": "/assets/img/screens2/bmw-x6-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "bmw-x7-interior-screen",
@@ -4243,7 +5722,17 @@
     ]
    ],
    "image": "/assets/img/screens2/bmw-x7-interior-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "bmw-i3-2023-2025-screen",
@@ -4258,7 +5747,13 @@
     ]
    ],
    "image": "/assets/img/screens2/bmw-i3-2023-2025-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "buick-envision-screen",
@@ -4273,7 +5768,13 @@
     ]
    ],
    "image": "/assets/img/screens2/buick-envision-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "byd-atto-2-2026-2027-screen",
@@ -4288,7 +5789,8 @@
     ]
    ],
    "image": "/assets/img/screens2/byd-atto-2-2026-2027-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "byd-atto-3-2025-2023-screen",
@@ -4303,7 +5805,17 @@
     ]
    ],
    "image": "/assets/img/screens2/byd-atto-3-2025-2023-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "شاشة التابلوه",
+     "en": "Dashboard Screen"
+    }
+   ]
   },
   {
    "handle": "byd-dolphin-surf-2025-2027-screen",
@@ -4318,7 +5830,8 @@
     ]
    ],
    "image": "/assets/img/screens2/byd-dolphin-surf-2025-2027-screen.webp",
-   "labelScore": 0.00087
+   "labelScore": 0.00087,
+   "parts": []
   },
   {
    "handle": "byd-qin-plus-2025-2023-screen",
@@ -4333,7 +5846,17 @@
     ]
    ],
    "image": "/assets/img/screens2/byd-qin-plus-2025-2023-screen.webp",
-   "labelScore": 0.00049
+   "labelScore": 0.00049,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "شاشة التابلوه",
+     "en": "Dashboard Screen"
+    }
+   ]
   },
   {
    "handle": "seal-06-dm-i-2024-screen",
@@ -4348,7 +5871,17 @@
     ]
    ],
    "image": "/assets/img/screens2/seal-06-dm-i-2024-screen.webp",
-   "labelScore": 0.00036
+   "labelScore": 0.00036,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "byd-seal-u-dm-i-2025-2024-screen",
@@ -4363,7 +5896,8 @@
     ]
    ],
    "image": "/assets/img/screens2/byd-seal-u-dm-i-2025-2024-screen.webp",
-   "labelScore": 0.00036
+   "labelScore": 0.00036,
+   "parts": []
   },
   {
    "handle": "byd-song-plus-screen",
@@ -4378,7 +5912,17 @@
     ]
    ],
    "image": "/assets/img/screens2/byd-song-plus-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "byd-ultra-ev-2026-2027-screen",
@@ -4393,7 +5937,13 @@
     ]
    ],
    "image": "/assets/img/screens2/byd-ultra-ev-2026-2027-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "byd-yuan-up-2024-screen",
@@ -4408,7 +5958,17 @@
     ]
    ],
    "image": "/assets/img/screens2/byd-yuan-up-2024-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "cadillac-escalade-2021-2024-screen",
@@ -4423,7 +5983,17 @@
     ]
    ],
    "image": "/assets/img/screens2/cadillac-escalade-2021-2024-screen.webp",
-   "labelScore": 0.00049
+   "labelScore": 0.00049,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "cadillac-escalade-v-screen",
@@ -4438,7 +6008,17 @@
     ]
    ],
    "image": "/assets/img/screens2/cadillac-escalade-v-screen.webp",
-   "labelScore": 0.00049
+   "labelScore": 0.00049,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "changan-cs75-plus-2024-2027-screen",
@@ -4453,7 +6033,8 @@
     ]
    ],
    "image": "/assets/img/screens2/changan-cs75-plus-2024-2027-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "changan-qiyuan-e07-2024-screen",
@@ -4468,7 +6049,8 @@
     ]
    ],
    "image": "/assets/img/screens2/changan-qiyuan-e07-2024-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "changan-uni-k-screen",
@@ -4483,7 +6065,8 @@
     ]
    ],
    "image": "/assets/img/screens2/changan-uni-k-screen.webp",
-   "labelScore": 0.00065
+   "labelScore": 0.00065,
+   "parts": []
   },
   {
    "handle": "changan-uni-v-2027-screen",
@@ -4498,7 +6081,8 @@
     ]
    ],
    "image": "/assets/img/screens2/changan-uni-v-2027-screen.webp",
-   "labelScore": 0.00085
+   "labelScore": 0.00085,
+   "parts": []
   },
   {
    "handle": "chery-arrizo-5-screen",
@@ -4513,7 +6097,8 @@
     ]
    ],
    "image": "/assets/img/screens2/chery-arrizo-5-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "chery-arrizo-5-gt-screen",
@@ -4528,7 +6113,13 @@
     ]
    ],
    "image": "/assets/img/screens2/chery-arrizo-5-gt-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "chery-arrizo-6-screen",
@@ -4543,7 +6134,17 @@
     ]
    ],
    "image": "/assets/img/screens2/chery-arrizo-6-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "chery-arrizo-6-gt-screen",
@@ -4558,7 +6159,13 @@
     ]
    ],
    "image": "/assets/img/screens2/chery-arrizo-6-gt-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "chery-fulwin-3x-screen",
@@ -4573,7 +6180,17 @@
     ]
    ],
    "image": "/assets/img/screens2/chery-fulwin-3x-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "chery-omoda-5-ev-screen",
@@ -4588,7 +6205,13 @@
     ]
    ],
    "image": "/assets/img/screens2/chery-omoda-5-ev-screen.webp",
-   "labelScore": 0.00033
+   "labelScore": 0.00033,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "chery-tiggo-3-2020-2023-screen",
@@ -4603,7 +6226,13 @@
     ]
    ],
    "image": "/assets/img/screens2/chery-tiggo-3-2020-2023-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "chery-tiggo-4-screen",
@@ -4618,7 +6247,17 @@
     ]
    ],
    "image": "/assets/img/screens2/chery-tiggo-4-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "chery-tiggo-7-2024-2027-screen",
@@ -4633,7 +6272,13 @@
     ]
    ],
    "image": "/assets/img/screens2/chery-tiggo-7-2024-2027-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "chery-tiggo-7-pro-2027-screen",
@@ -4648,7 +6293,8 @@
     ]
    ],
    "image": "/assets/img/screens2/chery-tiggo-7-pro-2027-screen.webp",
-   "labelScore": 0.00036
+   "labelScore": 0.00036,
+   "parts": []
   },
   {
    "handle": "chery-tiggo-8-screen",
@@ -4663,7 +6309,17 @@
     ]
    ],
    "image": "/assets/img/screens2/chery-tiggo-8-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "chery-tiggo-8-pro-screen",
@@ -4678,7 +6334,13 @@
     ]
    ],
    "image": "/assets/img/screens2/chery-tiggo-8-pro-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "chery-tiggo-8-pro-max-2025-2027-screen",
@@ -4693,7 +6355,13 @@
     ]
    ],
    "image": "/assets/img/screens2/chery-tiggo-8-pro-max-2025-2027-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "chery-tiggo-9-pro-screen",
@@ -4708,7 +6376,13 @@
     ]
    ],
    "image": "/assets/img/screens2/chery-tiggo-9-pro-screen.webp",
-   "labelScore": 0.00085
+   "labelScore": 0.00085,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "chevrolet-equinox-ev-screen",
@@ -4723,7 +6397,17 @@
     ]
    ],
    "image": "/assets/img/screens2/chevrolet-equinox-ev-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "dongfeng-e008-2024-2027-screen",
@@ -4738,7 +6422,21 @@
     ]
    ],
    "image": "/assets/img/screens2/dongfeng-e008-2024-2027-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "dongfeng-mage-2025-2027-screen",
@@ -4753,7 +6451,17 @@
     ]
    ],
    "image": "/assets/img/screens2/dongfeng-mage-2025-2027-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "exeed-et-2027-2026-screen",
@@ -4768,7 +6476,8 @@
     ]
    ],
    "image": "/assets/img/screens2/exeed-et-2027-2026-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "exeed-lx-2022-2023-screen",
@@ -4783,7 +6492,8 @@
     ]
    ],
    "image": "/assets/img/screens2/exeed-lx-2022-2023-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "exeed-vx-2027-2024-screen",
@@ -4798,7 +6508,8 @@
     ]
    ],
    "image": "/assets/img/screens2/exeed-vx-2027-2024-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "ferrari-roma-coupe-screen",
@@ -4813,7 +6524,13 @@
     ]
    ],
    "image": "/assets/img/screens2/ferrari-roma-coupe-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "ford-expedition-2022-2024-screen",
@@ -4828,7 +6545,8 @@
     ]
    ],
    "image": "/assets/img/screens2/ford-expedition-2022-2024-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "forthing-t5-screen",
@@ -4843,7 +6561,8 @@
     ]
    ],
    "image": "/assets/img/screens2/forthing-t5-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "gac-es9-2025-2024-screen",
@@ -4858,7 +6577,17 @@
     ]
    ],
    "image": "/assets/img/screens2/gac-es9-2025-2024-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "gac-empow-screen",
@@ -4873,7 +6602,13 @@
     ]
    ],
    "image": "/assets/img/screens2/gac-empow-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "gac-gs4-max-2024-2027-screen",
@@ -4888,7 +6623,17 @@
     ]
    ],
    "image": "/assets/img/screens2/gac-gs4-max-2024-2027-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "geely-coolray-2027-screen",
@@ -4903,7 +6648,8 @@
     ]
    ],
    "image": "/assets/img/screens2/geely-coolray-2027-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "geely-ex5-2024-2027-screen",
@@ -4918,7 +6664,8 @@
     ]
    ],
    "image": "/assets/img/screens2/geely-ex5-2024-2027-screen.webp",
-   "labelScore": 0.00085
+   "labelScore": 0.00085,
+   "parts": []
   },
   {
    "handle": "geely-ex5-em-i-screen",
@@ -4933,7 +6680,8 @@
     ]
    ],
    "image": "/assets/img/screens2/geely-ex5-em-i-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "geely-monjaro-screen",
@@ -4948,7 +6696,8 @@
     ]
    ],
    "image": "/assets/img/screens2/geely-monjaro-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "geely-okavango-screen",
@@ -4963,7 +6712,8 @@
     ]
    ],
    "image": "/assets/img/screens2/geely-okavango-screen.webp",
-   "labelScore": 0.00085
+   "labelScore": 0.00085,
+   "parts": []
   },
   {
    "handle": "geely-starray-screen",
@@ -4978,7 +6728,8 @@
     ]
    ],
    "image": "/assets/img/screens2/geely-starray-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "haval-f7x-screen",
@@ -4993,7 +6744,8 @@
     ]
    ],
    "image": "/assets/img/screens2/haval-f7x-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "haval-h5-screen",
@@ -5008,7 +6760,8 @@
     ]
    ],
    "image": "/assets/img/screens2/haval-h5-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "haval-h6-screen",
@@ -5023,7 +6776,8 @@
     ]
    ],
    "image": "/assets/img/screens2/haval-h6-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "haval-m6-screen",
@@ -5038,7 +6792,8 @@
     ]
    ],
    "image": "/assets/img/screens2/haval-m6-screen.webp",
-   "labelScore": 0.00012
+   "labelScore": 0.00012,
+   "parts": []
   },
   {
    "handle": "honda-crv-2023-2025-screen",
@@ -5053,7 +6808,13 @@
     ]
    ],
    "image": "/assets/img/screens2/honda-crv-2023-2025-screen.webp",
-   "labelScore": 0.00036
+   "labelScore": 0.00036,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "honda-hr-v-screen",
@@ -5068,7 +6829,13 @@
     ]
    ],
    "image": "/assets/img/screens2/honda-hr-v-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "honda-pilot-screen",
@@ -5083,7 +6850,17 @@
     ]
    ],
    "image": "/assets/img/screens2/honda-pilot-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "hongqi-h5-2018-screen",
@@ -5098,7 +6875,8 @@
     ]
    ],
    "image": "/assets/img/screens2/hongqi-h5-2018-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "hongqi-hs5-2020-screen",
@@ -5113,7 +6891,8 @@
     ]
    ],
    "image": "/assets/img/screens2/hongqi-hs5-2020-screen.webp",
-   "labelScore": 0.00085
+   "labelScore": 0.00085,
+   "parts": []
   },
   {
    "handle": "hyundai-tucson-screen",
@@ -5128,7 +6907,13 @@
     ]
    ],
    "image": "/assets/img/screens2/hyundai-tucson-screen.webp",
-   "labelScore": 0.00049
+   "labelScore": 0.00049,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "infiniti-qx60-screen",
@@ -5143,7 +6928,21 @@
     ]
    ],
    "image": "/assets/img/screens2/infiniti-qx60-screen.webp",
-   "labelScore": 0.00036
+   "labelScore": 0.00036,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "infiniti-qx80-screen",
@@ -5158,7 +6957,21 @@
     ]
    ],
    "image": "/assets/img/screens2/infiniti-qx80-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "jaecoo-j8-2025-2027-screen",
@@ -5173,7 +6986,13 @@
     ]
    ],
    "image": "/assets/img/screens2/jaecoo-j8-2025-2027-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "jaguar-i-pace-screen",
@@ -5188,7 +7007,8 @@
     ]
    ],
    "image": "/assets/img/screens2/jaguar-i-pace-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "jeep-compass-screen",
@@ -5203,7 +7023,13 @@
     ]
    ],
    "image": "/assets/img/screens2/jeep-compass-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "jeep-grand-cherokee-4xe-2022-2024-screen",
@@ -5218,7 +7044,21 @@
     ]
    ],
    "image": "/assets/img/screens2/jeep-grand-cherokee-4xe-2022-2024-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "kia-carnival-screen",
@@ -5233,7 +7073,13 @@
     ]
    ],
    "image": "/assets/img/screens2/kia-carnival-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "kia-ceed-screen",
@@ -5248,7 +7094,17 @@
     ]
    ],
    "image": "/assets/img/screens2/kia-ceed-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "kia-stinger-screen",
@@ -5263,7 +7119,17 @@
     ]
    ],
    "image": "/assets/img/screens2/kia-stinger-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "land-rover-range-rover-discovery-screen",
@@ -5278,7 +7144,13 @@
     ]
    ],
    "image": "/assets/img/screens2/land-rover-range-rover-discovery-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "land-rover-range-rover-vogue-screen",
@@ -5293,7 +7165,17 @@
     ]
    ],
    "image": "/assets/img/screens2/land-rover-range-rover-vogue-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "lexus-gx-interior-screen",
@@ -5308,7 +7190,13 @@
     ]
    ],
    "image": "/assets/img/screens2/lexus-gx-interior-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "lexus-lc-2024-screen",
@@ -5323,7 +7211,13 @@
     ]
    ],
    "image": "/assets/img/screens2/lexus-lc-2024-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "lexus-ls-interior-screen",
@@ -5338,7 +7232,13 @@
     ]
    ],
    "image": "/assets/img/screens2/lexus-ls-interior-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "lexus-rx-interior-screen",
@@ -5353,7 +7253,13 @@
     ]
    ],
    "image": "/assets/img/screens2/lexus-rx-interior-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "lexus-tx-2024-screen",
@@ -5368,7 +7274,13 @@
     ]
    ],
    "image": "/assets/img/screens2/lexus-tx-2024-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "maserati-levante-interior-screen",
@@ -5383,7 +7295,17 @@
     ]
    ],
    "image": "/assets/img/screens2/maserati-levante-interior-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "maserati-quattroporte-screen",
@@ -5398,7 +7320,8 @@
     ]
    ],
    "image": "/assets/img/screens2/maserati-quattroporte-screen.webp",
-   "labelScore": 0.00036
+   "labelScore": 0.00036,
+   "parts": []
   },
   {
    "handle": "mazda-6-interior-screen",
@@ -5413,7 +7336,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mazda-6-interior-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "mazda-xc-30-interior-screen",
@@ -5428,7 +7352,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mazda-xc-30-interior-screen.webp",
-   "labelScore": 0.00085
+   "labelScore": 0.00085,
+   "parts": []
   },
   {
    "handle": "mazda-cx-5-interior-screen",
@@ -5443,7 +7368,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mazda-cx-5-interior-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "mazda-cx-9-interior-screen",
@@ -5458,7 +7384,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mazda-cx-9-interior-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "mercedes-c-class-interior-screen",
@@ -5473,7 +7400,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mercedes-c-class-interior-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "mercedes-benz-cla-class-2027-2026-screen",
@@ -5488,7 +7416,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mercedes-benz-cla-class-2027-2026-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "mercedes-benz-cle-class-screen",
@@ -5503,7 +7432,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mercedes-benz-cle-class-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "mercedes-cls-class-interior-screen",
@@ -5518,7 +7448,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mercedes-cls-class-interior-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "mercedes-benz-e-class-screen",
@@ -5533,7 +7464,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mercedes-benz-e-class-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "mercedes-e-class-interior-screen",
@@ -5548,7 +7480,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mercedes-e-class-interior-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "mercedes-benz-eqb-class-screen",
@@ -5563,7 +7496,13 @@
     ]
    ],
    "image": "/assets/img/screens2/mercedes-benz-eqb-class-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "mercedes-eqc-class-interior-screen",
@@ -5578,7 +7517,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mercedes-eqc-class-interior-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "mercedes-benz-eqe-class-screen",
@@ -5593,7 +7533,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mercedes-benz-eqe-class-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "mercedes-glb-class-interior-screen",
@@ -5608,7 +7549,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mercedes-glb-class-interior-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "mercedes-benz-glc-class-screen",
@@ -5623,7 +7565,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mercedes-benz-glc-class-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "mercedes-benz-glc-class-electric-ev-hyperscreen-2027-screen",
@@ -5638,7 +7581,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mercedes-benz-glc-class-electric-ev-hyperscreen-2027-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "mercedes-gls-class-interior-screen",
@@ -5653,7 +7597,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mercedes-gls-class-interior-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "mercedes-benz-gls-class-maybach-screen",
@@ -5668,7 +7613,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mercedes-benz-gls-class-maybach-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "mercedes-benz-gt-class-screen",
@@ -5683,7 +7629,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mercedes-benz-gt-class-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "mercedes-benz-v-class-screen",
@@ -5698,7 +7645,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mercedes-benz-v-class-screen.webp",
-   "labelScore": 0.00085
+   "labelScore": 0.00085,
+   "parts": []
   },
   {
    "handle": "mercedes-benz-x-2018-screen",
@@ -5713,7 +7661,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mercedes-benz-x-2018-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "mg4-ev-2025-screen",
@@ -5728,7 +7677,17 @@
     ]
    ],
    "image": "/assets/img/screens2/mg4-ev-2025-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "شاشة الكونسول",
+     "en": "Console Screen"
+    }
+   ]
   },
   {
    "handle": "mg5-screen",
@@ -5743,7 +7702,17 @@
     ]
    ],
    "image": "/assets/img/screens2/mg5-screen.webp",
-   "labelScore": 0.00049
+   "labelScore": 0.00049,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "mg-hs-interior-screen",
@@ -5758,7 +7727,13 @@
     ]
    ],
    "image": "/assets/img/screens2/mg-hs-interior-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "mitsubishi-outlander-phev-screen",
@@ -5773,7 +7748,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mitsubishi-outlander-phev-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "mitsubishi-outlander-sport-2025-2026-screen",
@@ -5788,7 +7764,8 @@
     ]
    ],
    "image": "/assets/img/screens2/mitsubishi-outlander-sport-2025-2026-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "peugeot-3008-screen",
@@ -5803,7 +7780,17 @@
     ]
    ],
    "image": "/assets/img/screens2/peugeot-3008-screen.webp",
-   "labelScore": 0.00087
+   "labelScore": 0.00087,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "porsche-911-screen",
@@ -5818,7 +7805,8 @@
     ]
    ],
    "image": "/assets/img/screens2/porsche-911-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "porsche-cayenne-type1-screen",
@@ -5833,7 +7821,17 @@
     ]
    ],
    "image": "/assets/img/screens2/porsche-cayenne-type1-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "porsche-cayenne-type2-screen",
@@ -5848,7 +7846,17 @@
     ]
    ],
    "image": "/assets/img/screens2/porsche-cayenne-type2-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "porsche-panamera-screen",
@@ -5863,7 +7871,17 @@
     ]
    ],
    "image": "/assets/img/screens2/porsche-panamera-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "porsche-panamera-type-2-screen",
@@ -5878,7 +7896,17 @@
     ]
    ],
    "image": "/assets/img/screens2/porsche-panamera-type-2-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "شاشة التابلوه",
+     "en": "Dashboard Screen"
+    }
+   ]
   },
   {
    "handle": "porsche-taycan-screen",
@@ -5893,7 +7921,21 @@
     ]
    ],
    "image": "/assets/img/screens2/porsche-taycan-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "rolls-royce-wraith-screen",
@@ -5908,7 +7950,8 @@
     ]
    ],
    "image": "/assets/img/screens2/rolls-royce-wraith-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "skoda-enyaq-iv-screen",
@@ -5923,7 +7966,8 @@
     ]
    ],
    "image": "/assets/img/screens2/skoda-enyaq-iv-screen.webp",
-   "labelScore": 0.00087
+   "labelScore": 0.00087,
+   "parts": []
   },
   {
    "handle": "skoda-kodiaq-screen",
@@ -5938,7 +7982,8 @@
     ]
    ],
    "image": "/assets/img/screens2/skoda-kodiaq-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "skoda-octavia-a7-screen",
@@ -5953,7 +7998,8 @@
     ]
    ],
    "image": "/assets/img/screens2/skoda-octavia-a7-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "skoda-superb-2025-2027-screen",
@@ -5968,7 +8014,8 @@
     ]
    ],
    "image": "/assets/img/screens2/skoda-superb-2025-2027-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "subaru-outback-screen",
@@ -5983,7 +8030,8 @@
     ]
    ],
    "image": "/assets/img/screens2/subaru-outback-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": []
   },
   {
    "handle": "toyota-land-cruiser-prado-screen",
@@ -5998,7 +8046,17 @@
     ]
    ],
    "image": "/assets/img/screens2/toyota-land-cruiser-prado-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "volkswagen-golf-gti-screen",
@@ -6013,7 +8071,17 @@
     ]
    ],
    "image": "/assets/img/screens2/volkswagen-golf-gti-screen.webp",
-   "labelScore": 0.00085
+   "labelScore": 0.00085,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "volkswagen-golf-gti-type2-screen",
@@ -6028,7 +8096,21 @@
     ]
    ],
    "image": "/assets/img/screens2/volkswagen-golf-gti-type2-screen.webp",
-   "labelScore": 0.00085
+   "labelScore": 0.00085,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "فريم الشاشة",
+     "en": "Screen Frame"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "volkswagen-id-4x-screen",
@@ -6043,7 +8125,17 @@
     ]
    ],
    "image": "/assets/img/screens2/volkswagen-id-4x-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "volkswagen-passat-screen",
@@ -6058,7 +8150,17 @@
     ]
    ],
    "image": "/assets/img/screens2/volkswagen-passat-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "volkswagen-polo-type2-screen",
@@ -6073,7 +8175,17 @@
     ]
    ],
    "image": "/assets/img/screens2/volkswagen-polo-type2-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "volkswagen-tayron-screen",
@@ -6088,7 +8200,17 @@
     ]
    ],
    "image": "/assets/img/screens2/volkswagen-tayron-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "شاشة التابلوه",
+     "en": "Dashboard Screen"
+    }
+   ]
   },
   {
    "handle": "volkswagen-teramont-screen",
@@ -6103,7 +8225,17 @@
     ]
    ],
    "image": "/assets/img/screens2/volkswagen-teramont-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "volkswagen-teramont-atlas-screen",
@@ -6118,7 +8250,21 @@
     ]
    ],
    "image": "/assets/img/screens2/volkswagen-teramont-atlas-screen.webp",
-   "labelScore": 0.00085
+   "labelScore": 0.00085,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "فريم الشاشة",
+     "en": "Screen Frame"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "volkswagen-tiguan-screen",
@@ -6133,7 +8279,17 @@
     ]
    ],
    "image": "/assets/img/screens2/volkswagen-tiguan-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "شاشة التابلوه",
+     "en": "Dashboard Screen"
+    }
+   ]
   },
   {
    "handle": "volvo-s90-screen",
@@ -6148,7 +8304,21 @@
     ]
    ],
    "image": "/assets/img/screens2/volvo-s90-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "فريم الشاشة",
+     "en": "Screen Frame"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "volvo-v60-screen",
@@ -6163,7 +8333,21 @@
     ]
    ],
    "image": "/assets/img/screens2/volvo-v60-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "فريم الشاشة",
+     "en": "Screen Frame"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "volvo-v90-screen",
@@ -6178,7 +8362,21 @@
     ]
    ],
    "image": "/assets/img/screens2/volvo-v90-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "فريم الشاشة",
+     "en": "Screen Frame"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "volvo-xc40-screen",
@@ -6193,7 +8391,21 @@
     ]
    ],
    "image": "/assets/img/screens2/volvo-xc40-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "فريم الشاشة",
+     "en": "Screen Frame"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "xpeng-g6-2025-screen",
@@ -6208,7 +8420,13 @@
     ]
    ],
    "image": "/assets/img/screens2/xpeng-g6-2025-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    }
+   ]
   },
   {
    "handle": "xpeng-p7-plus-2024-2027-screen",
@@ -6223,7 +8441,21 @@
     ]
    ],
    "image": "/assets/img/screens2/xpeng-p7-plus-2024-2027-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    },
+    {
+     "ar": "الشاشة الخلفية",
+     "en": "Rear Screen"
+    }
+   ]
   },
   {
    "handle": "zeekr-001-fr-2024-screen",
@@ -6238,7 +8470,17 @@
     ]
    ],
    "image": "/assets/img/screens2/zeekr-001-fr-2024-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "zeekr-009-grand-2024-screen",
@@ -6253,7 +8495,17 @@
     ]
    ],
    "image": "/assets/img/screens2/zeekr-009-grand-2024-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   },
   {
    "handle": "zeekr-8x-2026-2027-screen",
@@ -6268,7 +8520,17 @@
     ]
    ],
    "image": "/assets/img/screens2/zeekr-8x-2026-2027-screen.webp",
-   "labelScore": 0.00086
+   "labelScore": 0.00086,
+   "parts": [
+    {
+     "ar": "الشاشة",
+     "en": "Screen"
+    },
+    {
+     "ar": "العداد",
+     "en": "Gauges"
+    }
+   ]
   }
  ]
 }
