@@ -20,28 +20,28 @@
   {
    "type": "video",
    "src": "assets/video/work-3.mp4",
-   "poster": "assets/video/work-3.jpg",
+   "poster": "assets/video/work-3-poster.jpg",
    "capAr": "",
    "capEn": ""
   },
   {
    "type": "video",
    "src": "assets/video/work-2.mp4",
-   "poster": "assets/video/work-2.jpg",
+   "poster": "assets/video/work-2-poster.jpg",
    "capAr": "",
    "capEn": ""
   },
   {
    "type": "video",
    "src": "assets/video/work-5.mp4",
-   "poster": "assets/video/work-5.jpg",
+   "poster": "assets/video/work-5-poster.jpg",
    "capAr": "",
    "capEn": ""
   },
   {
    "type": "video",
    "src": "assets/video/work-1.mp4",
-   "poster": "assets/video/work-1.jpg",
+   "poster": "assets/video/work-1-poster.jpg",
    "capAr": "",
    "capEn": ""
   },
