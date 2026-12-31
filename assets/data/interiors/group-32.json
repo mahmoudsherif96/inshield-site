@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 22,
+ "count": 24,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -275,6 +275,32 @@
    "license_class": "gallery",
    "source_url": "https://www.dongchedi.com/series-5579/images/ns-x-FFFFFF_-21",
    "evidence": "Dongchedi gallery photograph of a BYD Seal cabin: steering wheel, cluster, centre screen and console, LHD, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "byd-yuan-up-2024",
+   "file": "assets/img/interiors/byd-yuan-up-2024.jpg",
+   "serve_as": "assets/img/interiors/byd-yuan-up-2024.jpg?v=2",
+   "supersedes": true,
+   "title": "BYD Yuan UP interior (xchuxing gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.xchuxing.com/article/112519",
+   "evidence": "Xchuxing gallery photograph of a Yuan UP cabin as delivered: steering wheel, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "byd-destroyer-05-2022",
+   "file": "assets/img/interiors/byd-destroyer-05-2022.jpg",
+   "serve_as": "assets/img/interiors/byd-destroyer-05-2022.jpg?v=2",
+   "supersedes": true,
+   "title": "BYD Destroyer 05 interior (sohu gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.sohu.com/a/657714673_419306",
+   "evidence": "Photograph of a Destroyer 05 cabin from a sohu gallery piece: whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
    "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
   }
  ]

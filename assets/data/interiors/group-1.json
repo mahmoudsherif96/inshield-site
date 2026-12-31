@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 161,
+ "count": 159,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -594,10 +594,6 @@
    "file": "assets/img/interiors/byd-atto-8-2025.jpg"
   },
   {
-   "model": "byd-destroyer-05-2022",
-   "file": "assets/img/interiors/byd-destroyer-05-2022.jpg"
-  },
-  {
    "model": "chery-tiggo-8-2022-2023",
    "file": "assets/img/interiors/chery-tiggo-8-2022-2023.jpg"
   },
@@ -737,10 +733,6 @@
   {
    "model": "byd-ultra-ev-2026-2027",
    "file": "assets/img/interiors/byd-ultra-ev-2026-2027.jpg"
-  },
-  {
-   "model": "byd-yuan-up-2024",
-   "file": "assets/img/interiors/byd-yuan-up-2024.jpg"
   },
   {
    "model": "chery-arrizo-8-pro-2025",
@@ -1214,6 +1206,14 @@
   {
    "model": "byd-seal-ev-2025",
    "file": "assets/img/interiors/byd-seal-ev-2025.jpg"
+  },
+  {
+   "model": "byd-destroyer-05-2022",
+   "file": "assets/img/interiors/byd-destroyer-05-2022.jpg"
+  },
+  {
+   "model": "byd-yuan-up-2024",
+   "file": "assets/img/interiors/byd-yuan-up-2024.jpg"
   }
  ]
 }

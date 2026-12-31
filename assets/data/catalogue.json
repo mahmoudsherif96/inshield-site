@@ -5307,8 +5307,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-yuan-up-2024.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/byd-yuan-up-2024.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "byd-yuan-pro-2026-2027",
@@ -7424,8 +7424,8 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/byd-destroyer-05-2022.jpg",
-     "interiorKind": "studio",
+     "interior": "assets/img/interiors/byd-destroyer-05-2022.jpg?v=2",
+     "interiorKind": "photo",
      "pieces": [
       {
        "n": "1",
