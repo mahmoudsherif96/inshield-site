@@ -656,7 +656,86 @@
     'رووي طقم حماية المقصورة الداخلية لسيارة رووي D7 موديل 2023': 'Roewe D7 interior protection kit, 2023 models',
     'باوجون طقم حماية المقصورة الداخلية لسيارة باوجون شيانغجينغ موديل 2025': 'Baojun Xiangjing interior protection kit, 2025 models',
     'لوتس طقم حماية المقصورة الداخلية لسيارة Lotus Eletre موديلات 2023-2027': 'Lotus Eletre interior protection kit, 2023-2027 models',
-    'سايك طقم الحماية الداخلي SAIC H5 2026': 'SAIC H5 interior protection kit, 2026 models'
+    'سايك طقم الحماية الداخلي SAIC H5 2026': 'SAIC H5 interior protection kit, 2026 models',
+    /* صفحات الأدلة التلاتة (الشاشة / العدادات والكونسول / فيلم TPU): البودي
+       بتاعها مكتوب عربي من غير أي مفاتيح، فبنقابل النص نفسه. نفس المعنى بالظبط
+       ومن غير أي إضافة. */
+    'حماية شاشات العربية — الشاشة والسكرين': 'Protecting your car\'s screens — the display',
+    'حماية مش بتبان. ولمعان بيفضل. الشاشة أول حاجة بتتخربش في العربية، والكيت بيغطيها بفيلم شفاف مقصوص على مقاس موديلك.': 'Invisible protection. A shine that stays. The screen is the first thing that gets scratched in a car, and the kit covers it with a clear film cut to your model.',
+    'إيه اللي الكيت بيحميه على الشاشة': 'What the kit protects on the screen',
+    'مع إن شيلد يمكنك الحفاظ على شاشات اللمس والأسطح الداخلية لتبدو وكأنها جديدة وخالية من الخدوش ولا عيوب.': 'With InShield you can keep the touch screens and interior surfaces looking new, with no scratches and no defects.',
+    'والكيت مش قطعة واحدة. الكيت قطع مقصوصة، كل واحدة على جزء. الفيلم بيركب على الشاشات والعدادات والبيانو بلاك، وباقي القطع بتختلف من موديل لموديل — صفحة موديلك في': 'The kit is not one piece. It is cut pieces, one for each part. The film goes on the screens, the cluster and the piano black, and the rest of the pieces differ from model to model — your model\'s page in',
+    'الكتالوج': 'the catalogue',
+    'بتقولك القطع اللي بتتركب على عربيتك بالظبط.': 'tells you exactly which pieces fit your car.',
+    'الخدوش بتيجي منين؟': 'Where do the scratches come from?',
+    'والخدوش دي مش بتيجي من حاجة كبيرة. بتيجي من منديل ورق بتشيل بيه التراب، ومن خاتم، ومن مفتاح اترمى على الكونسول، ومن شمس القاهرة اللي قاعدة على العدادات طول النهار.': 'And these scratches do not come from anything big. They come from a tissue used to wipe off dust, from a ring, from a key thrown on the console, and from the Cairo sun sitting on the cluster all day.',
+    'الفيلم إيه بالظبط': 'What the film actually is',
+    'فيلم TPU شفاف بيتلزق على الشاشات والعدادات والبيانو بلاك، بيحميها من الخدوش والدوائر اللي بتيجي مع الوقت. مقصوص على مقاس عربيتك بالظبط.': 'A clear TPU film that goes on the screens, the cluster and the piano black, protecting them from scratches and the swirl marks that come with time. Cut to your car\'s exact size.',
+    'TPU شفاف، بمعالجة ذاتية للخدوش السطحية: الخدش الخفيف بيرجع يختفي مع الوقت والحرارة. ومقصوص على الموديل والسنة، مش متر بيتقص عندك بالسكين.': 'Clear TPU with self-healing for surface scratches: a light scratch fades with time and heat. Cut for the model and year, not a roll cut at your place with a blade.',
+    'مميزات الفيلم كاملة في': 'The film\'s full details are on',
+    'صفحة فيلم TPU': 'the TPU film page',
+    'إيه اللي مش بيعمله': 'What it does not do',
+    'مش حماية خارجية للدهان. ده شغل تاني خالص.': 'Not exterior paint protection. That is a different job entirely.',
+    'مش سكرينة موبايل. الفيلم ده على أجزاء الكابينة، وسمكه وتركيبه مختلفين.': 'Not a phone screen protector. This film goes on the cabin parts, and its thickness and fitting are different.',
+    'مش بيغيّر شكل الصالون: شفاف، من غير لمعة زيادة ومن غير حواف باينة.': 'It does not change how the interior looks: clear, with no extra gloss and no visible edges.',
+    'شوف كيت عربيتك': 'See your car\'s kit',
+    'واتساب': 'WhatsApp',
+    'التركيب والضمان': 'Fitting and warranty',
+    'بيوصلك مقصوص وجاهز يتركب. بنركب قدام بيتك في القاهرة والجيزة، أو في الفرع، وبنشحن لكل محافظات مصر، والضمان خمس سنين.': 'It reaches you cut and ready to fit. We fit at your door in Cairo and Giza, or at the branch, we ship to every governorate in Egypt, and the warranty is five years.',
+    'أسئلة شائعة': 'Questions',
+    'الكيت بيغطي الشاشة بس؟': 'Does the kit cover only the screen?',
+    'لا. الكيت بيغطي الشاشات والعدادات والبيانو بلاك، وباقي القطع بتختلف من موديل لموديل.': 'No. The kit covers the screens, the cluster and the piano black, and the rest of the pieces differ from model to model.',
+    'السعر كام؟': 'How much does it cost?',
+    'مفيش أسعار على الموقع: اختار الكيت اللي محتاجه، وابعتلنا، ونرد عليك بالسعر على واتساب.': 'There are no prices on the site: pick the kit you need, send it to us, and we reply with the price on WhatsApp.',
+    'موديل عربيتي مش موجود في الكتالوج؟': 'My car model is not in the catalogue?',
+    'بنشتغل على كل ماركة، وكل موديل ليه كيته المتقص. لو موديلك مش موجود، ابعتلنا على واتساب وإحنا نقولك.': 'We work on every make, and every model has its own cut kit. If your model is not there, message us on WhatsApp and we will tell you.',
+    'شوف كمان:': 'See also:',
+    'الشاشة': 'The screen',
+    'العدادات والكونسول والبيانو بلاك': 'Cluster, console and piano black',
+    'حماية العدادات والكونسول والبيانو بلاك': 'Protecting the cluster, the console and the piano black',
+    'بعد الشاشة، العدادات والكونسول الوسطى. دي الحتت اللي بتتلمس كل يوم، وفيها البيانو بلاك اللامع اللي بيبان فيه أي خدش.': 'After the screen come the cluster and the centre console. These are the parts touched every day, and they hold the gloss piano black where any scratch shows.',
+    'شمس القاهرة اللي قاعدة على العدادات طول النهار، والتراب اللي بيقعد على السطح، وأول مسحة بمنديل ورق — دي كلها بتسيب خدوش بتتراكم مع الوقت.': 'The Cairo sun sitting on the cluster all day, the dust that settles on the surface, and the first wipe with a tissue — all of them leave scratches that build up over time.',
+    'الكونسول الوسطى': 'The centre console',
+    'بنعمل بروتكشن إن شيلد على حماية الكونسول وتحديد المناطق الأكثر احتكاكاً في سيارتك زي البيانو بلاك اللامع في الكونسول الوسطى لسيارتك.': 'At InShield we protect the console and pick out the parts of your car that get touched most, like the gloss piano black on the centre console.',
+    'البيانو بلاك هو السطح اللامع اللي بيبان فيه كل خدش وبصمة، وبيجي في الكونسول الوسطى وفي أجزاء من الأبواب. الكيت بيغطيه بفيلم شفاف، من غير لمعة زيادة ومن غير حواف باينة.': 'Piano black is the gloss surface where every scratch and fingerprint shows, and it comes on the centre console and on parts of the doors. The kit covers it with a clear film, with no extra gloss and no visible edges.',
+    'الأبواب': 'The doors',
+    'إن شيلد بتحمي أدوات التحكم الصغيرة في الأبواب زي مفاتيح النوافذ ومفاتيح تبديل المراية والبيانو بلاك اللي موجود في الأبواب.': 'InShield protects the small controls on the doors, like the window switches, the mirror switches and the piano black on the doors.',
+    'TPU شفاف بمعالجة ذاتية للخدوش السطحية، مقصوص على الموديل والسنة، مش متر بيتقص عندك بالسكين. مميزاته كاملة في': 'Clear TPU with self-healing for surface scratches, cut for the model and year, not a roll cut at your place with a blade. Its full details are on',
+    'مش حماية للدهان من برّه، ومش بيغيّر شكل الكونسول: شفاف، من غير لمعة زيادة ومن غير حواف باينة.': 'Not protection for the paint outside, and it does not change how the console looks: clear, with no extra gloss and no visible edges.',
+    'إيه اللي الكيت بيغطيه في الكونسول؟': 'What does the kit cover on the console?',
+    'المناطق الأكثر احتكاكاً في سيارتك، زي البيانو بلاك اللامع في الكونسول الوسطى وفي الأبواب.': 'The parts of your car that get touched most, like the gloss piano black on the centre console and on the doors.',
+    'العدادات هتتغطى كلها؟': 'Will the whole cluster be covered?',
+    'القطع بتختلف من موديل لموديل. صفحة موديلك في': 'The pieces differ from model to model. Your model\'s page in',
+    'البيانو بلاك في الأبواب كمان؟': 'Piano black on the doors too?',
+    'أيوه، إن شيلد بتحمي البيانو بلاك اللي موجود في الأبواب، ومعاه مفاتيح النوافذ ومفاتيح تبديل المراية.': 'Yes, InShield protects the piano black on the doors, along with the window switches and the mirror switches.',
+    'فيلم TPU — اللي بيركب على الشاشات والعدادات والبيانو بلاك': 'TPU film — what goes on the screens, the cluster and the piano black',
+    'حماية مش بتبان. ولمعان بيفضل. وكل اللي بنتكلم عنه في الموقع ده فيلم واحد.': 'Invisible protection. A shine that stays. And everything we talk about on this site is one film.',
+    'إيه هو': 'What it is',
+    'المميزات': 'Features',
+    'أحسن استجابة للمس': 'Best touch response',
+    'سهل التنظيف': 'Easy to clean',
+    'معالجة ذاتية ضد الخدوش': 'Self-healing against scratches',
+    'عالي الشفافية': 'High clarity',
+    'قابل للإزالة': 'Removable',
+    'مقاوم للاصفرار': 'Yellowing resistant',
+    'بدون فقاعات': 'No bubbles',
+    'مقاوم للأشعة فوق البنفسجية': 'UV resistant',
+    'مقصوص على المقاس': 'Cut to size',
+    'الماركة والموديل والسنة والفئة: إيه اللي بيحدد الكيت. عشان كده بنشتغل على كل ماركة، وكل موديل ليه كيته المتقص، مش متر بيتقص عندك بالسكين.': 'Make, model, year and trim: that is what decides the kit. That is why we work on every make, and every model has its own cut kit, not a roll cut at your place with a blade.',
+    'مش حماية خارجية للدهان، ومش سكرينة موبايل. الفيلم ده على أجزاء الكابينة، وسمكه وتركيبه مختلفين.': 'Not exterior paint protection, and not a phone screen protector. This film goes on the cabin parts, and its thickness and fitting are different.',
+    'بيوصلك مقصوص وجاهز يتركب. بنركب قدام بيتك في القاهرة والجيزة، أو في الفرع، وبنشحن لكل محافظات مصر.': 'It reaches you cut and ready to fit. We fit at your door in Cairo and Giza, or at the branch, and we ship to every governorate in Egypt.',
+    'الضمان خمس سنين، وبيغطي عيب في التركيب أو عيب في الخامة. والقطع التالفة بتتغير، واللي بتدفعه رسوم التركيب.': 'Five years, covering a fault in the fitting or in the material. Damaged pieces are replaced, and you pay the fitting fee.',
+    'ينفع أشيله بعدين؟': 'Can I take it off later?',
+    'أيوه، الفيلم قابل للإزالة.': 'Yes, the film is removable.',
+    'بيصفرّ مع الوقت؟': 'Does it yellow over time?',
+    'الفيلم مقاوم للاصفرار وللأشعة فوق البنفسجية.': 'The film is resistant to yellowing and to UV.',
+    'بيغيّر شكل الصالون؟': 'Does it change how the interior looks?',
+    'لا. الفيلم شفاف، من غير لمعة زيادة ومن غير حواف باينة.': 'No. The film is clear, with no extra gloss and no visible edges.',
+    'فيلم TPU': 'TPU film',
+    'إيه اللي الكيت بيحميه': 'What the kit protects',
+    'العدادات': 'The cluster',
+    'البيانو بلاك': 'Piano black',
+    'الفيلم': 'The film'
   };
   /* سطور حقوق المصورين: نص واحد فيه كذا جزء عربي، فبنتقابل الأجزاء مش السطر كله. */
   var CRED_SUBS = [
@@ -791,8 +870,20 @@
     });
   }
 
+  /* زر واتساب في صفحات الأدلة كان أخضر باهت على أبيض، والنص بتاعه ما بيتقراش.
+     بنخليه أخضر صريح بنفس لون الموقع. */
+  function guideButtons() {
+    if (document.getElementById('guide-btn-css')) return;
+    if (location.pathname.indexOf('/guides') !== 0) return;
+    var st = document.createElement('style');
+    st.id = 'guide-btn-css';
+    st.textContent = '.guide .btn-wa,.guide-page .btn-wa{background:#8CC63E!important;color:#08120b!important;border-color:#8CC63E!important;font-weight:700}';
+    (document.head || document.documentElement).appendChild(st);
+  }
+
   function scheduleAttrs() {
     creditsPanel();
+    guideButtons();
     fillCreditTitles();
     translateAttrs();
     if (ATTR_TIMERS) return;
@@ -3927,8 +4018,12 @@
       '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>›</span>' +
       (t('crumb.brands') ? '<a href="#/brands">' + t('crumb.brands') + '</a><span>›</span>' : '') + '<span>' + esc(brandName(b)) + '</span></nav>' +
       /* 53 ماركة في التصدير اسمها العربي هو نفسه اللاتيني. لما يكونوا نفس الحاجة بنكتبه مرة واحدة. */
-      '<header class="page-head is-brand-page"><div class="page-mark">' + brandMark(b.id) + '</div><h1>' + esc(b.ar) + (b.ar === b.name ? ''
-        : ' <span style="color:#8ea79a;font-weight:700;font-size:.6em">' + esc(b.name) + '</span>') + '</h1>' +
+      '<header class="page-head is-brand-page"><div class="page-mark">' + brandMark(b.id) + '</div><h1>' +
+      /* الإنجليزي: اسم الماركة اللاتيني بس، من غير الاسم العربي جنبه. */
+      (LANG === 'en'
+        ? esc(b.name)
+        : esc(b.ar) + (b.ar === b.name ? ''
+          : ' <span style="color:#8ea79a;font-weight:700;font-size:.6em">' + esc(b.name) + '</span>')) + '</h1>' +
       '<p class="sub">' + esc(sub) + '</p></header>' +
       '<div class="search-wrap"><svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg>' +
       '<input id="modelSearch" type="search" autocomplete="off" placeholder="' + esc(t('brand.modelSearch', { b: brandName(b) })) + '" aria-label="' + esc(t('brand.modelSearch', { b: brandName(b) })) + '"></div>' +
@@ -5088,7 +5183,9 @@
         if (!evOnly) return true;
         return (b.models || []).some(function (m) { return evKeys[b.id + '/' + m.id]; });
       }).sort(function (x, y) { return x.ar.localeCompare(y.ar, 'ar'); }).map(function (b) {
-        return '<option value="' + b.id + '">' + esc(b.ar) + (b.ar === b.name ? '' : ' · ' + esc(b.name)) + '</option>';
+        return '<option value="' + b.id + '">' +
+          (LANG === 'en' ? esc(b.name)
+            : esc(b.ar) + (b.ar === b.name ? '' : ' · ' + esc(b.name))) + '</option>';
       }).join('') + '</select></div>' +
       '<div class="m-row"><span class="m-lab">' + t('models.year') + '</span>' +
       '<div class="chips" id="mYears">' +

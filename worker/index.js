@@ -8859,7 +8859,9 @@ export default {
           const rev = await siteRev(env);
           const ck = new Request(reqUrl.origin + pageCacheKey + '?lang=ar&rev=' + encodeURIComponent(rev), { method: 'GET' });
           const h = new Headers(outRes.headers);
-          h.set('cache-control', 'public, s-maxage=600');
+          /* الكاش الداخلي هو اللي بيخدم الزوار؛ الرد نفسه بيطلع no-store
+             عشان كاش كلاودفلير الخارجي ما يمسكش نسخة قديمة بعد النشر. */
+          h.set('cache-control', 'private, no-store');
           h.set('x-edge-cache', 'miss');
           const copy = new Response(outRes.body, { status: outRes.status, headers: h });
           ctx.waitUntil(edgePageCache.put(ck, copy.clone()).catch(function () {}));
