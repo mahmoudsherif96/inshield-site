@@ -1,8 +1,8 @@
 {
  "version": 7,
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "note": "كروت الكيت الجديدة (ستايل ٣٠ ديسمبر). الـhandle هنا هو الوحيد اللي بيعرض كارت على صفحة الموديل. الملف: assets/img/cards2/<handle>.webp",
- "count": 566,
+ "count": 570,
  "handles": [
   "acura-integra-2023-2027-interior-protection-kit",
   "acura-mdx-2022-2027-interior-protection-kit",
@@ -569,6 +569,10 @@
   "zeekr-7x-2024-2027-interior-protection-kit-pre-cut-film",
   "zeekr-8x-2026-2027-interior-protection-kit",
   "zeekr-9x-2025-2027-interior-protection-kit",
-  "zeekr-x-2023-2027-interior-protection-kit-pre-cut-film"
+  "zeekr-x-2023-2027-interior-protection-kit-pre-cut-film",
+  "acura-adx-2025-2027-interior-protection-kit-pre-cut-film",
+  "acura-nsx-interior-protection-kit-2022-2023",
+  "alfa-romeo-tonale-interior-protection-kit-2023-2024",
+  "citroen-c3-2027-interior-protection-kit-pre-cut-film"
  ]
 }
