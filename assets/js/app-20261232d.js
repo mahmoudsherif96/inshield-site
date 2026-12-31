@@ -682,6 +682,9 @@
         var en = TEXTS_EN[key];
         if (en) {
           if (TEXT_ORIG.has(n)) continue;
+          if (parent && parent.classList && parent.classList.contains('c-ar') && !parent.getAttribute('data-ar-orig')) {
+            parent.setAttribute('data-ar-orig', raw);
+          }
           TEXT_ORIG.set(n, raw);
           n.nodeValue = raw.replace(key, en);
           continue;
@@ -746,6 +749,9 @@
       '[data-pg="credits"] .cred-list a{color:#0b7a3b}',
       '[data-pg="credits"] .m-head{margin-top:22px}',
       '[data-pg="credits"] li::marker{color:#0b7a3b}',
+      /* كل بند فيه نسختين عربي وإنجليزي؛ بنعرض نسخة اللغة الحالية بس */
+      'html[lang="en"] [data-pg="credits"] .c-ar{display:none!important}',
+      'html[lang="ar"] [data-pg="credits"] .c-en{display:none!important}',
       '@media(max-width:760px){[data-pg="credits"]{border-radius:16px;padding:20px 16px 26px;',
       'margin:14px 12px 30px;font-size:14px}[data-pg="credits"] .cred-list li{line-height:1.85}}'
     ].join('');
@@ -767,8 +773,27 @@
     });
   }
 
+  /* صفحة الحقوق بقت فيها نسختين لكل بند: عربي (c-ar) وإنجليزي (c-en) جايين من
+     السيرفر، والإنجليزي فيها ناقص سنين الموديل. بنكمّل الإنجليزي من الترجمات
+     اللي عندنا، وبنقرا العربي قبل ما نستبدله. */
+  function fillCreditTitles() {
+    if (LANG !== 'en' || location.pathname.indexOf('/credits') !== 0) return;
+    [].forEach.call(document.querySelectorAll('.c-en'), function (enEl) {
+      var box = enEl.parentElement;
+      /* العنوان بس هو اللي جوه <b> ومعه نسخته العربية. غير كده (سطر حقوق
+         المصور) ليه نسخته الخاصة، فما نلمسوش. */
+      if (!box || box.tagName !== 'B') return;
+      var arEl = box.querySelector ? box.querySelector('.c-ar') : null;
+      if (!arEl) return;
+      var ar = (arEl.getAttribute('data-ar-orig') || arEl.textContent || '').trim();
+      var en = TEXTS_EN[ar];
+      if (en && (enEl.textContent || '').trim() !== en) enEl.textContent = en;
+    });
+  }
+
   function scheduleAttrs() {
     creditsPanel();
+    fillCreditTitles();
     translateAttrs();
     if (ATTR_TIMERS) return;
     ATTR_TIMERS = [300, 1200, 2500].map(function (ms) {
@@ -3902,8 +3927,12 @@
       '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>›</span>' +
       (t('crumb.brands') ? '<a href="#/brands">' + t('crumb.brands') + '</a><span>›</span>' : '') + '<span>' + esc(brandName(b)) + '</span></nav>' +
       /* 53 ماركة في التصدير اسمها العربي هو نفسه اللاتيني. لما يكونوا نفس الحاجة بنكتبه مرة واحدة. */
-      '<header class="page-head is-brand-page"><div class="page-mark">' + brandMark(b.id) + '</div><h1>' + esc(b.ar) + (b.ar === b.name ? ''
-        : ' <span style="color:#8ea79a;font-weight:700;font-size:.6em">' + esc(b.name) + '</span>') + '</h1>' +
+      '<header class="page-head is-brand-page"><div class="page-mark">' + brandMark(b.id) + '</div><h1>' +
+      /* الإنجليزي: اسم الماركة اللاتيني بس، من غير الاسم العربي جنبه. */
+      (LANG === 'en'
+        ? esc(b.name)
+        : esc(b.ar) + (b.ar === b.name ? ''
+          : ' <span style="color:#8ea79a;font-weight:700;font-size:.6em">' + esc(b.name) + '</span>')) + '</h1>' +
       '<p class="sub">' + esc(sub) + '</p></header>' +
       '<div class="search-wrap"><svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg>' +
       '<input id="modelSearch" type="search" autocomplete="off" placeholder="' + esc(t('brand.modelSearch', { b: brandName(b) })) + '" aria-label="' + esc(t('brand.modelSearch', { b: brandName(b) })) + '"></div>' +
@@ -5063,7 +5092,9 @@
         if (!evOnly) return true;
         return (b.models || []).some(function (m) { return evKeys[b.id + '/' + m.id]; });
       }).sort(function (x, y) { return x.ar.localeCompare(y.ar, 'ar'); }).map(function (b) {
-        return '<option value="' + b.id + '">' + esc(b.ar) + (b.ar === b.name ? '' : ' · ' + esc(b.name)) + '</option>';
+        return '<option value="' + b.id + '">' +
+          (LANG === 'en' ? esc(b.name)
+            : esc(b.ar) + (b.ar === b.name ? '' : ' · ' + esc(b.name))) + '</option>';
       }).join('') + '</select></div>' +
       '<div class="m-row"><span class="m-lab">' + t('models.year') + '</span>' +
       '<div class="chips" id="mYears">' +
