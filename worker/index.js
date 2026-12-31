@@ -1778,9 +1778,28 @@ const SCREENS_JS = String.raw`(function(){
   D.forEach(function(d){ if(!seen[d.b]){ seen[d.b]=1; brands.push({id:d.b,name:d.bn||d.b}); } });
   brands.sort(function(a,b){return String(a.name).localeCompare(String(b.name),'en',{numeric:true,sensitivity:'base'});});
   var POP=['toyota','kia','mg','chery','byd','bmw','mercedes-benz','audi','volkswagen','hyundai','nissan','chevrolet'];
-  var st={b:'',m:'',y:''}, q='';
+  var st={b:'',m:'',y:'',c:''}, q='';
   function yearsText(d){ return (d.y||[]).map(function(r){return r[0]===r[1]?String(r[0]):r[0]+'-'+r[1];}).join(' · '); }
   function covers(d,yr){ return (d.y||[]).some(function(r){return yr>=r[0]&&yr<=r[1];}); }
+  /* صور الكروت بقت WebP (نفس المقاس 400x267 وأخف 90%) وبترجع JPG لو النص مش موجود. */
+  function webpOf(u){
+    var s=String(u||'');
+    if(!s) return '';
+    s=s.replace('/assets/img/interiors/','/assets/img/interiors/s/');
+    return s.replace(/\.(jpe?g|png)$/i,'.webp');
+  }
+  function fixImgs(root){
+    if(!root) return;
+    var im=root.querySelectorAll('img.sc-photo[data-fb]');
+    for(var i=0;i<im.length;i++){
+      (function(im){
+        im.addEventListener('error',function(){
+          var fb=im.getAttribute('data-fb');
+          if(fb){ im.removeAttribute('data-fb'); im.src=fb; }
+        });
+      })(im[i]);
+    }
+  }
   function cardHTML(d){
     var label=(d.n===2)?T.both:T.scr;
     var box='position:relative;display:block;border-radius:10px;overflow:hidden;background:#0b0b0b;aspect-ratio:16/10';
@@ -1789,7 +1808,7 @@ const SCREENS_JS = String.raw`(function(){
     var bd='position:absolute;left:6px;top:6px;background:rgba(6,33,15,.82);color:#8ef0b0;font-size:11px;padding:3px 8px;border-radius:999px';
     return '<a class="screens-card has-photo" href="/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(d.id)+'">'+
       '<span class="sc-img" style="'+box+'">'+
-        (d.p?'<img class="sc-photo" style="'+ph+'" src="'+esc(d.p)+'" alt="" loading="lazy" decoding="async">':'<span class="sc-nophoto" style="display:grid;place-items:center;height:100%;color:#8fa39a;font-size:12px">'+esc(T.needPhoto)+'</span>')+
+        (d.p?'<img class="sc-photo" style="'+ph+'" src="'+esc(webpOf(d.p))+'" data-fb="'+esc(d.p)+'" alt="" loading="lazy" decoding="async">':'<span class="sc-nophoto" style="display:grid;place-items:center;height:100%;color:#8fa39a;font-size:12px">'+esc(T.needPhoto)+'</span>')+
         (d.img?'<img class="sc-diag" style="'+dg+'" src="'+esc(d.img)+'" alt="" loading="lazy" decoding="async">':'')+
         '<span class="sc-badge" style="'+bd+'">'+esc(label)+'</span>'+
       '</span>'+
@@ -1816,16 +1835,19 @@ const SCREENS_JS = String.raw`(function(){
       var pop=popular();
       if(!pop.length){ R.innerHTML=''; return; }
       R.innerHTML='<p class="scr-hint">'+esc(T.hint)+'</p>'+pop.map(cardHTML).join('');
+      fixImgs(R);
       return;
     }
     var list=D.filter(function(d){
       if(d.b!==st.b) return false;
       if(st.m && d.id!==st.m) return false;
+      if(st.c && String(d.n)!==String(st.c)) return false;
       if(st.y && !covers(d,+st.y)) return false;
       return true;
     });
     if(!list.length){ R.innerHTML='<p class="muted">'+T.none+'</p>'; return; }
     R.innerHTML=list.map(cardHTML).join('');
+    fixImgs(R);
   }
   function chip(attr,val,label,on){
     return '<button type="button" class="scr-chip'+(on?' on':'')+'" '+attr+'="'+esc(val)+'" aria-pressed="'+(on?'true':'false')+'">'+esc(label)+'</button>';
@@ -1833,6 +1855,11 @@ const SCREENS_JS = String.raw`(function(){
   function paintBrandChips(){
     var names={}; brands.forEach(function(b){ names[b.id]=b.name; });
     var html='';
+    if(azL){
+      brands.forEach(function(b){ if(String(b.id||'').charAt(0).toUpperCase()===azL) html+=chip('data-brand',b.id,b.name,st.b===b.id); });
+      if(st.b) html+=chip('data-brand','',T.clear,false);
+      Chips.innerHTML=html; return;
+    }
     POP.forEach(function(id){ if(!names[id]) return; html+=chip('data-brand',id,names[id],st.b===id); });
     if(st.b) html+=chip('data-brand','',T.clear,false);
     Chips.innerHTML=html;
@@ -1902,6 +1929,48 @@ const SCREENS_JS = String.raw`(function(){
   document.addEventListener('click',function(e){
     if(!QRes.hidden && !QRes.contains(e.target) && e.target!==Q) { QRes.hidden=true; }
   });
+  /* ---------- كارت الاختيار: ماركة/موديل/فئة/سنة + شريط A–Z ---------- */
+  var SB=document.getElementById('scrBrand'), SM=document.getElementById('scrModel'),
+      SC=document.getElementById('scrCat'), SY=document.getElementById('scrYear'),
+      SG=document.getElementById('scrGo'), AZ=document.getElementById('scrAz');
+  var azL='';
+  function fillModels(){
+    if(!SM) return;
+    if(!st.b){ SM.innerHTML='<option value="">'+T.all+'</option>'; SM.disabled=true; SM.value=''; return; }
+    SM.disabled=false;
+    var list=D.filter(function(d){return d.b===st.b;});
+    SM.innerHTML='<option value="">'+T.all+'</option>'+list.map(function(d){return '<option value="'+esc(d.id)+'">'+esc(d.m)+'</option>';}).join('');
+    SM.value=st.m||'';
+  }
+  function fillYears(){
+    if(!SY) return;
+    var list=D.filter(function(d){return d.b===st.b && (!st.m||d.id===st.m);});
+    var ys=[]; list.forEach(function(d){(d.y||[]).forEach(function(r){for(var v=r[0];v<=r[1];v++) ys.push(v);});});
+    ys=ys.filter(function(v,i){return ys.indexOf(v)===i;}).sort(function(a,b){return b-a;});
+    SY.innerHTML='<option value="">'+T.anyY+'</option>'+ys.map(function(v){return '<option value="'+v+'">'+v+'</option>';}).join('');
+    SY.value=st.y||'';
+  }
+  function syncPickers(){ if(SB) SB.value=st.b||''; fillModels(); if(SC) SC.value=st.c||''; fillYears(); }
+  function repaintAll(){ syncPickers(); paintBrandChips(); paintModelChips(); paintYearChips(); paintRes(); }
+  if(SB) SB.addEventListener('change',function(){ st.b=SB.value||''; st.m=''; st.y=''; azL=''; repaintAll(); paintAz(); });
+  if(SM) SM.addEventListener('change',function(){ st.m=SM.value||''; st.y=''; syncPickers(); paintModelChips(); paintYearChips(); paintRes(); });
+  if(SC) SC.addEventListener('change',function(){ st.c=SC.value||''; paintRes(); });
+  if(SY) SY.addEventListener('change',function(){ st.y=SY.value||''; paintYearChips(); paintRes(); });
+  if(SG) SG.addEventListener('click',function(){ paintRes(); var t=document.getElementById('scrRes'); if(t&&t.scrollIntoView) t.scrollIntoView({behavior:'smooth',block:'start'}); });
+  function paintAz(){
+    if(!AZ) return;
+    var have={};
+    brands.forEach(function(b){ var c=String(b.id||'').charAt(0).toUpperCase(); if(c>='A'&&c<='Z') have[c]=1; });
+    var letters=Object.keys(have).sort();
+    AZ.innerHTML='<button type="button" class="az'+(azL?'':' on')+'" data-az="">'+(en?'All':'كل')+'</button>'+
+      letters.map(function(L){ return '<button type="button" class="az'+(azL===L?' on':'')+'" data-az="'+L+'">'+L+'</button>'; }).join('');
+  }
+  if(AZ) AZ.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-az]'):null; if(!b) return;
+    azL=b.getAttribute('data-az')||'';
+    st.b=''; st.m=''; st.y=''; repaintAll(); paintAz();
+  });
+  syncPickers(); paintAz();
   paintBrandChips(); paintModelChips(); paintYearChips(); paintRes();
 })();
 `;
@@ -1924,12 +1993,30 @@ function screensBody(doc, en) {
     return { b: c.brand, bn: c.brandName || c.brand, m: c.model, id: c.modelId, y: ys,
              img: c.image || '', p: c.photo ? (c.photo.charAt(0) === '/' ? c.photo : '/' + c.photo) : '', k: c.photoKind || 'none', n: c.piecesN || 1 };
   });
-  out += '<div class="scr-pick">' +
+  /* نفس كارت الرئيسية بالحرف: مربع بحث فوق، وتحته صف واحد ماركة/موديل/فئة/سنة/زر. */
+  const seenB = {}, brandOpts = [];
+  data.forEach(function (d) { if (!seenB[d.b]) { seenB[d.b] = 1; brandOpts.push({ id: d.b, n: d.bn || d.b }); } });
+  brandOpts.sort(function (a, b) { return String(a.n).localeCompare(String(b.n), 'ar', { sensitivity: 'base' }); });
+  out += '<div class="scr-pick scr-card" id="scrCard">' +
     '<div class="scr-search ss-bar">' +
     '<svg class="hs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg>' +
-    '<input id="scrQ" type="search" dir="auto" autocomplete="off" placeholder="دور على ماركة أو موديل…" aria-label="بحث">' +
+    '<input id="scrQ" type="search" dir="auto" autocomplete="off" placeholder="' + T.ph + '" aria-label="' + (en ? 'Search' : 'بحث') + '">' +
         '</div>' +
     '<div class="ss-results scr-qres" id="scrQRes" hidden></div>' +
+    '<div class="sel-row" id="scrRow">' +
+      '<label class="sel-f"><span class="sel-lbl">' + (en ? 'Make' : 'الماركة') + '</span><select class="sel-inp" id="scrBrand"><option value="">' + (en ? 'Choose the make' : 'اختار الماركة') + '</option>' +
+        brandOpts.map(function (b) { return '<option value="' + esc(b.id) + '">' + esc(b.n) + '</option>'; }).join('') +
+      '</select></label>' +
+      '<label class="sel-f"><span class="sel-lbl">' + (en ? 'Model' : 'الموديل') + '</span><select class="sel-inp" id="scrModel"><option value="">' + (en ? 'Choose the model' : 'اختار الموديل') + '</option></select></label>' +
+      '<label class="sel-f"><span class="sel-lbl">' + (en ? 'Category' : 'الفئة') + '</span><select class="sel-inp" id="scrCat">' +
+        '<option value="">' + (en ? 'All categories' : 'كل الفئات') + '</option>' +
+        '<option value="1">' + (en ? 'Screen' : 'شاشة') + '</option>' +
+        '<option value="2">' + (en ? 'Screen + gauges' : 'شاشة + عدادات') + '</option>' +
+      '</select></label>' +
+      '<label class="sel-f"><span class="sel-lbl">' + (en ? 'Year' : 'السنة') + '</span><select class="sel-inp" id="scrYear"><option value="">' + (en ? 'All years' : 'كل السنين') + '</option></select></label>' +
+      '<button class="btn btn-primary" id="scrGo" type="button">' + (en ? 'See the kit' : 'شوف الكيت') + '</button>' +
+    '</div>' +
+    '<div class="screens-az" id="scrAz" role="group" aria-label="' + T.letters + '"></div>' +
     '<div class="scr-chips" id="scrChips" role="group" aria-label="' + T.letters + '"></div>' +
     '<div class="scr-sub" id="scrMwrap" hidden><span class="scr-sub-lab">' + T.model + '</span><div class="scr-chips" id="scrMchips"></div></div>' +
     '<div class="scr-sub" id="scrYwrap" hidden><span class="scr-sub-lab">' + T.year + '</span><div class="scr-chips" id="scrYchips"></div></div>' +

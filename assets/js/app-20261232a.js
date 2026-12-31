@@ -2411,7 +2411,16 @@
         '<select id="' + p + id + '" aria-label="' + esc(plain) + '" tabindex="-1" aria-hidden="true"></select>' +
         body;
     }
-    return '<div class="sel-row">' +
+    /* مربع البحث فوق الخانات: بيفلتر الماركة والموديل وهو بيكتب (طلب محمود). */
+    var box =
+      '<div class="ins-search">' +
+        '<svg class="ins-search-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg>' +
+        '<input class="ins-search-inp" id="' + p + 'Q" type="search" dir="auto" autocomplete="off"' +
+        ' placeholder="' + (LANG === 'en' ? 'Search by make or model…' : 'دور على ماركة أو موديل…') + '"' +
+        ' aria-label="' + (LANG === 'en' ? 'Search' : 'بحث') + '">' +
+        '<ul class="ins-search-res" id="' + p + 'QRes" role="listbox" hidden></ul>' +
+      '</div>';
+    return box + '<div class="sel-row">' +
       '<label class="sel-f">' + combo('Brand', bi('الماركة', 'Make')) + '</label>' +
       '<label class="sel-f">' + combo('Model', bi('الموديل', 'Model')) + '</label>' +
       '<label class="sel-f">' + combo('Trim', bi('الفئة', 'Trim')) + '</label>' +
@@ -2554,6 +2563,67 @@
         pop: document.getElementById(selEl.id + 'Pop') || list, at: -1 };
     }
     var combos = [comboFor(sb), comboFor(sm), comboFor(st), comboFor(sy)].filter(Boolean);
+    /* ---------- مربع البحث: بيفلتر الماركة/الموديل وهو بيكتب ---------- */
+    (function () {
+      var q = document.getElementById(p + 'Q');
+      var res = document.getElementById(p + 'QRes');
+      if (!q || !res) return;
+      var items = rows.map(function (r) {
+        return { b: r.b.id, bn: brandName(r.b), m: r.m.id, mn: r.m.name, y: yearsLabel(r.m) || '' };
+      });
+      var hay = items.map(function (it) { return (it.bn + ' ' + it.mn + ' ' + it.b + ' ' + it.m).toLowerCase(); });
+      var hits = [], active = -1;
+      function close() { res.hidden = true; res.innerHTML = ''; active = -1; }
+      function pick(i) {
+        var it = hits[i];
+        if (!it) return;
+        sel = {};
+        sb.value = it.b; fillModels();
+        sm.value = it.m; fillTrims(); fillYears(); syncCombos();
+        q.value = it.bn + ' ' + it.mn;
+        close();
+        if (sg) sg.focus();
+      }
+      function paint() {
+        var t = q.value.trim().toLowerCase();
+        if (!t) { close(); return; }
+        var toks = t.split(/\s+/).filter(Boolean);
+        hits = [];
+        for (var i = 0; i < items.length && hits.length < 12; i++) {
+          var h = hay[i], ok = true;
+          for (var k = 0; k < toks.length; k++) { if (h.indexOf(toks[k]) < 0) { ok = false; break; } }
+          if (ok) hits.push(items[i]);
+        }
+        if (!hits.length) {
+          res.innerHTML = '<li class="ins-search-empty">' + (LANG === 'en' ? 'Nothing by that name' : 'مفيش نتيجة بالاسم ده') + '</li>';
+          res.hidden = false; active = -1; return;
+        }
+        res.innerHTML = hits.map(function (it, i) {
+          return '<li class="ins-search-item' + (i === active ? ' is-on' : '') + '" data-i="' + i + '" role="option">' +
+            '<span class="is-n">' + esc(it.bn) + ' ' + esc(it.mn) + '</span>' +
+            '<span class="is-y" dir="ltr">' + esc(it.y) + '</span></li>';
+        }).join('');
+        res.hidden = false;
+      }
+      q.addEventListener('input', paint);
+      q.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { q.value = ''; close(); }
+        else if (e.key === 'Enter') { e.preventDefault(); pick(active > -1 ? active : 0); }
+        else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          if (!hits.length) return;
+          e.preventDefault();
+          active = (active + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length;
+          paint();
+        }
+      });
+      res.addEventListener('mousedown', function (e) {
+        var li = e.target && e.target.closest ? e.target.closest('[data-i]') : null;
+        if (li) { e.preventDefault(); pick(Number(li.getAttribute('data-i'))); }
+      });
+      document.addEventListener('click', function (e) {
+        if (!res.hidden && !res.contains(e.target) && e.target !== q) close();
+      });
+    })();
     function labelFor(selEl, v) {
       for (var i = 0; i < selEl.options.length; i++) if (selEl.options[i].value === v) return (searchContext && selEl === sy && !v) ? '' : selEl.options[i].textContent;
       return '';
