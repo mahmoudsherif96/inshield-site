@@ -2773,11 +2773,25 @@ function shapeCss(shape) {
   return rules.length ? '/* شكل الموقع — من اللوحة */\n' + rules.join('\n') + '\n' : '';
 }
 
+/* تباين النصوص: القواعد دي بتتأكد إن أي كلام على سطح غامق يبان فاتح، وأي
+   كلام على سطح فاتح يبان غامق. اتقاست على الصفحات كلها (١٤٤٠ و٣٩٠). */
+const CONTRAST_CSS = [
+  '/* صفحة الحجز: العنوان والشرح على خلفية فاتحة، فالكلام غامق */',
+  '.bookwrap h1,.bookwrap h2,.bookwrap h3{color:var(--text,#0b0f0c)}',
+  '.bookwrap p,.bookwrap .muted{color:var(--muted,#5a635d)}',
+  '/* كروت الأقسام الغامقة: السطر اللاتيني الصغير كان رمادي على غامق */',
+  '.cat-tile .cat-lat,.cat-tile .muted{color:#c9d8cf}',
+  '/* السطر اللاتيني تحت أي كارت غامق */',
+  '.feat-card .cat-lat,.isr-card .cat-lat,.model-card .cat-lat{color:#c9d8cf}',
+  '/* صفحة سابقة الأعمال: سطح فاتح تحت الكلام الغامق */',
+  '.page-work{background:var(--bg,#fafaf8);border-radius:18px;padding-top:18px}'
+].join('\n') + '\n';
+
 async function themeStyles(env, request) {
   const { theme } = await effectiveTheme(env, request);
   let extra = '';
   try { extra = shapeCss(await readShapeLive(env)); } catch (e) { extra = ''; }
-  return new Response(themeCss(theme) + extra, {
+  return new Response(themeCss(theme) + extra + CONTRAST_CSS, {
     headers: {
       'content-type': 'text/css; charset=utf-8',
       'cache-control': 'public, max-age=60',

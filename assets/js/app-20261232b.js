@@ -932,10 +932,12 @@
     }
     var fields = cfg.fields.map(function (f, i) {
       var type = ['text', 'tel', 'number', 'email'].indexOf(f.type) > -1 ? f.type : 'text';
+      /* الألوان موروثة من السطح اللي الفورم واقف عليه: ما فيش لون ثابت هنا،
+         عشان ما يبقاش رمادي غامق على خلفية غامقة. */
       return '<label class="nl-f" style="display:block;margin:0 0 8px;text-align:right">' +
-        '<span style="display:block;font-size:12px;margin-bottom:4px;color:#5b6b62">' + esc(f.label) + (f.required ? ' *' : '') + '</span>' +
+        '<span class="nl-l" style="display:block;font-size:12px;margin-bottom:4px;color:inherit;opacity:.95">' + esc(f.label) + (f.required ? ' *' : '') + '</span>' +
         '<input type="' + type + '" data-nl="' + i + '"' + (f.required ? ' required' : '') +
-        ' style="width:100%;padding:10px 12px;border:1px solid #d8d5ce;border-radius:10px;font:inherit;background:#fff"></label>';
+        ' class="nl-i" style="width:100%;padding:10px 12px;border:1px solid currentColor;border-radius:10px;font:inherit;background:transparent;color:inherit"></label>';
     }).join('');
     return '<div class="nudge nl-nudge" style="max-width:420px;margin:0 auto;text-align:right"><p>' + esc(cfg.title || '') + '</p>' +
       '<form class="nl-form" id="nlForm">' + fields +
@@ -1893,7 +1895,9 @@
     if (appEl2) appEl2.hidden = true;
     host.hidden = false;
     var items = GALLERY.items;
-    host.innerHTML = '<div class="wrap page">' +
+    /* صفحة سابقة الأعمال بتقف على خلفية الصفحة زي باقي الصفحات: كلامها غامق،
+       فلازم سطح فاتح تحته عشان يبان. */
+    host.innerHTML = '<div class="wrap page page-work">' +
       '<header class="page-head"><h1>' + bi('سابقة الأعمال', 'Our work') + '</h1>' +
       '<p class="sub">' + bi('شغل حقيقي على عربيات حقيقية.', 'Real work on real cars.') + '</p></header>' +
       (items.length
