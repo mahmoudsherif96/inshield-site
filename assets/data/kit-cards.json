@@ -1,8 +1,8 @@
 {
- "version": 37,
+ "version": 38,
  "updated": "2026-12-31",
  "note": "كروت الكيت الجديدة (ستايل ٣٠ ديسمبر). الـhandle هنا هو الوحيد اللي بيعرض كارت على صفحة الموديل. الملف: assets/img/cards2/<handle>.webp",
- "count": 649,
+ "count": 650,
  "handles": [
   "acura-adx-2025-2027-interior-protection-kit-pre-cut-film",
   "acura-integra-2023-2027-interior-protection-kit",
@@ -561,6 +561,7 @@
   "rolls-royce-spectre-2024-2027-interior-protection-kit-pre-cut-film",
   "rolls-royce-wraith-protection-kit-2014-2024",
   "rox-01-2024-2027-interior-protection-kit-pre-cut-film",
+  "rox-adamas-2024-2027-interior-protection-kit",
   "saic-h5-2026-interior-protection-kit",
   "saic-z7-2026-interior-protection-kit",
   "seal-06-dm-i-2024-interior-protection-kit-pre-cut-film",
