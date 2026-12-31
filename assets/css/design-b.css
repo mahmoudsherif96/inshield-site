@@ -1366,3 +1366,10 @@ body.has-pagebg #view-app .screens-az .az.on{background:#2fb45a !important;borde
 .chip[data-year],[data-year].chip,.yearchip,.yr-chip,.years-chips .chip,
 .yrchips .chip,.yrs .chip{color:#eaf3ee !important;background:rgba(255,255,255,.12) !important;
   border-color:rgba(255,255,255,.24) !important}
+/* «فلتر وترتيب»: اللون كان جاي من قاعدة أعمق، فبنكسّرها بأولوية أعلى */
+html body #mFilter,
+html body #mFilter .bi,
+html body #mFilter .bi-en,
+html body .models-bar #mFilter,
+html body .models-bar #mFilter span{color:#fff !important}
+html body #mFilter svg{stroke:#fff !important;fill:none !important}
