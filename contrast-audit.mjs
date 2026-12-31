@@ -25,6 +25,7 @@ function blend(fg, bg) {
 
 const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox', '--disable-dev-shm-usage', '--lang=ar-EG'] });
 const out = [];
+const unmeasuredReport = [];
 for (const w of WIDTHS) {
   const p = await b.newPage();
   await p.setViewport({ width: w, height: 900 });
@@ -35,6 +36,7 @@ for (const w of WIDTHS) {
     await new Promise(r => setTimeout(r, 1800));
     const rows = await p.evaluate(() => {
       const res = [];
+      const unmeasured = [];
       const seen = new Set();
       const els = document.querySelectorAll('body *');
       for (const el of els) {
@@ -61,7 +63,7 @@ for (const w of WIDTHS) {
           }
           bgEl = bgEl.parentElement; depth++;
         }
-        if (unknown) continue;
+        if (unknown) { unmeasured.push({ txt: txt.slice(0, 40), cls: (el.className && typeof el.className === 'string') ? el.className.slice(0, 30) : el.tagName.toLowerCase(), color: cs.color }); continue; }
         if (!bg) bg = { r: 255, g: 255, b: 255, a: 1 };
         const fg = getComputedStyle(el).color;
         const m = /rgba?\(([^)]+)\)/.exec(fg || '');
@@ -78,9 +80,12 @@ for (const w of WIDTHS) {
           size, bold, cls: (el.className && typeof el.className === 'string') ? el.className.slice(0, 40) : el.tagName.toLowerCase()
         });
       }
-      return res;
+      return { res, unmeasured };
     });
-    for (const row of rows) {
+    if (rows.unmeasured && rows.unmeasured.length) {
+      unmeasuredReport.push({ w, path, count: rows.unmeasured.length, sample: rows.unmeasured.slice(0, 3).map(x => x.txt + ' [' + x.cls + ']') });
+    }
+    for (const row of rows.res) {
       const fg = { r: row.fg[0], g: row.fg[1], b: row.fg[2], a: row.fg[3] };
       const bg = { r: row.bg[0], g: row.bg[1], b: row.bg[2], a: row.bg[3] };
       const eff = blend(fg, bg);
@@ -102,4 +107,6 @@ for (const r of out) {
 console.log('FAILURES BY SURFACE:');
 Object.entries(byPage).sort((a, b) => b[1] - a[1]).forEach(([k, n]) => console.log(' ', k, n));
 console.log('TOTAL', out.filter(r => !r.err).length);
+console.log('TEXT OVER IMAGE (not measurable, check by eye):');
+for (const u of unmeasuredReport) console.log('  ' + u.w + ' ' + u.path + ' -> ' + u.count + ' | ' + u.sample.join(' · '));
 console.log(JSON.stringify(out.filter(r => !r.err).slice(0, 40), null, 1));

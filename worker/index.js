@@ -2940,7 +2940,7 @@ const CONTRAST_CSS = [
   '/* بلوك «عربيتك مش موجودة»: كان شفاف فوق صورة، فالكلام كان بيضيع */',
   '.nudge{background:var(--panel,#fff)}',
   '.nudge p,.nudge .muted{color:var(--text,#0b0f0c)}',
-  '.nudge a{color:var(--green-deep,#0b7a37)}',
+  '.nudge a,.nudge a span,.nudge a svg{color:var(--green-deep,#0b7a37);fill:currentColor}',
   '/* صفحة سابقة الأعمال: سطح فاتح، وعنوانها غامق زي باقي الصفحات */',
   '.page-work{background:var(--bg,#fafaf8);border-radius:18px;padding-top:18px}',
   '.page-work .page-head h1,.page-work .page-head h2{color:var(--text,#0b0f0c)}',
