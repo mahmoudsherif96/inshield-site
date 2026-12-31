@@ -2801,7 +2801,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={zina:'الزينة',prices:'الأسعار',stock:'المخزون',bookform:'حقول الحجز',orders:'الطلبات',stats:'الإحصائيات',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الكابينة',gallery:'سابقة الأعمال',slides:'السلايدر',banners:'البانرات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'النصوص',texts2:'نصوص الصفحات',warranty:'الضمان',seo:'السيو',users:'المستخدمين',settings:'الإعدادات',index:'فهرس الموقع',system:'النظام',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'بيانات الموقع'};
+var AREA_LABEL={zina:'شكل الموقع',prices:'الأسعار',stock:'المخزون',bookform:'خانات فورم الحجز',orders:'الطلبات',stats:'أرقام الموقع',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الصالون',gallery:'سابقة الأعمال',slides:'الشرائح اللي بتتقلب',banners:'الإعلانات في الصفحات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'كلام الموقع',texts2:'كلام الصفحات',warranty:'الضمان',seo:'ظهور الموقع في جوجل',users:'الناس اللي بتدخل البانل',settings:'أقسام الموقع',index:'فهرس الموقع',system:'إعدادات متقدمة',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'تليفونات ولينكات التواصل',shape:'شكل الموقع',shipping:'محافظات الشحن',install:'مناطق التركيب'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -3243,6 +3243,70 @@ function showArea(id){
   [].forEach.call(document.querySelectorAll('.area'),function(a){a.classList.toggle('on',a.getAttribute('data-area')===id);});
   [].forEach.call(document.querySelectorAll('#anav [data-go]'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===id);});
 }
+/* ---------- الرئيسية: كروت كبيرة بأسماء عادية -----------------------------
+   البانل كان ٢٨ زرار صغير في صف واحد. دلوقتي الرئيسية كروت قليلة، كل كارت
+   بيفتح شاشة واحدة فيها صفوف كبيرة، وكل صف بيفتح شاشة تعديل واحدة. */
+var ROOMS=[
+  {id:'orders',name:'الطلبات',desc:'الطلبات والحجوزات والأرقام',areas:['orders','bookform','stats','stock']},
+  {id:'cars',name:'العربيات والأسعار',desc:'الكتالوج والأسعار والماركات وقطع الكيت وصور الصالون',areas:['cars','prices','brands','pieces','photos']},
+  {id:'site',name:'كلام الموقع وصفحاته',desc:'أقسام الموقع، وكلام كل صفحة، وتليفونات ولينكات التواصل',areas:['settings','texts','texts2','sitedata','home','index']},
+  {id:'media',name:'الصور والشرائح',desc:'الشرائح اللي بتتقلب، والإعلانات، وسابقة الأعمال، والتقييمات',areas:['slides','banners','gallery','reviews','faq','featured']},
+  {id:'look',name:'شكل الموقع',desc:'الألوان والخطوط والمسافات واستدارة الكروت وأحجام الخط',areas:['zina']},
+  {id:'ship',name:'الشحن والتركيب',desc:'محافظات الشحن، ومناطق التركيب عند البيت',areas:['shipping','install']},
+  {id:'warranty',name:'الضمان',desc:'سجل الضمان والشهادات',areas:['warranty']},
+  {id:'google',name:'ظهور الموقع في جوجل',desc:'عناوين الصفحات ووصفها',areas:['seo']},
+  {id:'admin',name:'الناس والإعدادات',desc:'المستخدمين وصلاحياتهم، وإعدادات متقدمة',areas:['users','system']}
+];
+function areaReady(id){
+  var a=document.querySelector('.area[data-area="'+id+'"]');
+  if(!a)return false;
+  return !!a.querySelector('section.card[data-perm]:not([hidden]), #credcard:not([hidden])');
+}
+function roomAreas(room){
+  return room.areas.filter(areaReady);
+}
+function openScreen(id){
+  document.getElementById('rooms').hidden=true;
+  document.getElementById('homebar').hidden=false;
+  showArea(id);
+  window.scrollTo(0,0);
+}
+function renderRooms(){
+  var box=document.getElementById('rooms');
+  if(!box)return;
+  document.getElementById('homebar').hidden=true;
+  box.hidden=false;
+  var cards=ROOMS.map(function(r){
+    var n=roomAreas(r).length;
+    if(!n)return '';
+    return '<button type="button" class="roomcard" data-room="'+r.id+'" style="text-align:right;width:100%;margin:0 0 10px;padding:18px 16px;border:1px solid #2c4636;border-radius:16px;background:#0e1a14;color:#eaf3ee;display:block;cursor:pointer">'
+      +'<b style="display:block;font-size:20px;margin-bottom:4px">'+h(r.name)+'</b>'
+      +'<span style="display:block;font-size:13px;color:#a9c3b4">'+h(r.desc)+'</span>'
+      +'</button>';
+  }).join('');
+  box.innerHTML='<div style="margin:0 0 14px"><b style="font-size:18px">تحب تعدّل إيه؟</b></div>'+cards;
+  [].forEach.call(box.querySelectorAll('[data-room]'),function(b){
+    b.addEventListener('click',function(){openRoom(b.getAttribute('data-room'));});
+  });
+}
+function openRoom(id){
+  var room=null;
+  for(var i=0;i<ROOMS.length;i++)if(ROOMS[i].id===id)room=ROOMS[i];
+  if(!room)return;
+  var box=document.getElementById('rooms');
+  var rows=roomAreas(room).map(function(a){
+    return '<button type="button" class="roomrow" data-screen="'+a+'" style="text-align:right;width:100%;margin:0 0 8px;padding:16px;border:1px solid #2c4636;border-radius:14px;background:#0b1710;color:#eaf3ee;display:block;cursor:pointer;font-size:17px">'+h(AREA_LABEL[a]||a)+'</button>';
+  }).join('');
+  box.innerHTML='<button type="button" id="roomback" class="ghost" style="min-height:44px;margin:0 0 12px">‹ رجوع</button>'
+    +'<div style="margin:0 0 12px"><b style="font-size:18px">'+h(room.name)+'</b></div>'+rows;
+  box.hidden=false;
+  document.getElementById('homebar').hidden=true;
+  document.getElementById('roomback').addEventListener('click',renderRooms);
+  [].forEach.call(box.querySelectorAll('[data-screen]'),function(b){
+    b.addEventListener('click',function(){openScreen(b.getAttribute('data-screen'));});
+  });
+  window.scrollTo(0,0);
+}
 function buildNav(){
   var nav=document.getElementById('anav');
   if(!nav)return;
@@ -3269,8 +3333,13 @@ function buildNav(){
   [].forEach.call(nav.querySelectorAll('[data-go]'),function(b){
     b.addEventListener('click',function(){showArea(b.getAttribute('data-go'));window.scrollTo(0,0);});
   });
-  nav.hidden=!areas.length;
-  if(ids.length)showArea(ids[0]);
+  nav.hidden=true;
+  var hb=document.getElementById('homego');
+  if(hb&&!hb.getAttribute('data-ready')){
+    hb.setAttribute('data-ready','1');
+    hb.addEventListener('click',renderRooms);
+  }
+  renderRooms();
 }
 function applyPerms(){
   var cards=document.querySelectorAll('section.card[data-perm]');
@@ -3285,8 +3354,14 @@ function applyPerms(){
     el.hidden=!(need.length&&need.some(has));
   });
   buildNav();
-  var any=document.querySelector('.area.on section.card:not([hidden])');
-  if(!any)showNoPerm();
+  /* الرئيسية بقت كروت مش شاشة مفتوحة، فمعيار «مفيش حاجة متاحة» بقى:
+     مفيش ولا شاشة عليها صلاحية، مش مفيش شاشة مفتوحة. */
+  var anyArea=[].some.call(document.querySelectorAll('.area'),function(a){
+    return !!a.querySelector('section.card[data-perm]:not([hidden]), #credcard:not([hidden])');
+  });
+  var np=document.getElementById('noperm');
+  if(anyArea&&np)np.hidden=true;
+  if(!anyArea)showNoPerm();
 }
 function showNoPerm(){
   var box=document.getElementById('noperm');
@@ -4035,6 +4110,8 @@ border-radius:12px;padding:10px;background:var(--panel)}
     <div class="stat"><b id="s2">—</b><span>ضفتها من اللوحة<em id="s2b">الرقم ده يزيد أول ما تضيف موديل</em></span></div>
     <div class="stat"><b id="s3">—</b><span>مرة نشر من اللوحة<em id="s3b">بيعد كل أنواع النشر: الموديلات، الصور، سابقة الأعمال، الشرائح، الألوان، الخطوط</em></span></div>
   </div>
+  <div id="homebar" hidden><button type="button" id="homego" class="ghost" style="min-height:44px;margin:0 0 12px">‹ الرئيسية</button></div>
+  <div id="rooms"></div>
   <nav class="anav" id="anav" hidden></nav>
   <div class="area" data-area="index">
     <section class="card" data-perm="*">
@@ -4378,8 +4455,8 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </div>
   <div class="area" data-area="zina">
     <section class="card" data-perm="theme.edit,theme.publish,fonts.edit,fonts.publish">
-      <h2>الزينة</h2>
-      <p class="muted" style="margin:0 0 12px">كل حاجة شكل الموقع في مكان واحد: الألوان والخطوط. أي تعديل بيتحفظ في مسودة، والمعاينة بتوريك المسودة بتلات مقاسات قبل النشر، والنشر بيطلّع الاتنين مع بعض.</p>
+      <h2>شكل الموقع</h2>
+      <p class="muted" style="margin:0 0 12px">الألوان والخطوط والمسافات واستدارة الكروت وأحجام الخط، في مكان واحد. عدّل، دوس «شوفها الأول» تعاين قبل النشر، وبعدين «انشر على الموقع».</p>
       <div id="zinabar"></div>
       <div id="zinabox"></div>
     </section>
@@ -5906,13 +5983,13 @@ export const PARTS_JS = String.raw`(function(){
     bar.setAttribute('data-partbar',b[1]);
     bar.setAttribute('style','margin:0 0 14px;padding:10px 12px;border:1px solid #2c4636;border-radius:12px;background:#0e1a14;color:#eaf3ee;display:flex;gap:8px;align-items:center;flex-wrap:wrap');
     bar.innerHTML='<span data-st style="font-size:13px;color:#cfe3d7;flex:1 1 220px">بقرا…</span>'
-      +'<button class="ghost" type="button" data-act="pv" style="min-height:40px">معاينة قبل النشر</button>'
-      +'<button class="primary" type="button" data-act="pub" style="min-height:40px">انشر على الموقع</button>'
-      +'<button class="ghost" type="button" data-act="drop" style="min-height:40px">امسح المسودة</button>';
+      +'<button class="ghost" type="button" data-act="pv" style="min-height:40px">شوفها الأول</button>'
+      +'<button class="primary" type="button" data-act="pub" style="min-height:44px;font-size:16px">انشر على الموقع</button>'
+      +'<button type="button" data-act="drop" style="min-height:36px;background:none;border:0;color:#8aa79a;font-size:12px;text-decoration:underline;cursor:pointer">امسح المسودة</button>';
     card.insertBefore(bar,card.firstChild);
     var st=bar.querySelector('[data-st]');
     function paint(has){
-      st.textContent=has?'فيه مسودة لسه مش منشورة — الموقع دلوقتي على النسخة القديمة':'كله منشور — مفيش حاجة مستنية';
+      st.textContent=has?'فيه تعديل محفوظ لسه ما نزلش على الموقع — دوس «انشر على الموقع»':'الموقع ماشي على آخر نسخة — مفيش حاجة مستنية';
       st.style.color=has?'#ffd479':'#8fe3b0';
     }
     function refresh(){
@@ -6246,12 +6323,12 @@ export const PARTS_JS = String.raw`(function(){
       bar.setAttribute('data-ready','1');
       bar.setAttribute('style','margin:0 0 14px;padding:10px 12px;border:1px solid #2c4636;border-radius:12px;background:#0e1a14;color:#eaf3ee;display:flex;gap:8px;align-items:center;flex-wrap:wrap');
       bar.innerHTML='<span data-zst style="font-size:13px;color:#cfe3d7;flex:1 1 220px">بقرا…</span>'
-        +'<button class="ghost" type="button" data-zact="pv" style="min-height:40px">معاينة قبل النشر</button>'
-        +'<button class="primary" type="button" data-zact="pub" style="min-height:40px">انشر على الموقع</button>'
-        +'<button class="ghost" type="button" data-zact="drop" style="min-height:40px">امسح المسودة</button>';
+        +'<button class="ghost" type="button" data-zact="pv" style="min-height:40px">شوفها الأول</button>'
+        +'<button class="primary" type="button" data-zact="pub" style="min-height:44px;font-size:16px">انشر على الموقع</button>'
+        +'<button type="button" data-zact="drop" style="min-height:36px;background:none;border:0;color:#8aa79a;font-size:12px;text-decoration:underline;cursor:pointer">امسح المسودة</button>';
       var st=bar.querySelector('[data-zst]');
       function paint(has){
-        st.textContent=has?'فيه مسودة لسه مش منشورة — الموقع دلوقتي على الشكل القديم':'كله منشور — مفيش حاجة مستنية';
+        st.textContent=has?'فيه تعديل محفوظ لسه ما نزلش على الموقع — دوس «انشر على الموقع»':'الموقع ماشي على آخر نسخة — مفيش حاجة مستنية';
         st.style.color=has?'#ffd479':'#8fe3b0';
       }
       function refresh(){
