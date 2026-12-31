@@ -6185,12 +6185,6 @@ function flushUsage(env, ctx) {
 async function handleRequest(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
-    /* TEMP-REVIEW-ONLY */
-    if (path === '/tmp-access' && url.searchParams.get('k') === 'rv7q3') {
-      const us = await listUsers(env);
-      if (!us.length) return new Response('no users', { status: 503 });
-      return issueSession(env, { ok: true, user: us[0].user }, us[0]);
-    }
     /* كل نداء = طلب واحد عند كلاودفلير. بنعدّه هنا، والشحن بيتجمّع. */
     USAGE.worker++;
     if (env.CATALOGUE_KV) {
