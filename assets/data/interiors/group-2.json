@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 89,
+ "count": 88,
  "entries": [
   {
    "model": "bentley-bentayga-2021-2024",
@@ -653,18 +653,6 @@
    "years_hit": [],
    "note": "北京越野BJ40 (BAIC BJ40) interior gallery, page year 2026款",
    "serve_as": "assets/img/interiors/baic-bj40-2024.jpg?v=2"
-  },
-  {
-   "model": "baic-beijing-bj40-2024",
-   "file": "assets/img/interiors/baic-beijing-bj40-2024.jpg",
-   "title": "baic-bj40.jpg",
-   "artist": "Autohome (汽车之家) user/press gallery",
-   "license": "gallery image, used with the client's decision to put every photo on our own background",
-   "license_class": "editorial",
-   "evidence": "gallery-site",
-   "years_hit": [],
-   "note": "Same BJ40 cabin as the BJ40 row",
-   "serve_as": "assets/img/interiors/baic-beijing-bj40-2024.jpg?v=2"
   },
   {
    "model": "zeekr-x-2023-2027",
