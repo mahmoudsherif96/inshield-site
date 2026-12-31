@@ -2799,7 +2799,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={stock:'المخزون',bookform:'حقول الحجز',orders:'الطلبات',stats:'الإحصائيات',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الكابينة',gallery:'سابقة الأعمال',slides:'السلايدر',banners:'البانرات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'النصوص',texts2:'نصوص الصفحات',warranty:'الضمان',seo:'السيو',users:'المستخدمين',settings:'الإعدادات',index:'فهرس الموقع',system:'النظام',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط'};
+var AREA_LABEL={stock:'المخزون',bookform:'حقول الحجز',orders:'الطلبات',stats:'الإحصائيات',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الكابينة',gallery:'سابقة الأعمال',slides:'السلايدر',banners:'البانرات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'النصوص',texts2:'نصوص الصفحات',warranty:'الضمان',seo:'السيو',users:'المستخدمين',settings:'الإعدادات',index:'فهرس الموقع',system:'النظام',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'بيانات الموقع'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -3255,7 +3255,7 @@ function buildNav(){
     if(!id||seen[id])return;
     seen[id]=1;ids.push(id);
   });
-  var ORDER=['orders','bookform','stock','stats','cars','brands','pieces','photos','gallery','slides','banners','reviews','faq','featured','texts','texts2','home','theme','fonts','warranty','seo','users','settings','index','system'];
+  var ORDER=['orders','bookform','stock','stats','cars','brands','pieces','photos','gallery','slides','banners','reviews','faq','featured','texts','texts2','sitedata','home','theme','fonts','warranty','seo','users','settings','index','system'];
   ids.sort(function(a,b){
     var ia=ORDER.indexOf(a),ib=ORDER.indexOf(b);
     if(ia<0)ia=99;if(ib<0)ib=99;
@@ -4282,6 +4282,40 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </section>
   </div>
 
+  <div class="area" data-area="sitedata">
+    <section class="card" data-perm="site.edit,site.publish">
+      <h2>بيانات الموقع</h2>
+      <p class="muted" style="margin:0 0 12px">الأرقام والروابط اللي بتظهر في كل الصفحات: الواتساب، التليفون، السوشيال، اللوكيشن، واللوجو. التعديل بيتحفظ في مسودة الأول، والموقع بيفضل زي ما هو لحد ما تنشر.</p>
+      <div class="row g2">
+        <div><label for="sdwa">رقم الواتساب (بكود الدولة، أرقام بس)</label><input id="sdwa" dir="ltr" placeholder="201147020100"></div>
+        <div><label for="sdtel">رقم التليفون الدولي (بيبدأ بـ +)</label><input id="sdtel" dir="ltr" placeholder="+201147020100"></div>
+      </div>
+      <div class="row g2" style="margin-top:10px">
+        <div><label for="sddisp">رقم التليفون زي ما بيتكتب للزائر</label><input id="sddisp" dir="ltr" placeholder="01147020100"></div>
+        <div><label for="sdfb">لينك فيسبوك</label><input id="sdfb" dir="ltr" placeholder="https://www.facebook.com/..."></div>
+      </div>
+      <div class="row g2" style="margin-top:10px">
+        <div><label for="sdig">لينك إنستجرام</label><input id="sdig" dir="ltr" placeholder="https://www.instagram.com/..."></div>
+        <div><label for="sdtt">لينك تيك توك</label><input id="sdtt" dir="ltr" placeholder="https://www.tiktok.com/@..."></div>
+      </div>
+      <div style="margin-top:10px"><label for="sdmap">لينك اللوكيشن على الخريطة</label><input id="sdmap" dir="ltr" placeholder="https://maps.app.goo.gl/..."></div>
+      <div style="margin-top:12px">
+        <label for="sdlogofile">اللوجو</label>
+        <div class="drop" id="sdlogo"><span>ارفع صورة اللوجو (PNG شفاف أفضل)</span></div>
+        <input type="file" id="sdlogofile" accept="image/*" hidden>
+        <p class="muted" style="margin:6px 0 0">لو سِبته فاضي، اللوجو الحالي بيفضل زي ما هو.</p>
+      </div>
+      <p class="err" id="sderr"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="primary" id="sdsave" type="button">احفظ في المسودة</button>
+        <button class="ghost" id="sdprev" type="button">معاينة قبل النشر</button>
+        <button id="sdpub" data-need-perm="site.publish" type="button">انشر على الموقع</button>
+        <button class="ghost" id="sdreset" type="button">رجّع المنشور</button>
+      </div>
+      <p class="tstate" id="sdst">—</p>
+      <div class="pub" id="sdpubout"></div>
+    </section>
+  </div>
   <div class="area" data-area="theme">
     <section class="card" data-perm="theme.edit,theme.publish">
       <h2>ألوان الموقع</h2>
@@ -5524,4 +5558,159 @@ export const STOCK_JS = String.raw`(function(){
     if(b&&b.getAttribute('data-go')==='stock')setTimeout(boot,60);
   },false);
   if(document.readyState!=='loading')setTimeout(boot,500);else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,500);});
-})();`;
+})();
+
+/* ---------- بيانات الموقع ----------
+   الأرقام والروابط كانت في الكود: أرقام في الوركر، وروابط ثابتة في الـHTML.
+   الشاشة دي بتحفظهم في مسودة، والمعاينة بتفتح الموقع بالمسودة من غير ما
+   الزوار يشوفوها، والنشر بيكتب على الموقع. */
+var SD={j:null,logo:'',logoHead:''};
+function sdGet(id){return document.getElementById(id);}
+function sdRead(){return {
+  whatsapp:(sdGet('sdwa')||{}).value||'',
+  phoneIntl:(sdGet('sdtel')||{}).value||'',
+  phoneDisplay:(sdGet('sddisp')||{}).value||'',
+  facebook:(sdGet('sdfb')||{}).value||'',
+  instagram:(sdGet('sdig')||{}).value||'',
+  tiktok:(sdGet('sdtt')||{}).value||'',
+  maps:(sdGet('sdmap')||{}).value||'',
+  logo:SD.logo||'',
+  logoHead:SD.logoHead||''
+};}
+function sdPaintLogo(url){
+  var b=sdGet('sdlogo');if(!b)return;
+  if(url){b.className='drop has';setDropHtml(b,'<img src="'+h(url)+'" alt=""><span>دوس تغيّر اللوجو</span>');}
+  else{b.className='drop';setDropText(b,'ارفع صورة اللوجو (PNG شفاف أفضل)');}
+}
+function sdPaint(j){
+  SD.j=j;
+  var d=(j&&(j.draft||j.effective))||{};
+  if(sdGet('sdwa'))sdGet('sdwa').value=d.whatsapp||'';
+  if(sdGet('sdtel'))sdGet('sdtel').value=d.phoneIntl||'';
+  if(sdGet('sddisp'))sdGet('sddisp').value=d.phoneDisplay||'';
+  if(sdGet('sdfb'))sdGet('sdfb').value=d.facebook||'';
+  if(sdGet('sdig'))sdGet('sdig').value=d.instagram||'';
+  if(sdGet('sdtt'))sdGet('sdtt').value=d.tiktok||'';
+  if(sdGet('sdmap'))sdGet('sdmap').value=d.maps||'';
+  SD.logo=d.logo||'';SD.logoHead=d.logoHead||'';sdPaintLogo(SD.logo);
+  var st=sdGet('sdst');
+  if(st){
+    var bits=[(j&&j.hasDraft)?'فيه مسودة مش منشورة':'مفيش مسودة'];
+    if(j&&j.publishedAt){try{bits.push('آخر نشر: '+new Date(j.publishedAt).toLocaleString('ar-EG'));}catch(e){bits.push('منشور');}}
+    else bits.push('لسه مفيش نشر من اللوحة — الموقع على الأرقام الأصلية');
+    st.textContent=bits.join(' · ');
+  }
+  var e=sdGet('sderr');if(e)e.textContent='';
+}
+async function loadSiteData(){
+  var j;try{j=await api('site-data');}catch(err){j=null;}
+  if(!j||!j.ok){var e=sdGet('sderr');if(e)e.textContent=(j&&j.error)||'مش عارف أقرا بيانات الموقع';return;}
+  sdPaint(j);
+}
+async function sdCall(path,body){
+  var e=sdGet('sderr');if(e)e.textContent='';
+  var j;try{j=await api(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body||{})});}catch(err){j=null;}
+  if(!j||!j.ok){if(e)e.textContent=(j&&j.error)||'حصلت مشكلة، جرّب تاني';return null;}
+  return j;
+}
+(function(){
+  if(!sdGet('sdwa'))return;
+  sdGet('sdsave').addEventListener('click',async function(){
+    var b=this;b.disabled=true;
+    var j=await sdCall('site-data/save',{data:sdRead()});
+    b.disabled=false;
+    if(!j)return;
+    toast('اتحفظ في المسودة — اضغط «انشر على الموقع» عشان يبان');
+    loadSiteData();
+  });
+  sdGet('sdprev').addEventListener('click',async function(){
+    var b=this;b.disabled=true;
+    var j=await sdCall('site-data/preview',{data:sdRead()});
+    b.disabled=false;
+    if(!j||!j.url)return;
+    openPreview(j.url);
+    toast('دي المسودة — الزوار مش بيشوفوها');
+  });
+  sdGet('sdpub').addEventListener('click',async function(){
+    var b=this;b.disabled=true;
+    var j=await sdCall('site-data/publish',{data:sdRead()});
+    b.disabled=false;
+    if(!j)return;
+    toast('اتنشر على الموقع');
+    var out=sdGet('sdpubout');
+    if(out)out.innerHTML=pubOk(j,'بيانات الموقع','');
+    loadSiteData();
+  });
+  sdGet('sdreset').addEventListener('click',async function(){
+    if(!confirm('ترجّع المسودة للي منشور على الموقع؟'))return;
+    var b=this;b.disabled=true;
+    var j=await sdCall('site-data/reset',{});
+    b.disabled=false;
+    if(!j)return;
+    toast('المسودة رجعت للمنشور');
+    loadSiteData();
+  });
+  sdGet('sdlogo').addEventListener('click',function(){sdGet('sdlogofile').click();});
+  sdGet('sdlogofile').addEventListener('change',async function(){
+    var f=this.files&&this.files[0];if(!f)return;
+    var box=sdGet('sdlogo');
+    box.className='drop';setDropText(box,'بجهّز الصورة...');
+    try{
+      var blob=null;
+      try{blob=await prep(f);}catch(e){blob=null;}
+      var r=await fetch('/api/admin/upload?dest=banner',{method:'POST',headers:{'x-inshield':'1','content-type':(blob&&blob.type)||f.type||'image/png'},body:blob||f});
+      var j=await r.json();
+      if(!j||!j.ok){setDropText(box,(j&&j.error)||'الرفع فشل');return;}
+      SD.logo=j.url||'';sdPaintLogo(SD.logo);
+      toast('اللوجو اترفع — احفظ المسودة وانشر');
+    }catch(err){setDropText(box,'حصلت مشكلة في الرفع');}
+    this.value='';
+  });
+  /* تحميل الشاشة أول ما تتفتح من القايمة، وأول مرة اللوحة تفتح عليها */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('#anav [data-go]'):null;
+    if(b&&b.getAttribute('data-go')==='sitedata')setTimeout(loadSiteData,60);
+  },false);
+  var onArea=document.querySelector('.area[data-area="sitedata"].on');
+  if(onArea)loadSiteData();
+})();
+
+/* ---------- معاينة قبل النشر بثلاث مقاسات ----------
+   المعاينة بتفتح فوق اللوحة نفسها، بتلات مقاسات (أندرويد/آيفون/ديسكتوب)،
+   عشان صاحب الموقع يشوف الشكل الحقيقي قبل ما يدوس «انشر». نفس المكوّن
+   ده بيتنادى من أي جزء عنده معاينة، فمفيش نسخة تانية لكل شاشة. */
+function openPreview(url){
+  var old=document.getElementById('pvwrap');
+  if(old&&old.parentNode)old.parentNode.removeChild(old);
+  var devices=[
+    {k:'android',label:'أندرويد',w:360,h:740},
+    {k:'iphone',label:'آيفون',w:390,h:844},
+    {k:'desktop',label:'ديسكتوب',w:1280,h:800}
+  ];
+  var avail=Math.max(220,(window.innerWidth-90)/3);
+  var wrap=document.createElement('div');
+  wrap.id='pvwrap';
+  wrap.setAttribute('style','position:fixed;inset:0;z-index:9999;background:rgba(6,10,8,.9);display:flex;flex-direction:column;direction:rtl;font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif');
+  var head='<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0f1a14;color:#eaf3ee;border-bottom:1px solid #23392c">'
+    +'<b style="font-size:15px">معاينة قبل النشر</b>'
+    +'<span style="opacity:.65;font-size:12px">دي المسودة — الزوار مش بيشوفوها</span>'
+    +'<a href="'+h(url)+'" target="_blank" rel="noopener" style="margin-inline-start:auto;color:#8fe3b0;text-decoration:none;font-size:13px">افتح في تاب جديد</a>'
+    +'<button type="button" id="pvclose" style="background:#1d2c23;color:#eaf3ee;border:1px solid #2f4a3a;border-radius:10px;padding:6px 12px;cursor:pointer">قفل</button>'
+    +'</div>';
+  var body='<div style="flex:1;display:flex;gap:16px;padding:16px;overflow:auto;align-items:flex-start;justify-content:center">';
+  devices.forEach(function(d){
+    var sc=Math.min(1,avail/d.w);
+    var ow=Math.round(d.w*sc), oh=Math.round(d.h*sc);
+    body+='<div style="flex:0 0 auto;text-align:center">'
+      +'<div style="color:#cfe3d7;font-size:12px;margin-bottom:6px">'+h(d.label)+' · '+d.w+'px</div>'
+      +'<div style="width:'+ow+'px;height:'+oh+'px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)">'
+      +'<iframe src="'+h(url)+'" title="'+h(d.label)+'" style="width:'+d.w+'px;height:'+d.h+'px;border:0;display:block;transform:scale('+sc+');transform-origin:top left" loading="lazy"></iframe>'
+      +'</div></div>';
+  });
+  body+='</div>';
+  wrap.innerHTML=head+body;
+  document.body.appendChild(wrap);
+  document.getElementById('pvclose').addEventListener('click',function(){if(wrap.parentNode)wrap.parentNode.removeChild(wrap);});
+  document.addEventListener('keydown',function esc(e){if(e.key==='Escape'){if(wrap.parentNode)wrap.parentNode.removeChild(wrap);document.removeEventListener('keydown',esc);}});
+}
+`;

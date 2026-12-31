@@ -31,6 +31,7 @@ import { GUIDES, GUIDE_PATHS } from './guides.js';
 import { commitFiles, ghHeaders } from './commit.js';
 import { withTexts, textsApi } from './texts.js';
 import { pagesApi, rootInner as pgRootInner, PAGE_DEFS, pageMetaOverrides, readImageOverrides, guideMapFor } from './pages.js';
+import { siteApi, withSiteData, readSiteLive } from './sitedata.js';
 import { validateItems, MAX_ITEMS } from './gallery.js';
 import { pathFor, brandPath, buildIndex, resolve as resolvePath, SECTIONS } from './routes.js';
 import { buildSsr } from './ssr.js';
@@ -139,6 +140,8 @@ export const PERMS = [
   { id: 'theme.publish', ar: 'نشر الألوان', desc: 'ينشر الألوان على الموقع.', ownerOnly: true },
   { id: 'fonts.edit', ar: 'خطوط الموقع', desc: 'يغيّر خط الموقع وحجم النص ووزن العناوين، ويحفظها في مسودة.' },
   { id: 'fonts.publish', ar: 'نشر الخطوط', desc: 'ينشر الخطوط على الموقع.', ownerOnly: true },
+  { id: 'site.edit', ar: 'بيانات الموقع', desc: 'يعدّل رقم الواتساب والتليفون، ولينكات السوشيال واللوكيشن، واللوجو، ويحفظهم في مسودة.' },
+  { id: 'site.publish', ar: 'نشر بيانات الموقع', desc: 'ينشر أرقام وروابط الموقع على الموقع.', ownerOnly: true },
   { id: 'faq.edit', ar: 'الأسئلة الشائعة', desc: 'يضيف سؤال ويعدّل جوابه ويرتّبهم ويشيلهم، ويحفظهم في مسودة.' },
   { id: 'faq.publish', ar: 'نشر الأسئلة الشائعة', desc: 'ينشر الأسئلة على الموقع.', ownerOnly: true },
   { id: 'brands.edit', ar: 'الماركات', desc: 'يعدّل اسم الماركة بالعربي واللاتيني، ويرتّبهم، ويغيّر العلامة، ويحفظ في مسودة.' },
@@ -219,6 +222,13 @@ export const ROUTE_PERMS = {
   'POST texts/save': ['texts.edit'],
   'POST texts/reset': ['texts.edit'],
   'POST texts/publish': ['texts.publish'],
+  /* بيانات الموقع: الأرقام والروابط واللوجو */
+  'GET site-data': ['site.edit', 'site.publish'],
+  'POST site-data/save': ['site.edit'],
+  'POST site-data/reset': ['site.edit'],
+  'POST site-data/discard': ['site.edit'],
+  'POST site-data/preview': ['site.edit'],
+  'POST site-data/publish': ['site.publish'],
   'GET pages/text': ['texts.edit', 'texts.publish'],
   'POST pages/text/save': ['texts.edit'],
   'POST pages/text/reset': ['texts.edit'],
@@ -2825,6 +2835,12 @@ async function apiInner(request, env, url, ctx) {
   const needPerm = ROUTE_PERMS[routeKey];
   if (needPerm && needPerm.length && !hasPerm(session.user, needPerm)) {
     return jsonResp({ ok: false, code: 'no_perm', need: needPerm, error: 'القسم ده مش من صلاحياتك' }, 403);
+  }
+
+  /* بيانات الموقع: واتساب، تليفون، سوشيال، لوكيشن، لوجو. مسودة ونشر. */
+  if (path.indexOf('site-data') === 0) {
+    const sd = await siteApi(path, method, request, env, { canPublish: hasPerm(session.user, ['site.publish']) });
+    if (sd) return jsonResp(sd, sd.ok ? 200 : 400);
   }
 
   /* نصوص الموقع: قايمة من الموقع نفسه، تعديل، حفظ فوري، وتثبيت في الريبو. */
@@ -7424,6 +7440,9 @@ export default {
     if (reqUrl.hostname === 'inshield-catalogue.inshield-eg.workers.dev') {
       return Response.redirect('https://inshieldprotection.com' + reqUrl.pathname + reqUrl.search, 301);
     }
-    return withTexts(env, request, withSeason(request, withSecurityHeaders(await handleRequest(request, env, ctx))));
+    const siteRes = await withTexts(env, request, withSeason(request, withSecurityHeaders(await handleRequest(request, env, ctx))));
+    /* بيانات الموقع آخر طبقة: الأرقام والروابط بتتستبدل في الـHTML النهائي،
+       فبتغطي الصفحات الثابتة والـSSR وأي صفحة جديدة من غير ما تلمسها. */
+    return await withSiteData(env, request, siteRes);
   }
 };
