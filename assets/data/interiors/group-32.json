@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 26,
+ "count": 29,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -327,6 +327,45 @@
    "license_class": "gallery",
    "source_url": "https://www.sohu.com/a/692704004_121647327",
    "evidence": "Photograph of a BYD e9 cabin from a sohu gallery piece: whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "byd-song-l-2024-2025",
+   "file": "assets/img/interiors/byd-song-l-2024-2025.jpg",
+   "serve_as": "assets/img/interiors/byd-song-l-2024-2025.jpg?v=2",
+   "supersedes": true,
+   "title": "BYD Song L interior (dongchedi gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.dongchedi.com/auto/series/20012/images-ns?carId=253181",
+   "evidence": "Dongchedi gallery photograph of a Song L cabin: whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "byd-leopard-8-interior-protection-kit-2024-2025",
+   "file": "assets/img/interiors/byd-leopard-8-interior-protection-kit-2024-2025.jpg",
+   "serve_as": "assets/img/interiors/byd-leopard-8-interior-protection-kit-2024-2025.jpg?v=2",
+   "supersedes": true,
+   "title": "BYD Leopard 8 interior (dongchedi gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.dongchedi.com/auto/series/9246/images-ns?carId=242414",
+   "evidence": "Dongchedi gallery photograph of a Leopard 8 cabin: dashboard, screens, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "byd-song-pro-interior-protection-kit-2024",
+   "file": "assets/img/interiors/byd-song-pro-interior-protection-kit-2024.jpg",
+   "serve_as": "assets/img/interiors/byd-song-pro-interior-protection-kit-2024.jpg?v=2",
+   "supersedes": true,
+   "title": "BYD Song Pro interior (dongchedi gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.dongchedi.com/series-3195/images/ns-x-x-x",
+   "evidence": "Dongchedi gallery photograph of a Song Pro cabin: whole dashboard, centre screen and console, no watermark. Replaces a manufacturer studio image that was on this row.",
    "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
   }
  ]

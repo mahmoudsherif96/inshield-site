@@ -5830,8 +5830,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-song-pro-2024.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/byd-song-pro-interior-protection-kit-2024.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "byd-shark-2025",
@@ -8217,8 +8217,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-song-l-2024-2025.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/byd-song-l-2024-2025.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "byd-song-ev-plus-interior-protection-kit-2023-2025",
@@ -8423,8 +8423,8 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interior": "assets/img/interiors/byd-leopard-8-2024-2025.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/byd-leopard-8-interior-protection-kit-2024-2025.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "byd-song-plus-interior-protection-kit-2020-2022",

@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 157,
+ "count": 154,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -582,10 +582,6 @@
    "serve_as": "assets/img/interiors/mercedes-benz-s-class-580-2023-2026.jpg?v=2"
   },
   {
-   "model": "byd-song-pro-interior-protection-kit-2024",
-   "file": "assets/img/interiors/byd-song-pro-2024.jpg"
-  },
-  {
    "model": "byd-sealion-05-ev-2025",
    "file": "assets/img/interiors/byd-sealion-05-ev-2025.jpg"
   },
@@ -654,10 +650,6 @@
    "file": "assets/img/interiors/byd-frigate-07-2023.jpg"
   },
   {
-   "model": "byd-leopard-8-interior-protection-kit-2024-2025",
-   "file": "assets/img/interiors/byd-leopard-8-2024-2025.jpg"
-  },
-  {
    "model": "byd-atto-2-2026-2027",
    "file": "assets/img/interiors/byd-atto-2-2026-2027.jpg"
   },
@@ -700,10 +692,6 @@
   {
    "model": "byd-song-ev-plus-interior-protection-kit-2023-2025",
    "file": "assets/img/interiors/byd-song-ev-plus-2023-2025.jpg"
-  },
-  {
-   "model": "byd-song-l-2024-2025",
-   "file": "assets/img/interiors/byd-song-l-2024-2025.jpg"
   },
   {
    "model": "byd-song-plus-interior-protection-kit-2020-2022",
@@ -1214,6 +1202,18 @@
   {
    "model": "byd-e9-2023",
    "file": "assets/img/interiors/byd-e9-2023.jpg"
+  },
+  {
+   "model": "byd-song-pro-interior-protection-kit-2024",
+   "file": "assets/img/interiors/byd-song-pro-2024.jpg"
+  },
+  {
+   "model": "byd-leopard-8-interior-protection-kit-2024-2025",
+   "file": "assets/img/interiors/byd-leopard-8-2024-2025.jpg"
+  },
+  {
+   "model": "byd-song-l-2024-2025",
+   "file": "assets/img/interiors/byd-song-l-2024-2025.jpg"
   }
  ]
 }
