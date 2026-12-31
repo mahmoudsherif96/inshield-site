@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 128,
+ "count": 127,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -380,16 +380,6 @@
    "evidence": "Commons file names generation W223 and the model",
    "years_hit": [],
    "serve_as": "assets/img/interiors/mercedes-benz-s-class-2021-2026.jpg?v=2"
-  },
-  {
-   "model": "mg-4-ev-2025",
-   "file": "assets/img/interiors/mg-4-ev-2025.jpg",
-   "title": "MG4 Urban front cabin (MG Egypt media library)",
-   "artist": "MG Egypt (official importer)",
-   "license": "",
-   "license_class": "unclear",
-   "evidence": "importer media library, file named for the model; page dated 2026-11/2026-12 upload folder",
-   "years_hit": []
   },
   {
    "model": "mg-cyberster-2023-2025",
@@ -1214,6 +1204,16 @@
   {
    "model": "mg-3-2026-2027",
    "file": "assets/img/interiors/mg-3-2026-2027.jpg"
+  },
+  {
+   "model": "mg-4-ev-2025",
+   "file": "assets/img/interiors/mg-4-ev-2025.jpg",
+   "title": "MG4 Urban front cabin (MG Egypt media library)",
+   "artist": "MG Egypt (official importer)",
+   "license": "",
+   "license_class": "unclear",
+   "evidence": "importer media library, file named for the model; page dated 2026-11/2026-12 upload folder",
+   "years_hit": []
   }
  ]
 }

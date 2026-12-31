@@ -20536,7 +20536,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/mg-4-ev-2025.jpg",
+     "interior": "assets/img/interiors/mg-4-ev-2025.jpg?v=2",
      "pieces": [
       {
        "n": "1",
@@ -20551,7 +20551,7 @@
        "canonical": "Console Screen"
       }
      ],
-     "interiorKind": "studio"
+     "interiorKind": "photo"
     },
     {
      "id": "mg-3-2026-2027",
