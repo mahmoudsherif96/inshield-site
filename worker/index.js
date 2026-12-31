@@ -8657,6 +8657,36 @@ export default {
     if (reqUrl.hostname === 'inshield-catalogue.inshield-eg.workers.dev') {
       return Response.redirect('https://inshieldprotection.com' + reqUrl.pathname + reqUrl.search, 301);
     }
+    /* كاش الحافة لصفحات الموقع العربي. الهدف: الزيارة المتكررة تتنفّذ من غير
+       أي قراءة من التخزين. الشروط اللي بيمشي عليها:
+       - GET بس، ومن غير توكن معاينة (pv) — المعاينة عمرها ما بتتخزن.
+       - العربي بس. الإنجليزي بيتخدم private/no-store زي ما هو (تحت).
+       - المسار صفحة (من غير امتداد)، ومش /admin ولا /api.
+       - المفتاح فيه اللغة + رقم الإصدار (site:rev) + المسار، فمستحيل نسخة
+         عربي تخدم طلب إنجليزي أو العكس، وأي حفظ من اللوحة بيبطّله فورًا. */
+    const pageCacheKey = (function () {
+      try {
+        if (request.method !== 'GET') return null;
+        if (reqUrl.searchParams.get('pv')) return null;
+        const pth = reqUrl.pathname;
+        if (/^\/(admin|api)(\/|$)/.test(pth)) return null;
+        if (/\.(png|jpe?g|webp|gif|svg|ico|css|js|mjs|json|xml|txt|pdf|woff2?|ttf|mp4|webm)$/i.test(pth)) return null;
+        if (wantsEn(request)) return null;
+        return pth;
+      } catch (e) { return null; }
+    })();
+    let edgePageCache = null;
+    if (pageCacheKey) {
+      try { edgePageCache = caches.default; } catch (e) { edgePageCache = null; }
+      if (edgePageCache) {
+        try {
+          const rev = await siteRev(env);
+          const ck = new Request(reqUrl.origin + pageCacheKey + '?lang=ar&rev=' + encodeURIComponent(rev), { method: 'GET' });
+          const hit = await edgePageCache.match(ck);
+          if (hit) return hit;
+        } catch (e) {}
+      }
+    }
     /* معاينة: لو الطلب جاي بلينك معاينة، التخزين بيرجّع المسودة للطلب ده بس */
     let pvToken = '';
     try {
@@ -8709,6 +8739,21 @@ export default {
         return new Response(outRes.body, { status: outRes.status, headers: h });
       }
     } catch (e) {}
+    /* تخزين الصفحة العربية بعد ما اتبنت: ١٠ دقايق على الحافة، والمفتاح فيه
+       رقم الإصدار اللي بيتغيّر مع أي حفظ من اللوحة. */
+    if (pageCacheKey && edgePageCache) {
+      try {
+        if (outRes.status === 200 && /text\/html/i.test(outRes.headers.get('content-type') || '') && !wantsEn(request)) {
+          const rev = await siteRev(env);
+          const ck = new Request(reqUrl.origin + pageCacheKey + '?lang=ar&rev=' + encodeURIComponent(rev), { method: 'GET' });
+          const h = new Headers(outRes.headers);
+          h.set('cache-control', 'public, s-maxage=600');
+          const copy = new Response(outRes.body, { status: outRes.status, headers: h });
+          ctx.waitUntil(edgePageCache.put(ck, copy.clone()).catch(function () {}));
+          return copy;
+        }
+      } catch (e) {}
+    }
     return outRes;
   }
 };
