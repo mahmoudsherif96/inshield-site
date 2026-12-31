@@ -681,12 +681,23 @@
       '<input class="kp-appt-in" id="kpBranchTime" type="time" />' +
       '</div></div>';
     /* الترتيب: الفرع الأول، وبعده التركيب عند البيت، والشحن آخر واحد. */
-    return '<div class="kp-mode">' +
+    /* «إتمام الطلب»: عنوان واضح، وتلات اختيارات، وزرار واحد بيبعت الاختيار
+       نفسه على واتساب. الزرار بيتحدّث مع كل اختيار من paintCount/paint. */
+    return '<section class="kp-order" id="kpOrder" aria-labelledby="kpOrderH">' +
+      '<div class="kp-order-head">' +
+      '<h2 class="kp-order-h" id="kpOrderH">' + bi('إتمام الطلب', 'Complete your order') + '</h2>' +
+      '<p class="kp-order-sub">' + bi('اختار طريقة الاستلام، والاختيار بيدخل في رسالة واتساب.', 'Choose how you get it. Your choice goes into the WhatsApp message.') + '</p>' +
+      '</div>' +
+      '<div class="kp-mode">' +
       branch +
-      one('install', 'تركيب عند البيت', 'Fitted at your place', 'محافظة التركيب', 'Fitting governorate') +
-      one('ship', 'شحن', 'Shipping', 'محافظة الشحن', 'Shipping governorate') +
+      one('install', 'تركيب عند المنزل', 'Fitted at your place', 'محافظة التركيب', 'Fitting governorate') +
+      one('ship', 'شحن لجميع المحافظات', 'Shipping to all governorates', 'محافظة الشحن', 'Shipping governorate') +
+      '</div>' +
       '<p class="kp-mode-warn" id="kpModeWarn" hidden></p>' +
-      '</div>';
+      '<a class="kp-order-go" id="kpOrderGo" href="#" rel="noopener" target="_blank">' +
+      bi('إتمام الطلب على واتساب', 'Complete the order on WhatsApp') +
+      '</a>' +
+      '</section>';
   }
 
   var modesOutsideBound = false;
@@ -834,7 +845,7 @@
           out.push('تركيب في الفرع · ' + shown + (tm ? ' · ' + tm : ''));
           return;
         }
-        var head = k === 'install' ? 'تركيب عند البيت' : 'شحن';
+        var head = k === 'install' ? 'تركيب عند المنزل' : 'شحن لجميع المحافظات';
         var g = MODES[k].gov;
         out.push(g ? head + ' · ' + g : head);
       });
@@ -3861,6 +3872,11 @@
         wa.setAttribute('href', ready ? waHref(msg) : '#');
         wa.classList.toggle('is-off', !ready);
       }
+      var orderGo = document.getElementById('kpOrderGo');
+      if (orderGo) {
+        orderGo.setAttribute('href', ready ? (waHref(msg) || '#') : '#');
+        orderGo.classList.toggle('is-off', !ready);
+      }
       if (bar) {
         bar.hidden = !lines.length;
         if (barN) barN.textContent = countLabel(lines.length);
@@ -4397,6 +4413,11 @@
       var ready = (!modes || modes.ready());
       waBtn.setAttribute('href', ready ? (waHref(buildMessage()) || '#') : '#');
       waBtn.classList.toggle('is-off', !ready);
+      var orderGo = document.getElementById('kpOrderGo');
+      if (orderGo) {
+        orderGo.setAttribute('href', ready ? (waHref(buildMessage()) || '#') : '#');
+        orderGo.classList.toggle('is-off', !ready);
+      }
     }
     /* رسالة واتساب: سطر لكل حقيقة، من غير عناوين ولا نقطتين ولا أقواس ولا إيموجي.
        القطع بأسمائها وأرقامها من القايمة نفسها، واللي اختاره من شحن/تركيب بمحافظته. */
