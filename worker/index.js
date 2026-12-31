@@ -8683,7 +8683,13 @@ export default {
           const rev = await siteRev(env);
           const ck = new Request(reqUrl.origin + pageCacheKey + '?lang=ar&rev=' + encodeURIComponent(rev), { method: 'GET' });
           const hit = await edgePageCache.match(ck);
-          if (hit) return hit;
+          if (hit) {
+            /* ترويسات التشخيص على رد الكاش: صفر قراءة، والرد جه من الحافة. */
+            const hh = new Headers(hit.headers);
+            hh.set('x-edge-cache', 'hit');
+            hh.set('x-kv-gets', '0');
+            return new Response(hit.body, { status: hit.status, headers: hh });
+          }
         } catch (e) {}
       }
     }
@@ -8748,6 +8754,7 @@ export default {
           const ck = new Request(reqUrl.origin + pageCacheKey + '?lang=ar&rev=' + encodeURIComponent(rev), { method: 'GET' });
           const h = new Headers(outRes.headers);
           h.set('cache-control', 'public, s-maxage=600');
+          h.set('x-edge-cache', 'miss');
           const copy = new Response(outRes.body, { status: outRes.status, headers: h });
           ctx.waitUntil(edgePageCache.put(ck, copy.clone()).catch(function () {}));
           return copy;
