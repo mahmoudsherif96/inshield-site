@@ -1892,7 +1892,7 @@ function screensBody(doc, en) {
   const data = cards.map(function (c) {
     const ys = (c.years || []).map(function (r) { return Array.isArray(r) ? r : [r, r]; });
     return { b: c.brand, bn: c.brandName || c.brand, m: c.model, id: c.modelId, y: ys,
-             img: c.image || '', p: c.photo || '', k: c.photoKind || 'none', n: c.piecesN || 1 };
+             img: c.image || '', p: c.photo ? (c.photo.charAt(0) === '/' ? c.photo : '/' + c.photo) : '', k: c.photoKind || 'none', n: c.piecesN || 1 };
   });
   out += '<div class="scr-pick">' +
     '<div class="scr-search">' +
