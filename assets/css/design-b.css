@@ -1044,3 +1044,40 @@ input.kp-check:checked{border-color:#12a24c !important;background-color:#12a24c 
 #view-home .hslider .hs-slide .hs-body,#view-home .hslider.is-two .hs-slide .hs-body,
 .hslider .hs-slide .hs-body{
   background:radial-gradient(ellipse 52% 74% at 50% 52%,rgba(4,8,6,.66) 0%,rgba(4,8,6,.46) 52%,rgba(4,8,6,.10) 76%,rgba(4,8,6,0) 88%) !important}
+
+/* PASS 24 — the homepage surfaces are glass over the page's own photo,
+   never a solid dark fill: lower alpha plus a blur, so the car photo
+   reads through every panel, tile and card, and the words stay light. */
+.chooser{background:rgba(8,10,9,.34) !important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.06) !important;backdrop-filter:blur(16px) saturate(1.06) !important}
+.sel-row{background:rgba(8,10,9,.30) !important;
+  -webkit-backdrop-filter:blur(12px) !important;backdrop-filter:blur(12px) !important}
+.sel-f{background:rgba(255,255,255,.08) !important}
+.sel-inp{color:#fff !important}
+.sel-inp::placeholder{color:rgba(255,255,255,.70) !important}
+.sel-lab,.sel-f>span,.sel-f label{color:rgba(255,255,255,.82) !important}
+body.is-home .section,body.is-home .sec-head,body.is-home .feats,body.is-home .close-line,
+body.is-home .spec-teaser,body.is-home .faq,body.is-home .site-foot{
+  background:rgba(8,10,9,.34) !important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.05) !important;backdrop-filter:blur(16px) saturate(1.05) !important}
+body.is-home .row-list>*,body.is-home .kit-grid>*,body.is-home .group-card,
+body.is-home .feat-card,body.is-home .brand-card,body.is-home .work-tile{
+  background:rgba(255,255,255,.07) !important;
+  -webkit-backdrop-filter:blur(10px) !important;backdrop-filter:blur(10px) !important}
+body.is-home .sec-head h2,body.is-home .sec-head .h,body.is-home .sec-head *{color:#fff !important}
+body.is-home .row-list>*,body.is-home .kit-grid>*{color:#fff !important}
+body.is-home .row-list>* .muted,body.is-home .kit-grid>* .muted{color:rgba(255,255,255,.76) !important}
+
+/* every field shows its own face inside the glass, and the patch behind
+   the words holds even when the photo under it is bright */
+.sel-inp{background:rgba(255,255,255,.07) !important;border:1px solid rgba(255,255,255,.16) !important;
+  border-radius:10px !important}
+.sel-f{background:rgba(255,255,255,.05) !important;border-color:rgba(255,255,255,.14) !important}
+#view-home .hslider .hs-slide .hs-body,#view-home .hslider.is-two .hs-slide .hs-body,
+.hslider .hs-slide .hs-body{
+  background:radial-gradient(ellipse 56% 78% at 50% 52%,rgba(4,8,6,.78) 0%,rgba(4,8,6,.60) 48%,rgba(4,8,6,.16) 74%,rgba(4,8,6,0) 88%) !important}
+
+/* the EV slide's photo is brightest exactly where its heading sits: one
+   notch stronger patch on that slide only */
+#view-home .hslider .hs-slide.is-ev .hs-body{
+  background:radial-gradient(ellipse 58% 80% at 50% 52%,rgba(4,8,6,.88) 0%,rgba(4,8,6,.70) 46%,rgba(4,8,6,.22) 74%,rgba(4,8,6,0) 88%) !important}
