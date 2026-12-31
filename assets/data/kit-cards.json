@@ -1,8 +1,8 @@
 {
- "version": 35,
+ "version": 36,
  "updated": "2026-12-31",
  "note": "كروت الكيت الجديدة (ستايل ٣٠ ديسمبر). الـhandle هنا هو الوحيد اللي بيعرض كارت على صفحة الموديل. الملف: assets/img/cards2/<handle>.webp",
- "count": 647,
+ "count": 648,
  "handles": [
   "acura-adx-2025-2027-interior-protection-kit-pre-cut-film",
   "acura-integra-2023-2027-interior-protection-kit",
@@ -585,6 +585,7 @@
   "soueast-s07-2024-2027-interior-protection-kit",
   "soueast-s08-2026-2027-interior-protection-kit",
   "soueast-s09-2025-2027-interior-protection-kit",
+  "ssangyong-torres-2023-2025-interior-protection-kit",
   "subaru-crosstrek-2025-2027-interior-protection-kit-pre-cut-film",
   "subaru-forester-protection-kit-2020-2024",
   "subaru-impreza-2020-2023-interior-protection-kit",
