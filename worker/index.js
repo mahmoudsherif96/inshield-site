@@ -1936,10 +1936,10 @@ const SCREENS_JS = String.raw`(function(){
   var azL='';
   function fillModels(){
     if(!SM) return;
-    if(!st.b){ SM.innerHTML='<option value="">'+T.all+'</option>'; SM.disabled=true; SM.value=''; return; }
+    if(!st.b){ SM.innerHTML='<option value="">'+(window.matchMedia&&window.matchMedia('(max-width:759px)').matches?(en?'Choose':'اختار'):T.all)+'</option>'; SM.disabled=true; SM.value=''; return; }
     SM.disabled=false;
     var list=D.filter(function(d){return d.b===st.b;});
-    SM.innerHTML='<option value="">'+T.all+'</option>'+list.map(function(d){return '<option value="'+esc(d.id)+'">'+esc(d.m)+'</option>';}).join('');
+    SM.innerHTML='<option value="">'+(window.matchMedia&&window.matchMedia('(max-width:759px)').matches?(en?'Choose':'اختار'):T.all)+'</option>'+list.map(function(d){return '<option value="'+esc(d.id)+'">'+esc(d.m)+'</option>';}).join('');
     SM.value=st.m||'';
   }
   function fillYears(){
@@ -2004,12 +2004,12 @@ function screensBody(doc, en) {
         '</div>' +
     '<div class="ss-results scr-qres" id="scrQRes" hidden></div>' +
     '<div class="sel-row" id="scrRow">' +
-      '<label class="sel-f"><span class="sel-lbl">' + (en ? 'Make' : 'الماركة') + '</span><select class="sel-inp" id="scrBrand"><option value="">' + (en ? 'Choose the make' : 'اختار الماركة') + '</option>' +
+      '<label class="sel-f"><span class="sel-lbl">' + (en ? 'Make' : 'الماركة') + '</span><select class="sel-inp" id="scrBrand"><option value="">' + (en ? 'Choose' : 'اختار') + '</option>' +
         brandOpts.map(function (b) { return '<option value="' + esc(b.id) + '">' + esc(b.n) + '</option>'; }).join('') +
       '</select></label>' +
-      '<label class="sel-f"><span class="sel-lbl">' + (en ? 'Model' : 'الموديل') + '</span><select class="sel-inp" id="scrModel"><option value="">' + (en ? 'Choose the model' : 'اختار الموديل') + '</option></select></label>' +
+      '<label class="sel-f"><span class="sel-lbl">' + (en ? 'Model' : 'الموديل') + '</span><select class="sel-inp" id="scrModel"><option value="">' + (en ? 'Choose' : 'اختار') + '</option></select></label>' +
       '<label class="sel-f"><span class="sel-lbl">' + (en ? 'Category' : 'الفئة') + '</span><select class="sel-inp" id="scrCat">' +
-        '<option value="">' + (en ? 'All categories' : 'كل الفئات') + '</option>' +
+        '<option value="">' + (en ? 'Choose' : 'اختار') + '</option>' +
         '<option value="1">' + (en ? 'Screen' : 'شاشة') + '</option>' +
         '<option value="2">' + (en ? 'Screen + gauges' : 'شاشة + عدادات') + '</option>' +
       '</select></label>' +
