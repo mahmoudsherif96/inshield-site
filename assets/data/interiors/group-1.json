@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 154,
+ "count": 153,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -638,10 +638,6 @@
    "file": "assets/img/interiors/byd-seal-06-gt-ev-2024.jpg"
   },
   {
-   "model": "byd-seal-06-dm-i-2024",
-   "file": "assets/img/interiors/byd-seal-06-dm-i-2024.jpg"
-  },
-  {
    "model": "byd-shark-2025",
    "file": "assets/img/interiors/byd-shark-2025.jpg"
   },
@@ -1214,6 +1210,10 @@
   {
    "model": "byd-song-l-2024-2025",
    "file": "assets/img/interiors/byd-song-l-2024-2025.jpg"
+  },
+  {
+   "model": "byd-seal-06-dm-i-2024",
+   "file": "assets/img/interiors/byd-seal-06-dm-i-2024.jpg"
   }
  ]
 }
