@@ -3,7 +3,7 @@
   "main": "worker/index.js",
   // نسخة احتياطية من حالة البانل كل ٦ ساعات على فرع backup في جيت.
   "triggers": {
-    "crons": ["15 */6 * * *"]
+    "crons": ["20 22 * * *"]
   },
   "compatibility_date": "2026-12-16",
   "preview_urls": false,
