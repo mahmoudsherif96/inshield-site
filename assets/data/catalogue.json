@@ -63079,7 +63079,7 @@
        "pieces": []
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/alfa-romeo-giulia-2025.jpg",
      "pieces": [],
      "interiorKind": "",
      "interiorCaption": ""
@@ -66479,7 +66479,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/mini-cooper-works-2021-2024.jpg",
+     "interior": "assets/img/interiors/mini-cooper-works-2021-2024.jpg?v=2",
      "pieces": [
       {
        "n": "1",

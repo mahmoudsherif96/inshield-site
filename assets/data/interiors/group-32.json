@@ -1,0 +1,31 @@
+{
+ "group": "group-32",
+ "note": "Credit-free interiors only (public domain / CC0). Sourced 31 December 2026: licence read on each Commons file page, image inspected by eye. No attribution requirement on either, so nothing needs a credit line.",
+ "count": 2,
+ "entries": [
+  {
+   "model": "alfa-romeo-giulia-2025",
+   "file": "assets/img/interiors/alfa-romeo-giulia-2025.jpg",
+   "title": "2025 Alfa Romeo Giulia Sprint interior",
+   "artist": "TTTNIS",
+   "license": "CC0 1.0 (public domain dedication) - no attribution required",
+   "license_class": "cc0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:2025_Alfa_Romeo_Giulia_Sprint_interior.jpg",
+   "evidence": "Commons file of a 2025 Giulia Sprint (3BA-95220), LHD, unoccupied, no watermark; the facelift cabin this row covers.",
+   "note": "Licence read from the Commons file page (CC0). Credit-free, so usable without a credit line."
+  },
+  {
+   "model": "mini-cooper-works-2021-2024",
+   "file": "assets/img/interiors/mini-cooper-works-2021-2024.jpg",
+   "serve_as": "assets/img/interiors/mini-cooper-works-2021-2024.jpg?v=2",
+   "supersedes": true,
+   "title": "Mini John Cooper Works interior",
+   "artist": "TTTNIS",
+   "license": "Public domain - no attribution required",
+   "license_class": "public-domain",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Mini_John_Cooper_Works_interior.jpg",
+   "evidence": "Commons file of an F56 John Cooper Works cabin (JCW seats, red stitching), LHD, no watermark; replaces the car photo the row carried.",
+   "note": "Licence read from the Commons file page (public domain). Credit-free."
+  }
+ ]
+}

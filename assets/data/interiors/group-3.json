@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 207,
+ "count": 206,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2475,25 +2475,6 @@
    "serve_as": "assets/img/interiors/mercedes-benz-vito-2024-2025.jpg"
   },
   {
-   "model": "mini-cooper-works-2021-2024",
-   "file": "assets/img/interiors/mini-cooper-works-2021-2024.jpg",
-   "title": "Mini John Cooper Works (F56, 2. Facelift) – f 30062024.jpg",
-   "artist": "M 93",
-   "license": "CC BY-SA 3.0 de",
-   "license_class": "licensed",
-   "provenance_url": "https://commons.wikimedia.org/wiki/File:Mini_John_Cooper_Works_(F56,_2._Facelift)_–_f_30062024.jpg",
-   "kind": "real exterior photograph",
-   "view": "exterior",
-   "pixels": [
-    1200,
-    800
-   ],
-   "md5": "31324730558fe65044753a018b1f8bd8",
-   "bytes": 190218,
-   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
-   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 3.0 de), cropped to 3:2 and resized to 1200x800 for the model page and its card"
-  },
-  {
    "model": "haval-cool-dog-2023",
    "file": "assets/img/interiors/haval-cool-dog-2023.jpg",
    "title": "Haval Cool Dog 003.jpg",
@@ -3025,6 +3006,28 @@
    "duplicate_of_group": "group-2.json",
    "duplicate_of_file": "assets/img/interiors/volvo-ex30-2025-2027.jpg",
    "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-2.json is the one that wires the row"
+  },
+  {
+   "model": "mini-cooper-works-2021-2024",
+   "file": "assets/img/interiors/mini-cooper-works-2021-2024.jpg",
+   "title": "Mini John Cooper Works (F56, 2. Facelift) – f 30062024.jpg",
+   "artist": "M 93",
+   "license": "CC BY-SA 3.0 de",
+   "license_class": "licensed",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:Mini_John_Cooper_Works_(F56,_2._Facelift)_–_f_30062024.jpg",
+   "kind": "real exterior photograph",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "md5": "31324730558fe65044753a018b1f8bd8",
+   "bytes": 190218,
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 3.0 de), cropped to 3:2 and resized to 1200x800 for the model page and its card",
+   "duplicate_of_group": "group-32",
+   "duplicate_of_file": "assets/img/interiors/group-32.json",
+   "duplicate_note": "Superseded 31 Dec 2026: the row now carries a public-domain interior photo from group-32; this exterior stand-in is kept as history only."
   }
  ]
 }
