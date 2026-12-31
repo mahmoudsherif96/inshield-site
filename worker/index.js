@@ -1585,8 +1585,18 @@ async function warrantyCheckApi(request, env) {
     const norm = function (v) { return String(v == null ? '' : v).replace(/[\s\-_.]/g, '').replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }); };
     const q = norm(raw);
     const digits = q.replace(/\D/g, '');
+    /* قراءة صارمة: لو التخزين نفسه وقع، العميل لازم يشوف «الخدمة مش متاحة»،
+       مش «مفيش سجل» — الاتنين كانوا بيطلعوا نفس الرسالة قبل كده. */
     let items = [];
-    try { items = await warrantyList(env); } catch (e) { items = []; }
+    try {
+      const rawDoc = await env.CATALOGUE_KV.get(WARRANTY_KEY);
+      const doc = rawDoc ? JSON.parse(rawDoc) : null;
+      items = doc && Array.isArray(doc.items) ? doc.items : [];
+    } catch (e) {
+      return jsonResp({ ok: false, storeDown: true, error: wantsEn(request)
+        ? 'The warranty service is not available right now. Try again in a little while, or message us on WhatsApp.'
+        : 'خدمة الضمان مش متاحة دلوقتي. جرّب بعد شوية، أو كلّمنا على واتساب.' }, 503);
+    }
     /* السجل التجريبي مبيطلعش لعميل: علامة demo على السجل، وكمان اسم الاختبار. */
     items = items.filter(function (r) {
       if (!r) return false;
@@ -5621,7 +5631,19 @@ async function apiInner(request, env, url, ctx) {
       out.num = num;
       items.unshift(out);
     }
+    /* الحفظ لازم يتأكد بقراءة بعده: put من غير تحقق بيرجع «اتحفظ» وهو مش
+       محفوظ (حصل وقت مشكلة حد التخزين). لو السجل مش في التخزين بعد الكتابة،
+       الرد بيقول خطأ بدل ما اللوحة تطمن على باطل. */
     await env.CATALOGUE_KV.put(WARRANTY_KEY, JSON.stringify({ version: 1, updatedAt: at, items: items }));
+    let verified = false;
+    try {
+      const backRaw = await env.CATALOGUE_KV.get(WARRANTY_KEY);
+      const backDoc = backRaw ? JSON.parse(backRaw) : null;
+      verified = !!(backDoc && Array.isArray(backDoc.items) && backDoc.items.some(function (x) { return x && x.id === out.id; }));
+    } catch (e) { verified = false; }
+    if (!verified) {
+      return jsonResp({ ok: false, saved: false, error: 'السجل مااتحفظش في التخزين — جرّب تاني، ولو المشكلة كمّلت قولنا. الحفظ مش مضمون.' }, 503);
+    }
     /* النسخة الخارجية محاولة في الخلفية: الحفظ رجع ناجح، والسجل في التخزين.
        فشل النسخة مبيترجعش كخطأ - بيرجع بس لما تنجح فعلاً، عشان اللوحة ما
        تعرضش فشل على عملية نجحت. */
