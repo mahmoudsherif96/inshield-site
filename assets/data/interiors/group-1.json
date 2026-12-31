@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 132,
+ "count": 131,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -574,10 +574,6 @@
   {
    "model": "chery-tiggo-4-2019-2023",
    "file": "assets/img/interiors/chery-tiggo-4-2019-2023.jpg"
-  },
-  {
-   "model": "chery-arrizo-6-2022-2027",
-   "file": "assets/img/interiors/chery-arrizo-6-2022-2027.jpg"
   },
   {
    "model": "chery-arrizo-5-gt-2023",
@@ -1214,6 +1210,10 @@
   {
    "model": "chery-omoda-5-ev-2023",
    "file": "assets/img/interiors/chery-omoda-5-ev-2023.jpg"
+  },
+  {
+   "model": "chery-arrizo-6-2022-2027",
+   "file": "assets/img/interiors/chery-arrizo-6-2022-2027.jpg"
   }
  ]
 }
