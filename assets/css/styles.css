@@ -4897,3 +4897,17 @@ html:not(.is-app-ready) .ap-art { visibility: hidden; }
 .bl { width: 36px; height: 36px; }
 .bl img { width: 30px; height: 30px; }
 @media (min-width: 900px) { .bl { width: 48px; height: 48px; } .bl img { width: 40px; height: 40px; } }
+
+/* لوجو الماركة في شبكة /brands: القواعد الأخص في الملف (.page-brands .brand-card .bl)
+   كانت بتغلب قاعدتي، فالمقاس ما اتغيرش. بنكتب بنفس الأخصوية عشان تكسب. */
+.page-brands .brand-card .bl { width: 36px; height: 36px; }
+.page-brands .brand-card .bl img { width: 30px; height: 30px; }
+@media (min-width: 900px) {
+  .page-brands .brand-card .bl { width: 48px; height: 48px; }
+  .page-brands .brand-card .bl img { width: 40px; height: 40px; }
+}
+
+/* اقتراحات البحث في الهيدر: كانت أضيق من محتواها فبيطلع سكرول أفقي والاسم بيلف
+   ٤ سطور ويغطي الهيدر. */
+.hs-results { width: min(340px, 92vw); overflow-x: visible; }
+.hs-results .sr-item { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
