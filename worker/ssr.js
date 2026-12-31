@@ -266,14 +266,14 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs) {
   const opt = (list) => '<option value="">اختار المحافظة</option>' + list.map((g) => '<option>' + esc(g) + '</option>').join('');
   const chip = (attr, label, value) => '<label class="ko-chip"><input type="checkbox" ' + attr + (value ? ' value="' + esc(value) + '"' : '') + '><span>' + esc(label) + '</span></label>';
   const kitOrder = '<div class="ko" id="kitOrder" data-wa="' + esc(wa || '201147020100') + '" data-msg="' + esc('السلام عليكم، عايز كيت حماية داخلية\n' + ar + (yrs ? ' · ' + yrs : '') + (trim ? '\nكيت فئة ' + trim : '')) + '">' +
-    '<h2>اختار القطع</h2><div class="ko-row">' + chip('data-full checked', 'الطقم كامل') +
+    '<h2>اختار القطع</h2><div class="ko-row">' + chip('data-full checked', 'الطقم الكامل') +
       partNames.map((pn) => chip('data-part checked', pn, pn)).join('') + '</div>' +
     '<h2>إتمام الطلب</h2><div class="ko-row">' + chip('data-opt="ship"', 'شحن') + chip('data-opt="home"', 'تركيب عند البيت') + chip('data-opt="book"', 'حجز معاد') + '</div>' +
     '<label class="ko-sub" data-sub="ship" hidden>محافظة الشحن<select data-val="ship">' + opt(govs) + '</select></label>' +
     '<label class="ko-sub" data-sub="home" hidden>التركيب عند البيت (القاهرة والجيزة بس)<select data-val="home">' + opt(['القاهرة', 'الجيزة']) + '</select></label>' +
     '<label class="ko-sub" data-sub="book" hidden>المعاد اللي يناسبك<input type="date" data-val="book"></label>' +
     '<a class="ko-send" data-send href="' + waHref(wa || '201147020100', waText) + '" target="_blank" rel="noopener">إتمام الطلب على واتساب</a>' +
-    '</div><script src="/assets/js/kit-order.js?v=1" defer></script>';
+    '</div><script src="/assets/js/kit-order.js?v=2" defer></script>';
 
   const sibs = siblings(brand, model, 12);
   /* العنوان الإنجليزي موجود في app.js من زمان، بس جوجل مش بيشوفه لأن التبديل

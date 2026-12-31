@@ -106,7 +106,11 @@ if [ "$code" != "200" ]; then
   bad "صفحة موديل (BMW X3) — رد $code"
 else
   missing=""
-  for word in "الطقم الكامل" "الشاشة" "العدادات" "البيانو بلاك"; do
+  # بلوك «اختار القطع» بيتعرف بالـid مش بكلام عربي، عشان أي تغيير في صياغة
+  # اللافتات ما يبقاش عطل. والطقم الكامل بيتقبل بالصيغتين.
+  grep -qF -- 'id="kitOrder"' "$TMP/model.html" || missing="$missing بلوك-القطع"
+  grep -qE -- 'الطقم كامل|الطقم الكامل' "$TMP/model.html" || missing="$missing الطقم-الكامل"
+  for word in "الشاشة" "العدادات" "البيانو بلاك"; do
     grep -qF -- "$word" "$TMP/model.html" || missing="$missing $word"
   done
   if [ -n "$missing" ]; then
