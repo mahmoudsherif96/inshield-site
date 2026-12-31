@@ -7185,16 +7185,15 @@ async function runKvBackup(env) {
    pointer-events:none وبره منطقة المحتوى). لو الجهاز طالب تقليل الحركة، الوهج
    بيتوقف. بتتحقن لكل صفحة HTML من مكان واحد. */
 const SEASON_CSS = '<style id="ny27-css">'
-  + '#ny27-frame{position:fixed;inset:10px;border:1px solid rgba(212,180,90,.20);border-radius:16px;pointer-events:none;z-index:2147483000}'
+  + '#ny27-frame{position:fixed;inset:10px;border:1px solid rgba(212,180,90,.34);border-radius:16px;pointer-events:none;z-index:2147483000}'
   + '#ny27-frame:before{content:"";position:absolute;inset:-1px -1px auto -1px;height:3px;border-radius:16px 16px 0 0;background:linear-gradient(90deg,rgba(212,180,90,0),#d4b45a 16%,#efe1b0 50%,#d4b45a 84%,rgba(212,180,90,0));animation:ny27glow 7s ease-in-out infinite}'
   + '#ny27-frame:after{content:"";position:absolute;inset:auto -1px -1px -1px;height:1px;background:linear-gradient(90deg,transparent,rgba(140,198,62,.45),transparent)}'
-  + '#ny27-year{position:fixed;inset-inline-end:22px;bottom:18px;z-index:2147483001;pointer-events:none;font:600 11px/1 system-ui,sans-serif;letter-spacing:.14em;color:#0d0d0d;background:linear-gradient(135deg,#efe1b0,#d4b45a);padding:6px 11px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35)}'
   + '@keyframes ny27glow{0%,100%{opacity:.72}50%{opacity:1}}'
-  + '@media (max-width:900px){#ny27-year{display:none}}'
   + '@media (max-width:640px){#ny27-frame{inset:5px;border-radius:10px}#ny27-frame:before{height:2px;border-radius:10px 10px 0 0}}'
   + '@media (prefers-reduced-motion:reduce){#ny27-frame:before{animation:none}}'
   + '</style>';
-const SEASON_MARK = '<div id="ny27-frame" aria-hidden="true"></div><span id="ny27-year" aria-hidden="true">2027</span>';
+/* مفيش أي عنصر بيتحط فوق المحتوى: إطار وخط ذهبي على أطراف الشاشة بس. */
+const SEASON_MARK = '<div id="ny27-frame" aria-hidden="true"></div>';
 
 async function withSeason(request, res) {
   try {
