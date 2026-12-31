@@ -369,9 +369,9 @@
    "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
   },
   {
-   "model": "byd-seal-06-dm-i",
-   "file": "assets/img/interiors/byd-seal-06-dm-i.jpg",
-   "serve_as": "assets/img/interiors/byd-seal-06-dm-i.jpg?v=2",
+   "model": "byd-seal-06-dm-i-2024",
+   "file": "assets/img/interiors/byd-seal-06-dm-i-2024.jpg",
+   "serve_as": "assets/img/interiors/byd-seal-06-dm-i-2024.jpg?v=2",
    "supersedes": true,
    "title": "BYD Seal 06 DM-i interior (Autohome gallery)",
    "artist": "",
