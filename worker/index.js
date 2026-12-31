@@ -1688,7 +1688,9 @@ const SCREENS_CSS = `
   box-shadow:0 18px 40px rgba(11,26,18,.18);padding:12px;display:flex;flex-direction:column;gap:10px;max-height:min(66vh,430px)}
 .scr-pop[hidden]{display:none}
 .scr-q{width:100%;font:inherit;padding:10px 12px;border:1px solid #dbe7df;border-radius:12px;background:#fff}
-.scr-pop .screens-az{overflow-x:auto}
+.scr-pop>*{flex:0 0 auto}
+.scr-pop .screens-az{overflow-x:auto;min-height:26px;height:26px;display:grid}
+.scr-pop .screens-az .az{height:24px;display:grid;place-items:center}
 .scr-brands{overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:2px}
 @media(min-width:560px){.scr-brands{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .scr-b{display:flex;align-items:center;gap:8px;border:1px solid #e3ece7;border-radius:12px;padding:8px;background:#fff;cursor:pointer;font:inherit;font-size:.85rem;text-align:start;color:inherit}
