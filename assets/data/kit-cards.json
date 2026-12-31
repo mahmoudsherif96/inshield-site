@@ -1,8 +1,8 @@
 {
- "version": 26,
+ "version": 27,
  "updated": "2026-12-31",
  "note": "كروت الكيت الجديدة (ستايل ٣٠ ديسمبر). الـhandle هنا هو الوحيد اللي بيعرض كارت على صفحة الموديل. الملف: assets/img/cards2/<handle>.webp",
- "count": 634,
+ "count": 635,
  "handles": [
   "acura-adx-2025-2027-interior-protection-kit-pre-cut-film",
   "acura-integra-2023-2027-interior-protection-kit",
@@ -522,6 +522,7 @@
   "nissan-qashqai-protection-kit-2027-2022",
   "nissan-qashqai-type1-protection-kit-2019-2021",
   "nissan-qashqai-type2-protection-kit-2019-2021",
+  "opel-grandland-2025-2027-interior-protection-kit",
   "peugeot-2008-protection-kit-2020-2026",
   "peugeot-3008-interior-protection-kit-2025-2027",
   "peugeot-3008-interior-protection-kit-2026",
