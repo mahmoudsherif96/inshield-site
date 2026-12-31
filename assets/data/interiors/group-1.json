@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 135,
+ "count": 134,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -580,10 +580,6 @@
    "years_hit": [],
    "note": "W223 S-Class cockpit; own file, distinct from the S-Class 2021-2026 row",
    "serve_as": "assets/img/interiors/mercedes-benz-s-class-580-2023-2026.jpg?v=2"
-  },
-  {
-   "model": "chery-tiggo-8-2022-2023",
-   "file": "assets/img/interiors/chery-tiggo-8-2022-2023.jpg"
   },
   {
    "model": "chery-tiggo-4-2019-2023",
@@ -1214,6 +1210,10 @@
   {
    "model": "chery-fulwin-t11-2026-2027",
    "file": "assets/img/interiors/chery-fulwin-t11-2026-2027.jpg"
+  },
+  {
+   "model": "chery-tiggo-8-2022-2023",
+   "file": "assets/img/interiors/chery-tiggo-8-2022-2023.jpg"
   }
  ]
 }
