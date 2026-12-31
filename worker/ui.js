@@ -3394,8 +3394,14 @@ function genTemp(){
   var t='';for(var i=0;i<a.length;i++)t+=('0'+a[i].toString(36)).slice(-2);
   return t.slice(0,12);
 }
+function permList(){
+  if(window.__PERMS&&window.__PERMS.length)return window.__PERMS;
+  if(S.state&&S.state.perms&&S.state.perms.length)return S.state.perms;
+  if(U.perms&&U.perms.length)return U.perms;
+  return [];
+}
 function permBoxes(host,selected){
-  var list=(S.state&&S.state.perms)||[];
+  var list=permList();
   host.innerHTML=list.filter(function(p){return !p.ownerOnly;}).map(function(p){
     return '<label title="'+h(p.desc||'')+'"><input type="checkbox" data-pid="'+h(p.id)+'"'+
       ((selected||[]).indexOf(p.id)>-1?' checked':'')+'> '+h(p.ar)+'</label>';
@@ -3410,7 +3416,7 @@ async function loadUsers(){
   U.users=j.users||[];U.perms=j.perms||[];
   if(S.state)S.state.perms=j.perms||S.state.perms;
   var add=document.getElementById('unperm');
-  if(add&&!add.children.length)permBoxes(add,[]);
+  if(add&&!add.querySelector('input[data-pid]'))permBoxes(add,[]);
   paintUsers();
 }
 function paintUsers(){
@@ -3968,10 +3974,14 @@ export function loginPage() {
 <script src="/admin-login.js" defer></script></body></html>`;
 }
 
-export function panelPage() {
+function permsScript(perms) {
+  try { return '<script>window.__PERMS=' + JSON.stringify(perms || []) + ';</script>'; } catch (e) { return ''; }
+}
+
+export function panelPage(perms) {
   return `<!doctype html><html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لوحة الإدارة — InShield</title><meta name="robots" content="noindex,nofollow">
+<title>لوحة الإدارة — InShield</title>${permsScript(perms)}<meta name="robots" content="noindex,nofollow">
 <style>${BASE_CSS}
 header.top{position:sticky;top:0;z-index:5;background:rgba(5,15,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}

@@ -7656,7 +7656,7 @@ async function handleRequest(request, env, ctx) {
           });
         }
         const session = await sessionFrom(request, env);
-        const html = session ? panelPage() : loginPage();
+        const html = session ? panelPage(PERMS) : loginPage();
         /* من غير كوكي: الصفحة بتترجع 401 مع فورم الدخول، فالزائر بيشوف الفورم
            والسكانر بيعرف إن المسار مقفول مش مفتوح. */
         return new Response(html, {
