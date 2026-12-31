@@ -5400,7 +5400,10 @@ export const BOOKADMIN_JS = String.raw`(function(){
         else S.items[i][k]=v;
         if(k==='type')render();
       };
-      el.onchange=set; if(el.tagName==='INPUT'&&el.type!=='checkbox')el.oninput=set;
+      el.onchange=set;
+      /* النص والـtextarea بيتحفظوا وانت بتكتب: من غير كده لو كتبت خيارات القايمة
+         ودوست «احفظ» على طول من غير ما تخرج من الخانة، آخر كتابة بتضيع. */
+      if(el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&el.type!=='checkbox'))el.oninput=set;
     });
     [].forEach.call(box.querySelectorAll('[data-up]'),function(b){b.onclick=function(){var i=Number(b.getAttribute('data-up'));if(i>0){var t=S.items[i];S.items[i]=S.items[i-1];S.items[i-1]=t;render();}};});
     [].forEach.call(box.querySelectorAll('[data-down]'),function(b){b.onclick=function(){var i=Number(b.getAttribute('data-down'));if(i<S.items.length-1){var t=S.items[i];S.items[i]=S.items[i+1];S.items[i+1]=t;render();}};});
