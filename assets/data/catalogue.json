@@ -10646,8 +10646,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/chery-fulwin-t11-2026-2027.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/chery-fulwin-t11-2026-2027.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "chery-fulwin-t10-2024",
