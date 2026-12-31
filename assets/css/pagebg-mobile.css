@@ -1,10 +1,10 @@
-/* موبايل: صورة العربية تبان قوية ورا الأقسام كلها، والنص يقعد على أطباق فاتحة
-   عشان يفضل مقروء ١٠٠٪. مفيش تغيير للكروت ولا للصور نفسها. */
+/* موبايل: صورة العربية بقصّة طولية ورا كل الأقسام، والنص على أطباق فاتحة
+   عشان يفضل مقروء. الكروت والصور نفسها ما اتغيرتش. */
 @media (max-width:759px){
-  body.has-pagebg .page-bg::after{background:rgba(6,20,12,.12)}
-  body.has-pagebg .page-bg-photo{filter:saturate(1.04) brightness(.96)}
-  body.has-pagebg .sec-head{background:rgba(250,250,248,.92);border-radius:16px;padding:12px 14px;box-shadow:0 6px 18px rgba(4,11,7,.10)}
-  body.has-pagebg .feat{background:rgba(250,250,248,.94)}
-  body.has-pagebg .chooser{background:linear-gradient(115deg,#040b07 0%,#0c3b23 55%,#04150a 100%);border-radius:18px}
-  body.has-pagebg .chooser .sel-row{background:transparent}
+  body.is-home .page-bg{background-image:url("/assets/img/hero/page-bg-m2.jpg")!important;background-size:cover!important;background-position:center top!important;background-repeat:no-repeat!important;background-color:#04120b!important}
+  body.is-home .page-bg picture{display:none!important}
+  body.is-home .page-bg::after{background:rgba(6,20,12,.10)!important}
+  body.has-pagebg .sec-head{background:rgba(250,250,248,.92)!important;border-radius:16px!important;padding:12px 14px!important;box-shadow:0 6px 18px rgba(4,11,7,.10)!important}
+  body.has-pagebg #why .feat{background:rgba(250,250,248,.94)!important}
+  body.is-home .chooser{background:linear-gradient(115deg,#040b07 0%,#0c3b23 55%,#04150a 100%)!important;border-radius:18px!important}
 }
