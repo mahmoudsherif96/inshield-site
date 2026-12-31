@@ -5215,7 +5215,16 @@
   }
   function goHash(h, replace) { goPath(pathForHash(h), replace); }
 
+  /* route() ملفوفة: أي استثناء جوه صفحة ما يقفش الصفحة كلها، وبنكتب سبب الوقفة
+     في data-route-fail عشان يبان في الفحص بدل ما الصفحة تفضل على محتوى السيرفر. */
   function route() {
+    try { routeInner(); } catch (e) {
+      try { document.documentElement.setAttribute('data-route-fail', String((e && e.message) || e) + ' @ ' + location.pathname); } catch (x) {}
+      if (window.console && console.error) console.error('[route]', e);
+    }
+  }
+
+  function routeInner() {
     currentWaText = null;
     pendingVariant = null;
     /* أي رسم بيمسح بلوكات JSON-LD اللي السيرفر بعتها: بنرجّعها بعد الرسم. */
@@ -5553,9 +5562,10 @@
       e.preventDefault();
       goPath(href);
     });
-    route();
-    /* أول رسم خلص: الشيب والبوكس يظهروا. */
-    try { document.documentElement.classList.add('is-app-ready'); } catch (e) {}
+    try { route(); } finally {
+      /* أول رسم خلص (حتى لو الصفحة وقعت): الشيب والبوكس يظهروا. */
+      try { document.documentElement.classList.add('is-app-ready'); } catch (e) {}
+    }
 
     var lb = document.getElementById('lightbox');
     if (lb) {
