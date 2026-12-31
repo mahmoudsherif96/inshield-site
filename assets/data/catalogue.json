@@ -30924,7 +30924,7 @@
       }
      ],
      "interior": "assets/img/interiors/geely-ex5-2024-2027.jpg?v=2",
-     "interiorKind": "studio",
+     "interiorKind": "photo",
      "pieces": [
       {
        "n": "1",
@@ -53043,8 +53043,8 @@
        "canonical": "Center Console"
       }
      ],
-     "interior": "assets/img/interiors/soueast-s06-2024-2027.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/soueast-s06-2024-2027.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "soueast-dx8s-2023-2025",
@@ -53239,8 +53239,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/soueast-s07-2024-2027.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/soueast-s07-2024-2027.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "soueast-s09-2025-2027",

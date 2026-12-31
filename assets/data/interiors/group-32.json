@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 57,
+ "count": 60,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -730,6 +730,45 @@
    "license_class": "gallery",
    "source_url": "https://www.carmagazine.co.uk/car-reviews/mg/4-ev-hatchback/",
    "evidence": "CAR Magazine road-test photograph of a facelifted MG4 EV cabin: whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "geely-ex5-2024-2027",
+   "file": "assets/img/interiors/geely-ex5-2024-2027.jpg",
+   "serve_as": "assets/img/interiors/geely-ex5-2024-2027.jpg?v=2",
+   "supersedes": true,
+   "title": "Geely EX5 interior (Sytner Geely)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.sytner.co.uk/geely/range/geely-ex5",
+   "evidence": "Sytner Geely dealer photograph of an EX5 cabin: whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "soueast-s06-2024-2027",
+   "file": "assets/img/interiors/soueast-s06-2024-2027.jpg",
+   "serve_as": "assets/img/interiors/soueast-s06-2024-2027.jpg?v=2",
+   "supersedes": true,
+   "title": "Soueast S06 interior (Petromotors)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.petromotors.com/modelo/s06/",
+   "evidence": "Petromotors dealer photograph of a Soueast S06 cabin: dashboard, centre screen and console, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "soueast-s07-2024-2027",
+   "file": "assets/img/interiors/soueast-s07-2024-2027.jpg",
+   "serve_as": "assets/img/interiors/soueast-s07-2024-2027.jpg?v=2",
+   "supersedes": true,
+   "title": "Soueast S07 interior (dubicars gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.dubicars.com/new-cars/soueast/s07/images",
+   "evidence": "dubicars gallery photograph of a Soueast S07 cabin: dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
    "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
   }
  ]

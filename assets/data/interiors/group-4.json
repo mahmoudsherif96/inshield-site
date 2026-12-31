@@ -1,6 +1,6 @@
 {
  "note": "group 4 (cabin-batch-2): MG rows first; Soueast S06/S07 frames held back pending a photographic (non-studio) frame",
- "count": 9,
+ "count": 7,
  "entries": [
   {
    "model": "mg-rx9-2023-2027",
@@ -20,26 +20,6 @@
    "license": "",
    "license_class": "unclear",
    "evidence": "dealer gallery keyed to the MG GT model page; MG octagon on the wheel, dash and centre console in frame, photographic cabin with the city through the glass",
-   "years_hit": []
-  },
-  {
-   "model": "soueast-s06-2024-2027",
-   "file": "assets/img/interiors/soueast-s06-2024-2027.jpg",
-   "title": "Soueast S06 cabin (Sibra KSA model gallery, file soueast-s06-dashboard-view-757645)",
-   "artist": "Sibra (Saudi dealer) Soueast S06 gallery",
-   "license": "",
-   "license_class": "unclear",
-   "evidence": "dealer gallery keyed to the S06 model page; SOUEAST wordmark on the wheel hub, full dash, screen, console and front seats; official studio image of the real cabin",
-   "years_hit": []
-  },
-  {
-   "model": "soueast-s07-2024-2027",
-   "file": "assets/img/interiors/soueast-s07-2024-2027.jpg",
-   "title": "Soueast S07 cabin (Sibra KSA model gallery, file soueast-s07-dashboard-view-364800)",
-   "artist": "Sibra (Saudi dealer) Soueast S07 gallery",
-   "license": "",
-   "license_class": "unclear",
-   "evidence": "dealer gallery keyed to the S07 model page; SOUEAST wordmark on the wheel hub, full dash, screen, console and front seats; official studio image of the real cabin",
    "years_hit": []
   },
   {
@@ -255,6 +235,26 @@
    "duplicate_of_group": "group-3.json",
    "duplicate_of_file": "assets/img/interiors/baic-beijing-212-2024.jpg",
    "duplicate_note": "the same row was staged in more than one group file; this copy is kept as history and the copy in group-3.json is the one that wires the row"
+  },
+  {
+   "model": "soueast-s06-2024-2027",
+   "file": "assets/img/interiors/soueast-s06-2024-2027.jpg",
+   "title": "Soueast S06 cabin (Sibra KSA model gallery, file soueast-s06-dashboard-view-757645)",
+   "artist": "Sibra (Saudi dealer) Soueast S06 gallery",
+   "license": "",
+   "license_class": "unclear",
+   "evidence": "dealer gallery keyed to the S06 model page; SOUEAST wordmark on the wheel hub, full dash, screen, console and front seats; official studio image of the real cabin",
+   "years_hit": []
+  },
+  {
+   "model": "soueast-s07-2024-2027",
+   "file": "assets/img/interiors/soueast-s07-2024-2027.jpg",
+   "title": "Soueast S07 cabin (Sibra KSA model gallery, file soueast-s07-dashboard-view-364800)",
+   "artist": "Sibra (Saudi dealer) Soueast S07 gallery",
+   "license": "",
+   "license_class": "unclear",
+   "evidence": "dealer gallery keyed to the S07 model page; SOUEAST wordmark on the wheel hub, full dash, screen, console and front seats; official studio image of the real cabin",
+   "years_hit": []
   }
  ]
 }
