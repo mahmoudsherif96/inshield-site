@@ -33,3 +33,42 @@
     border:0!important;box-shadow:none!important;
   }
 }
+
+/* InShield — الموبايل: شريط الاختيار كله بألوان اللوجو (أسود/أخضر) بدل الأبيض
+   طلب محمود 31/12 16:10: «في الموبايل المربع الابيض اللي حولين السيرش عايزه بألوان اللوجو»
+   + 16:11: نفس الشكل للقوايم الأربعة (الماركة/الموديل/الفئة/السنة). الزرار الأخضر زي ما هو.
+   يتضاف في آخر /assets/css/chooser-glass.css (نفس الموبايل بريك بوينت)، مفيش أي تغيير على الديسكتوب. */
+@media (max-width:759px){
+  body.is-home #chooserBar .ins-search{
+    background:linear-gradient(135deg,#06170f 0%,#0b2418 55%,#04120b 100%)!important;
+    border:1px solid rgba(140,198,62,.45)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 10px 24px -14px rgba(0,0,0,.85)!important;
+  }
+  body.is-home #chooserBar .ins-search-inp{background:transparent!important;color:#fff!important}
+  body.is-home #chooserBar .ins-search-inp::placeholder{color:rgba(255,255,255,.62)!important}
+  body.is-home #chooserBar .ins-search-ico{fill:#8CC63E!important}
+  body.is-home #chooserBar .ins-search-res{background:#0b2418!important;border-color:rgba(140,198,62,.35)!important;box-shadow:0 18px 40px -18px rgba(0,0,0,.9)!important}
+  body.is-home #chooserBar .ins-search-res .ins-search-item{color:#fff!important}
+  body.is-home #chooserBar .ins-search-res .ins-search-item:hover,
+  body.is-home #chooserBar .ins-search-res .ins-search-item.is-on{background:rgba(140,198,62,.18)!important}
+  body.is-home #chooserBar .ins-search-res .ins-search-item .is-y{color:rgba(255,255,255,.6)!important}
+  body.is-home #chooserBar .ins-search-empty{color:rgba(255,255,255,.6)!important}
+
+  /* القوايم الأربعة: نفس تعبئة خانة البحث ونفس الحد الأخضر، ونص أبيض */
+  body.is-home #chooserBar .sel-inp,
+  body.is-home #chooserBar .sel-row select{
+    background:linear-gradient(135deg,#06170f 0%,#0b2418 55%,#04120b 100%)!important;
+    background-image:linear-gradient(135deg,#06170f 0%,#0b2418 55%,#04120b 100%)!important;
+    border:1px solid rgba(140,198,62,.45)!important;
+    color:#fff!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important;
+  }
+  body.is-home #chooserBar .sel-inp::placeholder{color:rgba(255,255,255,.62)!important}
+  body.is-home #chooserBar .sel-inp:focus,
+  body.is-home #chooserBar .sel-row select:focus{border-color:rgba(140,198,62,.8)!important;outline:none!important}
+  body.is-home #chooserBar .sel-lbl{color:rgba(255,255,255,.82)!important}
+  /* سهم القايمة المنسدلة يفضل باين على الغامق */
+  body.is-home #chooserBar .sel-row select{
+    background-image:linear-gradient(135deg,#06170f 0%,#0b2418 55%,#04120b 100%)!important;
+  }
+}
