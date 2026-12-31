@@ -4891,8 +4891,11 @@ html[lang="ar"] .kp-en,
 html[lang="ar"] .kp-list .kp-en { display: none !important; }
 
 /* قبل ما التطبيق يجهّز: بوكس الصفحة الفاضي وشيب واتساب ما يبانوش مكسورين. */
-html:not(.is-app-ready) .ap-acts,
-html:not(.is-app-ready) .ap-art { visibility: hidden; }
+/* صفحة الموديل من السيرفر لازم تبقى كاملة لوحدها: الأبلكيشن والكتالوج تقال،
+   وعلى شبكة موبايل بطيئة (أو لو التحميل وقع) دي الصفحة اللي العميل بيشوفها.
+   ممنوع إخفاء الرسمة لحد ما الأبلكيشن يجهز. */
+html:not(.is-app-ready) .ask-panel .ap-art { order: -1; }
+html:not(.is-app-ready) .ask-panel .ap-name { color: #0b0f0c !important; }
 
 /* مقاس ثابت للوجو الماركة في الرأس/الشيبس */
 .bl { width: 36px; height: 36px; }

@@ -244,7 +244,7 @@ function modelBlock(brand, model, cards, wa, price, trim) {
     (wa ? waButton(wa, 'السلام عليكم، عايز أسأل على كيت حماية ' + ar + (yrs ? ' ' + yrs : ''), 'اسألنا على واتساب') : '') +
     '</div></figure>';
   const art = card
-    ? '<figure class="ap-art"><img src="' + esc(card) + '" alt="' + esc(imgAlt) + '" width="2200" height="1400" loading="lazy" decoding="async"></figure>'
+    ? '<figure class="ap-art"><img src="' + esc(card) + '" alt="' + esc(imgAlt) + '" width="2200" height="1400" loading="eager" fetchpriority="high" decoding="async"></figure>'
     : (model.status === 'no_diagram'
       ? askArt
       : (photo ? '<figure class="ap-photo"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async">' + + '</figure>'
