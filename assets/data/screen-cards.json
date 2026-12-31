@@ -1,8 +1,8 @@
 {
  "version": 4,
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "note": "كروت الشاشات والعدادات. handle هنا هو مفتاح الصورة في assets/img/screens2/.",
- "count": 504,
+ "count": 506,
  "cards": [
   {
    "handle": "acura-adx-2025-2027-screen",
@@ -11260,6 +11260,40 @@
    "image": "/assets/img/screens2/zeekr-x-2023-2027-screen.webp",
    "labelScore": 0.00086,
    "interior": "/assets/img/interiors/zeekr-x-2023-2027.jpg",
+   "parts": []
+  },
+  {
+   "handle": "alfa-romeo-giulia-2025-screen",
+   "brand": "alfa-romeo",
+   "brandName": "Alfa Romeo",
+   "model": "Giulia",
+   "modelId": "alfa-romeo-giulia-2025",
+   "years": [
+    [
+     2025,
+     2025
+    ]
+   ],
+   "image": "/assets/img/screens2/alfa-romeo-giulia-2025-screen.webp",
+   "labelScore": 0.001,
+   "interior": "",
+   "parts": []
+  },
+  {
+   "handle": "acura-nsx-2022-2025-screen",
+   "brand": "acura",
+   "brandName": "Acura",
+   "model": "NSX",
+   "modelId": "acura-nsx-2022-2025",
+   "years": [
+    [
+     2022,
+     2025
+    ]
+   ],
+   "image": "/assets/img/screens2/acura-nsx-2022-2025-screen.webp",
+   "labelScore": 0.001,
+   "interior": "/assets/img/interiors/acura-nsx-2022-2025.jpg",
    "parts": []
   }
  ]
