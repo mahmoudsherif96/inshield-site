@@ -1275,3 +1275,28 @@ body.has-pagebg .wrap.page-work{background:transparent !important}
 }
 body.has-pagebg #view-app .screens-az .az{background:rgba(255,255,255,.05) !important;border:1px solid rgba(255,255,255,.13) !important;color:#f2f7f4 !important}
 body.has-pagebg #view-app .screens-az .az.on{background:#2fb45a !important;border-color:#2fb45a !important;color:#04120b !important}
+
+/* ============================================================
+   PASS 33 — شريحة الشحن (is-ship) على الموبايل: الصورة 1080×1920
+   في كادر 380×344، والاقتصاص المركزي كان بيقصّ اللوجو من فوق.
+   سكربت picker-fix.js بيحط object-position:50% 50% على الصورة
+   وbackground غامق على .hs-photo، الاتنين inline بـ!important،
+   ومفيش قاعدة CSS بتغلب inline !important. فالحل: طبقة ::before
+   على الشريحة نفسها (مفيش عليها inline) بتحمل نفس الصورة،
+   والصورة الأصلية مخفية. الكادر بيبدأ من ٣٥٪ من فوق فاللوجو
+   كامل مع مساحة فوقه والخريطة تحته، من ٣٦٠ لـ٤٣٠.
+   ============================================================ */
+@media (max-width:759px){
+  #view-home .hs-slide.is-ship::before{
+    content:"" !important;
+    position:absolute !important;
+    inset:0 !important;
+    z-index:0 !important;
+    border-radius:20px !important;
+    background-image:url(/assets/img/hero/ship-m-2027-v4.webp) !important;
+    background-size:cover !important;
+    background-position:50% 35% !important;
+    background-repeat:no-repeat !important;
+    pointer-events:none !important}
+  #view-home .hs-slide.is-ship .hs-photo{opacity:0 !important}
+}

@@ -750,11 +750,27 @@
      applyLang، فبنعيد الفحص عليها بعد الرسم كمان. الفحص نفسه مش بيكتب حاجة
      موجودة بالفعل، فالتكرار رخيص وآمن. */
   var ATTR_TIMERS = null;
+  /* بعض الصفحات بيبنيها السيرفر وبتترسم تاني بعد applyLang (زي فتات الخبز في
+     صفحة حقوق الصور)، فالعنصر بيرجع عربي. بنعيد تطبيق القاموس على اللي لسه
+     عربي بعد الرسم. */
+  function refreshI18n() {
+    if (LANG !== 'en') return;
+    [].forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+      var v = t(el.getAttribute('data-i18n'));
+      if (String(v).trim() !== '' && el.textContent !== v) el.textContent = v;
+    });
+    [].forEach.call(document.querySelectorAll('[data-i18n-html]'), function (el) {
+      var v = t(el.getAttribute('data-i18n-html'));
+      if (String(v).trim() !== '' && el.innerHTML !== v) el.innerHTML = v;
+    });
+  }
   function scheduleAttrs() {
     creditsPanel();
     translateAttrs();
     if (ATTR_TIMERS) return;
-    ATTR_TIMERS = [300, 1200, 2500].map(function (ms) { return setTimeout(translateAttrs, ms); });
+    ATTR_TIMERS = [300, 1200, 2500].map(function (ms) {
+      return setTimeout(function () { refreshI18n(); translateAttrs(); }, ms);
+    });
   }
 
   function t(key, vars) {
