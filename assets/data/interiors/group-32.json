@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 35,
+ "count": 36,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -444,6 +444,19 @@
    "license_class": "gallery",
    "source_url": "https://www.autohome.com.cn/cars/imgs-7807-71057-10-x/0.html",
    "evidence": "Autohome gallery photograph of a Sealion 05 EV cabin (2025, 520KM): whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "byd-sealion-7-i-2024-2025",
+   "file": "assets/img/interiors/byd-sealion-7-i-2024-2025.jpg",
+   "serve_as": "assets/img/interiors/byd-sealion-7-i-2024-2025.jpg?v=2",
+   "supersedes": true,
+   "title": "BYD Sealion 07 DM-i interior (Autohome gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.autohome.com.cn/cars/imgs-7977-71069-10-x/11632844.html",
+   "evidence": "Autohome gallery photograph of a Sealion 07 DM-i cabin: whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
    "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
   }
  ]
