@@ -46,6 +46,7 @@ export const PV_PARTS = {
   sections: { swap: ['sections:v1', 'sections:draft'] },
   banners: { swap: ['banners:v1', 'banners:draft'] },
   seo: { swap: ['seo:v1', 'seo:draft'] },
+  prices: { swap: ['prices:v1', 'prices:draft'] },
   /* كل الموقع بمسوداته مرة واحدة: زرار «معاينة الموقع كله». */
   all: { all: true }
 };

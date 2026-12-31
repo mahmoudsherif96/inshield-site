@@ -282,6 +282,8 @@ export const ROUTE_PERMS = {
   'GET numbers': ['views.read'],
   'GET prices': ['cars.edit'],
   'POST prices/off': ['cars.edit'],
+  'POST prices/publish': ['cars.publish'],
+  'POST prices/discard': ['cars.edit'],
   'POST prices/save': ['cars.edit'],
   'GET index': [],
   'GET sections': ['sections.edit'],
@@ -3686,20 +3688,32 @@ async function apiInner(request, env, url, ctx) {
      (مش في الريبو) عشان يتعدل من اللوحة من غير ديبلوي، وبيتقرا في مكانين:
      صفحة الموديل على السيرفر، والـJSON اللي الأبلكيشن بيقراه. */
   if (path === 'prices' && method === 'GET') {
-    const doc = await readPrices(env);
-    return jsonResp({ ok: true, prices: doc.handles || {}, allOff: !!doc.allOff });
+    const shipped = await readPrices(env);
+    const draft = await kvJson(env, 'prices:draft');
+    const has = !!(draft && draft.handles);
+    const doc = has ? draft : shipped;
+    return jsonResp({
+      ok: true,
+      prices: doc.handles || {},
+      allOff: !!doc.allOff,
+      hasDraft: has,
+      differs: has && canonJson({ h: doc.handles, o: !!doc.allOff }) !== canonJson({ h: shipped.handles, o: !!shipped.allOff }),
+      draftUpdatedAt: (draft && draft.updatedAt) || null
+    });
   }
   if (path === 'prices/off' && method === 'POST') {
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
     let body = {};
     try { body = await request.json(); } catch (e) {}
-    const doc = await readPrices(env);
+    const shipped = await readPrices(env);
+    const pdraft = await kvJson(env, 'prices:draft');
+    const doc = (pdraft && pdraft.handles) ? pdraft : shipped;
     const off = !!(body && body.allOff);
     /* المفتاح الكبير علم واحد على الموقع كله، مش كتابة على كل صف: القيم وحالة
        كل صف بتفضل زي ما هي، والقفل بيمنع عرضها في كل مكان. لما يفتح، كل صف
        بيرجع لحالته هو - مش كله مفتوح. */
     doc.allOff = off;
-    await env.CATALOGUE_KV.put('prices:v1', JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), handles: doc.handles || {}, allOff: off }));
+    await env.CATALOGUE_KV.put('prices:draft', JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), handles: doc.handles || {}, allOff: off }));
     const changed = Object.keys(doc.handles || {}).filter(function (k) { return String((doc.handles[k] || {}).v || '').trim(); }).length;
     return jsonResp({ ok: true, allOff: off, count: changed, prices: doc.handles || {} });
   }
@@ -3709,11 +3723,27 @@ async function apiInner(request, env, url, ctx) {
     try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
     const handle = String((body && body.handle) || '').trim();
     if (!handle) return jsonResp({ ok: false, error: 'مفيش موديل' }, 400);
-    const doc = await readPrices(env);
+    const shipped = await readPrices(env);
+    const pdraft = await kvJson(env, 'prices:draft');
+    const doc = (pdraft && pdraft.handles) ? pdraft : shipped;
     const all = doc.handles || {};
     all[handle] = { v: String((body && body.value) || '').trim().slice(0, 60), show: (body && body.show) !== false };
-    await env.CATALOGUE_KV.put('prices:v1', JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), handles: all }));
-    return jsonResp({ ok: true, prices: all });
+    await env.CATALOGUE_KV.put('prices:draft', JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), handles: all, allOff: !!doc.allOff }));
+    return jsonResp({ ok: true, prices: all, hasDraft: true });
+  }
+  if (path === 'prices/publish' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const draft = await kvJson(env, 'prices:draft');
+    if (!draft || !draft.handles) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة تنشرها' }, 400);
+    await env.CATALOGUE_KV.put('prices:v1', JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), handles: draft.handles, allOff: !!draft.allOff }));
+    await env.CATALOGUE_KV.delete('prices:draft');
+    auditAdd(env, 'prices/publish', 'نشر الأسعار من اللوحة');
+    return jsonResp({ ok: true, prices: draft.handles, allOff: !!draft.allOff, publishedAt: new Date().toISOString() });
+  }
+  if (path === 'prices/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete('prices:draft');
+    const shipped = await readPrices(env);
+    return jsonResp({ ok: true, prices: shipped.handles || {}, allOff: !!shipped.allOff, hasDraft: false });
   }
 
   /* فهرس الموقع: كل قسم حقيقي على الموقع في صف واحد، والصف بيفتح الشاشة اللي
@@ -4451,7 +4481,8 @@ async function apiInner(request, env, url, ctx) {
       { id: 'sections', label: 'الأقسام', area: 'settings', path: '/', pub: 'sections/publish', draft: 'sections:draft' },
       { id: 'banners', label: 'البانرات', area: 'banners', path: '/', pub: 'banners/publish', draft: 'banners:draft' },
       { id: 'seo', label: 'السيو', area: 'seo', path: '/', pub: 'seo/publish', draft: 'seo:draft' },
-      { id: 'cars', label: 'الكتالوج والموديلات', area: 'cars', path: '/models', pub: 'publish', draft: 'draft:v1' }
+      { id: 'cars', label: 'الكتالوج والموديلات', area: 'cars', path: '/models', pub: 'publish', draft: 'draft:v1' },
+      { id: 'prices', label: 'الأسعار', area: 'prices', path: '/models', pub: 'prices/publish', draft: 'prices:draft' }
     ];
     for (const x of list) {
       let d = null;

@@ -2003,7 +2003,9 @@ async function loadPrices(){
   PRICE_OFF=!!(j&&j.allOff);
   var st=document.getElementById('pricesState');if(st)st.textContent=PRICE_OFF?'كل الأسعار مقفولة على الموقع':'الأسعار بتظهر حسب كل صف';
   var st2=document.getElementById('spricesState');if(st2)st2.textContent=st?st.textContent:'';
-  paintModelTable();
+  /* paintModelTable كان اسم قديم لدالة اتشالت، والنداء ليه كان بيوقف تحميل
+     الأسعار قبل ما يكمّل. الصح paintModels. */
+  paintModels();
   if(document.getElementById('cxtb'))paintCatalogue();
 }
 async function savePrice(handle,value,show){
@@ -2799,7 +2801,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={stock:'المخزون',bookform:'حقول الحجز',orders:'الطلبات',stats:'الإحصائيات',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الكابينة',gallery:'سابقة الأعمال',slides:'السلايدر',banners:'البانرات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'النصوص',texts2:'نصوص الصفحات',warranty:'الضمان',seo:'السيو',users:'المستخدمين',settings:'الإعدادات',index:'فهرس الموقع',system:'النظام',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'بيانات الموقع'};
+var AREA_LABEL={prices:'الأسعار',stock:'المخزون',bookform:'حقول الحجز',orders:'الطلبات',stats:'الإحصائيات',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الكابينة',gallery:'سابقة الأعمال',slides:'السلايدر',banners:'البانرات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'النصوص',texts2:'نصوص الصفحات',warranty:'الضمان',seo:'السيو',users:'المستخدمين',settings:'الإعدادات',index:'فهرس الموقع',system:'النظام',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'بيانات الموقع'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -3255,7 +3257,7 @@ function buildNav(){
     if(!id||seen[id])return;
     seen[id]=1;ids.push(id);
   });
-  var ORDER=['orders','bookform','stock','stats','cars','brands','pieces','photos','gallery','slides','banners','reviews','faq','featured','texts','texts2','sitedata','home','theme','fonts','warranty','seo','users','settings','index','system'];
+  var ORDER=['orders','bookform','stock','stats','cars','prices','brands','pieces','photos','gallery','slides','banners','reviews','faq','featured','texts','texts2','sitedata','home','theme','fonts','warranty','seo','users','settings','index','system'];
   ids.sort(function(a,b){
     var ia=ORDER.indexOf(a),ib=ORDER.indexOf(b);
     if(ia<0)ia=99;if(ib<0)ib=99;
@@ -4580,11 +4582,6 @@ border-radius:12px;padding:10px;background:var(--panel)}
   <div class="area" data-area="settings">
     <section class="card" data-perm="sections.edit">
       <h2>الأقسام</h2>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;align-items:center">
-        <button class="ghost" id="spricesOff" type="button">اقفل كل الأسعار</button>
-        <button class="ghost" id="spricesOn" type="button">افتح كل الأسعار</button>
-        <span class="muted" id="spricesState">—</span>
-      </div>
       <p class="muted" style="margin:0 0 12px">القسم بيطلع في القائمة اللي فوق وفي منيو الموبايل، وبيفتح على صفحة بالشكل بتاع الموقع. القسم المخفي أو اللي مفيش فيه نص ولا صورة مش بيظهر في القائمة وصفحته بترجع «مش موجود».</p>
       <div class="list" id="selist"></div>
       <h2 style="margin-top:22px" id="setitle">قسم جديد</h2>
@@ -4619,6 +4616,21 @@ border-radius:12px;padding:10px;background:var(--panel)}
       </div>
       <p class="err" id="seerr"></p>
       <p class="muted" id="sehint" style="margin-top:10px"></p>
+    </section>
+  </div>
+  <div class="area" data-area="prices">
+    <section class="card" data-perm="cars.edit">
+      <h2>الأسعار</h2>
+      <p class="muted" style="margin:0 0 12px">سعر كل عربية بيتكتب في شاشة «الكتالوج» جنب اسم الموديل. هنا المفتاح الواحد اللي بيخفي كل الأسعار من الموقع أو يرجّعها، ومسودة ونشر زي أي جزء تاني.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px;align-items:center">
+        <button class="ghost" id="spricesOff" type="button">اقفل كل الأسعار</button>
+        <button class="ghost" id="spricesOn" type="button">افتح كل الأسعار</button>
+        <span class="muted" id="spricesState">—</span>
+      </div>
+      <p class="muted" style="margin:0 0 12px">القفل بيخفي الأسعار من الموقع كله. الأرقام بتفضل محفوظة، والفتح بيرجّعها زي ما كانت.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="ghost" type="button" data-goto="cars">افتح الكتالوج واكتب الأسعار</button>
+      </div>
     </section>
   </div>
   <div class="area" data-area="banners">
@@ -5821,7 +5833,7 @@ export const PARTS_JS = String.raw`(function(){
      قبل كده كان في ٣ شاشات بس، والزرار كان مدفون تحت الفورم في الباقي. */
   var BARS=[['slides','slides','/'],['faq','faq','/#faq'],['gallery','gallery','/work'],['brands','brands','/brands'],
     ['reviews','reviews','/#reviews'],['featured','featured','/electric'],['theme','theme','/'],['fonts','fonts','/'],
-    ['texts','texts','/'],['sitedata','sitedata','/'],['settings','sections','/'],['banners','banners','/'],['seo','seo','/']];
+    ['texts','texts','/'],['sitedata','sitedata','/'],['settings','sections','/'],['banners','banners','/'],['seo','seo','/'],['prices','prices','/models']];
   BARS.forEach(function(b){
     var area=document.querySelector('.area[data-area="'+b[0]+'"]');
     if(!area)return;
@@ -5990,6 +6002,10 @@ export const PARTS_JS = String.raw`(function(){
       });
     });
   }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-goto]'):null;
+    if(b&&window.showArea)window.showArea(b.getAttribute('data-goto'));
+  },false);
   function boot(){
     hubCard();
     serpCard();
@@ -6005,6 +6021,7 @@ export const PARTS_JS = String.raw`(function(){
     var g=b.getAttribute('data-go');
     if(g==='index')setTimeout(function(){hubCard();loadHub();},60);
     if(g==='seo')setTimeout(function(){serpCard();paintSerp();},120);
+    if(g==='prices'&&window.loadPrices)setTimeout(window.loadPrices,80);
     setTimeout(simplify,150);
   },false);
   if(document.readyState!=='loading')setTimeout(boot,400);
