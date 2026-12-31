@@ -5589,8 +5589,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-ultra-ev-2026-2027.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/byd-ultra-ev-2026-2027.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "byd-tang-l-interior-protection-kit-2025",
