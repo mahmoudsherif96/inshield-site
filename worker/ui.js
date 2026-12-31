@@ -102,10 +102,22 @@ async function api(p,o){o=o||{};o.headers=Object.assign({'x-inshield':'1'},o.hea
     saveWarn('التغيير نزل على الموقع بس مش محفوظ. أول ديبلوي جديد هيرجّعه زي ما كان — احفظه من هنا تاني أو قول لنا.');}
   return j;}
 
+function storageBanner(){
+  var old=document.getElementById('storedown');
+  if(old)old.remove();
+  var bar=document.createElement('div');
+  bar.id='storedown';
+  bar.setAttribute('role','status');
+  bar.style.cssText='margin:12px 0;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,180,60,.45);background:rgba(255,180,60,.12);color:#ffd89b;font-size:14px;line-height:1.7';
+  bar.textContent='مش قادر أقرا البيانات دلوقتي، جرّب بعد شوية. الحفظ ممكن ينجح، بس القوايم والنشر مش هيشتغلوا غير لما القراءة ترجع.';
+  var host=document.querySelector('main')||document.body;
+  host.insertBefore(bar, host.firstChild);
+}
 async function load(){
   var s=await api('state');
   if(!s||!s.ok){return null;}
   S.state=s;
+  if(s.storageDown)storageBanner();
   document.getElementById('s1').textContent=(s.staticCount+s.liveCount);
   var s1b=document.getElementById('s1b');
   if(s1b){s1b.textContent=(typeof s.platedCount==='number'?'منهم '+s.platedCount+' عليهم رسمة':'');}

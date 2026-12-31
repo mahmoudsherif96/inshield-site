@@ -51,7 +51,19 @@ const enc = new TextEncoder();
 const fails = new Map();
 let globalFails = { n: 0, at: 0, lockedUntil: 0 };
 
+/* لو التخزين مقفول والطلب رجع فشل، الرسالة لازم تقول الحقيقة: الخدمة مش قادرة
+   تقرا، مش «مفيش حاجة». الرسالة الغلط دي هي اللي خلت صاحب الموقع يحس إن البانل
+   بايظ وهو شغال. */
 function jsonResp(obj, status = 200, headers = {}) {
+  try {
+    if (STORAGE_DOWN && obj && typeof obj === 'object' && !Array.isArray(obj)) {
+      if (obj.ok === false && !obj.storageMsg) {
+        obj = Object.assign({}, obj, { error: STORAGE_MSG, storageDown: true, storageMsg: true });
+      } else if (obj.ok !== false) {
+        obj = Object.assign({}, obj, { storageDown: true });
+      }
+    }
+  } catch (e) {}
   return new Response(JSON.stringify(obj), {
     status,
     headers: Object.assign({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }, headers)
@@ -1136,6 +1148,8 @@ export function resetKvMemo() { KV_MEM.clear(); }
    المتخزنة على الحافة (cacheTtl) مش بتتحسب، فكل مفتاح بياخد ٦٠ ثانية كاش
    افتراضي، وأي كتابة على المفتاح بتفضّي الكاش لوحده. المعاينة مستثناة. */
 const KV_CACHE_TTL = 60;
+const STORAGE_MSG = 'مش قادر أقرا البيانات دلوقتي، جرّب بعد شوية.';
+let STORAGE_DOWN = false;
 let KVGETS = 0;
 
 async function kvJson(env, key, ttl) {
@@ -1152,7 +1166,7 @@ async function kvJson(env, key, ttl) {
     KVGETS++;
     const v = useTtl ? await env.CATALOGUE_KV.get(key, { type: 'json', cacheTtl: useTtl }) : await env.CATALOGUE_KV.get(key, 'json');
     return pv ? v : kvMemSet(key, v);
-  } catch (e) { return null; }
+  } catch (e) { STORAGE_DOWN = true; return null; }
 }
 
 
@@ -1477,6 +1491,7 @@ async function readDraft(env) {
     const draft = await env.CATALOGUE_KV.get('draft:v1', 'json');
     return draft && Array.isArray(draft.models) ? draft : { models: [], updatedAt: null };
   } catch (e) {
+    STORAGE_DOWN = true;
     return { models: [], updatedAt: null, unavailable: true };
   }
 }
@@ -8668,6 +8683,7 @@ export default {
   },
   async fetch(request, env, ctx) {
     KVGETS = 0;
+    STORAGE_DOWN = false;
     /* الدومين الجديد هو العنوان الرسمي للموقع. أي طلب جاي على لينك workers.dev
        بيحوّل 301 على inshieldprotection.com بنفس المسار والاستعلام، عشان جوجل
        ما يشوفش نسختين من نفس الصفحة. الدومين الجديد ما بيتحوّلش على نفسه. */
