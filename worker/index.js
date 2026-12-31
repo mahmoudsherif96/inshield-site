@@ -4078,7 +4078,8 @@ async function apiInner(request, env, url, ctx) {
       /* لينك الشهادة اللي بيتبعت للعميل: صالح ٢٠ سنة، وبيعرض الشهادة في المتصفح
          من غير تسجيل دخول. الرقم السري جوه اللينك هو اللي بيمنع التخمين. */
       const forever = await certToken(env, String(x.id || ''), Date.now() + 20 * 365 * 864e5);
-      const view = url.origin + '/cert?id=' + encodeURIComponent(String(x.id || '')) + '&t=' + forever;
+      /* اللينك بيفتح صفحة الضمان على الموقع برقم الشهادة جاهز — مش صفحة برّه. */
+      const view = url.origin + '/warranty?num=' + encodeURIComponent(String(warrantyNum(x) || ''));
       const waPhone = String(x.phone || '').replace(/[^0-9]/g, '').replace(/^0+/, '');
       const waText = 'شهادة ضمان InShield لسيارة ' + String(x.model || '') + ': ' + view;
       const wa = waPhone ? 'https://wa.me/2' + waPhone.replace(/^20/, '') + '?text=' + encodeURIComponent(waText) : '';

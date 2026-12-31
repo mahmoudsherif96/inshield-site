@@ -3805,6 +3805,12 @@ export const WARRANTY_JS = String.raw`(function(){
   function L(ar,en){return EN?en:ar;}
   function h(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function d(x){if(!x)return '';var t=new Date(x);return t.toLocaleDateString('ar-EG',{day:'2-digit',month:'long',year:'numeric'});}
+  /* لينك الشهادة اللي بيتبعت على واتساب بيفتح الصفحة دي برقم الشهادة جاهز،
+     فالعميل بيشوف شهادته على طول من غير ما يكتب حاجة. */
+  try{
+    var num=new URLSearchParams(location.search).get('num');
+    if(num&&q){q.value=num;setTimeout(function(){if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true}));},80);}
+  }catch(err){}
   f.addEventListener('submit',async function(ev){
     ev.preventDefault();
     e.textContent='';r.innerHTML='';
