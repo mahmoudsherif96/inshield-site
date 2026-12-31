@@ -93,3 +93,25 @@
 /* سطر الإفصاح جنب الرسمة — مقروء ولونه لون نص الصفحة */
 .kit-ai-note{margin:10px 2px 0;font-size:15px;line-height:1.75;color:rgba(255,255,255,.88);text-align:start}
 @media (max-width:759px){.kit-ai-note{font-size:14px;margin-top:8px}}
+
+/* الموبايل: كل خانة بحث (وقوايم صفحة البحث) بألوان اللوجو في كل الصفحات، مش أبيض.
+   طلب محمود 31/12. الديسكتوب زي ما هو. */
+@media (max-width:759px){
+  html body #headSearch, html body #heroSearch, html body #sheetSearch, html body #mSearch,
+  html body #modelSearch, html body #scrQ, html body #wcq, html body #spInput,
+  html body #spChooser select, html body .spChooser select,
+  html body #rBrand, html body #rModel, html body #rTrim, html body #rYear{
+    background-color:#0b2418!important;
+    background-image:linear-gradient(135deg,#06170f 0%,#0b2418 55%,#04120b 100%)!important;
+    border:1px solid rgba(140,198,62,.55)!important;
+    color:#fff!important;-webkit-text-fill-color:#fff!important;caret-color:#8CC63E!important;
+    color-scheme:dark;
+  }
+  html body #headSearch::placeholder, html body #heroSearch::placeholder, html body #sheetSearch::placeholder,
+  html body #mSearch::placeholder, html body #modelSearch::placeholder, html body #scrQ::placeholder,
+  html body #wcq::placeholder, html body #spInput::placeholder{
+    color:rgba(255,255,255,.66)!important;-webkit-text-fill-color:rgba(255,255,255,.66)!important;
+  }
+  html body #spChooser select option, html body #rBrand option, html body #rModel option,
+  html body #rTrim option, html body #rYear option{background:#0b2418;color:#fff}
+}
