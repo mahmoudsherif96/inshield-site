@@ -1429,8 +1429,15 @@ async function conflictSet(env, data, request, memo) {
 }
 async function readDraft(env) {
   if (!env.CATALOGUE_KV) return { models: [], updatedAt: null };
-  const draft = await env.CATALOGUE_KV.get('draft:v1', 'json');
-  return draft && Array.isArray(draft.models) ? draft : { models: [], updatedAt: null };
+  /* القراية من التخزين بترجع خطأ لما الحصة اليومية تتقفل. قبل كده كان الخطأ
+     بيوصل لطلبات اللوحة كلها فتقفل بـ500 — يعني «مفيش حاجة شغالة». دلوقتي
+     بنرجع مسودة فاضية، واللي بيحتاج يعرف إن التخزين مقفول بيشوفها في الرد. */
+  try {
+    const draft = await env.CATALOGUE_KV.get('draft:v1', 'json');
+    return draft && Array.isArray(draft.models) ? draft : { models: [], updatedAt: null };
+  } catch (e) {
+    return { models: [], updatedAt: null, unavailable: true };
+  }
 }
 
 /* الملف اللي بيتبعت للزوار ما بيسَمّيش مصدر الرسمة: بنشيل حقول المصدر من النسخة
@@ -3748,21 +3755,6 @@ async function apiInner(request, env, url, ctx) {
     await writeUsersDoc(env, users);
     if (me.owner) await env.CATALOGUE_KV.put('admin:pass', me.hash);
     return issueSession(env, { ok: true, changed: true }, me);
-  }
-
-  if (path === '_staterr' && method === 'GET') {
-    const out = {};
-    const step = async function (name, fn) {
-      try { const v = await fn(); out[name] = 'ok:' + (v && typeof v === 'object' ? Object.keys(v).slice(0, 4).join(',') : String(v).slice(0, 60)); }
-      catch (e) { out[name] = 'ERR:' + String((e && e.message) || e).slice(0, 160); }
-    };
-    await step('readLive', function () { return readLive(env); });
-    await step('readDraft', function () { return readDraft(env); });
-    await step('assetJson', function () { return assetJson(env, request, '/assets/data/catalogue.json'); });
-    await step('readRepoModels', function () { return readRepoModels(env, request); });
-    await step('kvRaw', function () { return env.CATALOGUE_KV.get('admin:publish:count'); });
-    await step('overrides', function () { return overridesReport(env, request); });
-    return jsonResp(out, 200);
   }
 
   if (path === 'state' && method === 'GET') {
