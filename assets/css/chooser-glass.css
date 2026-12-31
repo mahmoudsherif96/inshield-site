@@ -77,3 +77,14 @@
 .foot-ai{padding:2px 0 6px}
 .foot-ai .ai-note{margin:0;color:#6B6F6A;font-size:12px;line-height:1.7;opacity:.9}
 .model-ai-note{margin:14px auto 0;max-width:640px;color:#6B6F6A;font-size:12px;line-height:1.7;text-align:center}
+
+/* فيديو راسي: التايل ياخد شكل الفيديو نفسه، مفيش قص ومفيش خروج بره الإطار */
+.work-tile.is-vid.is-vert,
+.work-grid.is-two .work-tile.is-vid.is-vert,
+.work-grid .work-tile.is-vid.is-vert,
+.work-strip .work-tile.is-vid.is-vert{aspect-ratio:auto!important;height:auto!important;overflow:hidden!important}
+.work-tile.is-vid.is-vert video.wt-video{width:100%!important;height:auto!important;max-height:78vh;object-fit:contain!important;display:block!important}
+@media (max-width:759px){
+  .work-tile.is-vid.is-vert video.wt-video{max-height:none!important}
+  .work-grid .work-tile.is-vid.is-vert,.work-grid.is-two .work-tile.is-vid.is-vert{width:100%!important;max-width:100%!important;margin-inline:0!important}
+}
