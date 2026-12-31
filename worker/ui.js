@@ -5817,7 +5817,11 @@ export const PARTS_JS = String.raw`(function(){
   }
 
   /* ---------- شريط المسودة في شاشة الجزء ---------- */
-  var BARS=[['settings','sections','/'],['banners','banners','/'],['seo','seo','/']];
+  /* شريط واحد في أول كل شاشة: الحالة، معاينة، انشر، امسح المسودة.
+     قبل كده كان في ٣ شاشات بس، والزرار كان مدفون تحت الفورم في الباقي. */
+  var BARS=[['slides','slides','/'],['faq','faq','/#faq'],['gallery','gallery','/work'],['brands','brands','/brands'],
+    ['reviews','reviews','/#reviews'],['featured','featured','/electric'],['theme','theme','/'],['fonts','fonts','/'],
+    ['texts','texts','/'],['sitedata','sitedata','/'],['settings','sections','/'],['banners','banners','/'],['seo','seo','/']];
   BARS.forEach(function(b){
     var area=document.querySelector('.area[data-area="'+b[0]+'"]');
     if(!area)return;
@@ -5951,9 +5955,45 @@ export const PARTS_JS = String.raw`(function(){
       +'<div style="font-size:14px;color:#4d5156;line-height:1.5">'+esc(desc.slice(0,200))+'</div>';
   }
 
+  /* ---------- تبسيط الشاشات ----------
+     كل شاشة بتفتح على الكارت الأول بس. الباقي بيفضل موجود بالكامل، بس مطوي
+     تحت عنوانه — دوسة واحدة بتفتحه. مفيش أي خانة اتشالت، الشكل بس بقى أهدى. */
+  function simplify(){
+    /* الأرقام التلاتة الكبيرة كانت فوق كل شاشة. مكانها الفهرس، مش فوق كل
+       خانة بتعدّلها. */
+    var st=document.querySelector('.stats');
+    if(st){var onIndex=document.querySelector('.area[data-area="index"].on');st.style.display=onIndex?'':'none';}
+    /* الجملة دي كانت متكررة في كل كارت تقريبًا. بتتقال مرة واحدة في الفهرس. */
+    [].forEach.call(document.querySelectorAll('.area p.muted'), function(p){
+      if(p.textContent.indexOf('دقيقتين')>-1 && !p.closest('[data-keep-hint]')) p.remove();
+    });
+    [].forEach.call(document.querySelectorAll('.area'), function(area){
+      if(area.querySelector('details[data-fold]'))return;
+      var cards=[].slice.call(area.children).filter(function(el){
+        return el.tagName==='SECTION' && el.classList.contains('card');
+      });
+      cards.slice(1).forEach(function(c){
+        var h2=c.querySelector('h2');
+        if(!h2){return;}
+        var title=h2.textContent.replace(/\s+/g,' ').trim();
+        var d=document.createElement('details');
+        d.setAttribute('data-fold','1');
+        d.setAttribute('style','margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)');
+        if(c.hidden)d.hidden=true;
+        var sm=document.createElement('summary');
+        sm.innerHTML='<span style="color:#8CC63E;margin-inline-end:8px">▸</span>'+esc(title);
+        sm.setAttribute('style','cursor:pointer;font-weight:700;font-size:15px;color:#fff;padding:12px 14px;list-style:none');
+        h2.style.display='none';
+        c.parentNode.insertBefore(d,c);
+        c.setAttribute('style','border:0;background:transparent;margin:0;padding:4px 14px 14px');
+        d.appendChild(sm);d.appendChild(c);
+      });
+    });
+  }
   function boot(){
     hubCard();
     serpCard();
+    simplify();
   }
   document.addEventListener('input',function(e){
     var t=e.target;
@@ -5965,6 +6005,7 @@ export const PARTS_JS = String.raw`(function(){
     var g=b.getAttribute('data-go');
     if(g==='index')setTimeout(function(){hubCard();loadHub();},60);
     if(g==='seo')setTimeout(function(){serpCard();paintSerp();},120);
+    setTimeout(simplify,150);
   },false);
   if(document.readyState!=='loading')setTimeout(boot,400);
   else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,400);});
