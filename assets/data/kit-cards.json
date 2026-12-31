@@ -1,8 +1,8 @@
 {
- "version": 38,
+ "version": 39,
  "updated": "2026-12-31",
  "note": "كروت الكيت الجديدة (ستايل ٣٠ ديسمبر). الـhandle هنا هو الوحيد اللي بيعرض كارت على صفحة الموديل. الملف: assets/img/cards2/<handle>.webp",
- "count": 650,
+ "count": 651,
  "handles": [
   "acura-adx-2025-2027-interior-protection-kit-pre-cut-film",
   "acura-integra-2023-2027-interior-protection-kit",
@@ -303,6 +303,7 @@
   "gac-empow-interior-protection-kit-2024-2027",
   "gac-emzoom-2023-2027-interior-protection-kit",
   "gac-es9-2025-2024-interior-protection-kit-pre-cut-film",
+  "gac-gn8-2022-interior-protection-kit",
   "gac-gs4-max-2024-2027-interior-protection-kit",
   "gac-gs55-2018-interior-protection-kit-pre-cut-film",
   "gac-gs8-2023-interior-protection-kit-pre-cut-film",
