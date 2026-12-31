@@ -1300,3 +1300,23 @@ body.has-pagebg #view-app .screens-az .az.on{background:#2fb45a !important;borde
     pointer-events:none !important}
   #view-home .hs-slide.is-ship .hs-photo{opacity:0 !important}
 }
+
+/* ============================================================
+   PASS 34 — بلاطات المحافظات (‎.gov‎) في قسم الشحن على الرئيسية:
+   كانت 27 بلاطة بيضا (‎--panel‎ من ستايل الموقع) على صفحة غامقة،
+   وآخر حاجة بيضا فيها. بقت زجاج غامق بحد شعرة زي حقول البحث،
+   والمختارة بلون اللوجو الأخضر من غير الهالة الخضرا (‎box-shadow).
+   ============================================================ */
+.gov{
+  background:rgba(255,255,255,.05) !important;
+  border:1px solid rgba(255,255,255,.13) !important;
+  border-radius:16px !important;
+  color:#f2f7f4 !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:blur(14px) !important;backdrop-filter:blur(14px) !important}
+.gov .gov-ar{color:#f2f7f4 !important}
+.gov .gov-en{color:rgba(242,247,244,.6) !important}
+.gov:hover{background:rgba(255,255,255,.09) !important;border-color:rgba(47,180,90,.55) !important}
+.gov.is-on{background:#2fb45a !important;border-color:#2fb45a !important;box-shadow:none !important}
+.gov.is-on .gov-ar{color:#04120b !important}
+.gov.is-on .gov-en{color:rgba(4,18,11,.66) !important}
