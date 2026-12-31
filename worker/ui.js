@@ -35,7 +35,8 @@ button:disabled{opacity:.5;cursor:default}
 .g3{grid-template-columns:1fr 1fr 1fr}
 @media(max-width:640px){.g2,.g3{grid-template-columns:1fr}.wrap{padding:12px}}
 .muted{color:var(--muted);font-size:13px}
-.err{color:var(--bad);font-size:13px;min-height:18px}
+/* مفيش نص أحمر في اللوحة: الأخطاء بلون هادي مقروء، مش أحمر */
+.err{color:#c8a24a;font-size:13px;min-height:18px}
 .ok{color:var(--green);font-size:13px}
 .pill{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--green)}
 `;
@@ -784,9 +785,18 @@ document.getElementById('scancel').addEventListener('click',function(){sFormRese
    بترجّع {slide} أو {error} باللي ناقص. */
 /* قص الشريحة: نفس محرر الجاليري على صورتين - موبايل وديسكتوب. */
 function sCropDefault(){return {m:{x:50,y:50,z:1},d:{x:50,y:50,z:1}};}
+function imgSrc(u){
+  /* مسار الصورة لازم يبقى من جذر الموقع. المسار اللي بيرجع من الرفع بييجي
+     من غير شرطة، ولو الصفحة اتفتحت على /admin/ بيتحوّل لـ/admin/assets/...
+     والنتيجة مربع أسود. بنصلّحه هنا مرة واحدة لكل معاينات القص. */
+  var s=String(u||'');
+  if(!s)return '';
+  if(/^(blob:|data:|https?:)/i.test(s))return s;
+  return s.charAt(0)==='/'?s:'/'+s;
+}
 function sCropShot(bp){
-  if(bp==='d')return SL.imgD||SL.imgM||'';
-  return SL.imgM||'';
+  if(bp==='d')return imgSrc(SL.imgD||SL.imgM||'');
+  return imgSrc(SL.imgM||'');
 }
 function sCropPaint(){
   var c=SL.crop||sCropDefault();
@@ -1607,6 +1617,7 @@ function gCropPaint(){
     var f=document.getElementById(bp==='m'?'gcropM':'gcropD');if(!f)return;
     var v=c[bp]||{x:50,y:50,z:1};
     var img=f.querySelector('img'),dot=f.querySelector('.cropdot');
+    shot=imgSrc(shot);
     if(shot){if(img.getAttribute('src')!==shot)img.src=shot;}
     img.style.objectPosition=v.x+'% '+v.y+'%';
     img.style.transform='scale('+v.z+')';
@@ -1862,7 +1873,7 @@ document.getElementById('phdrop').addEventListener('click',function(){document.g
 PH.crop=null;
 function phCropDefault(){return {m:{x:50,y:50,z:1},d:{x:50,y:50,z:1}};}
 function phCropPaint(){
-  var c=PH.crop||phCropDefault(),shot=PH.file||'';
+  var c=PH.crop||phCropDefault(),shot=imgSrc(PH.file||'');
   ['m','d'].forEach(function(bp){
     var fr=document.getElementById(bp==='m'?'phcropM':'phcropD');if(!fr)return;
     var v=c[bp]||{x:50,y:50,z:1};
@@ -4802,7 +4813,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </section>
   </div>
 
-  <div class="area" data-area="settings">
+  <div class="area" data-area="users">
     <section class="card" id="credcard">
       <h2>بيانات الدخول</h2>
       <p class="muted" style="margin:0 0 10px">اسم المستخدم الحالي: <b id="cuser" dir="ltr" style="color:#fff">—</b></p>
