@@ -985,14 +985,14 @@
     }
     var fields = cfg.fields.map(function (f, i) {
       var type = ['text', 'tel', 'number', 'email'].indexOf(f.type) > -1 ? f.type : 'text';
-      /* الألوان موروثة من السطح اللي الفورم واقف عليه: ما فيش لون ثابت هنا،
-         عشان ما يبقاش رمادي غامق على خلفية غامقة. */
+      /* البلوك اللي الفورم جواه بقى سطحه أبيض (شوف .nudge في /theme.css)،
+         فالألوان هنا صريحة: كلام غامق على أبيض. */
       return '<label class="nl-f" style="display:block;margin:0 0 8px;text-align:right">' +
-        '<span class="nl-l" style="display:block;font-size:12px;margin-bottom:4px;color:inherit;opacity:.95">' + esc(f.label) + (f.required ? ' *' : '') + '</span>' +
+        '<span class="nl-l" style="display:block;font-size:12px;margin-bottom:4px;color:#3d4b45">' + esc(f.label) + (f.required ? ' *' : '') + '</span>' +
         '<input type="' + type + '" data-nl="' + i + '"' + (f.required ? ' required' : '') +
-        ' class="nl-i" style="width:100%;padding:10px 12px;border:1px solid currentColor;border-radius:10px;font:inherit;background:transparent;color:inherit"></label>';
+        ' class="nl-i" style="width:100%;padding:10px 12px;border:1px solid #d8d5ce!important;border-radius:10px;font:inherit;background:#fff!important;color:#0b0f0c!important"></label>';
     }).join('');
-    return '<div class="nudge nl-nudge" style="max-width:420px;margin:0 auto;text-align:right"><p>' + esc(cfg.title || '') + '</p>' +
+    return '<div class="nudge nl-nudge" style="max-width:420px;margin:0 auto;text-align:right;color:#0b0f0c"><p style="color:#0b0f0c">' + esc(cfg.title || '') + '</p>' +
       '<form class="nl-form" id="nlForm">' + fields +
       '<button class="btn btn-wa btn-sm" type="submit" style="min-height:44px">' + ICON.wa + '<span>' + esc(cfg.button || t('cta.whatsapp')) + '</span></button>' +
       '</form></div>';
