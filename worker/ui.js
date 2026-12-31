@@ -4645,6 +4645,13 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </div>
   <div class="area" data-area="stats">
     <section class="card" data-perm="views.read">
+      <h2>الأرقام الأساسية</h2>
+      <p class="muted" style="margin:0 0 12px">آخر ٧ أيام: المشاهدات، كليكات واتساب، الطلبات، ومصادر الزيارات. الأرقام من عدّاد الموقع نفسه.</p>
+      <div id="stbox"><p class="muted">بقرا…</p></div>
+    </section>
+  </div>
+  <div class="area" data-area="stats">
+    <section class="card" data-perm="views.read">
       <h2>الأرقام</h2>
       <p class="muted" style="margin:0 0 12px">الزيارات في آخر ٧ أيام وآخر ٣٠ يوم، وعدد الموديلات، وعدد سجلات الضمان. كل رقم من مصدره، ولو مصدر مش مربوط بنقول مش عارف بدل ما نحط صفر.</p>
       <div class="stats" id="nstats">
@@ -4879,7 +4886,8 @@ border-radius:12px;padding:10px;background:var(--panel)}
 <script src="/admin-panel.js" defer></script>
 <script src="/admin-orders.js" defer></script>
 <script src="/admin-seo.js" defer></script>
-<script src="/admin-ops.js" defer></script></body></html>`;
+<script src="/admin-ops.js" defer></script>
+<script src="/admin-stats.js" defer></script></body></html>`;
 }
 
 /* محرّر النصوص على الصفحة نفسها: بيتحمّل بس لو اللوحة فتحت الموقع بـ?edit=1،
@@ -5255,6 +5263,57 @@ export const OPS_JS = String.raw`(function(){
   document.addEventListener('click',function(e){
     var b=e.target.closest?e.target.closest('#anav [data-go]'):null;
     if(b&&b.getAttribute('data-go')==='system')setTimeout(boot,60);
+  },false);
+  if(document.readyState!=='loading')setTimeout(boot,500);else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,500);});
+})();`;
+
+/* الأرقام الأساسية: من عدّاد الموقع وسجل الطلبات. */
+export const STATS_JS = String.raw`(function(){
+  var box=null,loaded=false,days=7;
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function api(p){return fetch('/api/admin/'+p,{headers:{'x-inshield':'1'}}).then(function(r){if(r.status===401){location.replace('/admin');throw new Error('401');}return r.json();});}
+  function big(n,label,note){return '<div style="flex:1 1 140px;min-width:140px;border:1px solid #e6e6e6;border-radius:14px;padding:14px">'
+    +'<b style="display:block;font-size:28px;line-height:1.1">'+esc(n)+'</b>'
+    +'<span style="display:block;margin-top:6px;font-size:13px;color:#555">'+esc(label)+'</span>'
+    +(note?'<em style="display:block;margin-top:4px;font-size:11px;color:#8a8a8a;font-style:normal">'+esc(note)+'</em>':'')+'</div>';}
+  function render(j){
+    if(!box)return;
+    var src=(j.today&&j.today.sources)||null;
+    var srcHtml='';
+    if(src){
+      var LBL={google:'جوجل',facebook:'فيسبوك',ads:'إعلانات (لينك متوسّم)',whatsapp:'واتساب / مباشر'};
+      srcHtml=['google','facebook','ads','whatsapp'].map(function(k){
+        return '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:7px 0;font-size:14px"><span>'+esc(LBL[k])+'</span><b>'+esc(src[k]||0)+'</b></div>';
+      }).join('');
+    }
+    var ser=(j.series||[]).slice(-7).reverse().map(function(r){return '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #f2f2f2;padding:6px 0;font-size:13px"><span dir="ltr">'+esc(r.day)+'</span><span>'+esc(r.opens)+' مشاهدة · '+esc(r.taps)+' واتساب</span></div>';}).join('');
+    box.innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">'
+      +'<button class="primary" type="button" data-sd="7" style="min-height:42px">آخر ٧ أيام</button>'
+      +'<button class="ghost" type="button" data-sd="30" style="min-height:42px">آخر ٣٠ يوم</button></div>'
+      +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">'
+      +big(j.opens,'مشاهدة صفحة','فتحة صفحة عربية')
+      +big(j.taps,'كليكة واتساب','ضغط على زرار واتساب')
+      +big(j.orders,'طلب','منهم '+j.ordersNew+' جديد')
+      +big(j.models,'موديل على الموقع','')
+      +'</div>'
+      +(srcHtml?'<h3 style="margin:6px 0 6px;font-size:15px">مصادر الزيارات النهاردة</h3>'+srcHtml:'')
+      +(ser?'<h3 style="margin:16px 0 6px;font-size:15px">يوم بيوم</h3>'+ser:'')
+      +'<p class="muted" style="margin-top:12px;font-size:12px">آخر نشر: '+esc((j.lastPublish||'').slice(0,16).replace('T',' ')||'—')+'</p>';
+    [].forEach.call(box.querySelectorAll('[data-sd]'),function(b){b.onclick=function(){days=+b.getAttribute('data-sd');load(true);};});
+  }
+  function load(force){
+    box=document.getElementById('stbox');if(!box)return;
+    if(loaded&&!force)return;
+    box.innerHTML='<p class="muted">بقرا…</p>';
+    api('stats?days='+days).then(function(j){
+      if(!j||!j.ok){box.innerHTML='<p class="err">مش قادر أقرا الأرقام دلوقتي.</p>';return;}
+      loaded=true;render(j);
+    }).catch(function(){box.innerHTML='<p class="err">مش قادر أقرا الأرقام دلوقتي.</p>';});
+  }
+  function boot(){var a=document.querySelector('.area[data-area="stats"]');if(a&&a.classList.contains('on'))load();}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('#anav [data-go]'):null;
+    if(b&&b.getAttribute('data-go')==='stats')setTimeout(boot,60);
   },false);
   if(document.readyState!=='loading')setTimeout(boot,500);else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,500);});
 })();`;

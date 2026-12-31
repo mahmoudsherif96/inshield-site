@@ -7,7 +7,7 @@
    Secrets used: ADMIN_USER, ADMIN_PASS_HASH, SESSION_SECRET.
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
-import { loginPage, panelPage, LOGIN_JS, PANEL_JS, ORDERS_JS, SEO_JS, OPS_JS, WARRANTY_JS, GARAGE_JS, INLINE_JS } from './ui.js';
+import { loginPage, panelPage, LOGIN_JS, PANEL_JS, ORDERS_JS, SEO_JS, OPS_JS, STATS_JS, WARRANTY_JS, GARAGE_JS, INLINE_JS } from './ui.js';
 import { certViewHtml, CERT_VIEW_CSS } from './certview.js';
 import { buildPdfFromJpeg } from './certpdf.js';
 import { certPdfData } from './certdata.js';
@@ -237,6 +237,7 @@ export const ROUTE_PERMS = {
   'POST maintenance': ['team.manage'],
   'GET seo': ['seo.edit'],
   'POST seo/save': ['seo.edit'],
+  'GET stats': ['views.read'],
   'GET orders': ['orders.read'],
   'POST orders/save': ['orders.read'],
   'POST orders/delete': ['orders.manage'],
@@ -4013,6 +4014,38 @@ async function apiInner(request, env, url, ctx) {
     return new Response(js, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' } });
   }
 
+  /* ---- الإحصائيات: من عدّادنا ومن سجل الطلبات، من غير أي خدمة برّه ---- */
+  if (path === 'stats' && method === 'GET') {
+    const days = url.searchParams.get('days') === '30' ? 30 : 7;
+    let series = { days: [], opensTotal: 0, tapsTotal: 0 };
+    let today = null;
+    if (env.VIEWS) {
+      const stub = env.VIEWS.get(env.VIEWS.idFromName('v1'));
+      try { series = await (await stub.fetch('https://views/days?n=' + days)).json(); } catch (e) {}
+      try { today = await (await stub.fetch('https://views/day?d=' + new Date().toISOString().slice(0, 10))).json(); } catch (e) {}
+    }
+    let orders = [];
+    try { orders = await ordersList(env); } catch (e) {}
+    const openOrders = orders.filter(function (o) { return (o.status || 'new') === 'new'; }).length;
+    const cat = await assetJson(env, request, '/assets/data/catalogue.json');
+    const models = ((cat && cat.brands) || []).reduce(function (a, b) { return a + (b.models || []).length; }, 0);
+    const pub = await readPublished(env);
+    const rows = (series && series.days) || [];
+    const sum = function (k) { return rows.reduce(function (a, r) { return a + (Number(r[k]) || 0); }, 0); };
+    return jsonResp({
+      ok: true,
+      days: days,
+      opens: sum('opens'),
+      taps: sum('taps'),
+      today: today ? { opens: today.opens || 0, taps: today.taps || 0, sources: today.sources || null } : null,
+      series: rows,
+      orders: orders.length,
+      ordersNew: openOrders,
+      models: models,
+      lastPublish: (pub && pub.updatedAt) || null
+    });
+  }
+
   /* ---- سجل الطلبات والحجوزات ---- */
   if (path === 'orders' && method === 'GET') {
     const items = await ordersList(env);
@@ -6142,8 +6175,8 @@ async function handleRequest(request, env, ctx) {
       if (path === '/admin-inline.js') {
         return new Response(INLINE_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=600' } });
       }
-      if (path === '/admin-login.js' || path === '/admin-panel.js' || path === '/admin-orders.js' || path === '/admin-seo.js' || path === '/admin-ops.js') {
-        return new Response(path === '/admin-login.js' ? LOGIN_JS : (path === '/admin-orders.js' ? ORDERS_JS : (path === '/admin-seo.js' ? SEO_JS : (path === '/admin-ops.js' ? OPS_JS : PANEL_JS))), {
+      if (path === '/admin-login.js' || path === '/admin-panel.js' || path === '/admin-orders.js' || path === '/admin-seo.js' || path === '/admin-ops.js' || path === '/admin-stats.js') {
+        return new Response(path === '/admin-login.js' ? LOGIN_JS : (path === '/admin-orders.js' ? ORDERS_JS : (path === '/admin-seo.js' ? SEO_JS : (path === '/admin-ops.js' ? OPS_JS : (path === '/admin-stats.js' ? STATS_JS : PANEL_JS)))), {
           headers: {
             'content-type': 'application/javascript; charset=utf-8',
             'cache-control': 'no-store',
