@@ -47,6 +47,9 @@ export const PV_PARTS = {
   banners: { swap: ['banners:v1', 'banners:draft'] },
   seo: { swap: ['seo:v1', 'seo:draft'] },
   prices: { swap: ['prices:v1', 'prices:draft'] },
+  /* نصوص الموقع وبياناته: مفتاح المنشور ومفتاح المسودة، زي الأقسام. */
+  texts: { swap: ['texts:v1', 'texts:draft'] },
+  sitedata: { swap: ['site:live', 'site:draft'] },
   /* الزينة: الألوان والخطوط مع بعض في معاينة واحدة. */
   zina: { group: ['theme', 'fonts'] },
   /* كل الموقع بمسوداته مرة واحدة: زرار «معاينة الموقع كله». */
