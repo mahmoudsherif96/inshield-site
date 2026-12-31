@@ -1223,7 +1223,17 @@ async function overridesReport(env, request) {
   };
   for (const id of Object.keys(pub.pieces || {})) await check('pieces:' + id, id, pub.pieces[id], byId[id] && byId[id].pieces);
   for (const id of Object.keys(pub.photos || {})) await check('photos:' + id, id, pub.photos[id], byId[id] && byId[id].interior);
-  if (pub.featured && Array.isArray(pub.featured.keys)) await check('featured', 'featured', pub.featured, { keys: data.featured, electric: (data.electric || {}).models, title: data.featuredTitle });
+  if (pub.featured && Array.isArray(pub.featured.keys)) {
+    const curF = { keys: data.featured, electric: (data.electric || {}).models, title: data.featuredTitle };
+    await check('featured', 'featured', pub.featured, curF);
+    /* النشرة بتكوميت نفس القيم في الريبو، فالبصمة القديمة بتبقى غلط من غير خلاف
+       حقيقي. لو المحتوى هو هو، مفيش تعارض. */
+    if (canonJson(pub.featured) === canonJson(curF)) {
+      out.conflicts = out.conflicts.filter(function (c) { return c.id !== 'featured'; });
+      for (const e of out.entries) if (e.id === 'featured') e.unpushed = false;
+      out.unpushed = out.entries.filter(function (e) { return e.unpushed; }).length;
+    }
+  }
   /* الشرائح والسابقة والتقييمات كمان: تعديل السلايدر بيفضل شغّال على الموقع من
      غير ما يتحسب في السطر، وده بيخلي السطر يقول صفر وفيه تعديل لايف. */
   for (const docKey of ['slides', 'gallery', 'reviews']) {
@@ -1248,8 +1258,15 @@ async function conflictSet(env, data, request, memo) {
   const byId = {};
   for (const b of data.brands || []) for (const m of b.models || []) byId[m.id] = m;
   const bad = {};
-  const test = async (key, cur) => { const base = pub.base[key]; if (!base) return; if ((await baseHash(cur)) !== base) bad[key] = 1; };
-  for (const id of Object.keys(pub.pieces || {})) await test('pieces:' + id, byId[id] && byId[id].pieces);
+  const test = async (key, cur, want) => {
+    const base = pub.base[key];
+    if (!base) return;
+    /* الريبو فيه نفس القيمة اللي اللوحة نشرتها؟ يبقى مفيش خلاف، والبصمة القديمة
+       كانت من قبل الكوميت بتاع النشرة نفسه. */
+    if (want !== undefined && canonJson(want) === canonJson(cur)) return;
+    if ((await baseHash(cur)) !== base) bad[key] = 1;
+  };
+  for (const id of Object.keys(pub.pieces || {})) await test('pieces:' + id, byId[id] && byId[id].pieces, pub.pieces[id]);
   for (const id of Object.keys(pub.photos || {})) await test('photos:' + id, byId[id] && byId[id].interior);
   if (pub.featured && Array.isArray(pub.featured.keys)) await test('featured', { keys: data.featured, electric: (data.electric || {}).models, title: data.featuredTitle });
   for (const docKey of ['slides', 'gallery', 'reviews']) {
