@@ -1,13 +1,13 @@
 {
   "version": 1,
   "note": "شرائح السلايدر اللي فوق في الرئيسية، بالترتيب. الملف ده هو المصدر، و index.html بيتولد منه.",
-  "updated": "2026-12-31T13:37:38.379Z",
+  "updated": "2026-12-31T13:42:36.470Z",
   "slides": [
     {
       "id": "s1",
       "kind": "photo",
-      "img": "assets/img/hero/hero-interior-m-v2.webp",
-      "imgD": "assets/img/hero/hero-interior-v2.webp",
+      "img": "assets/img/hero/hero-interior-m-v3.webp",
+      "imgD": "assets/img/hero/hero-interior-v3.webp",
       "alt": "إن شيلد",
       "w": 1920,
       "h": 1080,
@@ -36,8 +36,8 @@
     {
       "id": "s2",
       "kind": "service-ship",
-      "img": "assets/img/hero/ship-m-2027-v2.webp",
-      "imgD": "assets/img/hero/ship-d-2027-v2.webp",
+      "img": "assets/img/hero/ship-m-2027-v3.webp",
+      "imgD": "assets/img/hero/ship-d-2027-v3.webp",
       "alt": "",
       "w": 1920,
       "h": 1080,
