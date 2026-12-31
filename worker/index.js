@@ -7052,6 +7052,40 @@ async function runKvBackup(env) {
   return status;
 }
 
+/* ---- زينة رأس السنة ٢٠٢٧ (موسمية) ----
+   زينة CSS بس: إطار ذهبي رفيع على أطراف الصفحة وخط ذهبي فوق، من غير أي صورة
+   أو جافاسكريبت، فمفيش وزن على الموبايل ومفيش حاجة بتغطي نص أو زر (كل العناصر
+   pointer-events:none وبره منطقة المحتوى). لو الجهاز طالب تقليل الحركة، الوهج
+   بيتوقف. بتتحقن لكل صفحة HTML من مكان واحد. */
+const SEASON_CSS = '<style id="ny27-css">'
+  + '#ny27-frame{position:fixed;inset:10px;border:1px solid rgba(212,180,90,.20);border-radius:16px;pointer-events:none;z-index:2147483000}'
+  + '#ny27-frame:before{content:"";position:absolute;inset:-1px -1px auto -1px;height:3px;border-radius:16px 16px 0 0;background:linear-gradient(90deg,rgba(212,180,90,0),#d4b45a 16%,#efe1b0 50%,#d4b45a 84%,rgba(212,180,90,0));animation:ny27glow 7s ease-in-out infinite}'
+  + '#ny27-frame:after{content:"";position:absolute;inset:auto -1px -1px -1px;height:1px;background:linear-gradient(90deg,transparent,rgba(140,198,62,.45),transparent)}'
+  + '#ny27-year{position:fixed;inset-inline-end:22px;bottom:18px;z-index:2147483001;pointer-events:none;font:600 11px/1 system-ui,sans-serif;letter-spacing:.14em;color:#0d0d0d;background:linear-gradient(135deg,#efe1b0,#d4b45a);padding:6px 11px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35)}'
+  + '@keyframes ny27glow{0%,100%{opacity:.72}50%{opacity:1}}'
+  + '@media (max-width:900px){#ny27-year{display:none}}'
+  + '@media (max-width:640px){#ny27-frame{inset:5px;border-radius:10px}#ny27-frame:before{height:2px;border-radius:10px 10px 0 0}}'
+  + '@media (prefers-reduced-motion:reduce){#ny27-frame:before{animation:none}}'
+  + '</style>';
+const SEASON_MARK = '<div id="ny27-frame" aria-hidden="true"></div><span id="ny27-year" aria-hidden="true">2027</span>';
+
+async function withSeason(request, res) {
+  try {
+    const u = new URL(request.url);
+    if (/^\/(admin|api)\b/.test(u.pathname)) return res;
+    if (res.headers.get('content-type', '').indexOf('text/html') < 0) return res;
+    if (res.status === 204 || res.status === 206) return res;
+    const html = await res.text();
+    if (html.indexOf('id="ny27-frame"') > -1) return new Response(html, res);
+    let out = html.replace('</head>', SEASON_CSS + '</head>');
+    out = out.replace(/<body([^>]*)>/i, '<body$1>' + SEASON_MARK);
+    const h = new Headers(res.headers);
+    h.delete('content-length');
+    h.delete('content-encoding');
+    return new Response(out, { status: res.status, headers: h });
+  } catch (e) { return res; }
+}
+
 export default {
   /* كرون كلاودفلير: نسخة احتياطية من حالة البانل. مش بتلمس الموقع. */
   async scheduled(event, env, ctx) {
@@ -7064,6 +7098,7 @@ export default {
       } catch (e) { /* النسخة الجاية تحاول تاني */ }
     })());
   },
+
   async fetch(request, env, ctx) {
     /* الدومين الجديد هو العنوان الرسمي للموقع. أي طلب جاي على لينك workers.dev
        بيحوّل 301 على inshieldprotection.com بنفس المسار والاستعلام، عشان جوجل
@@ -7072,6 +7107,6 @@ export default {
     if (reqUrl.hostname === 'inshield-catalogue.inshield-eg.workers.dev') {
       return Response.redirect('https://inshieldprotection.com' + reqUrl.pathname + reqUrl.search, 301);
     }
-    return withTexts(env, request, withSecurityHeaders(await handleRequest(request, env, ctx)));
+    return withTexts(env, request, withSeason(request, withSecurityHeaders(await handleRequest(request, env, ctx))));
   }
 };
