@@ -7385,33 +7385,13 @@ const NY_FOOT_URI = 'data:image/svg+xml;charset=utf8,' + encodeURIComponent(
   + '<path d="M0,8 Q75,24 150,8 Q225,24 300,8 Q375,24 450,8 Q525,24 600,8" stroke="' + NY_GOLD + '" stroke-width="1.4" fill="none" opacity="0.7"/>'
   + nySpark(150, 14, 6, '') + nySpark(450, 14, 6, '') + nyBokeh(300, 18, 1.8, .5) + '</svg>');
 
+/* الزينة الموسمية اتشالت (محمود رفضها). سايبين بس تنسيق شبكة سابقة الأعمال
+   اللي كان متحطوط في نفس البلوك، عشان /work ما يتكسرش. */
 const SEASON_CSS = '<style id="ny27-css">'
-  + '#ny27-top{position:relative;z-index:60;margin-top:65px;height:150px;overflow:hidden;pointer-events:none;background:transparent}'
-  + '#ny27-top .ny27-strip{display:block;width:100%;height:150px;object-fit:cover}'
-  + '#ny27-top .ny27-strip-m{display:none;width:100%;height:96px;object-fit:cover}'
-  + '#ny27-top .ny27-cnr{position:absolute;top:0;width:150px;height:150px;pointer-events:none}'
-  + '#ny27-top #ny27-c1{left:0}#ny27-top #ny27-c2{right:0}'
-  + '#ny27-top .ny27-year{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);height:52px;width:auto;opacity:.95;pointer-events:none}'
-  + 'footer.site-foot{position:relative;background-image:url("/assets/decor/corner-bottom-left-v2.svg"),url("/assets/decor/corner-bottom-right-v2.svg");background-position:left bottom,right bottom;background-size:110px 110px;background-repeat:no-repeat,no-repeat}'
-  + '#ny27-rail-l,#ny27-rail-r{position:fixed;top:0;bottom:0;width:76px;z-index:50;pointer-events:none;background-image:url("/assets/decor/garland-side-vertical-v2.svg");background-repeat:repeat-y;background-position:center top;background-size:76px auto}'
-  + '#ny27-rail-l{left:0}#ny27-rail-r{right:0;transform:scaleX(-1)}'
-  + 'body{padding-left:76px;padding-right:76px}'
-  + '#ny27-frame{position:fixed;inset:8px;border:2px solid rgba(212,180,90,.7);border-radius:14px;pointer-events:none;z-index:2147482999;box-shadow:inset 0 0 24px rgba(212,180,90,.08)}'
-  + 'main>section+section:before,main>section>section+section:before{content:"";display:block;height:44px;width:min(720px,70%);margin:10px auto;pointer-events:none;opacity:.9;background:url("/assets/decor/divider-v2.svg") center/contain no-repeat}'
-  + 'footer.site-foot:before{content:"";display:block;height:44px;margin:0 0 12px;pointer-events:none;opacity:.85;background:url("/assets/decor/divider-v2.svg") center/100% 100% no-repeat}'
-  + '@media (max-width:640px){body{padding-left:40px;padding-right:40px}#ny27-top{margin-top:65px;height:96px}#ny27-top .ny27-strip{display:none}#ny27-top .ny27-strip-m{display:block}#ny27-top .ny27-cnr{width:96px;height:96px}#ny27-top .ny27-year{height:38px;bottom:2px}footer.site-foot{background-size:76px 76px}#ny27-rail-l,#ny27-rail-r{width:40px;background-size:40px auto}#ny27-frame{inset:5px;border-width:1.5px;border-radius:10px}main>section+section:before,main>section>section+section:before{height:26px;width:82%;margin:4px auto}footer.site-foot:before{height:26px}}'
   + '.work-grid .work-tile{aspect-ratio:9/16;background:#0b0f0b;overflow:hidden}'
   + '.work-grid .work-tile video.wt-video,.work-grid .work-tile img{width:100%;height:100%;object-fit:cover;display:block}'
   + '</style>';
-const SEASON_MARK = '<div id="ny27-top" aria-hidden="true">'
-  + '<img class="ny27-strip" src="/assets/decor/garland-top-desktop-v2.svg" alt="" width="1920" height="150">'
-  + '<img class="ny27-strip-m" src="/assets/decor/garland-top-mobile-v2.svg" alt="" width="440" height="96">'
-  + '<img id="ny27-c1" class="ny27-cnr" src="/assets/decor/corner-top-left-v2.svg" alt="" width="170" height="170">'
-  + '<img id="ny27-c2" class="ny27-cnr" src="/assets/decor/corner-top-right-v2.svg" alt="" width="170" height="170">'
-  + '<img class="ny27-year" src="/assets/decor/year-2027.svg" alt="" width="300" height="140">'
-  + '</div>'
-  + '<div id="ny27-rail-l" aria-hidden="true"></div><div id="ny27-rail-r" aria-hidden="true"></div>'
-  + '<div id="ny27-frame" aria-hidden="true"></div>';
+const SEASON_MARK = '';
 
 async function withSeason(request, res) {
   try {
