@@ -2643,6 +2643,12 @@
         if (!prompt && /Model$/.test(c.sel.id)) prompt = bi('اختار الموديل', 'Choose the model');
         c.inp.placeholder = c.sel.disabled ? (labelFor(c.sel, '') || prompt)
           : (/Year$/.test(c.sel.id) ? t(searchContext ? 'models.allYears' : 'pick.anyYear') : prompt);
+        /* على الموبايل الخانة ضيقة: «اختار الماركة» بتتقص، واللابل فوقها أصلاً
+           بيقول الماركة/الموديل/الفئة/السنة، فالتلميح بيبقى «اختار» بس. */
+        if (window.matchMedia && window.matchMedia('(max-width:759px)').matches &&
+            /^(اختار |Choose )/.test(String(c.inp.placeholder || ''))) {
+          c.inp.placeholder = LANG === 'en' ? 'Select' : 'اختار';
+        }
         closeList(c);
       });
     }

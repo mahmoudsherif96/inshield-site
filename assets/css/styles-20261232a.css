@@ -4981,3 +4981,16 @@ html:not(.is-app-ready) .ap-art { visibility: hidden; }
   body.is-home #chooserBar.chooser{background:#0b2418!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 10px 30px rgba(0,0,0,.28)!important}
   body.is-home #chooserBar.chooser::before{display:none!important}
 }
+
+/* موبايل ٣٦٠: كل خانة تقرا كاملة + الزرار صف لوحده + القوايم فوق كل حاجة (٣١ ديسمبر، بعد ملاحظة محمود) */
+@media (max-width:759px){
+  body.is-home #chooserBar.chooser{margin-top:128px!important;margin-bottom:14px!important;padding:12px!important}
+  #chooserBar #selRow>.sel-row,#scrCard #scrRow>.sel-row{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:flex-end!important;width:100%!important}
+  #chooserBar #selRow .sel-f,#scrCard #scrRow .sel-f{flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important}
+  #chooserBar #selRow .sel-lbl,#scrCard #scrRow .sel-lbl{font-size:10px!important;line-height:1.15!important;margin:0 0 3px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important;text-align:center!important}
+  #chooserBar #selRow .sel-inp,#scrCard #scrRow .sel-inp{height:42px!important;font-size:12px!important;line-height:42px!important;padding:0 2px!important;border-radius:10px!important;width:100%!important;box-sizing:border-box!important;text-overflow:clip!important;min-width:0!important;margin:0!important;text-align:center!important}
+  #chooserBar #selRow #selGo,#scrCard #scrRow #scrGo{flex:1 0 100%!important;width:100%!important;min-width:0!important;max-width:none!important;height:44px!important;font-size:14px!important;padding:0 10px!important;border-radius:10px!important;white-space:nowrap!important;margin:6px 0 0!important;align-self:stretch!important;box-sizing:border-box!important;order:9!important}
+  /* القوايم المنسدلة: خلفية صلبة وحدود واضحة وفوق كل حاجة، بارتفاع محدود وسكرول جواها */
+  #chooserBar .sel-pop,.screens-page .sel-pop{position:absolute!important;z-index:9000!important;background:#fff!important;border:1px solid #cfdcd4!important;border-radius:14px!important;box-shadow:0 18px 44px rgba(4,14,8,.32)!important;max-height:46vh!important;overflow:auto!important;margin-top:6px!important}
+  .ins-search-res{z-index:9100!important;background:#fff!important;border:1px solid #cfdcd4!important;max-height:46vh!important;overflow:auto!important}
+}
