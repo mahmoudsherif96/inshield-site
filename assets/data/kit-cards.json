@@ -1,8 +1,8 @@
 {
- "version": 31,
+ "version": 32,
  "updated": "2026-12-31",
  "note": "كروت الكيت الجديدة (ستايل ٣٠ ديسمبر). الـhandle هنا هو الوحيد اللي بيعرض كارت على صفحة الموديل. الملف: assets/img/cards2/<handle>.webp",
- "count": 642,
+ "count": 643,
  "handles": [
   "acura-adx-2025-2027-interior-protection-kit-pre-cut-film",
   "acura-integra-2023-2027-interior-protection-kit",
@@ -387,6 +387,7 @@
   "jetour-x70-plus-interior-protection-kit-2022-2024",
   "jetour-x90-plus-interior-protection-kit-2021-2027",
   "jetour-x95-interior-protection-kit-2020-2024",
+  "kaiyi-x3-2022-interior-protection-kit",
   "kaiyi-x3-pro-2023-2027-interior-protection-kit-pre-cut-film",
   "kgm-actyon-2027-2024-interior-protection-kit",
   "kia-carnival-interior-protection-kit-2021-2024",
