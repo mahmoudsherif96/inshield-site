@@ -7336,7 +7336,7 @@ const NY_FOOT_URI = 'data:image/svg+xml;charset=utf8,' + encodeURIComponent(
   + nySpark(150, 14, 6, '') + nySpark(450, 14, 6, '') + nyBokeh(300, 18, 1.8, .5) + '</svg>');
 
 const SEASON_CSS = '<style id="ny27-css">'
-  + '#ny27-band{position:relative;z-index:60;pointer-events:none;margin-top:65px;height:120px;overflow:hidden;background:linear-gradient(180deg,rgba(230,199,106,.07),rgba(0,0,0,0) 78%)}'
+  + '#ny27-band{position:relative;z-index:60;pointer-events:none;margin-top:65px;height:120px;overflow:hidden;background:radial-gradient(120% 140% at 50% 0%,#122a19 0%,#0a1710 55%,#06100a 100%);box-shadow:inset 0 -1px 0 rgba(230,199,106,.35)}'
   + '#ny27-band .ny27-svg{position:absolute;inset:0;display:block;width:100%;height:120px}'
   + '#ny27-band .ny27-greet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}'
   + '#ny27-band .ny27-greet b{display:block;font:400 13px/1 Georgia,"Times New Roman",serif;letter-spacing:.42em;color:' + NY_GOLD + ';margin-bottom:9px;text-shadow:0 0 14px rgba(230,199,106,.35)}'
