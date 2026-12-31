@@ -1166,3 +1166,28 @@ html body.is-home #chooserBar #selRow .sel-row .sel-inp:focus{
   outline:none !important;
 }
 html body.is-home #chooserBar #selRow .sel-row .sel-lbl{color:rgba(255,255,255,.62) !important}
+
+/* ============================================================
+   PASS 29 — model cards on phones: the card was a fixed 258px
+   with a 78px photo, so more than half of it was empty. The
+   card now takes the height of what is in it and the photo is
+   the bigger part of the card.
+   ============================================================ */
+@media (max-width:767px){
+  .model-card{
+    height:auto !important;min-height:0 !important;
+    padding:8px 10px 10px !important}
+  .model-card .mc-photo{
+    aspect-ratio:1.2 / 1 !important;height:auto !important;
+    border-radius:10px !important}
+  .model-card .mc-photo img{width:100% !important;height:100% !important;object-fit:cover !important}
+  .model-card .mc-body{
+    height:auto !important;flex:0 0 auto !important;min-height:0 !important;
+    padding:8px 0 0 !important;gap:2px !important}
+  .model-card .mc-hit{height:100% !important}
+}
+
+/* الستارة البيضا القديمة ورا «عربيتك مش موجودة» كانت بتخلي المربع لبني فاتح
+   على الموبايل. اتشالت، والمربع بقى زجاج غامق زي باقي الصفحة. */
+.escape::before{background:none !important}
+.escape{background:rgba(9,19,13,.72) !important;border:1px dashed rgba(255,255,255,.22) !important}
