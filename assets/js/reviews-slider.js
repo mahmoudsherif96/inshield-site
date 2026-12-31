@@ -10,6 +10,45 @@
   var AUTOPLAY_MS = 6000;
   var STAR_PATH = 'M10 1.4l2.47 5.02 5.53.79-4.01 3.9.95 5.51L10 13.99 5.06 16.62l.95-5.51-4.01-3.9 5.53-.79z';
 
+  /* اللغة: نفس الكوكي/التخزين اللي app.js بيقرا منه، ومتابعة تغييره من غير ريفريش */
+  function readLang() {
+    var m = ('; ' + document.cookie).match(/;\s*inshield_lang=(en|ar)(?:;|$)/);
+    if (m) return m[1];
+    try { var v = localStorage.getItem('inshield-lang'); if (v === 'en' || v === 'ar') return v; } catch (e) {}
+    return document.documentElement.lang === 'en' ? 'en' : 'ar';
+  }
+  var LANG = readLang();
+  function T(ar, en) { return LANG === 'en' ? en : ar; }
+
+  /* تواريخ جوجل بتيجي عربي («قبل أسبوعين»). في الإنجليزي بنكتب نفس المعنى
+     بالإنجليزي، ولو الصيغة مش معروفة بنسيبها زي ما هي. */
+  var AR_NUM = { 'واحد': 1, 'واحدة': 1, 'اثنين': 2, 'اتنين': 2, 'ثلاث': 3, 'تلات': 3, 'أربع': 4, 'اربع': 4, 'خمس': 5, 'ست': 6, 'سبع': 7, 'ثمان': 8, 'تسع': 9, 'عشر': 10 };
+  function enDate(s) {
+    var t = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+    if (!t) return '';
+    if (t === 'اليوم' || t === 'النهاردة') return 'today';
+    if (t === 'أمس' || t === 'امبارح') return 'yesterday';
+    var m = t.match(/^قبل\s+(.+)$/);
+    if (!m) return t;
+    var rest = m[1].trim();
+    var n = 1;
+    var numMatch = rest.match(/^([0-9\u0660-\u0669]+)/);
+    if (numMatch) {
+      n = Number(numMatch[1].replace(/[\u0660-\u0669]/g, function (d) { return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)); }));
+    } else {
+      var w = rest.split(' ')[0];
+      if (AR_NUM[w]) n = AR_NUM[w];
+    }
+    var unit = function (forms) { return n === 1 ? forms[0] : forms[1]; };
+    if (/ساعة|ساعات/.test(rest)) return n + ' ' + unit(['hour', 'hours']) + ' ago';
+    if (/يوم|أيام|ايام/.test(rest)) return n + ' ' + unit(['day', 'days']) + ' ago';
+    if (/أسبوع|اسبوع|أسابيع|اسابيع/.test(rest)) return n + ' ' + unit(['week', 'weeks']) + ' ago';
+    if (/شهر|أشهر|اشهر|شهور/.test(rest)) return n + ' ' + unit(['month', 'months']) + ' ago';
+    if (/سنة|سنوات|سنين/.test(rest)) return n + ' ' + unit(['year', 'years']) + ' ago';
+    return t;
+  }
+  function dateText(s) { return LANG === 'en' ? enDate(s) : String(s == null ? '' : s); }
+
   var root = document.querySelector('.isr-section');
   if (!root) return;
 
@@ -34,8 +73,8 @@
 
   function starsHTML(rating, extra) {
     var r = Number(rating) || 0;
-    var out = '<span class="isr-stars ' + (extra || '') + '" role="img" aria-label="تقييم ' +
-      esc(r) + ' من 5">';
+    var out = '<span class="isr-stars ' + (extra || '') + '" role="img" aria-label="' +
+      T('تقييم ' + esc(r) + ' من 5', 'Rated ' + esc(r) + ' out of 5') + '">';
     for (var i = 1; i <= 5; i++) {
       var f = Math.max(0, Math.min(1, r - (i - 1)));
       out += '<span class="isr-st" style="--f:' + Math.round(f * 100) + '%">' +
@@ -54,13 +93,13 @@
   }
 
   function cardHTML(rev, i, n) {
-    return '<article class="isr-card" role="group" aria-roledescription="تقييم" aria-label="' +
-        (i + 1) + ' من ' + n + '">' +
+    return '<article class="isr-card" role="group" aria-roledescription="' + T('تقييم', 'review') + '" aria-label="' +
+        T((i + 1) + ' من ' + n, 'Review ' + (i + 1) + ' of ' + n) + '">' +
       '<div class="isr-who">' +
         '<span class="isr-av" aria-hidden="true">' + esc(initialOf(rev.name)) + '</span>' +
         '<span class="isr-id">' +
           '<span class="isr-name">' + esc(rev.name) + '</span>' +
-          '<span class="isr-date">' + esc(rev.date || '') + '</span>' +
+          '<span class="isr-date">' + esc(dateText(rev.date || '')) + '</span>' +
           starsHTML(rev.rating, 'isr-stars-sm') +
         '</span>' +
       '</div>' +
@@ -139,6 +178,7 @@
 
   /* ---------- البناء ---------- */
   function render(data) {
+    LAST = data;
     var list = (data && data.reviews ? data.reviews : []).slice();
     if (!data || data.rotate !== 'all') {
       list = list.filter(function (r) { return r.text && String(r.text).trim(); });
@@ -151,7 +191,7 @@
 
     dotsBox.innerHTML = list.map(function (r, i) {
       return '<button type="button" class="isr-dot" data-isr-go="' + i +
-        '" aria-label="تقييم ' + (i + 1) + ' من ' + list.length + '" aria-current="false"></button>';
+        '" aria-label="' + T('تقييم ' + (i + 1) + ' من ' + list.length, 'Review ' + (i + 1) + ' of ' + list.length) + '" aria-current="false"></button>';
     }).join('');
     dots = [].slice.call(dotsBox.children);
 
@@ -207,10 +247,48 @@
       reduceMotion.addEventListener('change', start);
     }
 
+    paintAria();
+    paintNote();
     syncHeight();
     paint();
     start();
   }
+
+  /* أسماء الأزرار للقارئ الشاشي: بتتكتب مع كل رسم، وبتتغير مع اللغة */
+  /* ملاحظة واحدة في الإنجليزي: التقييمات مكتوبة زي ما العملاء كتبوها على جوجل.
+     النص نفسه ما بيتلمسش وما بيتترجمش. */
+  function paintNote() {
+    var host = root.querySelector('.isr-panel') || root;
+    var note = root.querySelector('.isr-note');
+    if (LANG !== 'en') { if (note && note.parentNode) note.parentNode.removeChild(note); return; }
+    if (note) return;
+    note = document.createElement('p');
+    note.className = 'isr-note';
+    note.setAttribute('style', 'margin:10px 0 0;font-size:13px;color:rgba(255,255,255,.55);text-align:start');
+    note.textContent = 'Reviews are shown as customers wrote them on Google, in Arabic.';
+    host.insertBefore(note, host.firstChild);
+  }
+
+  function paintAria() {
+    var pv = root.querySelector('.isr-prev'), nx = root.querySelector('.isr-next');
+    if (pv) pv.setAttribute('aria-label', T('التقييم السابق', 'Previous review'));
+    if (nx) nx.setAttribute('aria-label', T('التقييم التالي', 'Next review'));
+    var tr = root.querySelector('.isr-track');
+    if (tr) tr.setAttribute('aria-label', T('تقييمات العملاء على جوجل', 'Customer reviews on Google'));
+    var dt = root.querySelector('.isr-dots');
+    if (dt) dt.setAttribute('aria-label', T('التنقل بين التقييمات', 'Move between reviews'));
+  }
+  paintAria();
+  paintNote();
+
+  /* اللغة اتغيرت من زرار اللغة: نعيد رسم القسم كله باللغة الجديدة */
+  var LAST = null;
+  document.addEventListener('inshield:lang', function () {
+    LANG = readLang();
+    paintAria();
+    paintNote();
+    if (LAST) render(LAST);
+  });
 
   var resizeT = null;
   window.addEventListener('resize', function () {

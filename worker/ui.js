@@ -3718,8 +3718,10 @@ var ME={handle:null};
    ما تحتاج الكتالوج. وعلى صفحة أي عربية فيه زرار بيحفظها هنا. */
 export const GARAGE_JS = String.raw`(function(){
   var KEY='inshield-garage';
-  var EN = document.documentElement.lang === 'en';
-  function L(ar,en){return EN?en:ar;}
+  /* اللغة بتتقرا وقت الرسم مش وقت التحميل: زرار اللغة بيغيّر lang على <html>
+     من غير ريفريش، فقيمة محفوظة هنا كانت بتفضل عربي. */
+  function EN(){return document.documentElement.lang === 'en';}
+  function L(ar,en){return EN()?en:ar;}
   function h(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   /* القراية بتحصّن نفسها: مدخل قديم أو تالف أو مش مصفوفة بيتجاهل، والصفوف
      الناقصة بتتشال بدل ما الصفحة تقع. */
@@ -3879,6 +3881,12 @@ export const GARAGE_JS = String.raw`(function(){
     var mo=new MutationObserver(function(){if(isCarPage()&&!document.getElementById('garageSave'))addSaveButton();});
     mo.observe(document.body,{childList:true,subtree:true});
   }catch(e){}
+  /* تبديل اللغة: زرار الحفظ والقايمة يتعادوا بالإنجليزي في نفس الصفحة */
+  document.addEventListener('inshield:lang',function(){
+    var b=document.getElementById('garageSave');
+    if(b){b.parentNode.removeChild(b);addSaveButton();}
+    paintGarage();
+  });
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
   setTimeout(start,1200);
   setTimeout(start,3000);

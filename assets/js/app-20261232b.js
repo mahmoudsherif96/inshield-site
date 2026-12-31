@@ -493,6 +493,48 @@
     'feats.i6': ['مقاوم للاصفرار', 'Resistant to yellowing'],
     'feats.i7': ['بدون فقاعات', 'No bubbles'],
     'feats.i8': ['مقاوم للأشعة فوق البنفسجية', 'UV resistant'],
+    /* الأسئلة الشائعة في الرئيسية: كانت الأسئلة نفسها مكتوبة في data-i18n كمفتاح،
+       فالإنجليزي ما كانش بيلاقيها وبيفضل عربي. المفاتيح بقت أسماء حقيقية. */
+    'brand.name': ['إن شيلد', 'InShield'],
+    'faq.q1': ['فيه أسعار على الموقع؟', 'Are there prices on the site?'],
+    'faq.a1': ['مفيش. اختار الكيت اللي محتاجه وابعتلنا على واتساب، وبنرد عليك بالسعر.', 'No. Pick the kit you need and send it to us on WhatsApp, and we reply with the price.'],
+    'faq.q2': ['الكيت بيجي جاهز ولا بيتركب عندكم؟', 'Does the kit arrive ready, or do you fit it?'],
+    'faq.a2': ['الكيت بيوصلك مقصوص على مقاس عربيتك وجاهز يتركب. بنشتغل بسيستم: كل قطعة بتتقص على الموديل.', 'The kit reaches you cut to your car and ready to fit. We work from a system: every piece is cut for the model.'],
+    'faq.q3': ['بتشحنوا فين؟', 'Where do you ship?'],
+    'faq.a3': ['بنشحن لكل محافظات مصر.', 'We ship to every governorate in Egypt.'],
+    'faq.q4': ['الماتريال إيه؟', 'What is the material?'],
+    'faq.a4': ['فيلم TPU شفاف بمعالجة ذاتية للخدوش السطحية، على الشاشات والعدادات والبيانو بلاك.', 'A clear TPU film with self-healing for surface scratches, on the screens, the cluster and the piano black.'],
+    'faq.q5': ['فيه ضمان؟', 'Is there a warranty?'],
+    'faq.a5': ['ضمان 5 سنين.', 'A five-year warranty.'],
+    /* سطر تحت التقييمات */
+    'rv.foot1': ['الأرقام والتقييمات مأخوذة من صفحة', 'The rating and reviews are taken from the'],
+    'rv.foot2': ['على خرائط Google.', 'page on Google Maps.'],
+    /* صفحة سابقة الأعمال */
+    'work.p': ['صور من شغل إن شيلد: كيتات حماية داخلية على عربيات حقيقية.', 'Photos from our work: interior protection kits on real cars.'],
+    /* أسماء الأزرار للقارئ الشاشي (aria-label) */
+    'aria.nav': ['التنقل', 'Main navigation'],
+    'aria.search': ['بحث', 'Search'],
+    'aria.lang': ['اللغة / Language', 'Language'],
+    'aria.menu': ['القائمة', 'Menu'],
+    'aria.close': ['إغلاق', 'Close'],
+    'aria.footShop': ['تسوّق', 'Shop'],
+    'aria.footGuide': ['دليل الحماية', 'Protection guide'],
+    'aria.quick': ['تواصل سريع', 'Quick contact'],
+    /* صفحات الأدلة: الأجزاء اللي كانت مكتوبة عربي جوه الـHTML */
+    'guide.cta.kit': ['شوف كيت عربيتك', 'See your car\'s kit'],
+    'guide.parts.head': ['صفحات الأجزاء:', 'Part pages:'],
+    'guide.parts.screen': ['الشاشة', 'The screen'],
+    'guide.parts.gauges': ['العدادات والكونسول والبيانو بلاك', 'Cluster, console and piano black'],
+    'guide.parts.tpu': ['فيلم TPU', 'TPU film'],
+    'guide.faq.h': ['أسئلة شائعة', 'Questions'],
+    'guide.faq.q1': ['الكيت بيغطي إيه بالظبط؟', 'What exactly does the kit cover?'],
+    'guide.faq.a1': ['الشاشات والعدادات والبيانو بلاك، وباقي القطع بتختلف من موديل لموديل.', 'The screens, the cluster and the piano black. The rest of the pieces differ from model to model.'],
+    'guide.faq.q2': ['الضمان؟', 'The warranty?'],
+    'guide.faq.a2': ['الضمان خمس سنين، وبيغطي عيب في التركيب أو عيب في الخامة. والقطع التالفة بتتغير، واللي بتدفعه رسوم التركيب.', 'Five years, covering a fault in the fitting or in the material. Damaged pieces are replaced, and you pay the fitting fee.'],
+    'guide.faq.q3': ['السعر كام؟', 'How much does it cost?'],
+    'guide.faq.a3': ['مفيش أسعار على الموقع: اختار الكيت اللي محتاجه، وابعتلنا، ونرد عليك بالسعر على واتساب.', 'There are no prices on the site: pick the kit you need, send it to us, and we reply with the price on WhatsApp.'],
+    'guide.ph.console': ['كونسول وسطى بلمعة بيانو بلاك، الجزء اللي بيغطيه كيت إن شيلد', 'A centre console in piano black gloss, the part the InShield kit covers'],
+    'guide.ph.doors': ['مفاتيح نوافذ وبيانو بلاك في باب العربية', 'Window switches and piano black on a car door'],
   };
 
   /* العربي هو لغة الموقع، والإنجليزي بيظهر تحته دايماً. مفيش تبديل. */
@@ -519,9 +561,125 @@
     return l;
   })();
 
+  /* بعض الأماكن في القوالب القديمة بتحط النص العربي نفسه في data-i18n بدل مفتاح
+     (الأسئلة الشائعة، سطر التقييمات). القاموس ما بيلاقيهاش، فالنص بيفضل عربي في
+     الإنجليزي. الجدول ده هو الترجمة لنفس النص، وبيشتغل كخط تاني بعد القاموس. */
+  var LEGACY_EN = {
+    'فيه أسعار على الموقع؟': 'Are there prices on the site?',
+    'مفيش. اختار الكيت اللي محتاجه وابعتلنا على واتساب، وبنرد عليك بالسعر.': 'No. Pick the kit you need and send it to us on WhatsApp, and we reply with the price.',
+    'الكيت بيجي جاهز ولا بيتركب عندكم؟': 'Does the kit arrive ready, or do you fit it?',
+    'الكيت بيوصلك مقصوص على مقاس عربيتك وجاهز يتركب. بنشتغل بسيستم: كل قطعة بتتقص على الموديل.': 'The kit reaches you cut to your car and ready to fit. We work from a system: every piece is cut for the model.',
+    'بتشحنوا فين؟': 'Where do you ship?',
+    'بنشحن لكل محافظات مصر.': 'We ship to every governorate in Egypt.',
+    'الماتريال إيه؟': 'What is the material?',
+    'فيلم TPU شفاف بمعالجة ذاتية للخدوش السطحية، على الشاشات والعدادات والبيانو بلاك.': 'A clear TPU film with self-healing for surface scratches, on the screens, the cluster and the piano black.',
+    'فيه ضمان؟': 'Is there a warranty?',
+    'ضمان 5 سنين.': 'A five-year warranty.'
+  };
+  /* أسماء الأزرار ووصف الصور ونص حقول البحث: قيم جاهزة في القالب من غير مفتاح.
+     بنقابل القيمة بالظبط، وبنحفظ الأصل عشان الرجوع للعربي يرجعها زي ما كانت. */
+  var ATTR_EN = {
+    'التنقل': 'Main navigation',
+    'بحث': 'Search',
+    'اللغة / Language': 'Language',
+    'القائمة': 'Menu',
+    'إغلاق': 'Close',
+    'تسوّق': 'Shop',
+    'دليل الحماية': 'Protection guide',
+    'تواصل سريع': 'Quick contact',
+    'دور على ماركة أو موديل…': 'Search a make or model…',
+    'إن شيلد': 'InShield',
+    'الشاشة': 'The screen',
+    'الكونسول الوسطى': 'The centre console',
+    'الأبواب': 'The doors',
+    'فيلم إن شيلد': 'InShield film',
+    'شعار إن شيلد': 'InShield logo',
+    'التقييم السابق': 'Previous review',
+    'التقييم التالي': 'Next review',
+    'التنقل بين التقييمات': 'Move between reviews',
+    'تقييمات العملاء على جوجل': 'Customer reviews on Google',
+    'اختيار اللغة': 'Choose the language',
+    'كونسول وسطى بلمعة بيانو بلاك، الجزء اللي بيغطيه كيت إن شيلد': 'A centre console in piano black gloss, the part the InShield kit covers',
+    'مفاتيح نوافذ وبيانو بلاك في باب العربية': 'Window switches and piano black on a car door'
+  };
+  /* نصوص مكتوبة في القوالب من غير أي مفتاح (سطر التقييمات، وبلوك الأسئلة في
+     صفحات الأدلة). بنقابل النص بالظبط، مش بنلمس أي نص تاني. */
+  var TEXTS_EN = {
+    'الأرقام والتقييمات مأخوذة من صفحة': 'The rating and reviews are taken from the',
+    'على خرائط Google.': 'page on Google Maps.',
+    'شوف كيت عربيتك': 'See your car\'s kit',
+    'أسئلة شائعة': 'Questions',
+    'الكيت بيغطي إيه بالظبط؟': 'What exactly does the kit cover?',
+    'الشاشات والعدادات والبيانو بلاك، وباقي القطع بتختلف من موديل لموديل.': 'The screens, the cluster and the piano black. The rest of the pieces differ from model to model.',
+    'الضمان؟': 'The warranty?',
+    'الضمان خمس سنين، وبيغطي عيب في التركيب أو عيب في الخامة. والقطع التالفة بتتغير، واللي بتدفعه رسوم التركيب.': 'Five years, covering a fault in the fitting or in the material. Damaged pieces are replaced, and you pay the fitting fee.',
+    'السعر كام؟': 'How much does it cost?',
+    'مفيش أسعار على الموقع: اختار الكيت اللي محتاجه، وابعتلنا، ونرد عليك بالسعر على واتساب.': 'There are no prices on the site: pick the kit you need, send it to us, and we reply with the price on WhatsApp.',
+    'صفحات الأجزاء:': 'Part pages:',
+    'العدادات والكونسول والبيانو بلاك': 'Cluster, console and piano black',
+    'فيلم TPU': 'TPU film',
+    'واتساب': 'WhatsApp',
+    'الشاشة': 'The screen'
+  };
+  var TEXT_ORIG = typeof WeakMap === 'function' ? new WeakMap() : null;
+  function needsTexts() {
+    var p = location.pathname;
+    return p === '/' || p === '' || p === '/index.html' || p.indexOf('/guides') === 0;
+  }
+  function translateTexts() {
+    if (!TEXT_ORIG || !needsTexts()) return;
+    var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = walk.nextNode())) {
+      var raw = n.nodeValue || '';
+      var key = raw.trim();
+      if (!key) continue;
+      var parent = n.parentElement;
+      if (parent && parent.closest && parent.closest('script,style,noscript,textarea,select')) continue;
+      if (LANG === 'en') {
+        var en = TEXTS_EN[key];
+        if (!en || TEXT_ORIG.has(n)) continue;
+        TEXT_ORIG.set(n, raw);
+        n.nodeValue = raw.replace(key, en);
+      } else if (TEXT_ORIG.has(n)) {
+        n.nodeValue = TEXT_ORIG.get(n);
+      }
+    }
+  }
+
+  var ATTRS = ['aria-label', 'placeholder', 'title', 'alt'];
+  function translateAttrs() {
+    translateTexts();
+    [].forEach.call(document.querySelectorAll('[aria-label],[placeholder],[title],img[alt]'), function (el) {
+      ATTRS.forEach(function (a) {
+        if (!el.hasAttribute(a)) return;
+        var store = 'data-ar-' + a;
+        var cur = el.getAttribute(a) || '';
+        if (LANG === 'en') {
+          if (el.hasAttribute(store)) return;
+          var en = ATTR_EN[cur];
+          if (en) { el.setAttribute(store, cur); el.setAttribute(a, en); }
+        } else if (el.hasAttribute(store)) {
+          el.setAttribute(a, el.getAttribute(store));
+          el.removeAttribute(store);
+        }
+      });
+    });
+  }
+
+  /* الكروت اللي بتترسم بعد التحميل (الشغل، الأكثر مبيعاً، الماركات) بتتعمل بعد
+     applyLang، فبنعيد الفحص عليها بعد الرسم كمان. الفحص نفسه مش بيكتب حاجة
+     موجودة بالفعل، فالتكرار رخيص وآمن. */
+  var ATTR_TIMERS = null;
+  function scheduleAttrs() {
+    translateAttrs();
+    if (ATTR_TIMERS) return;
+    ATTR_TIMERS = [300, 1200, 2500].map(function (ms) { return setTimeout(translateAttrs, ms); });
+  }
+
   function t(key, vars) {
     var row = I18N[key];
-    var s = row ? row[LANG === 'en' ? 1 : 0] : key;
+    var s = row ? row[LANG === 'en' ? 1 : 0] : (LANG === 'en' && LEGACY_EN[key] ? LEGACY_EN[key] : key);
     if (vars) {
       Object.keys(vars).forEach(function (k) {
         s = s.replace('{' + k + '}', vars[k]);
@@ -944,7 +1102,7 @@
       ? '<div style="margin:14px 0;padding:12px;border:1px dashed currentColor;border-radius:12px;text-align:center">'
         + '<div style="font-size:12px;opacity:.8;margin-bottom:6px">كود الخصم</div>'
         + '<b dir="ltr" style="font-size:20px;letter-spacing:2px">' + esc(cfg.code) + '</b>'
-        + '<div><button type="button" id="shPopCopy" style="margin-top:8px;min-height:40px;background:none;border:1px solid currentColor;border-radius:8px;padding:8px 14px;color:inherit;font:inherit;font-size:13px;cursor:pointer">انسخ الكود</button></div>'
+        + '<div><button type="button" id="shPopCopy" style="margin-top:8px;background:none;border:1px solid currentColor;border-radius:8px;padding:6px 12px;color:inherit;font:inherit;font-size:13px;cursor:pointer">انسخ الكود</button></div>'
         + '</div>'
       : '';
     box.innerHTML = '<b style="display:block;font-size:20px;margin-bottom:8px">' + esc(cfg.title || '') + '</b>'
@@ -994,7 +1152,7 @@
     }).join('');
     return '<div class="nudge nl-nudge" style="max-width:420px;margin:0 auto;text-align:right;color:#0b0f0c"><p style="color:#0b0f0c">' + esc(cfg.title || '') + '</p>' +
       '<form class="nl-form" id="nlForm">' + fields +
-      '<button class="btn btn-wa btn-sm" type="submit" style="min-height:44px">' + ICON.wa + '<span>' + esc(cfg.button || t('cta.whatsapp')) + '</span></button>' +
+      '<button class="btn btn-wa btn-sm" type="submit">' + ICON.wa + '<span>' + esc(cfg.button || t('cta.whatsapp')) + '</span></button>' +
       '</form></div>';
   }
   function wireNotListed() {
@@ -1836,7 +1994,7 @@
         /* preload=metadata على كروت الشغل بس: من غيره الميتاداتا ما بتحملش
            (readyState=0) فالطول والعرض بيفضلوا صفر، وكلاس is-vert عمره ما
            بيتحط، والفيديو الطولي بيتقص. باقي فيديوهات الموقع تفضل none. */
-        ' preload="none" playsinline' + (capV ? ' aria-label="' + esc(it.capAr || it.capEn || '') + '"' : '') + '></video>' +
+        ' preload="none" playsinline' + (capV ? ' aria-label="' + esc(LANG === 'en' ? (it.capEn || it.capAr || '') : (it.capAr || it.capEn || '')) + '"' : '') + '></video>' +
         '<span class="wt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>' +
         (capV ? '<figcaption class="wt-cap">' + capV + '</figcaption>' : '') +
         '</figure>';
@@ -2221,7 +2379,7 @@
             '<img loading="lazy" decoding="async" src="' + esc(src) + '" alt="' + esc(nm) + '">' +
             (ownDraw ? '<span class="fc-draw" aria-hidden="true">' + kitTileArt(r.m) + '</span>' : '') +
             '<span class="ph-mark" aria-hidden="true"><img src="' + MARK_SRC + '" alt=""></span>' +
-            '<span style="' + VH + '">' + esc('حماية داخلية لسيارة ' + arLine(r.b, r.m)) + '</span>' +
+            '<span style="' + VH + '">' + esc(LANG === 'en' ? (latLine(r.b, r.m) + ' interior protection kit') : ('حماية داخلية لسيارة ' + arLine(r.b, r.m))) + '</span>' +
             '</a>' +
             '<div class="fc-body">' +
             '<a class="fc-name" href="' + href + '">' + esc(nm) + '</a>' +
@@ -2302,7 +2460,7 @@
         '<a class="contact-card cc-fb" data-fb href="#" rel="noopener" target="_blank">' +
         '<span class="cc-ico">' + ICON.fb + '</span><span class="cc-body">' +
         '<span class="cc-label">' + t('contact.fb.sub') + '</span>' +
-        '<span class="cc-value">' + esc(CFG.brand ? CFG.brand.nameAr : 'InShield') + '</span></span></a>' +
+        '<span class="cc-value">' + esc(LANG === 'en' ? 'InShield' : (CFG.brand && CFG.brand.nameAr ? CFG.brand.nameAr : 'إن شيلد')) + '</span></span></a>' +
         '<a class="contact-card cc-ig" href="https://www.instagram.com/inshield_auto/" rel="noopener" target="_blank">' +
         '<span class="cc-ico">' + ICON.ig + '</span><span class="cc-body">' +
         '<span class="cc-label">' + t('contact.ig.sub') + '</span>' +
@@ -5102,7 +5260,16 @@
         var el = document.createElement(tag);
         el.className = t.className;
         el.innerHTML = t.innerHTML;
-        if (t.getAttribute('data-i18n-html')) el.setAttribute('data-i18n-html', t.getAttribute('data-i18n-html'));
+        /* العنصر الجديد لازم ياخد نفس بيانات اللغة، وإلا عنوان الشريحة بيفضل
+           عربي بعد تبديل اللغة لأنه بقى عنصر من غير data-ar/data-en. */
+        ['data-i18n-html', 'data-slide-h', 'data-slide-cta', 'data-ar', 'data-en'].forEach(function (a) {
+          var v = t.getAttribute(a);
+          if (v !== null) el.setAttribute(a, v);
+        });
+        if (el.hasAttribute('data-slide-h')) {
+          var tv = el.getAttribute(LANG === 'en' ? 'data-en' : 'data-ar');
+          if (tv != null && String(tv).trim() !== '') el.textContent = tv;
+        }
         t.parentNode.replaceChild(el, t);
       }
     });
@@ -5532,6 +5699,16 @@
     [].forEach.call(document.querySelectorAll('[data-i18n-ph]'), function (el) {
       el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph')));
     });
+    /* أسماء الأزرار للقارئ الشاشي ووصف الصور: من غيرهم الصفحة الإنجليزية
+       بتفضل تقرا عربي على القارئ الشاشي */
+    [].forEach.call(document.querySelectorAll('[data-i18n-aria]'), function (el) {
+      var v = t(el.getAttribute('data-i18n-aria'));
+      if (String(v).trim() !== '') el.setAttribute('aria-label', v);
+    });
+    [].forEach.call(document.querySelectorAll('[data-i18n-alt]'), function (el) {
+      var v = t(el.getAttribute('data-i18n-alt'));
+      if (String(v).trim() !== '') el.setAttribute('alt', v);
+    });
     /* شرائح السلايدر بقت بيانات في slides.json، فالنصين (عربي/إنجليزي) جايين مع
        الشريحة نفسها بدل قاموس الترجمة. الإنجليزي لو فاضي، العربي بيفضل زي ما هو. */
     /* بلوكات الصفحات اللي اتعدّلت من اللوحة: النصين جايين مع البلوك نفسه
@@ -5551,6 +5728,7 @@
     if (ysel && ysel.options[0]) ysel.options[0].textContent = t('pick.anyYear');
     var tsel = document.getElementById('pickTrim');
     if (tsel && tsel.options[0]) tsel.options[0].textContent = t('pick.anyTrim');
+    scheduleAttrs();
     var lt = document.getElementById('langToggle');
     if (lt) { lt.textContent = LANG === 'en' ? 'ع' : 'EN'; lt.setAttribute('data-lang', LANG); }
     var lt2 = document.getElementById('langToggle2');
@@ -5574,6 +5752,9 @@
     renderHome();
     bindContactLinks(document);
     scheduleBi();
+    /* السلايدر والجراج بيت بنوا برة الملف ده، فبياخدوا إشارة إن اللغة اتغيرت
+       ويعيدوا بناء نصهم (كانوا بيفضلوا بلغة الصفحة الأصلية). */
+    try { document.dispatchEvent(new CustomEvent('inshield:lang', { detail: { lang: LANG } })); } catch (e) {}
   }
 
   /* ---------------- hero slider ---------------- */
