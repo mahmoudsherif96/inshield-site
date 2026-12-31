@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 163,
+ "count": 162,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -151,16 +151,6 @@
    "years_hit": [
     2025
    ]
-  },
-  {
-   "model": "byd-dolphin-surf-2025-2027",
-   "file": "assets/img/interiors/byd-dolphin-surf-2025-2027.jpg",
-   "title": "BYD Dolphin Surf interior (BYD Egypt model page)",
-   "artist": "BYD Egypt (official site)",
-   "license": "",
-   "license_class": "unclear",
-   "evidence": "file named for the model on the official BYD Egypt site; page title states the model",
-   "years_hit": []
   },
   {
    "model": "byd-seal-05-2025",
@@ -1213,6 +1203,16 @@
    "license": "CC BY-SA 4.0",
    "license_class": "licensed",
    "evidence": "G01 pre-LCI cabin; the row starts at 2020, before the LCI dash",
+   "years_hit": []
+  },
+  {
+   "model": "byd-dolphin-surf-2025-2027",
+   "file": "assets/img/interiors/byd-dolphin-surf-2025-2027.jpg",
+   "title": "BYD Dolphin Surf interior (BYD Egypt model page)",
+   "artist": "BYD Egypt (official site)",
+   "license": "",
+   "license_class": "unclear",
+   "evidence": "file named for the model on the official BYD Egypt site; page title states the model",
    "years_hit": []
   }
  ]
