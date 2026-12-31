@@ -20593,8 +20593,8 @@
        "canonical": "Screen"
       }
      ],
-     "interior": "assets/img/interiors/mg-3-2026-2027.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/mg-3-2026-2027.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "mg-rx9-2023-2027",
