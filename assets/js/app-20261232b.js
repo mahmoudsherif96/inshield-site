@@ -619,12 +619,54 @@
     'العدادات والكونسول والبيانو بلاك': 'Cluster, console and piano black',
     'فيلم TPU': 'TPU film',
     'واتساب': 'WhatsApp',
-    'الشاشة': 'The screen'
+    'الشاشة': 'The screen',
+    /* صفحة حقوق الصور: الصفحة دي بيبنيها السيرفر من بيانات الكتالوج، والعناوين
+       والعناصر فيها عربي بس، فبنتقابلها بالنص نفسه. */
+    'حقوق الصور': 'Image credits',
+    'كروت الكيت والرسومات': 'Kit cards and drawings',
+    'رسومات الكيت المعروضة على الموقع مولّدة بالذكاء الاصطناعي بواسطة InShield Protection.': 'The kit drawings shown on the site are generated with AI by InShield Protection.',
+    'صور الكابينة': 'Cabin photos',
+    'الصور معروضة للتعريف بالعربية اللي بنجهزلها الكيت.': 'The photos are shown to identify the cars we make kits for.',
+    'تقييمات العملاء': 'Customer reviews',
+    'الآراء اللي على الموقع آراء عملاء حقيقيين على خرائط Google، منشورة زي ما كتبوها من غير تعديل ولا قص.': 'The reviews on the site are real customer reviews on Google Maps, published exactly as they wrote them, without editing or cutting.',
+    'أسماء الماركات وشعاراتها': 'Brand names and logos',
+    'أسماء الماركات وشعاراتها ملك أصحابها، ومستعملة هنا للتعريف بالعربية بس. مفيش بينا وبين أي ماركة علاقة رعاية أو اعتماد، ومفيش ماركة بتراجع أو بتقر الموقع ده.': 'Brand names and logos belong to their owners and are used here only to identify the cars. There is no sponsorship or endorsement between us and any brand, and no brand reviews or approves this site.',
+    'بي إم دبليو طقم الحماية الداخلية لسيارة BMW X3 موديلات 2020-2024': 'BMW X3 interior protection kit, 2020-2024 models',
+    'بي واي دي طقم حماية المقصورة الداخلية لسيارة BYD QIN Plus موديلات 2023-2025': 'BYD Qin Plus interior protection kit, 2023-2025 models',
+    'هافال طقم حماية المقصورة الداخلية لسيارة Haval Cool Dog 2023': 'Haval Cool Dog interior protection kit, 2023 models',
+    'هافال طقم حماية المقصورة الداخلية لسيارة Haval Jolion موديلات 2021-2027': 'Haval Jolion interior protection kit, 2021-2027 models',
+    'بنتلي طقم الحماية الداخلية بنتلي مولسان 2020-2022': 'Bentley Mulsanne interior protection kit, 2020-2022 models',
+    'هونشي طقم حماية داخلية لسيارة لهونشي HS5 موديل 2020': 'Hongqi HS5 interior protection kit, 2020 models',
+    'هونشي طقم حماية داخلية لسيارة لهونشي HS3 موديلات 2024-2027': 'Hongqi HS3 interior protection kit, 2024-2027 models',
+    'جيتور طقم الحماية الداخلية لسيارة جيتور X70 Plus موديلات 2022-2027': 'Jetour X70 Plus interior protection kit, 2022-2027 models',
+    'جيتور طقم حماية المقصورة الداخلية لسيارة جيتور T1 موديلات ٢٠٢٥-٢٠٢٦': 'Jetour T1 interior protection kit, 2025-2026 models',
+    'جيتور طقم الحماية الداخلية لسيارة جيتور T2 موديلات 2023-2027': 'Jetour T2 interior protection kit, 2023-2027 models',
+    'جيتور طقم الحماية الداخلية لسيارة جيتور داشينج موديلات 2023-2027': 'Jetour Dashing interior protection kit, 2023-2027 models',
+    'لينك آند كو طقم حماية المقصورة الداخلية لسيارة لينك آند كو 03 موديلات 2023-2027': 'Lynk & Co 03 interior protection kit, 2023-2027 models',
+    'لينك آند كو طقم حماية المقصورة الداخلية لسيارة لينك آند كو 08 موديلات 2024-2027': 'Lynk & Co 08 interior protection kit, 2024-2027 models',
+    'أستون مارتن طقم الحماية الداخلي Aston Martin Vanquish 2025': 'Aston Martin Vanquish interior protection kit, 2025 models',
+    'سوإيست طقم الحماية الداخلية لـ Soueast S09 2025-2027': 'Soueast S09 interior protection kit, 2025-2027 models',
+    'إكسيد طقم حماية المقصورة الداخلية لسيارة EXEED VX موديلات ٢٠٢٤-٢٠٢٧': 'EXEED VX interior protection kit, 2024-2027 models',
+    'جاك طقم الحماية الداخلية للمقصورة الداخلية لسيارة JAC J8 موديلات 2024': 'JAC J8 interior protection kit, 2024 models',
+    'أفاتار طقم حماية المقصورة الداخلية لسيارة أفاتر 11 موديلات 2023-2025': 'AVATR 11 interior protection kit, 2023-2025 models',
+    'جيكو طقم الحماية الداخلية لمقصورة سيارة جايكو Jaecoo J5 موديلات 2026-2027': 'Jaecoo J5 interior protection kit, 2026-2027 models',
+    'ألفا روميو طقم الحماية الداخلي Alfa Romeo Stelvio 2017': 'Alfa Romeo Stelvio interior protection kit, 2017 models',
+    'ألفا روميو طقم الحماية الداخلي Alfa Romeo Stelvio 2024': 'Alfa Romeo Stelvio interior protection kit, 2024 models',
+    'لامبورجيني طقم حماية المقصورة الداخلية لسيارة Lamborghini Urus موديلات 2018-2023': 'Lamborghini Urus interior protection kit, 2018-2023 models',
+    'رووي طقم حماية المقصورة الداخلية لسيارة رووي D7 موديل 2023': 'Roewe D7 interior protection kit, 2023 models',
+    'باوجون طقم حماية المقصورة الداخلية لسيارة باوجون شيانغجينغ موديل 2025': 'Baojun Xiangjing interior protection kit, 2025 models',
+    'لوتس طقم حماية المقصورة الداخلية لسيارة Lotus Eletre موديلات 2023-2027': 'Lotus Eletre interior protection kit, 2023-2027 models',
+    'سايك طقم الحماية الداخلي SAIC H5 2026': 'SAIC H5 interior protection kit, 2026 models'
   };
+  /* سطور حقوق المصورين: نص واحد فيه كذا جزء عربي، فبنتقابل الأجزاء مش السطر كله. */
+  var CRED_SUBS = [
+    ['صورة:', 'Photo:'],
+    ['ويكيميديا كومنز', 'Wikimedia Commons']
+  ];
   var TEXT_ORIG = typeof WeakMap === 'function' ? new WeakMap() : null;
   function needsTexts() {
     var p = location.pathname;
-    return p === '/' || p === '' || p === '/index.html' || p.indexOf('/guides') === 0;
+    return p === '/' || p === '' || p === '/index.html' || p.indexOf('/guides') === 0 || p.indexOf('/credits') === 0;
   }
   function translateTexts() {
     if (!TEXT_ORIG || !needsTexts()) return;
@@ -638,9 +680,21 @@
       if (parent && parent.closest && parent.closest('script,style,noscript,textarea,select')) continue;
       if (LANG === 'en') {
         var en = TEXTS_EN[key];
-        if (!en || TEXT_ORIG.has(n)) continue;
-        TEXT_ORIG.set(n, raw);
-        n.nodeValue = raw.replace(key, en);
+        if (en) {
+          if (TEXT_ORIG.has(n)) continue;
+          TEXT_ORIG.set(n, raw);
+          n.nodeValue = raw.replace(key, en);
+          continue;
+        }
+        if (location.pathname.indexOf('/credits') === 0) {
+          var out = raw, hit = false;
+          for (var ci = 0; ci < CRED_SUBS.length; ci++) {
+            if (out.indexOf(CRED_SUBS[ci][0]) > -1) { out = out.split(CRED_SUBS[ci][0]).join(CRED_SUBS[ci][1]); hit = true; }
+          }
+          if (!hit || TEXT_ORIG.has(n)) continue;
+          TEXT_ORIG.set(n, raw);
+          n.nodeValue = out;
+        }
       } else if (TEXT_ORIG.has(n)) {
         n.nodeValue = TEXT_ORIG.get(n);
       }
