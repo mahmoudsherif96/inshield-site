@@ -2862,7 +2862,7 @@ function slug(s) {
    وأي صفحة تانية (زي أقسام ضيفها من اللوحة) بتاخد مفتاحها من الslug. */
 function pgKeyForPath(path) {
   const map = {
-    '/privacy': 'privacy', '/terms': 'terms',
+    '/privacy': 'privacy', '/terms': 'terms', '/about': 'about',
     '/guides/interior-protection': 'guide-interior',
     '/guides/screens': 'guide-screens',
     '/guides/gauges-console': 'guide-gauges',
@@ -3765,7 +3765,7 @@ async function apiInner(request, env, url, ctx) {
       { name: 'الأرقام والعدّاد', path: '/', state: 'شغّال', go: 'texts', edit: 'النصوص' },
       { name: 'الخامات', path: '/material', state: 'شغّال', go: 'pagetext', edit: 'نصوص الخامات', page: 'material' },
       { name: 'الشاشات والعدادات', path: '/screens', state: 'شغّال', go: '', edit: '' },
-      { name: 'من نحن', path: '/about', state: 'شغّال', go: '', edit: '' },
+      { name: 'من نحن', path: '/about', state: 'شغّال', go: 'pagetext', edit: 'نصوص من نحن', page: 'about' },
       { name: 'احجز تركيب', path: '/book', state: 'شغّال', go: 'bookform', edit: 'حقول الحجز' },
       { name: 'الشروط والأحكام', path: '/terms', state: 'شغّال', go: 'pagetext', edit: 'نصوص الشروط', page: 'terms' },
       { name: 'البحث', path: '/search', state: 'شغّال', go: '', edit: '' },
