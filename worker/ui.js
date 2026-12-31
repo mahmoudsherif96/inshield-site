@@ -2801,7 +2801,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={zina:'شكل الموقع',prices:'الأسعار',stock:'المخزون',bookform:'خانات فورم الحجز',orders:'الطلبات',stats:'أرقام الموقع',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الصالون',gallery:'سابقة الأعمال',slides:'الشرائح اللي بتتقلب',banners:'الإعلانات في الصفحات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'كلام الموقع',texts2:'كلام الصفحات',warranty:'الضمان',seo:'ظهور الموقع في جوجل',users:'الناس اللي بتدخل البانل',settings:'أقسام الموقع',index:'فهرس الموقع',system:'إعدادات متقدمة',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'تليفونات ولينكات التواصل',shape:'شكل الموقع',shipping:'محافظات الشحن',install:'مناطق التركيب'};
+var AREA_LABEL={zina:'شكل الموقع',prices:'الأسعار',stock:'المخزون',bookform:'خانات فورم الحجز',orders:'الطلبات',stats:'أرقام الموقع',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الصالون',gallery:'سابقة الأعمال',slides:'الشرائح اللي بتتقلب',banners:'الإعلانات في الصفحات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'كلام الموقع',texts2:'كلام الصفحات',warranty:'الضمان',seo:'ظهور الموقع في جوجل',users:'الناس اللي بتدخل البانل',settings:'أقسام الموقع',index:'فهرس الموقع',system:'إعدادات متقدمة',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'تليفونات ولينكات التواصل',chrome:'القائمة وروابط الفوتر',shape:'شكل الموقع',shipping:'محافظات الشحن',install:'مناطق التركيب'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -3249,7 +3249,7 @@ function showArea(id){
 var ROOMS=[
   {id:'orders',name:'الطلبات',desc:'الطلبات والحجوزات والأرقام',areas:['orders','bookform','stats','stock']},
   {id:'cars',name:'العربيات والأسعار',desc:'الكتالوج والأسعار والماركات وقطع الكيت وصور الصالون',areas:['cars','prices','brands','pieces','photos']},
-  {id:'site',name:'كلام الموقع وصفحاته',desc:'أقسام الموقع، وكلام كل صفحة، وتليفونات ولينكات التواصل',areas:['settings','texts','texts2','sitedata','home','index']},
+  {id:'site',name:'كلام الموقع وصفحاته',desc:'أقسام الموقع، وكلام كل صفحة، والقائمة اللي فوق، وروابط الفوتر، وتليفونات ولينكات التواصل',areas:['settings','texts','texts2','chrome','sitedata','home','index']},
   {id:'media',name:'الصور والشرائح',desc:'الشرائح اللي بتتقلب، والإعلانات، وسابقة الأعمال، والتقييمات',areas:['slides','banners','gallery','reviews','faq','featured']},
   {id:'look',name:'شكل الموقع',desc:'الألوان والخطوط والمسافات واستدارة الكروت وأحجام الخط',areas:['zina']},
   {id:'ship',name:'الشحن والتركيب',desc:'محافظات الشحن، ومناطق التركيب عند البيت',areas:['shipping','install']},
@@ -4401,6 +4401,17 @@ border-radius:12px;padding:10px;background:var(--panel)}
       </div>
       <p class="tstate" id="sdst">—</p>
       <div class="pub" id="sdpubout"></div>
+    </section>
+  </div>
+  <div class="area" data-area="chrome">
+    <section class="card" data-perm="sections.edit,sections.publish">
+      <h2>القائمة وروابط الفوتر</h2>
+      <p class="muted" style="margin:0 0 12px">بنود القائمة اللي فوق، وروابط عمودين الفوتر. تكتب الكلام واللينك، وتشيل وترتب بالأسهم. اللي مش موجود في القايمة بيختفي من الموقع.</p>
+      <div id="chromeBox"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="primary" type="button" id="chromeSave">احفظ في المسودة</button>
+      </div>
+      <p class="tstate" id="chromest">—</p>
     </section>
   </div>
   <div class="area" data-area="install">
@@ -5946,7 +5957,8 @@ export const PARTS_JS = String.raw`(function(){
     {id:'seo',label:'السيو (عناوين وأوصاف الصفحات)',area:'seo',path:'/',pub:'seo/publish'},
     {id:'cars',label:'الكتالوج والموديلات',area:'cars',path:'/models',pub:''},
     {id:'shipping',label:'محافظات الشحن',area:'shipping',path:'/book',pub:'shipping/publish'},
-    {id:'install',label:'مناطق التركيب عند البيت',area:'install',path:'/book',pub:'install/publish'}
+    {id:'install',label:'مناطق التركيب عند البيت',area:'install',path:'/book',pub:'install/publish'},
+    {id:'chrome',label:'القائمة وروابط الفوتر',area:'chrome',path:'/',pub:'chrome/publish'}
   ];
   var byId={};
   PARTS.forEach(function(x){byId[x.id]=x;});
@@ -5973,7 +5985,7 @@ export const PARTS_JS = String.raw`(function(){
      قبل كده كان في ٣ شاشات بس، والزرار كان مدفون تحت الفورم في الباقي. */
   var BARS=[['slides','slides','/'],['faq','faq','/#faq'],['gallery','gallery','/work'],['brands','brands','/brands'],
     ['reviews','reviews','/#reviews'],['featured','featured','/electric'],
-    ['texts','texts','/'],['sitedata','sitedata','/'],['settings','sections','/'],['banners','banners','/'],['seo','seo','/'],['prices','prices','/models'],['shipping','shipping','/book'],['install','install','/book']];
+    ['texts','texts','/'],['sitedata','sitedata','/'],['settings','sections','/'],['banners','banners','/'],['seo','seo','/'],['prices','prices','/models'],['shipping','shipping','/book'],['install','install','/book'],['chrome','chrome','/']];
   BARS.forEach(function(b){
     var area=document.querySelector('.area[data-area="'+b[0]+'"]');
     if(!area)return;
@@ -6213,6 +6225,78 @@ export const PARTS_JS = String.raw`(function(){
       }).catch(function(){b.disabled=false;});
     });
   }
+  /* القائمة وروابط الفوتر: تلات قوايم، كل بند ليه كلام ولينك. */
+  window.chromeInit=function(){
+    var box=document.getElementById('chromeBox');
+    if(!box||box.getAttribute('data-done')==='1')return;
+    box.setAttribute('data-done','1');
+    var st=document.getElementById('chromest');
+    var LISTS=[['menu','القائمة اللي فوق'],['footShop','عمود الفوتر الأول'],['footGuide','عمود الفوتر التاني (دليل الحماية)']];
+    function row(label,href){
+      var d=document.createElement('div');
+      d.setAttribute('style','display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap');
+      d.innerHTML='<input type="text" value="'+esc(label||'')+'" maxlength="40" placeholder="الكلام" style="flex:1 1 160px" aria-label="الكلام">'
+        +'<input type="text" value="'+esc(href||'')+'" maxlength="200" placeholder="/models" dir="ltr" style="flex:1 1 160px" aria-label="اللينك">'
+        +'<button class="ghost" type="button" data-cmv="up" style="min-height:36px" aria-label="فوق">▲</button>'
+        +'<button class="ghost" type="button" data-cmv="down" style="min-height:36px" aria-label="تحت">▼</button>'
+        +'<button class="ghost" type="button" data-cmv="del" style="min-height:36px">حذف</button>';
+      return d;
+    }
+    function build(doc){
+      doc=doc||{};
+      box.innerHTML='';
+      LISTS.forEach(function(L){
+        var wrap=document.createElement('div');
+        wrap.setAttribute('data-list',L[0]);
+        wrap.setAttribute('style','margin-bottom:14px');
+        wrap.innerHTML='<b style="display:block;margin-bottom:6px">'+esc(L[1])+'</b>';
+        var rows=document.createElement('div');
+        rows.setAttribute('data-rows',L[0]);
+        (doc[L[0]]||[]).forEach(function(it){rows.appendChild(row(it.label,it.href));});
+        wrap.appendChild(rows);
+        var add=document.createElement('button');
+        add.type='button';add.className='ghost';add.textContent='+ بند';
+        add.setAttribute('style','min-height:36px');
+        add.addEventListener('click',function(){rows.appendChild(row('',''));});
+        wrap.appendChild(add);
+        box.appendChild(wrap);
+      });
+    }
+    function collect(){
+      var out={};
+      LISTS.forEach(function(L){
+        var rows=box.querySelector('[data-rows="'+L[0]+'"]');
+        out[L[0]]=[].slice.call(rows.children).map(function(r){
+          var ins=r.querySelectorAll('input');
+          return {label:ins[0].value.trim(),href:ins[1].value.trim()};
+        }).filter(function(x){return x.label&&x.href;});
+      });
+      return out;
+    }
+    box.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('[data-cmv]'):null;if(!b)return;
+      var r=b.closest('div');var mv=b.getAttribute('data-cmv');
+      if(mv==='del'){if(r.parentNode)r.parentNode.removeChild(r);return;}
+      if(mv==='up'&&r.previousElementSibling)r.parentNode.insertBefore(r,r.previousElementSibling);
+      if(mv==='down'&&r.nextElementSibling)r.parentNode.insertBefore(r.nextElementSibling,r);
+    });
+    document.getElementById('chromeSave').addEventListener('click',function(){
+      var b=this;b.disabled=true;
+      jpost('chrome/save',collect()).then(function(r){
+        b.disabled=false;
+        if(!r||!r.ok){if(st){st.textContent=(r&&r.error)||'الحفظ مش عارف يتم';st.style.color='#b00';}return;}
+        build(r.doc);
+        if(st){st.textContent='اتحفظ في المسودة — شوفه في المعاينة قبل النشر';st.style.color='#ffd479';}
+      }).catch(function(){b.disabled=false;if(st){st.textContent='الحفظ مش عارف يتم';st.style.color='#b00';}});
+    });
+    api('chrome').then(function(r){
+      if(!r||!r.ok){if(st)st.textContent='مش قادر أقرا القائمة';return;}
+      var doc=(r.hasDraft&&r.draft)?r.draft:r.published;
+      build(doc||{});
+      if(!doc){if(st){st.textContent='مفيش قايمة محفوظة — القايمة الحالية اللي في الصفحة';st.style.color='#cfe3d7';}return;}
+      if(st){st.textContent=r.hasDraft?'فيه مسودة لسه مش منشورة — الموقع على القايمة القديمة':'القايمة دي هي اللي على الموقع';st.style.color=r.hasDraft?'#ffd479':'#8fe3b0';}
+    }).catch(function(){if(st)st.textContent='مش قادر أقرا القائمة';});
+  };
   /* مناطق التركيب عند البيت: نفس محرّر محافظات الشحن. */
   window.fitInit=function(){
     var box=document.getElementById('fitrows');
@@ -6405,6 +6489,7 @@ export const PARTS_JS = String.raw`(function(){
     if(g==='zina')setTimeout(zina,80);
     if(g==='shipping'&&window.shipInit)setTimeout(window.shipInit,80);
     if(g==='install'&&window.fitInit)setTimeout(window.fitInit,80);
+    if(g==='chrome'&&window.chromeInit)setTimeout(window.chromeInit,80);
     setTimeout(simplify,150);
   },false);
   if(document.readyState!=='loading')setTimeout(boot,400);
