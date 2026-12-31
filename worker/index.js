@@ -7251,11 +7251,15 @@ async function runKvBackup(env) {
 }
 
 /* ---- زينة رأس السنة ٢٠٢٧ (موسمية) ----
-   زينة كبيرة وواضحة: شريط زينة بعرض الصفحة بارتفاع ١١٨px على الديسكتوب و٦٢px على
-   الموبايل، عليه كرات وشرايط ومثلثات بألوان كاملة (ذهبي/أخضر/أحمر) ولمعة متحركة،
-   كورنرات مزخرفة بنفس ارتفاع الشريط جواه فمش بتلمس الهيدر، سطر تهنئة كبير، وإطار
-   ذهبي ٣px. كل العناصر pointer-events:none والشريط في مساحة الصفحة (مش fixed)،
-   فمفيش حاجة بتغطي زر أو نص، ومفيش سكرول أفقي. الحركة بتقف لو الجهاز طالب تقليلها. */
+   مكوّن واحد بيتحط في القشرة على كل الصفحات، وله فتحات (slots) منفصلة:
+   شريط علوي (#ny27-band) · كورنرات (#ny27-c1/#ny27-c2) · رقم السنة (#ny27-year)
+   · زينة جانبية يمين وشمال (#ny27-rail-l/#ny27-rail-r) · فواصل بين الأقسام
+   (CSS على main>section) · زينة الفوتر (footer.site-foot:before).
+   عناصر متنوعة: شجر · أجراس · هدايا · نجوم · كرات · تلج. كل حاجة pointer-events:none،
+   الزينة الجانبية جوه بادينج الصفحة فمش فوق أي محتوى، ومفيش سكرول أفقي،
+   والحركة بتقف لو الجهاز طالب تقليل الحركة. */
+
+const NY_GOLD = '#e6c76a', NY_GREEN = '#8CC63E', NY_RED = '#c8392f', NY_CREAM = '#f7ecc4';
 
 function nyStar(cx, cy, r, fill, cls) {
   const p = [];
@@ -7266,12 +7270,56 @@ function nyStar(cx, cy, r, fill, cls) {
   }
   return '<polygon class="' + (cls || '') + '" points="' + p.join(' ') + '" fill="' + fill + '"/>';
 }
+function nyTree(x, y, sc) {
+  return '<g transform="translate(' + x + ',' + y + ') scale(' + sc + ')">'
+    + '<rect x="-2.5" y="16" width="5" height="6" fill="#7a5a2a"/>'
+    + '<polygon points="0,-20 14,2 -14,2" fill="' + NY_GREEN + '"/>'
+    + '<polygon points="0,-6 17,18 -17,18" fill="' + NY_GREEN + '"/>'
+    + '<circle cx="0" cy="-16" r="2.6" fill="' + NY_RED + '"/><circle cx="-6" cy="6" r="2.2" fill="' + NY_GOLD + '"/>'
+    + '<circle cx="7" cy="10" r="2.2" fill="' + NY_GOLD + '"/></g>';
+}
+function nyBell(x, y, sc) {
+  return '<g transform="translate(' + x + ',' + y + ') scale(' + sc + ')">'
+    + '<path d="M-9,10 q0,-16 9,-16 q9,0 9,16 z" fill="' + NY_GOLD + '"/>'
+    + '<rect x="-10" y="10" width="20" height="3.4" rx="1.7" fill="' + NY_RED + '"/>'
+    + '<circle cx="0" cy="16" r="3.4" fill="' + NY_RED + '"/>'
+    + '<rect x="-2" y="-8" width="4" height="4" fill="' + NY_GOLD + '"/></g>';
+}
+function nyGift(x, y, sc) {
+  return '<g transform="translate(' + x + ',' + y + ') scale(' + sc + ')">'
+    + '<rect x="-13" y="-6" width="26" height="20" rx="2" fill="' + NY_RED + '"/>'
+    + '<rect x="-13" y="-6" width="26" height="5" rx="2" fill="#a82b23"/>'
+    + '<rect x="-3" y="-6" width="6" height="20" fill="' + NY_CREAM + '"/>'
+    + '<path d="M-3,-6 q-9,-9 -11,0 q2,6 11,0" fill="' + NY_GOLD + '"/>'
+    + '<path d="M3,-6 q9,-9 11,0 q-2,6 -11,0" fill="' + NY_GOLD + '"/></g>';
+}
+function nyBauble(x, y, sc, c) {
+  return '<g transform="translate(' + x + ',' + y + ') scale(' + sc + ')">'
+    + '<rect x="-1.6" y="-14" width="3.2" height="6" fill="' + NY_CREAM + '"/>'
+    + '<circle cx="0" cy="2" r="11" fill="' + c + '"/>'
+    + '<circle cx="-4" cy="-2" r="3.2" fill="#fff" opacity="0.6"/></g>';
+}
+function nySnow(x, y, sc) {
+  let out = '<g transform="translate(' + x + ',' + y + ') scale(' + sc + ')" stroke="#ffffff" stroke-width="1.6" opacity="0.85">';
+  for (let i = 0; i < 3; i++) {
+    const a = (Math.PI / 3) * i;
+    out += '<line x1="' + (-7 * Math.cos(a)).toFixed(1) + '" y1="' + (-7 * Math.sin(a)).toFixed(1) + '" x2="' + (7 * Math.cos(a)).toFixed(1) + '" y2="' + (7 * Math.sin(a)).toFixed(1) + '"/>';
+  }
+  return out + '</g>';
+}
+/* عنصر واحد بالتبادل حسب النوع */
+function nyOrn(kind, x, y, sc) {
+  if (kind === 0) return nyTree(x, y, sc);
+  if (kind === 1) return nyBell(x, y, sc);
+  if (kind === 2) return nyGift(x, y, sc);
+  if (kind === 3) return nyStar(x, y, 11 * sc, NY_CREAM, 'ny27-tw');
+  if (kind === 4) return nyBauble(x, y, sc, NY_RED);
+  return nySnow(x, y, 1.5 * sc);
+}
 
-/* الشريط: حبل ذهبي بيتقوّس في ١٢ قوس، وعلى كل قوس كرة أو شريط مثلث،
-   وفوقهم لمعة (نجوم) بتلمع. */
+/* الشريط العلوي: حبل ذهبي متقوّس، ومعلّق منه عناصر متنوعة (شجر/أجراس/هدايا/نجوم/كرات/تلج). */
 function nyBunting() {
-  const W = 1440, H = 118, N = 12, TOP = 24, CTRL = 88;
-  const gold = '#e6c76a', green = '#8CC63E', red = '#c8392f', cream = '#f7ecc4';
+  const W = 1440, H = 150, N = 12, TOP = 26, CTRL = 96;
   const xs = [];
   for (let i = 0; i <= N; i++) xs.push((i * W) / N);
   let rope = 'M0,' + TOP;
@@ -7283,69 +7331,78 @@ function nyBunting() {
   let items = '';
   for (let i = 0; i < N; i++) {
     const mx = (xs[i] + xs[i + 1]) / 2;
-    const c = [gold, green, red][i % 3];
-    if (i % 3 === 2) {
-      items += '<line x1="' + mx.toFixed(1) + '" y1="' + botY + '" x2="' + mx.toFixed(1) + '" y2="' + (botY + 6) + '" stroke="' + cream + '" stroke-width="2"/>'
-        + '<circle cx="' + mx.toFixed(1) + '" cy="' + (botY + 19) + '" r="13" fill="' + c + '"/>'
-        + '<circle cx="' + (mx - 4).toFixed(1) + '" cy="' + (botY + 14) + '" r="3.6" fill="#fff" opacity="0.6"/>';
-    } else {
-      items += '<polygon points="' + (mx - 16).toFixed(1) + ',' + botY + ' ' + (mx + 16).toFixed(1) + ',' + botY + ' ' + mx.toFixed(1) + ',' + (botY + 36) + '" fill="' + c + '"/>'
-        + '<circle cx="' + mx.toFixed(1) + '" cy="' + botY + '" r="3.2" fill="' + cream + '"/>';
-    }
+    const sc = 1 + (i % 3) * 0.22;
+    items += '<line x1="' + mx.toFixed(1) + '" y1="' + botY + '" x2="' + mx.toFixed(1) + '" y2="' + (botY + 8) + '" stroke="' + NY_CREAM + '" stroke-width="2"/>'
+      + nyOrn(i % 6, mx, botY + 26 * sc, sc);
   }
   let stars = '';
-  const sp = [[70, 26], [330, 92], [560, 40], [790, 96], [1010, 34], [1230, 88], [1390, 44]];
-  sp.forEach(function (a, i) { stars += nyStar(a[0], a[1], 9 + (i % 3) * 4, i % 2 ? cream : gold, 'ny27-tw'); });
+  [[70, 30], [330, 104], [560, 44], [790, 112], [1010, 36], [1230, 100], [1390, 46]].forEach(function (a, i) {
+    stars += nyStar(a[0], a[1], 10 + (i % 3) * 4, i % 2 ? NY_CREAM : NY_GOLD, 'ny27-tw');
+  });
   return '<svg class="ny27-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">'
-    + '<path d="' + rope + '" stroke="' + cream + '" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.22"/>'
-    + '<path d="' + rope + '" stroke="' + gold + '" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.95"/>'
+    + '<path d="' + rope + '" stroke="' + NY_CREAM + '" stroke-width="11" fill="none" stroke-linecap="round" opacity="0.2"/>'
+    + '<path d="' + rope + '" stroke="' + NY_GOLD + '" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.95"/>'
     + items + stars + '</svg>';
 }
 
-/* كورنر مزخرف كبير: إطار مزدوج + فرع بكرات وورق + لمعة. */
+/* كورنر كبير: إطار مزدوج + فرع + كرات + نجمة + شجرة صغيرة. */
 function nyCorner() {
-  return '<svg viewBox="0 0 118 118" aria-hidden="true">'
-    + '<path d="M3,3 L44,3 M3,3 L3,44" stroke="#e6c76a" stroke-width="5" fill="none" stroke-linecap="round"/>'
-    + '<path d="M14,14 L40,14 M14,14 L14,40" stroke="#8CC63E" stroke-width="3" fill="none" stroke-linecap="round"/>'
-    + '<path d="M22,22 q26,8 34,30" stroke="#e6c76a" stroke-width="3" fill="none" opacity="0.95"/>'
-    + '<circle cx="56" cy="52" r="9" fill="#c8392f"/><circle cx="53" cy="49" r="2.6" fill="#fff" opacity="0.6"/>'
-    + '<circle cx="26" cy="60" r="7" fill="#e6c76a"/><circle cx="60" cy="24" r="7" fill="#8CC63E"/>'
-    + nyStar(74, 74, 11, '#f7ecc4', 'ny27-tw')
-    + nyStar(46, 78, 7, '#e6c76a', 'ny27-tw')
+  return '<svg viewBox="0 0 150 150" aria-hidden="true">'
+    + '<path d="M4,4 L56,4 M4,4 L4,56" stroke="' + NY_GOLD + '" stroke-width="6" fill="none" stroke-linecap="round"/>'
+    + '<path d="M17,17 L50,17 M17,17 L17,50" stroke="' + NY_GREEN + '" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+    + '<path d="M26,26 q32,10 42,36" stroke="' + NY_GOLD + '" stroke-width="3.2" fill="none" opacity="0.95"/>'
+    + nyBauble(74, 62, 1.15, NY_RED) + nyBauble(34, 74, 0.95, NY_GREEN) + nyBauble(76, 26, 0.95, NY_GOLD)
+    + nyStar(96, 96, 14, NY_CREAM, 'ny27-tw')
+    + nyTree(52, 104, 0.85) + nySnow(104, 44, 1.1)
     + '</svg>';
 }
 
+/* الزينة الجانبية: عمود عناصر متنوعة بيتكرر على طول الصفحة. */
+function nyRailSvg() {
+  let out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 420" width="46" height="420">'
+    + '<path d="M23,0 L23,420" stroke="' + NY_GOLD + '" stroke-width="2" opacity="0.45"/>';
+  const seq = [0, 3, 1, 5, 2, 4];
+  for (let i = 0; i < 6; i++) {
+    const y = 40 + i * 66;
+    out += '<line x1="23" y1="' + (y - 26) + '" x2="23" y2="' + (y - 12) + '" stroke="' + NY_CREAM + '" stroke-width="1.6" opacity="0.8"/>'
+      + nyOrn(seq[i], 23, y, 1.05);
+  }
+  return out + '</svg>';
+}
+
+const NY_RAIL_URI = 'data:image/svg+xml;charset=utf8,' + encodeURIComponent(nyRailSvg());
+
 const SEASON_CSS = '<style id="ny27-css">'
-  + '#ny27-band{position:relative;z-index:60;pointer-events:none;margin-top:65px;height:118px;overflow:hidden;background:linear-gradient(180deg,rgba(230,199,106,.16),rgba(140,198,62,.06) 58%,rgba(255,255,255,0))}'
-  + '#ny27-band .ny27-svg{position:absolute;inset:0;display:block;width:100%;height:118px}'
-  + '#ny27-band .ny27-greet{position:absolute;left:50%;top:6px;transform:translateX(-50%);font:800 21px/1.15 system-ui,"Segoe UI",Tahoma,sans-serif;color:#17150a;background:linear-gradient(135deg,#fbf1cd,#e8cd7d 46%,#d9b95f);padding:10px 24px;border-radius:999px;box-shadow:0 6px 22px rgba(0,0,0,.32),inset 0 0 0 2px rgba(255,255,255,.6);white-space:nowrap}'
-  + '#ny27-band .ny27-year{position:absolute;left:130px;top:50%;transform:translateY(-50%);width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:800 21px/1 system-ui,"Segoe UI",Tahoma,sans-serif;color:#17150a;background:radial-gradient(circle at 34% 30%,#fdf6d9,#e8cd7d 52%,#c9a94e);box-shadow:0 5px 16px rgba(0,0,0,.28),inset 0 0 0 3px rgba(255,255,255,.55),inset 0 0 0 5px rgba(201,169,78,.55)}'
-  + '#ny27-band .ny27-year:before{content:"";position:absolute;top:-16px;left:50%;width:2px;height:16px;background:#f7ecc4;opacity:.85}'
-  + '#ny27-band .ny27-year:after{content:"";position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#8CC63E;box-shadow:0 0 0 2px rgba(255,255,255,.5)}'
-  + '#ny27-band .ny27-year{transform:translateY(-50%)}'
-  + '#ny27-c1,#ny27-c2{position:absolute;top:0;width:118px;height:118px;pointer-events:none}'
+  + '#ny27-band{position:relative;z-index:60;pointer-events:none;margin-top:65px;height:150px;overflow:hidden;background:linear-gradient(180deg,rgba(230,199,106,.18),rgba(140,198,62,.07) 58%,rgba(255,255,255,0))}'
+  + '#ny27-band .ny27-svg{position:absolute;inset:0;display:block;width:100%;height:150px}'
+  + '#ny27-band .ny27-greet{position:absolute;left:50%;top:8px;transform:translateX(-50%);font:800 24px/1.15 system-ui,"Segoe UI",Tahoma,sans-serif;color:#17150a;background:linear-gradient(135deg,#fbf1cd,#e8cd7d 46%,#d9b95f);padding:11px 26px;border-radius:999px;box-shadow:0 7px 24px rgba(0,0,0,.34),inset 0 0 0 2px rgba(255,255,255,.6);white-space:nowrap}'
+  + '#ny27-band .ny27-year{position:absolute;left:168px;top:50%;transform:translateY(-50%);width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font:800 25px/1 system-ui,"Segoe UI",Tahoma,sans-serif;color:#17150a;background:radial-gradient(circle at 34% 30%,#fdf6d9,#e8cd7d 52%,#c9a94e);box-shadow:0 6px 18px rgba(0,0,0,.3),inset 0 0 0 3px rgba(255,255,255,.55),inset 0 0 0 6px rgba(201,169,78,.5)}'
+  + '#ny27-band .ny27-year:before{content:"";position:absolute;top:-18px;left:50%;width:2px;height:18px;background:' + NY_CREAM + ';opacity:.85}'
+  + '#ny27-c1,#ny27-c2{position:absolute;top:0;width:150px;height:150px;pointer-events:none}'
   + '#ny27-c1{left:0}#ny27-c2{right:0;transform:scaleX(-1)}'
-  + '#ny27-c1 svg,#ny27-c2 svg{display:block;width:118px;height:118px}'
+  + '#ny27-c1 svg,#ny27-c2 svg{display:block;width:150px;height:150px}'
   + '#ny27-frame{position:fixed;inset:8px;border:3px solid rgba(230,199,106,.85);border-radius:14px;pointer-events:none;z-index:2147482999;box-shadow:inset 0 0 22px rgba(230,199,106,.16),0 0 10px rgba(230,199,106,.22)}'
   + '#ny27-frame:before{content:"";position:absolute;inset:-3px -3px auto -3px;height:4px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,rgba(230,199,106,0),#e6c76a 14%,#fff6cf 50%,#e6c76a 86%,rgba(230,199,106,0));animation:ny27glow 4.5s ease-in-out infinite}'
+  + '#ny27-rail-l,#ny27-rail-r{position:fixed;top:0;bottom:0;width:46px;z-index:50;pointer-events:none;background-image:url("' + NY_RAIL_URI + '");background-repeat:repeat-y;background-position:center top;background-size:46px auto;opacity:.95}'
+  + '#ny27-rail-l{left:0}#ny27-rail-r{right:0;transform:scaleX(-1)}'
+  + 'body{padding-left:46px;padding-right:46px}'
   + '#ny27-band .ny27-tw{animation:ny27spark 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}'
   + '#ny27-band .ny27-tw:nth-of-type(2n){animation-delay:.7s}#ny27-band .ny27-tw:nth-of-type(3n){animation-delay:1.3s}'
   + '@keyframes ny27glow{0%,100%{opacity:.6}50%{opacity:1}}'
   + '@keyframes ny27spark{0%,100%{opacity:.45;transform:scale(.82)}50%{opacity:1;transform:scale(1.18)}}'
-  + '@media (max-width:640px){#ny27-band{margin-top:65px;height:62px}#ny27-band .ny27-svg{height:62px}#ny27-band .ny27-greet{font-size:14px;padding:6px 13px;top:4px}#ny27-c1,#ny27-c2{width:62px;height:62px}#ny27-c1 svg,#ny27-c2 svg{width:62px;height:62px}#ny27-frame{inset:5px;border-width:2px;border-radius:10px}#ny27-frame:before{height:3px;border-radius:10px 10px 0 0}}'
-  + 'main>section+section:before,main>section>section+section:before{content:"";display:block;height:30px;width:min(440px,64%);margin:6px auto;pointer-events:none;opacity:.95;'
-    + 'background:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 440 30\'%3E%3Cpath d=\'M6,10 Q40,26 74,10 Q108,26 142,10 Q176,26 210,10 Q244,26 278,10 Q312,26 346,10 Q380,26 414,10\' stroke=\'%23e6c76a\' stroke-width=\'2.4\' fill=\'none\'/%3E%3Ccircle cx=\'74\' cy=\'20\' r=\'5\' fill=\'%23c8392f\'/%3E%3Ccircle cx=\'210\' cy=\'20\' r=\'5\' fill=\'%238CC63E\'/%3E%3Ccircle cx=\'346\' cy=\'20\' r=\'5\' fill=\'%23c8392f\'/%3E%3Cpolygon points=\'142,20 154,20 148,29\' fill=\'%23e6c76a\'/%3E%3Cpolygon points=\'278,20 290,20 284,29\' fill=\'%23e6c76a\'/%3E%3C/svg%3E") center/contain no-repeat}'
-  + 'footer.site-foot:before{content:"";display:block;height:34px;margin:0 0 10px;pointer-events:none;opacity:.9;'
-    + 'background:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 600 34\' preserveAspectRatio=\'none\'%3E%3Cpath d=\'M0,8 Q50,26 100,8 Q150,26 200,8 Q250,26 300,8 Q350,26 400,8 Q450,26 500,8 Q550,26 600,8\' stroke=\'%23e6c76a\' stroke-width=\'3\' fill=\'none\'/%3E%3Ccircle cx=\'100\' cy=\'19\' r=\'6\' fill=\'%238CC63E\'/%3E%3Ccircle cx=\'300\' cy=\'19\' r=\'6\' fill=\'%23c8392f\'/%3E%3Ccircle cx=\'500\' cy=\'19\' r=\'6\' fill=\'%238CC63E\'/%3E%3C/svg%3E") center/100% 100% no-repeat}'
-  + '@media (max-width:640px){#ny27-band .ny27-year{display:none}main>section+section:before,main>section>section+section:before{height:22px;width:78%;margin:2px auto}}'
+  + 'main>section+section:before,main>section>section+section:before{content:"";display:block;height:34px;width:min(460px,64%);margin:8px auto;pointer-events:none;opacity:.95;'
+  + 'background:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 460 34\'%3E%3Cpath d=\'M6,12 Q40,28 74,12 Q108,28 142,12 Q176,28 210,12 Q244,28 278,12 Q312,28 346,12 Q380,28 414,12\' stroke=\'%23e6c76a\' stroke-width=\'2.6\' fill=\'none\'/%3E%3Ccircle cx=\'74\' cy=\'22\' r=\'6\' fill=\'%23c8392f\'/%3E%3Ccircle cx=\'210\' cy=\'22\' r=\'6\' fill=\'%238CC63E\'/%3E%3Ccircle cx=\'346\' cy=\'22\' r=\'6\' fill=\'%23c8392f\'/%3E%3Cpolygon points=\'140,22 156,22 148,33\' fill=\'%23e6c76a\'/%3E%3Cpolygon points=\'278,22 294,22 286,33\' fill=\'%23e6c76a\'/%3E%3C/svg%3E") center/contain no-repeat}'
+  + 'footer.site-foot:before{content:"";display:block;height:40px;margin:0 0 10px;pointer-events:none;opacity:.92;'
+  + 'background:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 600 40\' preserveAspectRatio=\'none\'%3E%3Cpath d=\'M0,10 Q50,30 100,10 Q150,30 200,10 Q250,30 300,10 Q350,30 400,10 Q450,30 500,10 Q550,30 600,10\' stroke=\'%23e6c76a\' stroke-width=\'3.4\' fill=\'none\'/%3E%3Ccircle cx=\'100\' cy=\'23\' r=\'7\' fill=\'%238CC63E\'/%3E%3Ccircle cx=\'300\' cy=\'23\' r=\'7\' fill=\'%23c8392f\'/%3E%3Ccircle cx=\'500\' cy=\'23\' r=\'7\' fill=\'%238CC63E\'/%3E%3C/svg%3E") center/100% 100% no-repeat}'
+  + '@media (max-width:640px){body{padding-left:16px;padding-right:16px}#ny27-band{margin-top:65px;height:68px}#ny27-band .ny27-svg{height:68px}#ny27-band .ny27-greet{font-size:14px;padding:6px 13px;top:4px}#ny27-band .ny27-year{display:none}#ny27-c1,#ny27-c2{width:68px;height:68px}#ny27-c1 svg,#ny27-c2 svg{width:68px;height:68px}#ny27-rail-l,#ny27-rail-r{width:16px;background-size:16px auto;opacity:.8}#ny27-frame{inset:5px;border-width:2px;border-radius:10px}#ny27-frame:before{height:3px;border-radius:10px 10px 0 0}main>section+section:before,main>section>section+section:before{height:24px;width:78%;margin:2px auto}footer.site-foot:before{height:26px}}'
   + '@media (prefers-reduced-motion:reduce){#ny27-frame:before,#ny27-band .ny27-tw{animation:none}}'
   + '</style>';
 const SEASON_MARK = '<div id="ny27-band" aria-hidden="true">' + nyBunting()
   + '<span id="ny27-c1">' + nyCorner() + '</span><span id="ny27-c2">' + nyCorner() + '</span>'
   + '<span class="ny27-year">٢٠٢٧</span>'
   + '<span class="ny27-greet">كل سنة وأنتم طيبين · ٢٠٢٧</span></div>'
-  + '<div id="ny27-frame" aria-hidden="true"></div>'
-
+  + '<div id="ny27-rail-l" aria-hidden="true"></div><div id="ny27-rail-r" aria-hidden="true"></div>'
+  + '<div id="ny27-frame" aria-hidden="true"></div>';
 
 async function withSeason(request, res) {
   try {
