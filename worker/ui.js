@@ -2797,7 +2797,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={orders:'الطلبات',stats:'الإحصائيات',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الكابينة',gallery:'سابقة الأعمال',slides:'السلايدر',banners:'البانرات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'النصوص',texts2:'نصوص الصفحات',warranty:'الضمان',seo:'السيو',users:'المستخدمين',settings:'الإعدادات',index:'فهرس الموقع',system:'النظام',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط'};
+var AREA_LABEL={stock:'المخزون',orders:'الطلبات',stats:'الإحصائيات',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الكابينة',gallery:'سابقة الأعمال',slides:'السلايدر',banners:'البانرات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'النصوص',texts2:'نصوص الصفحات',warranty:'الضمان',seo:'السيو',users:'المستخدمين',settings:'الإعدادات',index:'فهرس الموقع',system:'النظام',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -3253,7 +3253,7 @@ function buildNav(){
     if(!id||seen[id])return;
     seen[id]=1;ids.push(id);
   });
-  var ORDER=['orders','stats','cars','brands','pieces','photos','gallery','slides','banners','reviews','faq','featured','texts','texts2','home','theme','fonts','warranty','seo','users','settings','index','system'];
+  var ORDER=['orders','stock','stats','cars','brands','pieces','photos','gallery','slides','banners','reviews','faq','featured','texts','texts2','home','theme','fonts','warranty','seo','users','settings','index','system'];
   ids.sort(function(a,b){
     var ia=ORDER.indexOf(a),ib=ORDER.indexOf(b);
     if(ia<0)ia=99;if(ib<0)ib=99;
@@ -4643,6 +4643,13 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div id="ordlist"></div>
     </section>
   </div>
+  <div class="area" data-area="stock">
+    <section class="card" data-perm="stock.read">
+      <h2>مخزون الرولات</h2>
+      <p class="muted" style="margin:0 0 12px">كل رول بالمتر: الطول اللي جالك، واللي اتصرف، والباقي. سجّل الاستهلاك بعد كل تركيب عشان تعرف تشتري بدري.</p>
+      <div id="stockbox"><p class="muted">بقرا…</p></div>
+    </section>
+  </div>
   <div class="area" data-area="stats">
     <section class="card" data-perm="views.read">
       <h2>الأرقام الأساسية</h2>
@@ -4887,7 +4894,8 @@ border-radius:12px;padding:10px;background:var(--panel)}
 <script src="/admin-orders.js" defer></script>
 <script src="/admin-seo.js" defer></script>
 <script src="/admin-ops.js" defer></script>
-<script src="/admin-stats.js" defer></script></body></html>`;
+<script src="/admin-stats.js" defer></script>
+<script src="/admin-stock.js" defer></script></body></html>`;
 }
 
 /* محرّر النصوص على الصفحة نفسها: بيتحمّل بس لو اللوحة فتحت الموقع بـ?edit=1،
@@ -5314,6 +5322,91 @@ export const STATS_JS = String.raw`(function(){
   document.addEventListener('click',function(e){
     var b=e.target.closest?e.target.closest('#anav [data-go]'):null;
     if(b&&b.getAttribute('data-go')==='stats')setTimeout(boot,60);
+  },false);
+  if(document.readyState!=='loading')setTimeout(boot,500);else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,500);});
+})();`;
+
+/* مخزون الرولات: كروت بسيطة على الموبايل، مفيش جداول. */
+export const STOCK_JS = String.raw`(function(){
+  var box=null,loaded=false,S={items:[],leftTotal:0,lowCount:0};
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function api(p,o){o=o||{};o.headers=o.headers||{};o.headers['x-inshield']='1';return fetch('/api/admin/'+p,o).then(function(r){if(r.status===401){location.replace('/admin');throw new Error('401');}return r.json();});}
+  var INP='width:100%;min-height:46px;padding:11px;border:1px solid #d8d8d8;border-radius:10px;font:inherit;box-sizing:border-box';
+  function render(){
+    if(!box)return;
+    var h='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">'
+      +'<div style="flex:1 1 140px;border:1px solid #e6e6e6;border-radius:14px;padding:14px"><b style="font-size:26px">'+esc(S.leftTotal)+'</b><span style="display:block;font-size:13px;color:#555;margin-top:4px">متر متبقي في المخزن</span></div>'
+      +'<div style="flex:1 1 140px;border:1px solid #e6e6e6;border-radius:14px;padding:14px"><b style="font-size:26px">'+esc(S.items.length)+'</b><span style="display:block;font-size:13px;color:#555;margin-top:4px">رول</span>'+(S.lowCount?'<em style="display:block;font-size:12px;color:#c8a24a;font-style:normal;margin-top:4px">'+S.lowCount+' رول قرب يخلص</em>':'')+'</div></div>'
+      +'<button class="primary" type="button" id="rk-add" style="min-height:46px;margin-bottom:12px">أضف رول</button>';
+    if(!S.items.length){h+='<p class="muted">مفيش رولات مسجلة لسه.</p>';}
+    else{
+      h+=S.items.map(function(r){
+        return '<div style="border:1px solid '+(r.low?'#e2c88a':'#e6e6e6')+';border-radius:12px;padding:12px;margin-bottom:10px">'
+          +'<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b dir="ltr">'+esc(r.code)+'</b><span class="muted" style="font-size:12px">'+esc(r.kind||'')+'</span></div>'
+          +'<div style="margin-top:6px;font-size:14px">الباقي <b>'+esc(r.left)+' م</b> من '+esc(r.total)+' م · استُهلك '+esc(r.used)+' م'+(r.width?' · عرض '+esc(r.width)+' سم':'')+'</div>'
+          +(r.note?'<p class="muted" style="margin:6px 0 0;font-size:13px">'+esc(r.note)+'</p>':'')
+          +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">'
+          +'<input type="number" step="0.1" min="0" placeholder="متر" data-rm="'+esc(r.id)+'" style="'+INP+';max-width:110px">'
+          +'<button class="ghost" type="button" data-ruse="'+esc(r.id)+'" style="min-height:44px">اخصم</button>'
+          +'<button type="button" data-rdel="'+esc(r.id)+'" style="background:none;border:0;color:#b00;font:inherit;font-size:13px;cursor:pointer">امسح</button>'
+          +'</div></div>';
+      }).join('');
+    }
+    h+='<p style="margin-top:10px"><a class="ghost" href="/api/admin/rolls/export" style="text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px">نزّل الشيت (CSV)</a></p>';
+    box.innerHTML=h;
+    wire();
+  }
+  function addForm(){
+    box.innerHTML='<div style="border:1px solid #8CC63E;border-radius:12px;padding:14px">'
+      +'<h3 style="margin:0 0 10px">رول جديد</h3>'
+      +'<div style="display:flex;flex-direction:column;gap:10px">'
+      +'<input id="rk-code" placeholder="كود الرول (مثال: TPU-01)" style="'+INP+'">'
+      +'<input id="rk-kind" placeholder="النوع (TPU شفاف / مات)" style="'+INP+'">'
+      +'<input id="rk-width" type="number" placeholder="العرض سم" style="'+INP+'">'
+      +'<input id="rk-total" type="number" step="0.1" placeholder="الطول بالمتر" style="'+INP+'">'
+      +'<input id="rk-low" type="number" step="0.1" placeholder="تنبيه عند باقي (متر) — اختياري" style="'+INP+'">'
+      +'<input id="rk-note" placeholder="ملاحظات (اختياري)" style="'+INP+'">'
+      +'</div><div style="display:flex;gap:8px;margin-top:12px"><button class="primary" type="button" id="rk-save">احفظ</button><button class="ghost" type="button" id="rk-cancel">إلغاء</button></div>'
+      +'<p class="err" id="rk-err"></p></div>';
+    document.getElementById('rk-cancel').onclick=load;
+    document.getElementById('rk-save').onclick=function(){
+      var item={code:document.getElementById('rk-code').value,kind:document.getElementById('rk-kind').value,
+        width:document.getElementById('rk-width').value,total:document.getElementById('rk-total').value,
+        low:document.getElementById('rk-low').value,note:document.getElementById('rk-note').value};
+      api('rolls/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({item:item})}).then(function(j){
+        if(j&&j.ok)load();else document.getElementById('rk-err').textContent=(j&&j.error)||'مش قادر أحفظ';
+      });
+    };
+  }
+  function wire(){
+    var a=document.getElementById('rk-add');if(a)a.onclick=addForm;
+    [].forEach.call(box.querySelectorAll('[data-ruse]'),function(b){
+      b.onclick=function(){
+        var id=b.getAttribute('data-ruse');
+        var inp=box.querySelector('[data-rm="'+id+'"]');
+        var m=inp?inp.value:'';
+        if(!m)return;
+        api('rolls/use',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:id,meters:m})}).then(function(j){ if(j&&j.ok)load(); });
+      };
+    });
+    [].forEach.call(box.querySelectorAll('[data-rdel]'),function(b){
+      b.onclick=function(){
+        if(!confirm('تمسح الرول؟'))return;
+        api('rolls/delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:b.getAttribute('data-rdel')})}).then(function(j){ if(j&&j.ok)load(); });
+      };
+    });
+  }
+  function load(){
+    box=document.getElementById('stockbox');if(!box)return;
+    api('rolls').then(function(j){
+      if(!j||!j.ok){box.innerHTML='<p class="err">مش قادر أقرا المخزون.</p>';return;}
+      S.items=j.items||[];S.leftTotal=j.leftTotal||0;S.lowCount=j.lowCount||0;loaded=true;render();
+    }).catch(function(){box.innerHTML='<p class="err">مش قادر أقرا المخزون.</p>';});
+  }
+  function boot(){var a=document.querySelector('.area[data-area="stock"]');if(a&&a.classList.contains('on')&&!loaded)load();}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('#anav [data-go]'):null;
+    if(b&&b.getAttribute('data-go')==='stock')setTimeout(boot,60);
   },false);
   if(document.readyState!=='loading')setTimeout(boot,500);else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,500);});
 })();`;

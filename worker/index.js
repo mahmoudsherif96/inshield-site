@@ -7,7 +7,7 @@
    Secrets used: ADMIN_USER, ADMIN_PASS_HASH, SESSION_SECRET.
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
-import { loginPage, panelPage, LOGIN_JS, PANEL_JS, ORDERS_JS, SEO_JS, OPS_JS, STATS_JS, WARRANTY_JS, GARAGE_JS, INLINE_JS } from './ui.js';
+import { loginPage, panelPage, LOGIN_JS, PANEL_JS, ORDERS_JS, SEO_JS, OPS_JS, STATS_JS, STOCK_JS, WARRANTY_JS, GARAGE_JS, INLINE_JS } from './ui.js';
 import { certViewHtml, CERT_VIEW_CSS } from './certview.js';
 import { buildPdfFromJpeg } from './certpdf.js';
 import { certPdfData } from './certdata.js';
@@ -19,6 +19,7 @@ import { seoRead, seoSave, seoHead, seoRedirect, trackHosts, trackJs, emptySeo, 
    على ريبو مش موجود (inshield-catalogue)، فكل حفظ من اللوحة كان بيفشل
    والتعديل يفضل شغّال على الموقع ومش محفوظ. الريبو بقى ثابت في الكود. */
 const GH_REPO = 'mahmoudsherif96/inshield-site';
+import { rollsList, rollsSave, rollsUse, rollsDelete, rollsCsv } from './rolls.js';
 import { auditList, auditAdd, auditCsv, maintenanceGet, maintenanceSet, maintenancePage, backupBundle } from './audit.js';
 import { piecesPhrase, homeBlocks, fillHome } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
@@ -154,6 +155,8 @@ export const PERMS = [
   { id: 'home.publish', ar: 'نشر أقسام الرئيسية', desc: 'ينشر تعديل الأقسام على الموقع.', ownerOnly: true },
   { id: 'texts.edit', ar: 'نصوص الموقع', desc: 'يعدّل أي كلام ظاهر على الموقع من مكان واحد: عناوين، أزرار، فوتر، صفحات، أسئلة، ورسايل الواتساب. التعديل بيبان على الموقع فورًا.' },
   { id: 'texts.publish', ar: 'تثبيت نصوص الموقع', desc: 'يسجّل تعديلات النصوص في الريبو عشان تفضل بعد أي ديبلوي.', ownerOnly: true },
+  { id: 'stock.read', ar: 'مخزون الرولات', desc: 'يشوف الرولات والباقي منها، ويسجّل استهلاك.' },
+  { id: 'stock.manage', ar: 'إضافة رول أو حذفه', desc: 'يضيف رول جديد بالمتر أو يشيل رول.' },
   { id: 'seo.edit', ar: 'السيو وأكواد التتبع', desc: 'يعدّل عنوان ووصف أي صفحة، ويحوّل رابط قديم لرابط جديد، ويحط أكواد جوجل وفيسبوك وملف robots.' },
   { id: 'orders.read', ar: 'الطلبات والحجوزات', desc: 'يشوف الطلبات اللي جاية من الموقع، والحالة بتاعة كل طلب، وينزّل الشيت. قراءة وتعديل الحالة.' },
   { id: 'orders.manage', ar: 'إضافة طلب أو حذفه', desc: 'يضيف طلب بالإيد (طلب جاي على التليفون أو واتساب) أو يشيل طلب.' },
@@ -237,6 +240,11 @@ export const ROUTE_PERMS = {
   'POST maintenance': ['team.manage'],
   'GET seo': ['seo.edit'],
   'POST seo/save': ['seo.edit'],
+  'GET rolls': ['stock.read'],
+  'GET rolls/export': ['stock.read'],
+  'POST rolls/save': ['stock.manage'],
+  'POST rolls/use': ['stock.read'],
+  'POST rolls/delete': ['stock.manage'],
   'GET stats': ['views.read'],
   'GET orders': ['orders.read'],
   'POST orders/save': ['orders.read'],
@@ -4038,6 +4046,49 @@ async function apiInner(request, env, url, ctx) {
     return new Response(js, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' } });
   }
 
+  /* ---- مخزون الرولات ---- */
+  if (path === 'rolls' && method === 'GET') {
+    const items = await rollsList(env);
+    const withLeft = items.map(function (r) {
+      const left = Math.max(0, (Number(r.total) || 0) - (Number(r.used) || 0));
+      return Object.assign({}, r, { left: Math.round(left * 100) / 100, low: (Number(r.low) || 0) > 0 && left <= Number(r.low) });
+    });
+    const total = withLeft.reduce(function (a, r) { return a + r.left; }, 0);
+    return jsonResp({ ok: true, items: withLeft, count: withLeft.length, leftTotal: Math.round(total * 100) / 100, lowCount: withLeft.filter(function (r) { return r.low; }).length });
+  }
+  if (path === 'rolls/export' && method === 'GET') {
+    const items = await rollsList(env);
+    return new Response(rollsCsv(items), { status: 200, headers: {
+      'content-type': 'text/csv; charset=utf-8',
+      'content-disposition': 'attachment; filename="inshield-rolls-' + cairoToday() + '.csv"',
+      'cache-control': 'no-store'
+    } });
+  }
+  if (path === 'rolls/save' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    try {
+      const rec = await rollsSave(env, (body && body.item) || {}, (body && body.id) || null);
+      return jsonResp({ ok: true, item: rec });
+    } catch (e) { return jsonResp({ ok: false, error: String((e && e.message) || e) }, 400); }
+  }
+  if (path === 'rolls/use' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    try {
+      const rec = await rollsUse(env, (body && body.id) || '', (body && body.meters) || 0);
+      return jsonResp({ ok: true, item: rec });
+    } catch (e) { return jsonResp({ ok: false, error: String((e && e.message) || e) }, 400); }
+  }
+  if (path === 'rolls/delete' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    const gone = await rollsDelete(env, (body && body.id) || url.searchParams.get('id'));
+    if (!gone) return jsonResp({ ok: false, error: 'الرول مش موجود' }, 404);
+    return jsonResp({ ok: true });
+  }
+
   /* ---- الإحصائيات: من عدّادنا ومن سجل الطلبات، من غير أي خدمة برّه ---- */
   if (path === 'stats' && method === 'GET') {
     const days = url.searchParams.get('days') === '30' ? 30 : 7;
@@ -6199,8 +6250,8 @@ async function handleRequest(request, env, ctx) {
       if (path === '/admin-inline.js') {
         return new Response(INLINE_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=600' } });
       }
-      if (path === '/admin-login.js' || path === '/admin-panel.js' || path === '/admin-orders.js' || path === '/admin-seo.js' || path === '/admin-ops.js' || path === '/admin-stats.js') {
-        return new Response(path === '/admin-login.js' ? LOGIN_JS : (path === '/admin-orders.js' ? ORDERS_JS : (path === '/admin-seo.js' ? SEO_JS : (path === '/admin-ops.js' ? OPS_JS : (path === '/admin-stats.js' ? STATS_JS : PANEL_JS)))), {
+      if (path === '/admin-login.js' || path === '/admin-panel.js' || path === '/admin-orders.js' || path === '/admin-seo.js' || path === '/admin-ops.js' || path === '/admin-stats.js' || path === '/admin-stock.js') {
+        return new Response(path === '/admin-login.js' ? LOGIN_JS : (path === '/admin-orders.js' ? ORDERS_JS : (path === '/admin-seo.js' ? SEO_JS : (path === '/admin-ops.js' ? OPS_JS : (path === '/admin-stats.js' ? STATS_JS : (path === '/admin-stock.js' ? STOCK_JS : PANEL_JS))))), {
           headers: {
             'content-type': 'application/javascript; charset=utf-8',
             'cache-control': 'no-store',
