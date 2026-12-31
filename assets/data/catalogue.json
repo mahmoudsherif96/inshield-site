@@ -8875,7 +8875,12 @@
      ],
      "interiorKind": "car",
      "plateBandStatus": "band_exact",
-     "plateSource": "redrawn for this row (batch A)"
+     "plateSource": "redrawn for this row (batch A)",
+     "photoCredit": {
+      "ar": "2022 BYD Qin Plus EV (front) — User3204 — 4 June 2023 — CC BY-SA 4.0",
+      "en": "2022 BYD Qin Plus EV (front) — User3204 — 4 June 2023 — CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:2022_BYD_Qin_Plus_EV_(front).jpg"
+     }
     },
     {
      "id": "byd-seal-07-2026-2027",
@@ -27361,7 +27366,12 @@
      ],
      "plateBandStatus": "band_exact",
      "plateSource": "redrawn for this row (batch A)",
-     "interiorKind": "car"
+     "interiorKind": "car",
+     "photoCredit": {
+      "ar": "Haval Cool Dog 003 — JustAnotherCarDesigner — 20 October 2024 — CC0",
+      "en": "Haval Cool Dog 003 — JustAnotherCarDesigner — 20 October 2024 — CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Haval_Cool_Dog_003.jpg"
+     }
     },
     {
      "id": "haval-jolion-2021-2027",
@@ -27459,7 +27469,12 @@
      "plateBandStatus": "band_caveat",
      "plateBandNote": "reference product page years are 2021-2027; our row is 2021-2025, same model wider window",
      "plateSource": "redrawn for this row (batch B)",
-     "nameAr": "جوليون"
+     "nameAr": "جوليون",
+     "photoCredit": {
+      "ar": "2022 Haval Jolion 1.5T Elite — RL GNZLZ — 20 Feb 2022 — CC BY-SA 2.0 — Wikimedia Commons — cropped and resized",
+      "en": "2022 Haval Jolion 1.5T Elite — RL GNZLZ — 20 Feb 2022 — CC BY-SA 2.0 — Wikimedia Commons — cropped and resized",
+      "url": "https://commons.wikimedia.org/wiki/File:2022_Haval_Jolion_1.5T_Elite.jpg"
+     }
     }
    ]
   },
@@ -42760,7 +42775,12 @@
       }
      ],
      "interior": "assets/img/interiors/bentley-mulsanne-interior-protection-kit-2020-2022.jpg?v=3",
-     "interiorKind": "car"
+     "interiorKind": "car",
+     "photoCredit": {
+      "ar": "2020 Bentley Mulsanne Speed Glacier White front three quarter — Trans-nyan — 8 June 2024 — CC BY-SA 4.0",
+      "en": "2020 Bentley Mulsanne Speed Glacier White front three quarter — Trans-nyan — 8 June 2024 — CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:2020_Bentley_Mulsanne_Speed_Glacier_White_front_three_quarter.jpg"
+     }
     },
     {
      "id": "bentley-continental-gt-type2-2020-2027",
@@ -44432,7 +44452,12 @@
        "en": "Door Trim",
        "ar": "البيانو بلاك في الأبواب"
       }
-     ]
+     ],
+     "photoCredit": {
+      "ar": "2019 FAW Hongqi HS5 40TD (front) — User3204 — 7 Apr 2023 — CC BY-SA 4.0 — Wikimedia Commons — cropped and resized",
+      "en": "2019 FAW Hongqi HS5 40TD (front) — User3204 — 7 Apr 2023 — CC BY-SA 4.0 — Wikimedia Commons — cropped and resized",
+      "url": "https://commons.wikimedia.org/wiki/File:2019_FAW_Hongqi_HS5_40TD_(front).jpg"
+     }
     },
     {
      "id": "hongqi-eh7-2024",
@@ -44639,7 +44664,12 @@
        "en": "Door Trim",
        "ar": "البيانو بلاك في الأبواب"
       }
-     ]
+     ],
+     "photoCredit": {
+      "ar": "2024 Hongqi HS3, front right — Ethan Llamas — 28 Sep 2024 — CC BY-SA 4.0 — Wikimedia Commons — cropped and resized",
+      "en": "2024 Hongqi HS3, front right — Ethan Llamas — 28 Sep 2024 — CC BY-SA 4.0 — Wikimedia Commons — cropped and resized",
+      "url": "https://commons.wikimedia.org/wiki/File:2024_Hongqi_HS3,_front_right.jpg"
+     }
     },
     {
      "id": "hongqi-e-hs9-2020",
@@ -44965,7 +44995,12 @@
        "en": "Cabin Light",
        "ar": "إضاءة الصالون"
       }
-     ]
+     ],
+     "photoCredit": {
+      "ar": "Jetour X70 Plus Luxury — M 93 — 8 Mar 2025 — CC BY-SA 3.0 de — Wikimedia Commons — cropped and resized",
+      "en": "Jetour X70 Plus Luxury — M 93 — 8 Mar 2025 — CC BY-SA 3.0 de — Wikimedia Commons — cropped and resized",
+      "url": "https://commons.wikimedia.org/wiki/File:Jetour_X70_Plus_Luxury_–_f_08032025.jpg"
+     }
     },
     {
      "id": "jetour-t1-2025-2026",
@@ -45060,7 +45095,12 @@
        "en": "Door Trim",
        "ar": "البيانو بلاك في الأبواب"
       }
-     ]
+     ],
+     "photoCredit": {
+      "ar": "صورة: Ethan Llamas / ويكيميديا كومنز / CC BY-SA 4.0",
+      "en": "Photo: Ethan Llamas / Wikimedia Commons / CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Jetour_T1_Lightning_i-DM_interior.jpg"
+     }
     },
     {
      "id": "jetour-t2-2023-2027",
@@ -45137,7 +45177,12 @@
        "en": "Steering Wheel Button",
        "ar": "أزرار التحكم"
       }
-     ]
+     ],
+     "photoCredit": {
+      "ar": "صورة: Ethan Llamas / ويكيميديا كومنز / CC BY-SA 4.0",
+      "en": "Photo: Ethan Llamas / Wikimedia Commons / CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Jetour_T2_2.0T_Beyond_XWD_interior.jpg"
+     }
     },
     {
      "id": "jetour-dashing-2023-2027",
@@ -45243,7 +45288,12 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "nameAr": "داشينج"
+     "nameAr": "داشينج",
+     "photoCredit": {
+      "ar": "Jetour Dashing 1.5T Limited 2024 — RL GNZLZ — 30 Mar 2025 — CC BY-SA 2.0 — Wikimedia Commons — cropped and resized",
+      "en": "Jetour Dashing 1.5T Limited 2024 — RL GNZLZ — 30 Mar 2025 — CC BY-SA 2.0 — Wikimedia Commons — cropped and resized",
+      "url": "https://commons.wikimedia.org/wiki/File:Jetour_Dashing_1.5T_Limited_2024_(54587140781).jpg"
+     }
     },
     {
      "id": "jetour-x70-2022-2024",
@@ -45621,7 +45671,12 @@
        "en": "Door Trim",
        "ar": "البيانو بلاك في الأبواب"
       }
-     ]
+     ],
+     "photoCredit": {
+      "ar": "2023 Lynk & Co 03 (facelift) — User3204 — 22 Aug 2023 — CC BY-SA 4.0 — Wikimedia Commons — cropped and resized",
+      "en": "2023 Lynk & Co 03 (facelift) — User3204 — 22 Aug 2023 — CC BY-SA 4.0 — Wikimedia Commons — cropped and resized",
+      "url": "https://commons.wikimedia.org/wiki/File:2023_Lynk_%26_Co_03_(facelift).jpg"
+     }
     },
     {
      "id": "lynk-co-z20-2025",
@@ -45879,7 +45934,12 @@
        "en": "Door Trim",
        "ar": "البيانو بلاك في الأبواب"
       }
-     ]
+     ],
+     "photoCredit": {
+      "ar": "صورة: User3204 / ويكيميديا كومنز / CC BY-SA 4.0",
+      "en": "Photo: User3204 / Wikimedia Commons / CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:2023_Lynk_%26_Co_06_PHEV_interior.jpg"
+     }
     },
     {
      "id": "lynk-co-08-2024-2027",
@@ -45971,7 +46031,12 @@
        "en": "Cabin Light",
        "ar": "إضاءة الصالون"
       }
-     ]
+     ],
+     "photoCredit": {
+      "ar": "Lynk & Co 08 EM-P Raw Zircon — Ethan Llamas — 7 Dec 2025 — CC BY-SA 4.0 — Wikimedia Commons — cropped and resized",
+      "en": "Lynk & Co 08 EM-P Raw Zircon — Ethan Llamas — 7 Dec 2025 — CC BY-SA 4.0 — Wikimedia Commons — cropped and resized",
+      "url": "https://commons.wikimedia.org/wiki/File:Lynk_%26_Co_08_EM-P_Raw_Zircon.jpg"
+     }
     },
     {
      "id": "lynk-co-900-2025-2027",
@@ -53284,7 +53349,12 @@
       }
      ],
      "interior": "assets/img/interiors/soueast-s09-2025-2027.jpg",
-     "interiorKind": "car"
+     "interiorKind": "car",
+     "photoCredit": {
+      "ar": "2024 Soueast S09 white front — Danjer — 26 Jul 2026 — CC BY 4.0 — Wikimedia Commons — cropped and resized",
+      "en": "2024 Soueast S09 white front — Danjer — 26 Jul 2026 — CC BY 4.0 — Wikimedia Commons — cropped and resized",
+      "url": "https://commons.wikimedia.org/wiki/File:2024_Soueast_S09_white_front.jpg"
+     }
     }
    ]
   },
@@ -54099,7 +54169,12 @@
        "en": "Door Trim",
        "ar": "البيانو بلاك في الأبواب"
       }
-     ]
+     ],
+     "photoCredit": {
+      "ar": "Exeed Lanyue facelift 001 — Zoerides — 5 Mar 2023 — CC BY-SA 4.0 — Wikimedia Commons — cropped and resized",
+      "en": "Exeed Lanyue facelift 001 — Zoerides — 5 Mar 2023 — CC BY-SA 4.0 — Wikimedia Commons — cropped and resized",
+      "url": "https://commons.wikimedia.org/wiki/File:Exeed_Lanyue_facelift_001.jpg"
+     }
     },
     {
      "id": "exeed-lx-2022-2023",
@@ -54519,7 +54594,12 @@
       }
      ],
      "interior": "assets/img/interiors/jac-j8-2024-pre-cut-film.jpg?v=3",
-     "interiorKind": "car"
+     "interiorKind": "car",
+     "photoCredit": {
+      "ar": "2022 JAC JS8 1.5 TGDi Luxury — RL GNZLZ — 12 Dec 2021 — CC BY-SA 2.0 — Wikimedia Commons — cropped and resized",
+      "en": "2022 JAC JS8 1.5 TGDi Luxury — RL GNZLZ — 12 Dec 2021 — CC BY-SA 2.0 — Wikimedia Commons — cropped and resized",
+      "url": "https://commons.wikimedia.org/wiki/File:2022_JAC_JS8_1.5_TGDi_Luxury.jpg"
+     }
     },
     {
      "id": "jac-j7-2023-2024-interior-protection-kit-pre-cut-film",
@@ -57841,7 +57921,12 @@
        "en": "Door Trim",
        "ar": "البيانو بلاك في الأبواب"
       }
-     ]
+     ],
+     "photoCredit": {
+      "ar": "صورة: User3204 / ويكيميديا كومنز / CC BY-SA 4.0",
+      "en": "Photo: User3204 / Wikimedia Commons / CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:2022_Avatr_11_interior.jpg"
+     }
     }
    ]
   },
@@ -60362,7 +60447,12 @@
       }
      ],
      "interior": "assets/img/interiors/jaecoo-5-2026-2027.jpg",
-     "interiorKind": "car"
+     "interiorKind": "car",
+     "photoCredit": {
+      "ar": "2025 Jaecoo 5 1.6 Luxury (United Kingdom) front view — CarsofGlasgow — 14 Oct 2025 — CC BY 3.0 — Wikimedia Commons — cropped and resized",
+      "en": "2025 Jaecoo 5 1.6 Luxury (United Kingdom) front view — CarsofGlasgow — 14 Oct 2025 — CC BY 3.0 — Wikimedia Commons — cropped and resized",
+      "url": "https://commons.wikimedia.org/wiki/File:2025_Jaecoo_5_1.6_Luxury_(United_Kingdom)_front_view.jpg"
+     }
     },
     {
      "id": "jaecoo-j8-2025-2027",
@@ -63990,7 +64080,12 @@
      "plateBandStatus": "band_exact",
      "plateSource": "redrawn for this row (batch A)",
      "interiorKind": "photo",
-     "interiorCaption": ""
+     "interiorCaption": "",
+     "photoCredit": {
+      "ar": "صورة: Y.Leclercq / ويكيميديا كومنز / CC BY-SA 4.0",
+      "en": "Photo: Y.Leclercq / Wikimedia Commons / CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Lamborghini_Urus_07.jpg"
+     }
     }
    ]
   },
@@ -65437,7 +65532,12 @@
       }
      ],
      "interior": "assets/img/interiors/roewe-d7-2023.jpg?v=3",
-     "interiorKind": "car"
+     "interiorKind": "car",
+     "photoCredit": {
+      "ar": "Roewe D7 EV 001 — Zoerides — 18 Sep 2023 — CC BY-SA 4.0 — Wikimedia Commons — cropped and resized",
+      "en": "Roewe D7 EV 001 — Zoerides — 18 Sep 2023 — CC BY-SA 4.0 — Wikimedia Commons — cropped and resized",
+      "url": "https://commons.wikimedia.org/wiki/File:Roewe_D7_EV_001.jpg"
+     }
     },
     {
      "id": "roewe-d5x-2024",
@@ -65712,7 +65812,12 @@
       }
      ],
      "interior": "assets/img/interiors/baojun-xiangjing-2025.jpg?v=2",
-     "interiorKind": "car"
+     "interiorKind": "car",
+     "photoCredit": {
+      "ar": "Baojun Xiangjing 003 — JustAnotherCarDesigner — 4 Jun 2025 — CC0 (public domain) — Wikimedia Commons — cropped and resized",
+      "en": "Baojun Xiangjing 003 — JustAnotherCarDesigner — 4 Jun 2025 — CC0 (public domain) — Wikimedia Commons — cropped and resized",
+      "url": "https://commons.wikimedia.org/wiki/File:Baojun_Xiangjing_003.jpg"
+     }
     },
     {
      "id": "baojun-yep-2023",
@@ -66171,7 +66276,12 @@
      ],
      "plateBandStatus": "band_caveat",
      "plateBandNote": "their spelling of Lotus in the band",
-     "plateSource": "redrawn for this row (batch A)"
+     "plateSource": "redrawn for this row (batch A)",
+     "photoCredit": {
+      "ar": "Lotus Eletre R (interior) at EV LIFE KOBE 2026 — Aos.1905 — 29 Nov 2026 — CC BY 4.0 — Wikimedia Commons — cropped",
+      "en": "Lotus Eletre R (interior) at EV LIFE KOBE 2026 — Aos.1905 — 29 Nov 2026 — CC BY 4.0 — Wikimedia Commons — cropped",
+      "url": "https://commons.wikimedia.org/wiki/File:Lotus_Eletre_R_(interior)_at_EV_LIFE_KOBE_2026.jpg"
+     }
     }
    ]
   },
@@ -66399,7 +66509,12 @@
      "exterior": "assets/img/exteriors/mini-cooper-works-2021-2024.jpg",
      "exteriorKind": "photo",
      "exteriorNote": "BMW Group newsroom press gallery for the 2021 MINI John Cooper Works - black JCW 3-door front three-quarter under way. Facelifted JCW hatch, the body this 2021-2024 row covers.",
-     "interiorKind": "car"
+     "interiorKind": "car",
+     "photoCredit": {
+      "ar": "Mini John Cooper Works (F56, 2. Facelift) – f 30062024 — © M 93 — 30 June 2024 — CC BY-SA 3.0 de",
+      "en": "Mini John Cooper Works (F56, 2. Facelift) – f 30062024 — © M 93 — 30 June 2024 — CC BY-SA 3.0 de",
+      "url": "https://commons.wikimedia.org/wiki/File:Mini_John_Cooper_Works_(F56,_2._Facelift)_–_f_30062024.jpg"
+     }
     }
    ]
   },

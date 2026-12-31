@@ -3643,6 +3643,7 @@
         merge: (r.merge || []).map(function (g) { return g.slice(); }),
         verified: true,
         interior: r.interior || null,
+        photoCredit: r.photoCredit || null,
         row: r
       };
     });
@@ -4044,7 +4045,12 @@
         ? '<span class="km-cabin-cap">' + esc(LANG === 'en' ? (m.interiorCaption.en || m.interiorCaption.ar) : (m.interiorCaption.ar || m.interiorCaption.en)) + '</span>'
         : '') +
       /* سطر حقوق الصورة مع الصورة نفسها: رخصة CC BY-SA 4.0 بتطلب الإسناد
-         في مكان الصورة، مش في الفوتر. */ +
+         في مكان الصورة، مش في الفوتر. الصور اللي مالهاش مصدر مسجل مالهاش
+         سطر هنا خالص. */ +
+      (m.photoCredit && (m.photoCredit.ar || m.photoCredit.en)
+        ? '<a class="km-cabin-credit" href="' + esc(m.photoCredit.url || '') + '" target="_blank" rel="noopener nofollow">' +
+          esc(LANG === 'en' ? (m.photoCredit.en || m.photoCredit.ar) : (m.photoCredit.ar || m.photoCredit.en)) + '</a>'
+        : '') +
       '</figure>';
   }
 

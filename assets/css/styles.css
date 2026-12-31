@@ -4585,6 +4585,8 @@ body.has-pagebg { background: transparent; }
 }
 .km-cabin-credit:hover, .ap-credit a:hover { text-decoration: underline; }
 .ap-credit { margin: 6px 0 0; }
+.km-cabin-credit { display: block; margin-top: 6px; font-size: 11px; line-height: 1.5; color: var(--muted, #8a8a8a); text-decoration: none; }
+.km-cabin-credit:hover { text-decoration: underline; }
 .km-cabin-cap { display: block; margin-top: 8px; font-size: 12px; line-height: 1.5;
   /* التباين مقاس مش بالعين: #A8ACA7 على #2C3036 = 5.4:1، و12px هو أصغر مقاس
      مقبول لسطر بيتقري في الشمس على الموبايل. */
