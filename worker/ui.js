@@ -1716,16 +1716,18 @@ async function carSearch(q,hostId,onPick){
   });
 }
 /* ---- قطع الكيت ---- */
+/* الصف بقى بالاسم بس: العربي في سطر، والإنجليزي في سطر تحته بالكامل، وأزرار
+   الترتيب والحذف على اليمين. رقم القطعة في الرسمة اتشال من الواجهة خلاص —
+   بيفضل مخزّن في الداتا للمولّد، ومش بيتبعت ولا بيبان. */
 function paintPieces(){
   var d=document.getElementById('pclist');
   if(!d)return;
   var list=CAR.pieces||[];
   d.innerHTML=list.map(function(p,i){
-    return '<div class="srow" data-pi="'+i+'" style="grid-template-columns:1fr auto">'+
-      '<div style="display:grid;grid-template-columns:1fr 1fr 70px;gap:8px">'+
-        '<input data-f="ar" value="'+h(p.ar||'')+'" placeholder="الاسم بالعربي">'+
-        '<input data-f="en" dir="ltr" value="'+h(p.en||'')+'" placeholder="English">'+
-        '<input data-f="n" dir="ltr" value="'+h(p.n||'')+'" placeholder="رقم">'+
+    return '<div class="srow" data-pi="'+i+'" style="grid-template-columns:1fr auto;align-items:start">'+
+      '<div style="display:flex;flex-direction:column;gap:6px;min-width:0">'+
+        '<input data-f="ar" value="'+h(p.ar||'')+'" placeholder="اسم القطعة بالعربي" title="'+h(p.ar||'')+'" style="min-width:0">'+
+        '<input data-f="en" dir="ltr" value="'+h(p.en||'')+'" placeholder="English (للموقع الإنجليزي)" title="'+h(p.en||'')+'" style="min-width:0;font-size:13px;color:#666">'+
       '</div>'+
       '<div class="sb">'+
         '<button class="ghost" data-pup="'+i+'"'+(i===0?' disabled':'')+'>↑</button>'+
@@ -4126,6 +4128,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
     <div class="list" id="pcres"></div>
     <div id="pcedit" hidden>
       <h2 style="margin-top:20px" id="pctitle">—</h2>
+      <p class="muted" style="margin:0 0 8px;font-size:12px">اسم القطعة بالعربي هو اللي بيظهر للعميل. الاسم الإنجليزي تحت كل قطعة للنسخة الإنجليزية من الموقع بس.</p>
       <div class="list" id="pclist"></div>
       <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
         <button class="ghost" id="pcadd" type="button">＋ زوّد قطعة</button>
