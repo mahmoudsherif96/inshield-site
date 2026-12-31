@@ -2797,7 +2797,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={stats:'الإحصائيات',users:'المستخدمين',system:'النظام',seo:'السيو',orders:'الطلبات',cars:'الكتالوج',home:'الصفحة الرئيسية',texts:'النصوص',settings:'الإعدادات',warranty:'الضمان',index:'فهرس الموقع',texts2:'نصوص الموقع',pagetext:'نصوص الصفحات'};
+var AREA_LABEL={orders:'الطلبات',stats:'الإحصائيات',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الكابينة',gallery:'سابقة الأعمال',slides:'السلايدر',banners:'البانرات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'النصوص',texts2:'نصوص الصفحات',warranty:'الضمان',seo:'السيو',users:'المستخدمين',settings:'الإعدادات',index:'فهرس الموقع',system:'النظام',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -3253,7 +3253,7 @@ function buildNav(){
     if(!id||seen[id])return;
     seen[id]=1;ids.push(id);
   });
-  var ORDER=['orders','stats','index','cars','home','texts','seo','users','settings','warranty','system'];
+  var ORDER=['orders','stats','cars','brands','pieces','photos','gallery','slides','banners','reviews','faq','featured','texts','texts2','home','theme','fonts','warranty','seo','users','settings','index','system'];
   ids.sort(function(a,b){
     var ia=ORDER.indexOf(a),ib=ORDER.indexOf(b);
     if(ia<0)ia=99;if(ib<0)ib=99;
@@ -4118,7 +4118,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div class="tbox"><table><thead><tr><th>الماركة</th><th>الموديل</th><th>السنين</th><th>رسمة</th><th>السعر</th></tr></thead><tbody id="mtb"></tbody></table></div>
     </section>
   </div>
-  <div class="area" data-area="cars">
+  <div class="area" data-area="pieces">
   <section class="card" data-perm="cars.pieces,cars.edit">
     <h2>قطع الكيت</h2>
     <p class="muted" style="margin:0 0 12px">اختار عربية، وعدّل قايمة القطع اللي بتظهر على صفحتها. التعديل بيتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما حد ينشر.</p>
@@ -4151,7 +4151,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </section>
   </div>
 
-  <div class="area" data-area="cars">
+  <div class="area" data-area="photos">
   <section class="card" data-perm="cars.media,cars.edit">
     <h2>صور الداخلية</h2>
     <p class="muted" style="margin:0 0 12px">اختار عربية، وحدّد صورتها. الصورة بتتحفظ في مسودة الأول، والنشر بيخليها تبان على الموقع في نفس اللحظة. النسخة اللي في الريبو بتتكتب كمان لما التوكن يشتغل، و merge-interiors بيربطها بالعربية وقت الديبلوي.</p>
@@ -4192,7 +4192,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </section>
   </div>
 
-  <div class="area" data-area="home">
+  <div class="area" data-area="reviews">
   <section class="card" data-perm="reviews.edit">
     <h2>التقييمات</h2>
     <p class="muted" style="margin:0 0 12px">الرقم والعدد واسم المكان بيتكتبوا هنا مرة واحدة، والنشر بيحطهم في الملفين اللي الموقع بيقرا منهم — ملف الهيدر وملف السلايدر — في كوميت واحد. الكروت تحت بتتعدل لوحدها، ومفيهاش أي خانة للرقم ولا للعدد.</p>
@@ -4223,7 +4223,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </section>
   </div>
 
-  <div class="area" data-area="home">
+  <div class="area" data-area="featured">
   <section class="card" data-perm="featured.edit">
     <h2>الأكثر مبيعاً</h2>
     <p class="muted" style="margin:0 0 12px">العربيات اللي في الشريط، بالترتيب. الكارت لازم يكون معاه صورة، فالعربيات اللي من غير صورة بتتشال من الصف على الموقع لوحدها.</p>
@@ -4279,7 +4279,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </section>
   </div>
 
-  <div class="area" data-area="settings">
+  <div class="area" data-area="theme">
     <section class="card" data-perm="theme.edit,theme.publish">
       <h2>ألوان الموقع</h2>
       <p class="muted" style="margin:0 0 12px">دي ألوان الموقع كلها، مقسّمة: الألوان الأساسية، وخلفيات فاتحة وغامقة، ودرجات الأخضر. بتتعدل هنا، وبتتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما تدوس «انشر على الموقع».</p>
@@ -4305,7 +4305,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div class="pub" id="tpubout"></div>
     </section>
   </div>
-  <div class="area" data-area="texts">
+  <div class="area" data-area="faq">
   <section class="card" data-perm="faq.edit,faq.publish">
     <h2>الأسئلة الشائعة</h2>
     <p class="muted" style="margin:0 0 12px">التعديل بيتحفظ في مسودة لحد ما تدوس «انشر على الموقع».</p>
@@ -4328,7 +4328,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </section>
   </div>
 
-  <div class="area" data-area="cars">
+  <div class="area" data-area="brands">
   <section class="card" data-perm="brands.edit,brands.publish">
     <h2>الماركات</h2>
     <p class="muted" style="margin:0 0 12px">اسم الماركة بالعربي واللاتيني. الموقع بيرتّب الماركات على الاسم العربي، فالاسم اللي بتصلحه هو اللي بيحدد مكانها. التعديل بيتحفظ في مسودة لحد ما تدوس «انشر على الموقع».</p>
@@ -4362,7 +4362,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </section>
   </div>
 
-  <div class="area" data-area="settings">
+  <div class="area" data-area="fonts">
   <section class="card" data-perm="fonts.edit,fonts.publish">
     <h2>الخطوط</h2>
     <p class="muted" style="margin:0 0 12px">خط الموقع كله، وحجم النص، ووزن العناوين، وتباعد السطور. بيتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما تدوس «انشر على الموقع».</p>
@@ -4394,7 +4394,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </section>
   </div>
 
-  <div class="area" data-area="home">
+  <div class="area" data-area="slides">
   <section class="card" data-perm="slider.edit,slider.publish">
     <h2>السلايدر</h2>
     <p class="muted" style="margin:0 0 12px">الشرائح اللي فوق في الرئيسية، بالترتيب اللي تحت. التعديل بيتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما تدوس «انشر على الموقع».</p>
@@ -4453,7 +4453,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </section>
   </div>
 
-  <div class="area" data-area="home">
+  <div class="area" data-area="gallery">
   <section class="card" data-perm="gallery.edit,gallery.publish">
     <h2>سابقة الأعمال</h2>
     <p class="muted" style="margin:0 0 12px">الصور والفيديوهات اللي في قسم سابقة الأعمال، بالترتيب اللي تحت. التعديل بيتحفظ في مسودة الأول — الموقع ما بيتغيرش غير لما تدوس «انشر على الموقع».</p>
@@ -4532,7 +4532,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </section>
   </div>
 
-  <div class="area" data-area="home">
+  <div class="area" data-area="settings">
     <section class="card" data-perm="sections.edit">
       <h2>الأقسام</h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;align-items:center">
@@ -4576,7 +4576,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <p class="muted" id="sehint" style="margin-top:10px"></p>
     </section>
   </div>
-  <div class="area" data-area="home">
+  <div class="area" data-area="banners">
     <section class="card" data-perm="banners.edit,banners.publish">
       <h2>البانرات</h2>
       <p class="muted" style="margin:0 0 10px">مساحات إعلانية لبانراتك انت: صورة، ولينك، ومكان بتختاره، ونطاق (كل الصفحات أو صفحة أو أكتر)، ومفتاح تشغيل. مفيش استهداف ولا جدولة. لو أكتر من بانر شغّال في نفس المكان على نفس الصفحة، اللي بيظهر هو آخر واحد اتشغّل.</p>
@@ -4747,7 +4747,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </section>
   </div>
 
-  <div class="area" data-area="texts">
+  <div class="area" data-area="texts2">
   <section class="card" data-perm="texts.edit,texts.publish">
     <h2>نصوص الصفحات</h2>
     <p class="muted" style="margin:0 0 12px">الصفحات التعريفية اللي مش عربيات: الخصوصية، الشروط، الأدلة، الخامات، وكروت المشاركة. اختار الصفحة، عدّل العنوان والفقرات، رتّبها بأسهم فوق وتحت، وزوّد فقرة أو شيل واحدة. «معاينة» بتفتح الصفحة بالتعديل قبل الحفظ، و«احفظ على الموقع» بينشرها على طول. التصميم مبيتغيّرش: نفس الصفحة ونفس الأماكن.</p>
