@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 10,
+ "count": 12,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -124,6 +124,28 @@
    "source_url": "",
    "evidence": "No free-licensed interior of this model exists; the model's own exterior photograph is placed in the interior slot as the owner instructed (a real photo of the car, never a look-alike).",
    "note": "Car photo, not a cabin. interiorKind set to car."
+  },
+  {
+   "model": "saic-h5-2026",
+   "file": "assets/img/interiors/saic-h5-2026.jpg",
+   "title": "2025 SAIC H5 interior 02",
+   "artist": "AutoLab",
+   "license": "CC BY 3.0",
+   "license_class": "licensed",
+   "source_url": "https://commons.wikimedia.org/wiki/File:2025_SAIC_H5_interior_02.png",
+   "evidence": "Commons still from AutoLab's Shangjie H5 review (video title and description confirm the car): full H5 dashboard, tan leather, portrait centre screen, no overlay or watermark on the frame.",
+   "note": "Credit line required by the licence and shown under the photo and on the credits page."
+  },
+  {
+   "model": "saic-z7-2026",
+   "file": "assets/img/interiors/saic-z7-2026.jpg",
+   "title": "SAIC Z7 003",
+   "artist": "JustAnotherCarDesigner",
+   "license": "CC0 (public domain dedication)",
+   "license_class": "public-domain",
+   "source_url": "https://commons.wikimedia.org/wiki/File:SAIC_Z7_003.jpg",
+   "evidence": "Commons file of the Z7 cabin shot from the passenger door (green body visible in the frame, matching the green Z7 in the same uploader's set), no watermark.",
+   "note": "CC0, credit-free."
   }
  ]
 }

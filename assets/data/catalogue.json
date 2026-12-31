@@ -66559,10 +66559,15 @@
        "pieces": []
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/saic-h5-2026.jpg",
      "pieces": [],
-     "interiorKind": "",
-     "interiorCaption": ""
+     "interiorKind": "photo",
+     "interiorCaption": "",
+     "photoCredit": {
+      "ar": "SAIC H5 interior — AutoLab — CC BY 3.0 — Wikimedia Commons",
+      "en": "SAIC H5 interior — AutoLab — CC BY 3.0 — Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:2025_SAIC_H5_interior_02.png"
+     }
     },
     {
      "id": "saic-z7-2026",
@@ -66589,9 +66594,9 @@
        "pieces": []
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/saic-z7-2026.jpg",
      "pieces": [],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     }
    ]
