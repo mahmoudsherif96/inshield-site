@@ -5525,7 +5525,8 @@ async function apiInner(request, env, url, ctx) {
 
   /* ---- سجل الطلبات والحجوزات ---- */
   if (path === 'orders' && method === 'GET') {
-    const items = await ordersList(env);
+    let items = [];
+    try { items = await ordersList(env); } catch (e) { return jsonResp({ ok: false, error: '' }, 503); }
     if (STORAGE_DOWN) return jsonResp({ ok: false, error: '' }, 503);
     items.sort(function (a, b) { return String(b.at || '').localeCompare(String(a.at || '')); });
     const counts = {};

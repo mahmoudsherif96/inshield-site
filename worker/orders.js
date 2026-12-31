@@ -34,10 +34,10 @@ function cut(v, n) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim
 
 export async function ordersList(env) {
   if (!env || !env.CATALOGUE_KV) return [];
-  try {
-    const d = await env.CATALOGUE_KV.get(KEY, 'json');
-    if (d && Array.isArray(d.items)) return d.items;
-  } catch (e) {}
+  /* الخطأ بيطلع لفوق بدل ما يتخفي: قايمة فاضية معناها «مفيش طلبات»، ومينفعش
+     تتقال لما يكون التخزين نفسه مش قادر يقرا. */
+  const d = await env.CATALOGUE_KV.get(KEY, 'json');
+  if (d && Array.isArray(d.items)) return d.items;
   return [];
 }
 
