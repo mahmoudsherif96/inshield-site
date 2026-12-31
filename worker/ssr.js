@@ -495,7 +495,8 @@ function creditsBlock(cat) {
       '<ul class="cred-list">' + items + '</ul>';
   }).join('');
   return pageOpen(
-    crumb([['/', 'الرئيسية', 'crumb.home'], [null, 'حقوق الصور', 'cred.h1']]) +
+    '<nav class="crumb"><a href="/" data-i18n="crumb.home">الرئيسية</a><span>›</span>' +
+    '<span><span class="c-ar">حقوق الصور</span><span class="c-en">Image credits</span></span></nav>' +
     '<style>.c-en{display:none}html[lang="en"] .c-en{display:inline}' +
       'html[lang="en"] .c-ar{display:none}</style>' +
     '<div class="m-head"><h1><span class="c-ar">حقوق الصور</span><span class="c-en">Image credits</span></h1></div>' +
