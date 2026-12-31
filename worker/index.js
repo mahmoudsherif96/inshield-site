@@ -7336,37 +7336,13 @@ const NY_FOOT_URI = 'data:image/svg+xml;charset=utf8,' + encodeURIComponent(
   + nySpark(150, 14, 6, '') + nySpark(450, 14, 6, '') + nyBokeh(300, 18, 1.8, .5) + '</svg>');
 
 const SEASON_CSS = '<style id="ny27-css">'
-  + '#ny27-band{position:relative;z-index:60;pointer-events:none;margin-top:65px;height:120px;overflow:hidden;background:radial-gradient(120% 140% at 50% 0%,#122a19 0%,#0a1710 55%,#06100a 100%);box-shadow:inset 0 -1px 0 rgba(230,199,106,.35)}'
-  + '#ny27-band .ny27-svg{position:absolute;inset:0;display:block;width:100%;height:120px}'
-  + '#ny27-band .ny27-greet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}'
-  + '#ny27-band .ny27-greet b{display:block;font:400 13px/1 Georgia,"Times New Roman",serif;letter-spacing:.42em;color:' + NY_GOLD + ';margin-bottom:9px;text-shadow:0 0 14px rgba(230,199,106,.35)}'
-  + '#ny27-band .ny27-greet i{display:block;font:400 21px/1.25 "Segoe UI",Tahoma,sans-serif;font-style:normal;color:' + NY_CREAM + ';letter-spacing:.01em;text-shadow:0 1px 10px rgba(0,0,0,.55)}'
-  + '#ny27-band .ny27-year{position:absolute;left:158px;top:50%;transform:translateY(-50%);font:400 34px/1 Georgia,"Times New Roman",serif;color:' + NY_GOLD + ';letter-spacing:.08em;text-shadow:0 0 16px rgba(230,199,106,.35)}'
-  + '#ny27-c1,#ny27-c2{position:absolute;top:0;width:150px;height:150px;pointer-events:none;opacity:.9}'
-  + '#ny27-c1{left:0}#ny27-c2{right:0;transform:scaleX(-1)}'
-  + '#ny27-c1 svg,#ny27-c2 svg{display:block;width:150px;height:150px}'
   + '#ny27-frame{position:fixed;inset:8px;border:2px solid rgba(230,199,106,.7);border-radius:14px;pointer-events:none;z-index:2147482999;box-shadow:inset 0 0 24px rgba(230,199,106,.08)}'
   + '#ny27-frame:before{content:"";position:absolute;inset:-2px -2px auto -2px;height:3px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,rgba(230,199,106,0),#e6c76a 18%,#fff6cf 50%,#e6c76a 82%,rgba(230,199,106,0));animation:ny27glow 5s ease-in-out infinite}'
-  + '#ny27-rail-l,#ny27-rail-r{position:fixed;top:0;bottom:0;width:40px;z-index:50;pointer-events:none;background-image:url("' + NY_RAIL_URI + '");background-repeat:repeat-y;background-position:center top;background-size:40px auto;opacity:.85}'
-  + '#ny27-rail-l{left:0}#ny27-rail-r{right:0;transform:scaleX(-1)}'
-  + 'body{padding-left:40px;padding-right:40px}'
-  + '#ny27-band .ny27-tw{animation:ny27spark 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}'
-  + '#ny27-band .ny27-tw:nth-of-type(2n){animation-delay:.9s}#ny27-band .ny27-tw:nth-of-type(3n){animation-delay:1.7s}'
-  + '.ny27-bk{animation:ny27bk 4.5s ease-in-out infinite}'
   + '@keyframes ny27glow{0%,100%{opacity:.55}50%{opacity:1}}'
-  + '@keyframes ny27spark{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}'
-  + '@keyframes ny27bk{0%,100%{opacity:.25}50%{opacity:.7}}'
-  + 'main>section+section:before,main>section>section+section:before{content:"";display:block;height:26px;width:min(460px,60%);margin:8px auto;pointer-events:none;opacity:.8;background:url("' + NY_DIV_URI + '") center/contain no-repeat}'
-  + 'footer.site-foot:before{content:"";display:block;height:30px;margin:0 0 12px;pointer-events:none;opacity:.75;background:url("' + NY_FOOT_URI + '") center/100% 100% no-repeat}'
-  + '@media (max-width:640px){body{padding-left:14px;padding-right:14px}#ny27-band{margin-top:65px;height:74px}#ny27-band .ny27-svg{height:74px}#ny27-band .ny27-greet b{font-size:9px;letter-spacing:.28em;margin-bottom:5px}#ny27-band .ny27-greet i{font-size:14px}#ny27-band .ny27-year{display:none}#ny27-c1,#ny27-c2{width:74px;height:74px}#ny27-c1 svg,#ny27-c2 svg{width:74px;height:74px}#ny27-rail-l,#ny27-rail-r{width:14px;background-size:14px auto;opacity:.7}#ny27-frame{inset:5px;border-width:1.5px;border-radius:10px}#ny27-frame:before{height:2px;border-radius:10px 10px 0 0}main>section+section:before,main>section>section+section:before{height:20px;width:76%;margin:2px auto}footer.site-foot:before{height:22px}}'
-  + '@media (prefers-reduced-motion:reduce){#ny27-frame:before,#ny27-band .ny27-tw,.ny27-bk{animation:none}}'
+  + '@media (max-width:640px){#ny27-frame{inset:5px;border-width:1.5px;border-radius:10px}#ny27-frame:before{height:2px;border-radius:10px 10px 0 0}}'
+  + '@media (prefers-reduced-motion:reduce){#ny27-frame:before{animation:none}}'
   + '</style>';
-const SEASON_MARK = '<div id="ny27-band" aria-hidden="true">' + nyBunting()
-  + '<span id="ny27-c1">' + nyCorner() + '</span><span id="ny27-c2">' + nyCorner() + '</span>'
-  + '<span class="ny27-year">٢٠٢٧</span>'
-  + '<span class="ny27-greet"><b>HAPPY NEW YEAR 2027</b><i>كل سنة وأنتم طيبين</i></span></div>'
-  + '<div id="ny27-rail-l" aria-hidden="true"></div><div id="ny27-rail-r" aria-hidden="true"></div>'
-  + '<div id="ny27-frame" aria-hidden="true"></div>';
+const SEASON_MARK = '<div id="ny27-frame" aria-hidden="true"></div>';
 
 async function withSeason(request, res) {
   try {
