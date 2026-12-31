@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 6,
+ "count": 7,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -73,6 +73,19 @@
    "license_class": "licensed",
    "source_url": "https://commons.wikimedia.org/wiki/File:2025_Jetour_Dashing_interior_(Malaysia)_02.png",
    "evidence": "Commons file of a 2025 Dashing cabin (LHD, full dashboard and console), no watermark; replaces the car photo the row carried.",
+   "note": "Credit line required by the licence and shown under the photo and on the credits page."
+  },
+  {
+   "model": "jetour-x70-plus-2022-2027",
+   "file": "assets/img/interiors/jetour-x70-plus-2022-2027.jpg",
+   "serve_as": "assets/img/interiors/jetour-x70-plus-2022-2027.jpg?v=2",
+   "supersedes": true,
+   "title": "Jetour X70 Lightning i-DM interior",
+   "artist": "Ethan Llamas",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Jetour_X70_Lightning_i-DM_interior.jpg",
+   "evidence": "Commons file (shot 20 Jun 2026) filed under Jetour X70 Plus: full X70 Plus cabin, LHD, no watermark; replaces the car photo the row carried.",
    "note": "Credit line required by the licence and shown under the photo and on the credits page."
   }
  ]

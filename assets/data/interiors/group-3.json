@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 205,
+ "count": 204,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -318,26 +318,6 @@
    "evidence": "manufacturer-model-page",
    "years_hit": [],
    "note": "manufacturer render, not a photograph"
-  },
-  {
-   "model": "jetour-x70-plus-2022-2027",
-   "file": "assets/img/interiors/jetour-x70-plus-2022-2027.jpg",
-   "title": "Jetour X70 Plus Luxury – f 08032025.jpg",
-   "artist": "M 93",
-   "license": "CC BY-SA 3.0 de",
-   "license_class": "licensed",
-   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
-   "years_hit": [],
-   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 3.0 de), cropped to 3:2 and resized to 1200x800 for the model page and its card",
-   "provenance_url": "https://commons.wikimedia.org/wiki/File:Jetour_X70_Plus_Luxury_–_f_08032025.jpg",
-   "kind": "real exterior photograph",
-   "view": "exterior",
-   "pixels": [
-    1200,
-    800
-   ],
-   "md5": "29d9b8f949e1c7402aa230083708656e",
-   "bytes": 170448
   },
   {
    "model": "lexus-es-2025",
@@ -3028,6 +3008,26 @@
    ],
    "md5": "8f9cd12c1f1423c50e863669baa584e0",
    "bytes": 309592
+  },
+  {
+   "model": "jetour-x70-plus-2022-2027",
+   "file": "assets/img/interiors/jetour-x70-plus-2022-2027.jpg",
+   "title": "Jetour X70 Plus Luxury – f 08032025.jpg",
+   "artist": "M 93",
+   "license": "CC BY-SA 3.0 de",
+   "license_class": "licensed",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
+   "years_hit": [],
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 3.0 de), cropped to 3:2 and resized to 1200x800 for the model page and its card",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:Jetour_X70_Plus_Luxury_–_f_08032025.jpg",
+   "kind": "real exterior photograph",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "md5": "29d9b8f949e1c7402aa230083708656e",
+   "bytes": 170448
   }
  ]
 }

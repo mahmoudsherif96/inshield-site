@@ -44962,8 +44962,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/jetour-x70-plus-2022-2027.jpg",
-     "interiorKind": "car",
+     "interior": "assets/img/interiors/jetour-x70-plus-2022-2027.jpg?v=2",
+     "interiorKind": "photo",
      "pieces": [
       {
        "n": "1",
@@ -44997,9 +44997,9 @@
       }
      ],
      "photoCredit": {
-      "ar": "Jetour X70 Plus Luxury — M 93 — 8 Mar 2025 — CC BY-SA 3.0 de — Wikimedia Commons — cropped and resized",
-      "en": "Jetour X70 Plus Luxury — M 93 — 8 Mar 2025 — CC BY-SA 3.0 de — Wikimedia Commons — cropped and resized",
-      "url": "https://commons.wikimedia.org/wiki/File:Jetour_X70_Plus_Luxury_–_f_08032025.jpg"
+      "ar": "Jetour X70 Plus interior — Ethan Llamas — CC BY-SA 4.0 — Wikimedia Commons",
+      "en": "Jetour X70 Plus interior — Ethan Llamas — CC BY-SA 4.0 — Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Jetour_X70_Lightning_i-DM_interior.jpg"
      }
     },
     {
