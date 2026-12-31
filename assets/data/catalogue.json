@@ -5374,7 +5374,7 @@
       ]
      ],
      "trims": [],
-     "handle": "yangwang-u8-2024-2025-interior-protection-kit-pre-cut-film",
+     "handle": "yangwang-u8-2023-interior-protection-kit-pre-cut-film",
      "status": "has_diagram",
      "gap": "",
      "kitRows": [
@@ -5384,7 +5384,7 @@
        "yt": 2023,
        "draw": [],
        "conf": [],
-       "handle": "yangwang-u8-2024-2025-interior-protection-kit-pre-cut-film",
+       "handle": "yangwang-u8-2023-interior-protection-kit-pre-cut-film",
        "pieces": [
         {
          "n": "1",
@@ -5487,7 +5487,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-yangwang-u8-2023.jpg"
+     "interior": "assets/img/interiors/byd-yangwang-u8-2023.jpg",
+     "pageAlias": "yangwang-u8-2024-2025-interior-protection-kit-pre-cut-film",
+     "pageAliasNote": "card handle corrected to 2023; the drawing page is still filed under the 2024-2025 handle"
     },
     {
      "id": "byd-ultra-ev-2026-2027",
@@ -26435,7 +26437,7 @@
       ]
      ],
      "trims": [],
-     "handle": "haval-h6-interior-protection-kit-2023",
+     "handle": "haval-h6-interior-protection-kit-2021",
      "status": "has_diagram",
      "gap": "",
      "kitRows": [
@@ -26445,7 +26447,7 @@
        "yt": 2021,
        "draw": [],
        "conf": [],
-       "handle": "haval-h6-interior-protection-kit-2023",
+       "handle": "haval-h6-interior-protection-kit-2021",
        "pieces": [
         {
          "n": "1",
@@ -26515,7 +26517,9 @@
       }
      ],
      "interiorKind": "photo",
-     "interiorCaption": ""
+     "interiorCaption": "",
+     "pageAlias": "haval-h6-interior-protection-kit-2023",
+     "pageAliasNote": "card handle corrected to 2021; the drawing page is still filed under the 2023 handle"
     },
     {
      "id": "haval-h9-interior-protection-kit-2021-2024",
@@ -33475,121 +33479,6 @@
      "interior": "assets/img/interiors/baic-beijing-bj30-2024.jpg",
      "interiorKind": "photo",
      "interiorCaption": ""
-    },
-    {
-     "id": "baic-beijing-bj40-2024",
-     "name": "Beijing BJ40",
-     "ar": "طقم الحماية الداخلية بيجين BJ40 موديل 2024",
-     "years": [
-      [
-       2024,
-       2024
-      ]
-     ],
-     "trims": [],
-     "handle": "beijing-212-2024-interior-protection-kit-copy-copy",
-     "status": "has_diagram",
-     "gap": "",
-     "kitRows": [
-      {
-       "v": "",
-       "yf": 2024,
-       "yt": 2024,
-       "draw": [],
-       "conf": [],
-       "handle": "beijing-212-2024-interior-protection-kit-copy-copy",
-       "pieces": [
-        {
-         "n": "1",
-         "en": "Screen",
-         "ar": "الشاشة",
-         "canonical": "Screen"
-        },
-        {
-         "n": "2",
-         "en": "Gauges",
-         "ar": "العداد",
-         "canonical": "Gauges"
-        },
-        {
-         "n": "3",
-         "en": "Center Console",
-         "ar": "الكونسول",
-         "canonical": "Center Console"
-        },
-        {
-         "n": "4",
-         "en": "Dashboard Trim",
-         "ar": "التابلوه",
-         "canonical": "Dashboard Trim"
-        },
-        {
-         "n": "5",
-         "en": "Steering Wheel Button",
-         "ar": "أزرار التحكم",
-         "canonical": "Steering Wheel Button"
-        },
-        {
-         "n": "6",
-         "en": "Cabin Light",
-         "ar": "إضاءة الصالون",
-         "canonical": "Cabin Light"
-        },
-        {
-         "n": "7-10",
-         "en": "Door Trim",
-         "ar": "البيانو بلاك في الأبواب",
-         "canonical": "Door Trim"
-        }
-       ]
-      }
-     ],
-     "ownPageOnly": true,
-     "pieces": [
-      {
-       "n": "1",
-       "en": "Screen",
-       "ar": "الشاشة",
-       "canonical": "Screen"
-      },
-      {
-       "n": "2",
-       "en": "Gauges",
-       "ar": "العداد",
-       "canonical": "Gauges"
-      },
-      {
-       "n": "3",
-       "en": "Center Console",
-       "ar": "الكونسول",
-       "canonical": "Center Console"
-      },
-      {
-       "n": "4",
-       "en": "Dashboard Trim",
-       "ar": "التابلوه",
-       "canonical": "Dashboard Trim"
-      },
-      {
-       "n": "5",
-       "en": "Steering Wheel Button",
-       "ar": "أزرار التحكم",
-       "canonical": "Steering Wheel Button"
-      },
-      {
-       "n": "6",
-       "en": "Cabin Light",
-       "ar": "إضاءة الصالون",
-       "canonical": "Cabin Light"
-      },
-      {
-       "n": "7-10",
-       "en": "Door Trim",
-       "ar": "البيانو بلاك في الأبواب",
-       "canonical": "Door Trim"
-      }
-     ],
-     "interior": "assets/img/interiors/baic-beijing-bj40-2024.jpg?v=2"
     },
     {
      "id": "baic-beijing-212-2024",
