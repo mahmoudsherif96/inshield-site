@@ -1765,11 +1765,15 @@ const SCREENS_JS = String.raw`(function(){
   function covers(d,yr){ return (d.y||[]).some(function(r){return yr>=r[0]&&yr<=r[1];}); }
   function cardHTML(d){
     var label=(d.n===2)?T.both:T.scr;
+    var box='position:relative;display:block;border-radius:10px;overflow:hidden;background:#0b0b0b;aspect-ratio:16/10';
+    var ph='width:100%;height:100%;object-fit:cover;display:block;border-radius:0';
+    var dg='position:absolute;right:6px;bottom:6px;width:34%;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#0b0b0b;display:block';
+    var bd='position:absolute;left:6px;top:6px;background:rgba(6,33,15,.82);color:#8ef0b0;font-size:11px;padding:3px 8px;border-radius:999px';
     return '<a class="screens-card has-photo" href="/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(d.id)+'">'+
-      '<span class="sc-img">'+
-        (d.p?'<img class="sc-photo" src="'+esc(d.p)+'" alt="" loading="lazy" decoding="async">':'<span class="sc-nophoto">'+esc(T.needPhoto)+'</span>')+
-        (d.img?'<img class="sc-diag" src="'+esc(d.img)+'" alt="" loading="lazy" decoding="async">':'')+
-        '<span class="sc-badge">'+esc(label)+'</span>'+
+      '<span class="sc-img" style="'+box+'">'+
+        (d.p?'<img class="sc-photo" style="'+ph+'" src="'+esc(d.p)+'" alt="" loading="lazy" decoding="async">':'<span class="sc-nophoto" style="display:grid;place-items:center;height:100%;color:#8fa39a;font-size:12px">'+esc(T.needPhoto)+'</span>')+
+        (d.img?'<img class="sc-diag" style="'+dg+'" src="'+esc(d.img)+'" alt="" loading="lazy" decoding="async">':'')+
+        '<span class="sc-badge" style="'+bd+'">'+esc(label)+'</span>'+
       '</span>'+
       '<span class="screens-name">'+esc(d.m)+'</span>'+
       (yearsText(d)?'<span class="screens-years">'+esc(yearsText(d))+'</span>':'')+'</a>';
