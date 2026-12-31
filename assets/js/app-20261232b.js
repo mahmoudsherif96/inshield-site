@@ -721,11 +721,37 @@
     });
   }
 
+  /* صفحة حقوق الصور: النص كان قاعد على صورة العربية في الخلفية، فما كانش
+     يتقرا - بالعربي كمان مش بالإنجليزي بس. بنحط النص على سطح أبيض زي باقي
+     الأقسام، وبنضبط ألوانه عليه. الستايل بيتحط من هنا عشان الصفحة دي بيبنيها
+     السيرفر ومفيش ملف تنسيق ليها في الـHTML. */
+  function creditsPanel() {
+    if (location.pathname.indexOf('/credits') !== 0) return;
+    if (document.getElementById('credits-panel-css')) return;
+    var st = document.createElement('style');
+    st.id = 'credits-panel-css';
+    st.textContent = [
+      '[data-pg="credits"]{background:#fff;border-radius:20px;padding:30px 28px 36px;',
+      'margin:26px auto 44px;max-width:920px;color:#12211a;box-shadow:0 18px 48px rgba(4,18,11,.20)}',
+      '[data-pg="credits"] .crumb,[data-pg="credits"] .crumb a,[data-pg="credits"] .crumb span{color:#5a6b60}',
+      '[data-pg="credits"] h1,[data-pg="credits"] h2,[data-pg="credits"] b{color:#12211a}',
+      '[data-pg="credits"] .cred-list{color:#31443a}',
+      '[data-pg="credits"] .cred-list li{line-height:1.9}',
+      '[data-pg="credits"] .cred-list a{color:#0b7a3b}',
+      '[data-pg="credits"] .m-head{margin-top:22px}',
+      '[data-pg="credits"] li::marker{color:#0b7a3b}',
+      '@media(max-width:760px){[data-pg="credits"]{border-radius:16px;padding:20px 16px 26px;',
+      'margin:14px 12px 30px;font-size:14px}[data-pg="credits"] .cred-list li{line-height:1.85}}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(st);
+  }
+
   /* الكروت اللي بتترسم بعد التحميل (الشغل، الأكثر مبيعاً، الماركات) بتتعمل بعد
      applyLang، فبنعيد الفحص عليها بعد الرسم كمان. الفحص نفسه مش بيكتب حاجة
      موجودة بالفعل، فالتكرار رخيص وآمن. */
   var ATTR_TIMERS = null;
   function scheduleAttrs() {
+    creditsPanel();
     translateAttrs();
     if (ATTR_TIMERS) return;
     ATTR_TIMERS = [300, 1200, 2500].map(function (ms) { return setTimeout(translateAttrs, ms); });

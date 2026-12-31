@@ -709,10 +709,10 @@ html body #chooserBar #selRow .sel-row{overflow:visible !important}
    pass 13 — /screens (الشاشات والعدادات): the brand chips are white
    cards, so their words must be dark at rest, never only on hover
    ===================================================================== */
-body.has-pagebg #view-app #scrChips .scr-chip{color:#0d1a12 !important;background:#fff !important}
+body.has-pagebg #view-app #scrChips .scr-chip{color:#f2f7f4 !important;background:rgba(255,255,255,.05) !important;border:1px solid rgba(255,255,255,.13) !important;border-radius:999px !important;box-shadow:none !important}
 body.has-pagebg #view-app #scrChips .scr-chip.on,
-body.has-pagebg #view-app #scrChips .scr-chip[aria-pressed="true"]{color:#0b6b31 !important;background:#e8f7ee !important}
-body.has-pagebg #view-app #scrChips .scr-chip:hover{color:#0d1a12 !important;background:#f2f6f3 !important}
+body.has-pagebg #view-app #scrChips .scr-chip[aria-pressed="true"]{color:#04120b !important;background:#2fb45a !important;border-color:#2fb45a !important}
+body.has-pagebg #view-app #scrChips .scr-chip:hover{color:#fff !important;background:rgba(255,255,255,.10) !important}
 body.has-pagebg #view-app #scrRes .scr-hint,
 body.has-pagebg #view-app .scr-hint{color:rgba(242,247,244,.82) !important}
 body.has-pagebg #view-app .scr-lab{color:rgba(242,247,244,.72) !important}
@@ -1205,14 +1205,13 @@ body.has-pagebg section.guide-page:has(.scr-search) p *,
 body.has-pagebg section.guide-page:has(.scr-search) .sub,
 body.has-pagebg section.guide-page:has(.scr-search) .sub *{color:#f2f7f4 !important}
 
-/* صفحة /work: العنصر اللي بيلوّن العناوين أبيض كان بيسيب العنوان أبيض
-   على ورقة بيضا. العنوان والسطر تحته رجعوا حبر غامق زي الأصل. */
+/* صفحة /work بقت شفافة فوق الصورة، فالعنوان والسطر تحته حبر أبيض. */
 body.has-pagebg .wrap.page-work h1,
 body.has-pagebg .wrap.page-work h1 *,
 body.has-pagebg .wrap.page-work > p,
 body.has-pagebg .wrap.page-work > p *,
 body.has-pagebg .wrap.page-work .sub,
-body.has-pagebg .wrap.page-work .sub *{color:#0b0f0c !important}
+body.has-pagebg .wrap.page-work .sub *{color:#f2f7f4 !important}
 
 /* شريحة الشحن v4 على الموبايل: الصورة الطولية 1080×1920 والشريحة 380px،
    فالاقتصاص المركزي كان بيقصّ اللوجو من فوق. الشريحة بقت تبدأ من ٣٥٪ من
@@ -1221,3 +1220,32 @@ body.has-pagebg .wrap.page-work .sub *{color:#0b0f0c !important}
   #view-home .hs-img,#view-home .hs-photo img,#view-home .hs-photo .hs-img{
     object-position:50% 35% !important}
 }
+
+/* ============================================================
+   PASS 31 — الشيبس البيضا (حروف A–Z، الماركات، الأنواع) على /screens
+   وباقي الصفحات: بقت زجاج غامق بحد شعرة زي حقول البحث، والمختار
+   بلون اللوجو الأخضر. وصفحة /work بقت شفافة فوق صورة العربية بدل
+   الورقة الفاتحة.
+   ============================================================ */
+.scr-chip{
+  background:rgba(255,255,255,.05) !important;
+  border:1px solid rgba(255,255,255,.13) !important;
+  color:#f2f7f4 !important;
+  border-radius:999px !important;
+  box-shadow:none !important}
+.scr-chip *{color:inherit !important}
+.scr-chip.on,.scr-chip.is-on,.scr-chip[aria-pressed="true"],.scr-chip.active{
+  background:#2fb45a !important;
+  border-color:#2fb45a !important;
+  color:#04120b !important}
+.scr-chip.on *,.scr-chip.is-on *,.scr-chip[aria-pressed="true"] *,.scr-chip.active *{color:#04120b !important}
+.btn.ghost.scr-more{
+  background:rgba(255,255,255,.05) !important;
+  border:1px solid rgba(255,255,255,.13) !important;
+  color:#f2f7f4 !important;box-shadow:none !important}
+button.rb-btn{
+  background:rgba(255,255,255,.06) !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+  color:#f2f7f4 !important;box-shadow:none !important}
+button.rb-btn *{color:inherit !important}
+body.has-pagebg .wrap.page-work{background:transparent !important}
