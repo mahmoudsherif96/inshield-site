@@ -1645,7 +1645,10 @@ const SCREENS_CSS = `
 .scr-q-main{width:100%;padding:12px 14px;border:1px solid #dbe7df;border-radius:12px;font:inherit;font-size:15px;background:#fff;color:inherit}
 .scr-qres{position:absolute;inset-inline:0;top:calc(100% + 6px);z-index:40;background:#fff;border:1px solid #dbe7df;border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.10);max-height:320px;overflow:auto;padding:6px}
 .scr-qres[hidden]{display:none}
-.scr-qrow{display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:8px;text-decoration:none;color:inherit}
+.screens-page .scr-qrow{display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:8px;text-decoration:none;color:inherit;border:0}
+.screens-page .scr-qrow:hover{background:#f3f8f5}
+.scr-sub .scr-chips{scrollbar-width:none;-ms-overflow-style:none}
+.scr-sub .scr-chips::-webkit-scrollbar{display:none}
 .scr-qrow:hover{background:#f3f8f5}
 .scr-qb{font-weight:700}
 .scr-qm{color:#5d6b64}
