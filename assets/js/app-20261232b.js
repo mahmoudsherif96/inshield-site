@@ -919,6 +919,47 @@
     return lines.join('\n');
   }
 
+  /* فورم «العربية مش موجودة»: عنوانه وخاناته من اللوحة (/assets/data/catalogue.json
+     ← notlisted). الخانات بتتبعت على واتساب بالنص، مفيش تخزين لبيانات الزوار. */
+  function notListedHtml() {
+    var cfg = (CAT && CAT.notlisted) || null;
+    if (!cfg || !cfg.fields || !cfg.fields.length) {
+      return '<div class="nudge"><p>' + (LANG === 'en'
+        ? 'Not seeing your car? Send us the make, model and year and we will confirm the kit.'
+        : 'عربيتك مش موجودة؟ ابعتلنا الماركة والموديل والسنة ونأكدلك الكيت.') + '</p>' +
+        '<a class="btn btn-wa btn-sm" data-wa href="#" rel="noopener" target="_blank">' + ICON.wa +
+        '<span>' + t('cta.whatsapp') + '</span></a></div>';
+    }
+    var fields = cfg.fields.map(function (f, i) {
+      var type = ['text', 'tel', 'number', 'email'].indexOf(f.type) > -1 ? f.type : 'text';
+      return '<label class="nl-f" style="display:block;margin:0 0 8px;text-align:right">' +
+        '<span style="display:block;font-size:12px;margin-bottom:4px;color:#5b6b62">' + esc(f.label) + (f.required ? ' *' : '') + '</span>' +
+        '<input type="' + type + '" data-nl="' + i + '"' + (f.required ? ' required' : '') +
+        ' style="width:100%;padding:10px 12px;border:1px solid #d8d5ce;border-radius:10px;font:inherit;background:#fff"></label>';
+    }).join('');
+    return '<div class="nudge nl-nudge" style="max-width:420px;margin:0 auto;text-align:right"><p>' + esc(cfg.title || '') + '</p>' +
+      '<form class="nl-form" id="nlForm">' + fields +
+      '<button class="btn btn-wa btn-sm" type="submit">' + ICON.wa + '<span>' + esc(cfg.button || t('cta.whatsapp')) + '</span></button>' +
+      '</form></div>';
+  }
+  function wireNotListed() {
+    var f = document.getElementById('nlForm');
+    if (!f || f.getAttribute('data-ready') === '1') return;
+    f.setAttribute('data-ready', '1');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var cfg = (CAT && CAT.notlisted) || {};
+      var lines = [];
+      (cfg.fields || []).forEach(function (fl, i) {
+        var inp = f.querySelector('[data-nl="' + i + '"]');
+        var v = inp && inp.value ? String(inp.value).trim() : '';
+        if (v) lines.push(fl.label + ': ' + v);
+      });
+      var href = waHref(lines.join('\n'));
+      if (href) window.open(href, '_blank', 'noopener');
+    });
+  }
+
   function waHref(text) {
     var n = waNumber();
     if (!n) return '';
@@ -3036,13 +3077,10 @@
           ? '<div class="model-grid' + (VIEW === 'list' ? ' is-list' : '') + '" id="spGrid">' +
             sortList(list).slice(0, 60).map(function (r) { return modelTile(r); }).join('') + '</div>'
           : '<div class="sp-none-wrap"><p class="sp-none">' + esc(t('search.none')) + '</p>' +
-            '<div class="nudge"><p>' + (LANG === 'en'
-              ? 'Not seeing your car? Send us the make, model and year and we will confirm the kit.'
-              : 'عربيتك مش موجودة؟ ابعتلنا الماركة والموديل والسنة ونأكدلك الكيت.') + '</p>' +
-            '<a class="btn btn-wa btn-sm" data-wa href="#" rel="noopener" target="_blank">' + ICON.wa +
-            '<span>' + t('cta.whatsapp') + '</span></a></div></div>') +
+            notListedHtml() + '</div>') +
         (list.length > 60 ? '<div class="sp-more-wrap"><button type="button" class="btn btn-ghost sp-more" id="spMore">' +
           t('cats.more') + '</button></div>' : '');
+      wireNotListed();
       var more = document.getElementById('spMore');
       if (more) more.addEventListener('click', function () {
         var grid = document.getElementById('spGrid');

@@ -218,6 +218,10 @@ export const ROUTE_PERMS = {
   'POST chrome/save': ['sections.edit'],
   'POST chrome/discard': ['sections.edit'],
   'POST chrome/publish': ['sections.publish'],
+  'GET notlisted': ['cars.edit', 'cars.publish'],
+  'POST notlisted/save': ['cars.edit'],
+  'POST notlisted/discard': ['cars.edit'],
+  'POST notlisted/publish': ['cars.publish'],
   'POST shape/save': ['theme.edit'],
   'POST shape/discard': ['theme.edit'],
   'POST shape/publish': ['theme.publish'],
@@ -2416,6 +2420,11 @@ async function mergedCatalogue(env, request, memo) {
       data.shipping = Object.assign({}, data.shipping || {}, { governorates: rows, count: rows.length });
     }
   } catch (e) {}
+  /* فورم «العربية مش موجودة» المنشور. */
+  try {
+    const nl = await readNotListedLive(env);
+    if (data) data.notlisted = nl || NL_DEFAULT;
+  } catch (e) {}
   /* مناطق التركيب عند البيت: نفس الفكرة، والموقع بيقراها من هنا. */
   try {
     const areas = await readInstallLive(env);
@@ -2553,6 +2562,45 @@ function shipClean(doc) {
   return out;
 }
 async function readShippingLive(env) { return shipClean(await kvJson(env, SHIP_KEY_LIVE)); }
+
+/* ---- فورم «العربية مش موجودة» -------------------------------------------
+   الفورم اللي بيظهر للزائر لما ما يلاقيش عربيته: عنوانه وخاناته. الخانات
+   بتتبعت على واتساب بالنص، فمفيش تخزين لبيانات الزوار. */
+const NL_KEY_LIVE = 'notlisted:live';
+const NL_KEY_DRAFT = 'notlisted:draft';
+const NL_TYPES = ['text', 'tel', 'number', 'email'];
+const NL_MAX = 6;
+const NL_DEFAULT = {
+  title: 'عربيتك مش موجودة؟ ابعتلنا الماركة والموديل والسنة ونأكدلك الكيت.',
+  button: 'ابعتلنا على واتساب',
+  fields: [
+    { label: 'الماركة', type: 'text', required: true },
+    { label: 'الموديل', type: 'text', required: true },
+    { label: 'السنة', type: 'number', required: false },
+    { label: 'تليفونك', type: 'tel', required: false }
+  ]
+};
+function nlClean(doc) {
+  const src = (doc && typeof doc === 'object') ? doc : {};
+  const title = String(src.title == null ? NL_DEFAULT.title : src.title).trim().slice(0, 200) || NL_DEFAULT.title;
+  const button = String(src.button == null ? NL_DEFAULT.button : src.button).trim().slice(0, 40) || NL_DEFAULT.button;
+  const rawFields = Array.isArray(src.fields) ? src.fields : NL_DEFAULT.fields;
+  const fields = [];
+  for (const f of rawFields) {
+    const label = String((f && f.label) || '').trim().slice(0, 30);
+    if (!label) continue;
+    const type = NL_TYPES.indexOf(String((f && f.type) || 'text')) > -1 ? String(f.type) : 'text';
+    fields.push({ label: label, type: type, required: !!(f && f.required) });
+    if (fields.length >= NL_MAX) break;
+  }
+  if (!fields.length) return null;
+  return { title: title, button: button, fields: fields };
+}
+async function readNotListedLive(env) {
+  const doc = await kvJson(env, NL_KEY_LIVE);
+  if (!doc) return null; /* مفيش حاجة منشورة: الفورم بيرجع للافتراضي */
+  return nlClean(doc);
+}
 
 /* ---- القائمة اللي فوق وروابط الفوتر --------------------------------------
    الاتنين مكتوبين في index.html. اللوحة بتحفظ نسختها في التخزين، والوركر
@@ -3903,6 +3951,37 @@ async function apiInner(request, env, url, ctx) {
     return jsonResp({ ok: true, commit: commit, commitError: commitError, fonts: fonts, publishedAt: doc.updated });
   }
 
+  /* فورم «العربية مش موجودة». */
+  if (path === 'notlisted' && method === 'GET') {
+    const live = await readNotListedLive(env);
+    const draftDoc = await kvJson(env, NL_KEY_DRAFT);
+    const draft = draftDoc ? nlClean(draftDoc) : null;
+    return jsonResp({ ok: true, published: live || NL_DEFAULT, isDefault: !live, draft: draft, hasDraft: !!draft, types: NL_TYPES, max: NL_MAX, canPublish: hasPerm(session.user, ['cars.publish']) });
+  }
+  if (path === 'notlisted/save' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات مش مقروءة' }, 400); }
+    const doc = nlClean(body);
+    if (!doc) return jsonResp({ ok: false, error: 'سيب خانة واحدة على الأقل' }, 400);
+    await env.CATALOGUE_KV.put(NL_KEY_DRAFT, JSON.stringify(Object.assign({}, doc, { updatedAt: new Date().toISOString() })));
+    return jsonResp({ ok: true, doc: doc, draft: true });
+  }
+  if (path === 'notlisted/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete(NL_KEY_DRAFT);
+    return jsonResp({ ok: true });
+  }
+  if (path === 'notlisted/publish' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const draftDoc = await kvJson(env, NL_KEY_DRAFT);
+    const doc = draftDoc ? nlClean(draftDoc) : null;
+    if (!doc) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة تنشرها' }, 400);
+    const publishedAt = new Date().toISOString();
+    await env.CATALOGUE_KV.put(NL_KEY_LIVE, JSON.stringify(Object.assign({}, doc, { publishedAt: publishedAt })));
+    await env.CATALOGUE_KV.delete(NL_KEY_DRAFT);
+    return jsonResp({ ok: true, doc: doc, publishedAt: publishedAt, publishCount: await bumpPublish(env, 'notlisted') });
+  }
+
   /* القائمة اللي فوق وروابط الفوتر. */
   if (path === 'chrome' && method === 'GET') {
     const live = await readChromeLive(env);
@@ -4928,6 +5007,7 @@ async function apiInner(request, env, url, ctx) {
       { id: 'shipping', label: 'محافظات الشحن', area: 'shipping', path: '/book', pub: 'shipping/publish', draft: 'shipping:draft' },
       { id: 'install', label: 'مناطق التركيب عند البيت', area: 'install', path: '/book', pub: 'install/publish', draft: 'install:draft' },
       { id: 'chrome', label: 'القائمة وروابط الفوتر', area: 'chrome', path: '/', pub: 'chrome/publish', draft: 'chrome:draft' },
+      { id: 'notlisted', label: 'فورم «العربية مش موجودة»', area: 'notlisted', path: '/search', pub: 'notlisted/publish', draft: 'notlisted:draft' },
       { id: 'texts', label: 'نصوص الموقع', area: 'texts', path: '/', pub: 'texts/publish', draft: 'texts:draft' },
       { id: 'sitedata', label: 'بيانات الموقع', area: 'sitedata', path: '/', pub: 'site-data/publish', draft: 'site:draft' },
       { id: 'sections', label: 'الأقسام', area: 'settings', path: '/', pub: 'sections/publish', draft: 'sections:draft' },

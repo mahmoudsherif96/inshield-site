@@ -2801,7 +2801,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={zina:'شكل الموقع',prices:'الأسعار',stock:'المخزون',bookform:'خانات فورم الحجز',orders:'الطلبات',stats:'أرقام الموقع',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الصالون',gallery:'سابقة الأعمال',slides:'الشرائح اللي بتتقلب',banners:'الإعلانات في الصفحات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'كلام الموقع',texts2:'كلام الصفحات',warranty:'الضمان',seo:'ظهور الموقع في جوجل',users:'الناس اللي بتدخل البانل',settings:'أقسام الموقع',index:'فهرس الموقع',system:'إعدادات متقدمة',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'تليفونات ولينكات التواصل',chrome:'القائمة وروابط الفوتر',shape:'شكل الموقع',shipping:'محافظات الشحن',install:'مناطق التركيب'};
+var AREA_LABEL={zina:'شكل الموقع',prices:'الأسعار',stock:'المخزون',bookform:'خانات فورم الحجز',orders:'الطلبات',stats:'أرقام الموقع',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الصالون',gallery:'سابقة الأعمال',slides:'الشرائح اللي بتتقلب',banners:'الإعلانات في الصفحات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'كلام الموقع',texts2:'كلام الصفحات',warranty:'الضمان',seo:'ظهور الموقع في جوجل',users:'الناس اللي بتدخل البانل',settings:'أقسام الموقع',index:'فهرس الموقع',system:'إعدادات متقدمة',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'تليفونات ولينكات التواصل',chrome:'القائمة وروابط الفوتر',notlisted:'فورم «العربية مش موجودة»',shape:'شكل الموقع',shipping:'محافظات الشحن',install:'مناطق التركيب'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -3248,7 +3248,7 @@ function showArea(id){
    بيفتح شاشة واحدة فيها صفوف كبيرة، وكل صف بيفتح شاشة تعديل واحدة. */
 var ROOMS=[
   {id:'orders',name:'الطلبات',desc:'الطلبات والحجوزات والأرقام',areas:['orders','bookform','stats','stock']},
-  {id:'cars',name:'العربيات والأسعار',desc:'الكتالوج والأسعار والماركات وقطع الكيت وصور الصالون',areas:['cars','prices','brands','pieces','photos']},
+  {id:'cars',name:'العربيات والأسعار',desc:'الكتالوج والأسعار والماركات وقطع الكيت وصور الصالون، وفورم «العربية مش موجودة»',areas:['cars','prices','notlisted','brands','pieces','photos']},
   {id:'site',name:'كلام الموقع وصفحاته',desc:'أقسام الموقع، وكلام كل صفحة، والقائمة اللي فوق، وروابط الفوتر، وتليفونات ولينكات التواصل',areas:['settings','texts','texts2','chrome','sitedata','home','index']},
   {id:'media',name:'الصور والشرائح',desc:'الشرائح اللي بتتقلب، والإعلانات، وسابقة الأعمال، والتقييمات',areas:['slides','banners','gallery','reviews','faq','featured']},
   {id:'look',name:'شكل الموقع',desc:'الألوان والخطوط والمسافات واستدارة الكروت وأحجام الخط',areas:['zina']},
@@ -4402,6 +4402,21 @@ border-radius:12px;padding:10px;background:var(--panel)}
       </div>
       <p class="tstate" id="sdst">—</p>
       <div class="pub" id="sdpubout"></div>
+    </section>
+  </div>
+  <div class="area" data-area="notlisted">
+    <section class="card" data-perm="cars.edit,cars.publish">
+      <h2>فورم «العربية مش موجودة»</h2>
+      <p class="muted" style="margin:0 0 12px">ده اللي بيظهر للزائر لما يدوّر على عربية مش في الكتالوج. تعدّل العنوان وزرار الإرسال وخانات الفورم. النشر بيغيّر اللي الزائر بيشوفه في صفحة الموديلات بس.</p>
+      <p class="muted" style="margin:0 0 10px;font-size:12px">كل سطر = خانة. «الكلام» هو اللي مكتوب فوق الخانة، و«النوع» بيحدد الكيبورد اللي يفتح على الموبايل، و«لازم» معناها الزائر ما يقدرش يبعت من غيرها. الخانات بتروح على واتساب بالنص، مفيش تخزين لبيانات الزوار.</p>
+      <div style="margin-bottom:10px"><label for="nltitle">عنوان الفورم</label><input id="nltitle" type="text" maxlength="200" style="width:100%"><span class="muted" style="display:block;font-size:12px;margin-top:4px">الجملة اللي بتظهر فوق الخانات.</span></div>
+      <div style="margin-bottom:12px"><label for="nlbtn">كلام الزرار</label><input id="nlbtn" type="text" maxlength="40" style="width:100%"><span class="muted" style="display:block;font-size:12px;margin-top:4px">اللي مكتوب على الزرار اللي بيبعت على واتساب.</span></div>
+      <div id="nlrows"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="ghost" type="button" id="nladd">+ خانة</button>
+        <button class="primary" type="button" id="nlsave">احفظ في المسودة</button>
+      </div>
+      <p class="tstate" id="nlst">—</p>
     </section>
   </div>
   <div class="area" data-area="chrome">
@@ -5961,7 +5976,8 @@ export const PARTS_JS = String.raw`(function(){
     {id:'cars',label:'الكتالوج والموديلات',area:'cars',path:'/models',pub:''},
     {id:'shipping',label:'محافظات الشحن',area:'shipping',path:'/book',pub:'shipping/publish'},
     {id:'install',label:'مناطق التركيب عند البيت',area:'install',path:'/book',pub:'install/publish'},
-    {id:'chrome',label:'القائمة وروابط الفوتر',area:'chrome',path:'/',pub:'chrome/publish'}
+    {id:'chrome',label:'القائمة وروابط الفوتر',area:'chrome',path:'/',pub:'chrome/publish'},
+    {id:'notlisted',label:'فورم «العربية مش موجودة»',area:'notlisted',path:'/search',pub:'notlisted/publish'}
   ];
   var byId={};
   PARTS.forEach(function(x){byId[x.id]=x;});
@@ -5993,6 +6009,7 @@ export const PARTS_JS = String.raw`(function(){
     if(g==='shipping'&&window.shipInit)setTimeout(window.shipInit,80);
     if(g==='install'&&window.fitInit)setTimeout(window.fitInit,80);
     if(g==='chrome'&&window.chromeInit)setTimeout(window.chromeInit,80);
+    if(g==='notlisted'&&window.nlInit)setTimeout(window.nlInit,80);
     setTimeout(simplify,150);
   };
   /* ---------- شريط المسودة في شاشة الجزء ---------- */
@@ -6000,7 +6017,7 @@ export const PARTS_JS = String.raw`(function(){
      قبل كده كان في ٣ شاشات بس، والزرار كان مدفون تحت الفورم في الباقي. */
   var BARS=[['slides','slides','/'],['faq','faq','/#faq'],['gallery','gallery','/work'],['brands','brands','/brands'],
     ['reviews','reviews','/#reviews'],['featured','featured','/electric'],
-    ['texts','texts','/'],['sitedata','sitedata','/'],['settings','sections','/'],['banners','banners','/'],['seo','seo','/'],['prices','prices','/models'],['shipping','shipping','/book'],['install','install','/book'],['chrome','chrome','/']];
+    ['texts','texts','/'],['sitedata','sitedata','/'],['settings','sections','/'],['banners','banners','/'],['seo','seo','/'],['prices','prices','/models'],['shipping','shipping','/book'],['install','install','/book'],['chrome','chrome','/'],['notlisted','notlisted','/search']];
   BARS.forEach(function(b){
     var area=document.querySelector('.area[data-area="'+b[0]+'"]');
     if(!area)return;
@@ -6240,6 +6257,63 @@ export const PARTS_JS = String.raw`(function(){
       }).catch(function(){b.disabled=false;});
     });
   }
+  /* فورم «العربية مش موجودة»: عنوان وزرار وخانات. */
+  window.nlInit=function(){
+    var box=document.getElementById('nlrows');
+    if(!box||box.getAttribute('data-done')==='1')return;
+    box.setAttribute('data-done','1');
+    var st=document.getElementById('nlst');
+    var TYPES=[['text','كلام'],['tel','تليفون'],['number','رقم'],['email','إيميل']];
+    function row(f){
+      f=f||{};
+      var d=document.createElement('div');
+      d.setAttribute('style','display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap');
+      var opts=TYPES.map(function(t){return '<option value="'+t[0]+'"'+(f.type===t[0]?' selected':'')+'>'+t[1]+'</option>';}).join('');
+      d.innerHTML='<input type="text" value="'+esc(f.label||'')+'" maxlength="30" placeholder="اسم الخانة" style="flex:1 1 140px" aria-label="اسم الخانة">'
+        +'<select style="flex:0 1 110px" aria-label="نوع الخانة">'+opts+'</select>'
+        +'<label style="display:flex;gap:4px;align-items:center;font-size:12px"><input type="checkbox" style="width:auto"'+(f.required?' checked':'')+'> لازم</label>'
+        +'<button class="ghost" type="button" data-nmv="up" style="min-height:36px" aria-label="فوق">▲</button>'
+        +'<button class="ghost" type="button" data-nmv="down" style="min-height:36px" aria-label="تحت">▼</button>'
+        +'<button class="ghost" type="button" data-nmv="del" style="min-height:36px">حذف</button>';
+      return d;
+    }
+    function fill(doc){
+      document.getElementById('nltitle').value=(doc&&doc.title)||'';
+      document.getElementById('nlbtn').value=(doc&&doc.button)||'';
+      box.innerHTML='';
+      ((doc&&doc.fields)||[]).forEach(function(f){box.appendChild(row(f));});
+    }
+    function collect(){
+      var rows=[].slice.call(box.children).map(function(r){
+        var ins=r.querySelectorAll('input');
+        var sel=r.querySelector('select');
+        return {label:ins[0].value.trim(),type:sel.value,required:ins[1].checked};
+      }).filter(function(x){return x.label;});
+      return {title:document.getElementById('nltitle').value.trim(),button:document.getElementById('nlbtn').value.trim(),fields:rows};
+    }
+    box.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('[data-nmv]'):null;if(!b)return;
+      var r=b.closest('div');var mv=b.getAttribute('data-nmv');
+      if(mv==='del'){if(r.parentNode)r.parentNode.removeChild(r);return;}
+      if(mv==='up'&&r.previousElementSibling)r.parentNode.insertBefore(r,r.previousElementSibling);
+      if(mv==='down'&&r.nextElementSibling)r.parentNode.insertBefore(r.nextElementSibling,r);
+    });
+    document.getElementById('nladd').addEventListener('click',function(){box.appendChild(row({}));});
+    document.getElementById('nlsave').addEventListener('click',function(){
+      var b=this;b.disabled=true;
+      jpost('notlisted/save',collect()).then(function(r){
+        b.disabled=false;
+        if(!r||!r.ok){if(st){st.textContent=(r&&r.error)||'الحفظ مش عارف يتم';st.style.color='#b00';}return;}
+        fill(r.doc);
+        if(st){st.textContent='اتحفظ في المسودة — شوفه في المعاينة قبل النشر';st.style.color='#ffd479';}
+      }).catch(function(){b.disabled=false;if(st){st.textContent='الحفظ مش عارف يتم';st.style.color='#b00';}});
+    });
+    api('notlisted').then(function(r){
+      if(!r||!r.ok){if(st)st.textContent='مش قادر أقرا الفورم';return;}
+      fill((r.hasDraft&&r.draft)?r.draft:r.published);
+      if(st){st.textContent=r.hasDraft?'فيه مسودة لسه مش منشورة — الموقع على النسخة القديمة':'دي النسخة اللي على الموقع';st.style.color=r.hasDraft?'#ffd479':'#8fe3b0';}
+    }).catch(function(){if(st)st.textContent='مش قادر أقرا الفورم';});
+  };
   /* القائمة وروابط الفوتر: تلات قوايم، كل بند ليه كلام ولينك. */
   window.chromeInit=function(){
     var box=document.getElementById('chromeBox');
