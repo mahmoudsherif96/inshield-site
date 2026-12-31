@@ -5520,6 +5520,43 @@ a.primary{background:linear-gradient(160deg,var(--green),#2fb45a);color:#04120b;
 </div></body></html>`;
 }
 
+/* صفحة 404 بنفس قشرة الموقع: نفس الهيدر ونفس الشريط السفلي على الموبايل،
+   والمحتوى هو كارت 404 بس. قبل كده كانت صفحة HTML مستقلة من غير هيدر ولا
+   شريط، وكان فيها بلوك إنجليزي مكرر تحت العربي. */
+const NOT_FOUND_BODY = '<div class="wrap page nf-page" style="padding:56px 0 72px;text-align:center">'
+  + '<div style="font:800 64px/1 \'Segoe UI\',Arial,sans-serif;color:#95CB73;letter-spacing:2px">404</div>'
+  + '<h1 style="font-size:24px;margin:14px 0 8px">الصفحة اللي بتدور عليها مش موجودة</h1>'
+  + '<p class="muted" style="font-size:15px;line-height:1.8;margin:0 auto 22px;max-width:520px">يمكن اللينك اتغيّر أو فيه غلطة في الكتابة. اتفضل ارجع من هنا:</p>'
+  + '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">'
+  + '<a class="btn btn-primary" href="/">الرئيسية</a>'
+  + '<a class="btn" href="/brands">الماركات</a>'
+  + '<a class="btn" href="/models">الموديلات</a>'
+  + '<a class="btn" href="/search">الكيتات</a>'
+  + '<a class="btn" href="https://wa.me/201147020100">واتساب</a>'
+  + '<a class="btn" href="tel:+201147020100">اتصال</a>'
+  + '</div></div>';
+
+async function notFoundShell(env, request, url) {
+  try {
+    const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString(), { headers: request.headers }));
+    let html = await assetRes.text();
+    const before = html;
+    html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
+    html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + NOT_FOUND_BODY + '</section>');
+    if (html === before) return new Response(notFoundPage(), { status: 404, headers: NOT_FOUND_HEADERS });
+    html = html.replace('<html', '<html data-static-page="1"');
+    html = shellLang(html, wantsEn(request));
+    const out = injectHead(html, {
+      title: wantsEn(request) ? 'Page not found - InShield' : 'الصفحة مش موجودة — إن شيلد InShield',
+      desc: wantsEn(request) ? 'This page does not exist. Go back to the homepage.' : 'الصفحة اللي بتدور عليها مش موجودة. ارجع للرئيسية.',
+      image: url.origin + '/assets/img/og/inshield-share-1200x630.jpg'
+    }, url.origin + '/404', true);
+    return new Response(out, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+  } catch (e) {
+    return new Response(notFoundPage(), { status: 404, headers: NOT_FOUND_HEADERS });
+  }
+}
+
 const NOT_FOUND_HEADERS = {
   'content-type': 'text/html; charset=utf-8',
   'cache-control': 'no-store',
@@ -6706,7 +6743,7 @@ async function handleRequest(request, env, ctx) {
       const looksLikePage = /\.(png|jpe?g|webp|gif|svg|ico|css|js|mjs|json|xml|txt|pdf|woff2?|ttf|mp4|webm)$/i.test(path) === false;
       if (res.status === 404 && looksLikePage &&
           ((request.headers.get('accept') || '').indexOf('text/html') !== -1 || request.headers.get('accept') === null || (request.headers.get('accept') || '').indexOf('*/*') !== -1)) {
-        return new Response(notFoundPage(), { status: 404, headers: NOT_FOUND_HEADERS });
+        return await notFoundShell(env, request, url);
       }
       const out = new Response(res.body, res);
       out.headers.set('cache-control', cacheControlFor(path, url.search));

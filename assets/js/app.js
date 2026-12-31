@@ -2147,6 +2147,8 @@
           '<span class="cnt">' + b.models.length + ' ' + countT('count.models', b.models.length) + '</span>' +
           '</a>';
       }).join('');
+    /* أول ١٤ لوجو بيتحمّلوا على طول عشان تبان مع أول رسم. */
+    try{ grid.querySelectorAll('.brand-card img').forEach(function(img,i){ if(i<14) img.loading='eager'; }); }catch(e){}
     }
 
     var more = document.getElementById('brandMore');
@@ -5510,17 +5512,26 @@
   }
 
   /* ---------------- init ---------------- */
+  /* أي جزء من التجهيز لو وقع، الصفحة ما تقفش: بنسجّل اللي وقع في data-init-fail
+     وبنكمّل لحد route() عشان الصفحة الحالية تترسم مهما حصل. قبل كده استثناء
+     واحد في initSlider كان بيخلّي /search تفضل على محتوى السيرفر من غير فورم. */
+  function initSafe(name, fn) {
+    try { fn(); } catch (e) {
+      try { document.documentElement.setAttribute('data-init-fail', name + ': ' + ((e && e.message) || e)); } catch (x) {}
+      if (window.console && console.error) console.error('[init] ' + name, e);
+    }
+  }
   function init() {
-    buildIndex();
-    buildBiIndex();
-    document.getElementById('year').textContent = new Date().getFullYear();
-    applyLang();
-    initSlider();
-    renderHome();
-    bindSearch();
-    hideEmptyLinks();
-    bindHeadSearch();
-    bindContactLinks(document);
+    initSafe('buildIndex', buildIndex);
+    initSafe('buildBiIndex', buildBiIndex);
+    initSafe('year', function () { document.getElementById('year').textContent = new Date().getFullYear(); });
+    initSafe('applyLang', applyLang);
+    initSafe('initSlider', initSlider);
+    initSafe('renderHome', renderHome);
+    initSafe('bindSearch', bindSearch);
+    initSafe('hideEmptyLinks', hideEmptyLinks);
+    initSafe('bindHeadSearch', bindHeadSearch);
+    initSafe('bindContactLinks', function () { bindContactLinks(document); });
     /* زرار الرجوع في المتصفح وإيماءة الرجوع في الموبايل: من غير المستمع ده
        الزائر بيخرج من الموقع بدل ما يرجع صفحة. */
     window.addEventListener('popstate', function () { route(); });
@@ -5543,6 +5554,8 @@
       goPath(href);
     });
     route();
+    /* أول رسم خلص: الشيب والبوكس يظهروا. */
+    try { document.documentElement.classList.add('is-app-ready'); } catch (e) {}
 
     var lb = document.getElementById('lightbox');
     if (lb) {

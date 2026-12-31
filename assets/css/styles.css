@@ -4888,3 +4888,12 @@ html[lang="ar"] .ki-en { display: none !important; }
 /* الوضع العربي: أسماء القطع عربي بس (مفيش إنجليزي جنبها). */
 html[lang="ar"] .kp-en,
 html[lang="ar"] .kp-list .kp-en { display: none !important; }
+
+/* قبل ما التطبيق يجهّز: بوكس الصفحة الفاضي وشيب واتساب ما يبانوش مكسورين. */
+html:not(.is-app-ready) .ap-acts,
+html:not(.is-app-ready) .ap-art { visibility: hidden; }
+
+/* مقاس ثابت للوجو الماركة في الرأس/الشيبس */
+.bl { width: 36px; height: 36px; }
+.bl img { width: 30px; height: 30px; }
+@media (min-width: 900px) { .bl { width: 48px; height: 48px; } .bl img { width: 40px; height: 40px; } }
