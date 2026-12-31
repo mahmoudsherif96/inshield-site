@@ -4326,6 +4326,27 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div class="pub" id="sdpubout"></div>
     </section>
   </div>
+  <div class="area" data-area="shape">
+    <section class="card" data-perm="theme.edit,theme.publish">
+      <h2>شكل الموقع</h2>
+      <p class="muted" style="margin:0 0 12px">المسافات بين الأقسام، واستدارة الكروت، وحجم الكارت، وظله. أي خانة تسيبها فاضية معناها «زي ما هو» — مفيش أي تغيير في الموقع منها.</p>
+      <form id="shpform">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <div style="flex:1 1 200px"><label for="shpgap">المسافة بين الأقسام (بكسل)</label><input id="shpgap" type="number" min="0" max="160" step="1" dir="ltr" placeholder="زي ما هو"></div>
+          <div style="flex:1 1 200px"><label for="shprad">استدارة الكروت (بكسل)</label><input id="shprad" type="number" min="0" max="40" step="1" dir="ltr" placeholder="زي ما هو"></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+          <div style="flex:1 1 200px"><label for="shppad">حشو الكارت (بكسل) — بيكبّر ويصغّر الكارت</label><input id="shppad" type="number" min="0" max="40" step="1" dir="ltr" placeholder="زي ما هو"></div>
+          <div style="flex:1 1 200px"><label for="shpshad">ظل الكروت</label><select id="shpshad"><option value="auto">زي ما هو</option><option value="none">مفيش ظل</option><option value="soft">خفيف</option><option value="strong">واضح</option></select></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button class="primary" type="button" id="shpsave">احفظ في المسودة</button>
+          <button class="ghost" type="button" id="shpreset">رجّع زي ما هو</button>
+        </div>
+      </form>
+      <p class="tstate" id="shpst">—</p>
+    </section>
+  </div>
   <div class="area" data-area="zina">
     <section class="card" data-perm="theme.edit,theme.publish,fonts.edit,fonts.publish">
       <h2>الزينة</h2>
@@ -6021,10 +6042,48 @@ export const PARTS_JS = String.raw`(function(){
      شاشة واحدة لكل حاجة شكل الموقع. كروت الألوان والخطوط بتتنقل جوّاها زي ما
      هي (نفس العناصر ونفس الأزرار، مفيش خانة اتشالت)، والشاشتين القديمين بيفضلوا
      فاضيين فبيختفوا من القايمة لوحدهم. */
+  /* شكل الموقع: مسافات واستدارة وحجم وظل. الحفظ في المسودة بس، والنشر من
+     شريط الزينة اللي فوق مع الألوان والخطوط. */
+  function shapeInit(){
+    var form=document.getElementById('shpform');
+    if(!form||form.getAttribute('data-ready')==='1')return;
+    form.setAttribute('data-ready','1');
+    var st=document.getElementById('shpst');
+    function val(id){var v=document.getElementById(id).value.trim();return v===''?null:Number(v);}
+    function paint(x){
+      x=x||{};
+      document.getElementById('shpgap').value=(x.secGap===null||x.secGap===undefined)?'':x.secGap;
+      document.getElementById('shprad').value=(x.cardRadius===null||x.cardRadius===undefined)?'':x.cardRadius;
+      document.getElementById('shppad').value=(x.cardPad===null||x.cardPad===undefined)?'':x.cardPad;
+      document.getElementById('shpshad').value=x.shadow||'auto';
+    }
+    api('shape').then(function(r){
+      if(!r||!r.ok){if(st)st.textContent='مش قادر أقرا شكل الموقع';return;}
+      paint(r.hasDraft&&r.draft?r.draft:r.published);
+      if(st){st.textContent=r.hasDraft?'فيه شكل محفوظ في المسودة — الموقع لسه على القديم':'زي ما هو، مفيش تغيير';st.style.color=r.hasDraft?'#ffd479':'#8fe3b0';}
+    }).catch(function(){if(st)st.textContent='مش قادر أقرا شكل الموقع';});
+    document.getElementById('shpsave').addEventListener('click',function(){
+      var b=this;b.disabled=true;
+      jpost('shape/save',{secGap:val('shpgap'),cardRadius:val('shprad'),cardPad:val('shppad'),shadow:document.getElementById('shpshad').value}).then(function(r){
+        b.disabled=false;
+        if(!r||!r.ok){if(st){st.textContent=(r&&r.error)||'الحفظ مش عارف يتم';st.style.color='#b00';}return;}
+        paint(r.shape);
+        if(st){st.textContent='اتحفظ في المسودة — شوفه في المعاينة قبل النشر';st.style.color='#ffd479';}
+        if(window.toast)toast('الشكل اتحفظ في المسودة');
+      }).catch(function(){b.disabled=false;if(st){st.textContent='الحفظ مش عارف يتم';st.style.color='#b00';}});
+    });
+    document.getElementById('shpreset').addEventListener('click',function(){
+      var b=this;b.disabled=true;
+      jpost('shape/discard',{}).then(function(){
+        b.disabled=false;paint(null);
+        if(st){st.textContent='رجعنا زي ما هو — مفيش تغيير';st.style.color='#8fe3b0';}
+      }).catch(function(){b.disabled=false;});
+    });
+  }
   function zina(){
     var box=document.getElementById('zinabox');
     if(!box||box.getAttribute('data-done')==='1')return;
-    ['theme','fonts'].forEach(function(id){
+    ['theme','fonts','shape'].forEach(function(id){
       var a=document.querySelector('.area[data-area="'+id+'"]');
       if(!a)return;
       [].slice.call(a.children).forEach(function(c){
@@ -6060,15 +6119,15 @@ export const PARTS_JS = String.raw`(function(){
         st.style.color=has?'#ffd479':'#8fe3b0';
       }
       function refresh(){
-        Promise.all([api('theme'),api('fonts')]).then(function(r){
-          var has=!!((r[0]&&r[0].hasDraft)||(r[1]&&r[1].hasDraft));
+        Promise.all([api('theme'),api('fonts'),api('shape')]).then(function(r){
+          var has=!!((r[0]&&r[0].hasDraft)||(r[1]&&r[1].hasDraft)||(r[2]&&r[2].hasDraft));
           paint(has);
         }).catch(function(){st.textContent='مش قادر أقرا حالة الزينة';});
       }
       bar.querySelector('[data-zact="pv"]').addEventListener('click',function(){preview('zina','/',this);});
       bar.querySelector('[data-zact="pub"]').addEventListener('click',function(){
         var b=this;b.disabled=true;
-        Promise.all([jpost('theme/publish',{}),jpost('fonts/publish',{})]).then(function(r){
+        Promise.all([jpost('theme/publish',{}),jpost('fonts/publish',{}),jpost('shape/publish',{})]).then(function(r){
           b.disabled=false;
           var bad=r.filter(function(x){return !x||!x.ok;});
           if(bad.length){st.textContent=(bad[0]&&bad[0].error)||'النشر مش عارف يتم';st.style.color='#b00';return;}
@@ -6080,12 +6139,13 @@ export const PARTS_JS = String.raw`(function(){
       bar.querySelector('[data-zact="drop"]').addEventListener('click',function(){
         if(!confirm('تمسح مسودة الألوان والخطوط وترجع للمنشور؟'))return;
         var b=this;b.disabled=true;
-        Promise.all([jpost('theme/discard',{}),jpost('fonts/discard',{})]).then(function(){
+        Promise.all([jpost('theme/discard',{}),jpost('fonts/discard',{}),jpost('shape/discard',{})]).then(function(){
           b.disabled=false;paint(false);st.textContent='المسودة اتمسحت — رجعنا للمنشور';st.style.color='#cfe3d7';
         }).catch(function(){b.disabled=false;});
       });
       refresh();
     }
+    shapeInit();
     if(window.buildNav)window.buildNav();
   }
   /* فورمات «أضف جديد» في الشاشات اللي فيها قايمة أو جدول فوقها: بتتطوى في

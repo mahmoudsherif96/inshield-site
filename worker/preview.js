@@ -40,6 +40,8 @@ export const PV_PARTS = {
   } },
   featured: { draft: 'featured:draft', pick: function (d) { return { featured: { keys: d.featured, electric: d.electric, title: d.title } }; } },
   theme: { swap: ['theme:live', 'theme:draft'] },
+  /* شكل الموقع: مسافات واستدارة وحجم وظل — نفس فكرة الألوان. */
+  shape: { swap: ['shape:live', 'shape:draft'] },
   fonts: { swap: ['fonts:live', 'fonts:draft'] },
   /* الأقسام والبانرات والسيو: المسودة مفتاح لوحده، والمنشور مفتاح تاني،
      فالمعاينة بتقرا مفتاح المسودة مكان المنشور وقت الطلب ده بس. */
@@ -62,7 +64,7 @@ export const PV_PARTS = {
   texts: { swap: ['texts:v1', 'texts:draft'] },
   sitedata: { swap: ['site:live', 'site:draft'] },
   /* الزينة: الألوان والخطوط مع بعض في معاينة واحدة. */
-  zina: { group: ['theme', 'fonts'] },
+  zina: { group: ['theme', 'fonts', 'shape'] },
   /* كل الموقع بمسوداته مرة واحدة: زرار «معاينة الموقع كله». */
   all: { all: true }
 };

@@ -205,6 +205,10 @@ export const ROUTE_PERMS = {
   'POST fonts/reset': ['fonts.edit'],
   'POST fonts/discard': ['fonts.edit'],
   'POST fonts/publish': ['fonts.publish'],
+  'GET shape': ['theme.edit', 'theme.publish'],
+  'POST shape/save': ['theme.edit'],
+  'POST shape/discard': ['theme.edit'],
+  'POST shape/publish': ['theme.publish'],
   'GET views': ['views.read'],
   'POST taps/clear': ['views.read'],
   'GET day-rows': ['views.read'],
@@ -664,7 +668,7 @@ async function readRepoFile(env, file) {
 const THEME_FILE = '/assets/data/theme.json';
 const THEME_GROUPS = [
   { id: 'core', label: 'الألوان الأساسية', rows: true, tokens: [
-    { token: '--bg', label: 'خلفية الصفحة', hidden: true },
+    { token: '--bg', label: 'خلفية الصفحة' },
     { token: '--bg-2', label: 'خلفية ثانوية (الأقسام الفاتحة)' },
     { token: '--panel', label: 'خلفية الكروت' },
     { token: '--panel-2', label: 'خلفية الكروت الثانوية', hidden: true },
@@ -2437,9 +2441,49 @@ async function mergedPages(env, request, memo) {
 
 /* الألوان اللي الموقع بيقراها. ملف صغير (سطر واحد) وبيتجدد كل دقيقة، عشان أي
    نشر يبان بسرعة من غير ما نكسر كاش الـCSS الأساسي. */
+/* ---- شكل الموقع: المسافات والاستدارة وحجم الكارت والظل ---------------------
+   كل القيم اختيارية، والفاضي معناه «زي ما هو». لو ما اتلمستش، /theme.css ما
+   بيطلّعش ولا سطر زيادة والموقع بيفضل بالظبط زي ما هو. */
+const SHAPE_KEY_LIVE = 'shape:live';
+const SHAPE_KEY_DRAFT = 'shape:draft';
+const SHAPE_RANGES = { secGap: [0, 160], cardRadius: [0, 40], cardPad: [0, 40] };
+const SHAPE_SHADOWS = {
+  none: 'none',
+  soft: '0 1px 2px rgba(11,15,12,.06)',
+  strong: '0 10px 28px rgba(11,15,12,.14)'
+};
+const SHAPE_CHOICES = ['auto', 'none', 'soft', 'strong'];
+/* أي رقم جاي من اللوحة بيتقصّ على المدى المسموح، وأي قيمة مش رقم بترجع null
+   (يعني «زي ما هو»). مفيش قيمة من اللوحة بتوصل للـCSS من غير ما تعدّي هنا. */
+function shapeClean(doc) {
+  const src = (doc && typeof doc === 'object' && doc.shape && typeof doc.shape === 'object') ? doc.shape : (doc || {});
+  const out = {};
+  for (const k of Object.keys(SHAPE_RANGES)) {
+    const raw = src[k];
+    const n = Number(raw);
+    if (raw === null || raw === undefined || raw === '' || !Number.isFinite(n)) { out[k] = null; continue; }
+    out[k] = Math.max(SHAPE_RANGES[k][0], Math.min(SHAPE_RANGES[k][1], Math.round(n)));
+  }
+  out.shadow = SHAPE_CHOICES.indexOf(String(src.shadow || 'auto')) > -1 ? String(src.shadow || 'auto') : 'auto';
+  return out;
+}
+async function readShapeLive(env) { return shapeClean(await kvJson(env, SHAPE_KEY_LIVE)); }
+function shapeCss(shape) {
+  const s = shapeClean(shape);
+  const cards = '.model-card,.cat-tile,.isr-card,.feat-card,[class$="-card"]';
+  const rules = [];
+  if (s.secGap !== null) rules.push('main > section + section{margin-top:' + s.secGap + 'px}');
+  if (s.cardRadius !== null) rules.push(cards + '{border-radius:' + s.cardRadius + 'px}');
+  if (s.cardPad !== null) rules.push(cards + '{padding:' + s.cardPad + 'px}');
+  if (s.shadow !== 'auto') rules.push(cards + '{box-shadow:' + (SHAPE_SHADOWS[s.shadow] || 'none') + '}');
+  return rules.length ? '/* شكل الموقع — من اللوحة */\n' + rules.join('\n') + '\n' : '';
+}
+
 async function themeStyles(env, request) {
   const { theme } = await effectiveTheme(env, request);
-  return new Response(themeCss(theme), {
+  let extra = '';
+  try { extra = shapeCss(await readShapeLive(env)); } catch (e) { extra = ''; }
+  return new Response(themeCss(theme) + extra, {
     headers: {
       'content-type': 'text/css; charset=utf-8',
       'cache-control': 'public, max-age=60',
@@ -3617,6 +3661,45 @@ async function apiInner(request, env, url, ctx) {
     return jsonResp({ ok: true, commit: commit, commitError: commitError, fonts: fonts, publishedAt: doc.updated });
   }
 
+  /* شكل الموقع: مسافات، استدارة، حجم الكارت، الظل. مسودة ونشر زي أي جزء. */
+  if (path === 'shape' && method === 'GET') {
+    const draftDoc = await kvJson(env, SHAPE_KEY_DRAFT);
+    const liveDoc = await kvJson(env, SHAPE_KEY_LIVE);
+    return jsonResp({
+      ok: true,
+      published: shapeClean(liveDoc),
+      draft: draftDoc ? shapeClean(draftDoc) : null,
+      hasDraft: !!draftDoc,
+      ranges: SHAPE_RANGES,
+      shadows: SHAPE_CHOICES,
+      canPublish: hasPerm(session.user, ['theme.publish'])
+    });
+  }
+  if (path === 'shape/save' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات مش مقروءة' }, 400); }
+    const shape = shapeClean(body);
+    await env.CATALOGUE_KV.put(SHAPE_KEY_DRAFT, JSON.stringify({ shape: shape, updatedAt: new Date().toISOString() }));
+    return jsonResp({ ok: true, shape: shape, draft: true });
+  }
+  if (path === 'shape/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete(SHAPE_KEY_DRAFT);
+    return jsonResp({ ok: true });
+  }
+  if (path === 'shape/publish' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { body = {}; }
+    const draftDoc = await kvJson(env, SHAPE_KEY_DRAFT);
+    const shape = (body && (body.shape || body.secGap !== undefined || body.shadow !== undefined)) ? shapeClean(body) : (draftDoc ? shapeClean(draftDoc) : null);
+    if (!shape) return jsonResp({ ok: false, error: 'مفيش شكل محفوظ تنشره' }, 400);
+    const publishedAt = new Date().toISOString();
+    await env.CATALOGUE_KV.put(SHAPE_KEY_LIVE, JSON.stringify({ shape: shape, publishedAt: publishedAt }));
+    await env.CATALOGUE_KV.delete(SHAPE_KEY_DRAFT);
+    return jsonResp({ ok: true, shape: shape, publishedAt: publishedAt, publishCount: await bumpPublish(env, 'shape') });
+  }
+
   /* Web Analytics من كلاودفلير: الأرقام اللي البيكون بيبعتها، مش عدّادنا.
      قراية بس من GraphQL، والتوكن مخزّن كسيكرت في الوركر. أي فشل بيرجع
      ok:false مع السبب — الكارت بيقول مش عارف، مش صفر. */
@@ -4492,6 +4575,7 @@ async function apiInner(request, env, url, ctx) {
       { id: 'featured', label: 'الأكثر مبيعاً والكهربا', area: 'featured', path: '/electric', pub: 'featured/publish', draft: 'featured:draft' },
       { id: 'theme', label: 'الزينة — الألوان', area: 'zina', path: '/', pub: 'theme/publish', draft: 'theme:draft' },
       { id: 'fonts', label: 'الزينة — الخطوط', area: 'zina', path: '/', pub: 'fonts/publish', draft: 'fonts:draft' },
+      { id: 'shape', label: 'الزينة — الشكل', area: 'zina', path: '/', pub: 'shape/publish', draft: 'shape:draft' },
       { id: 'texts', label: 'نصوص الموقع', area: 'texts', path: '/', pub: 'texts/publish', draft: 'texts:draft' },
       { id: 'sitedata', label: 'بيانات الموقع', area: 'sitedata', path: '/', pub: 'site-data/publish', draft: 'site:draft' },
       { id: 'sections', label: 'الأقسام', area: 'settings', path: '/', pub: 'sections/publish', draft: 'sections:draft' },
