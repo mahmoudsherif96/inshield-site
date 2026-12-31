@@ -692,6 +692,9 @@ body.has-pagebg #view-app #mFilter,
 body.has-pagebg #view-app #mFilter .bi-ar,
 body.has-pagebg #view-app #mFilter .bi-en{color:#0d1a12 !important}
 
+/* the note lines sit straight on the page photo, so they get their own dark panel */
+body.has-pagebg .m-unc-note{background:rgba(9,19,13,.74) !important;color:#f2f7f4 !important;padding:10px 14px !important;border-radius:14px !important;max-width:74ch}
+
 /* letter rail on a wide screen: all 27 fit without scrolling */
 @media (min-width:760px){
   .sel-pop .sel-rail{padding:8px 0 6px !important}
