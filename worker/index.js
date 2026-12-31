@@ -8734,7 +8734,15 @@ export default {
       if (wantsEn(request) && /text\/html/i.test(outRes.headers.get('content-type') || '')) {
         const h = new Headers(outRes.headers);
         h.set('cache-control', 'private, max-age=0, no-store');
-        return new Response(outRes.body, { status: outRes.status, headers: h });
+        /* الزائر الإنجليزي: الصفحة نفسها بتتعلّم إنجليزي في السيرفر (lang/dir
+           وكلام القشرة)، مش بس العنوان. جوجل وقارئ الشاشة بيقروا السمة دي،
+           فلو فضلت ar/rtl الصفحة بتتقرا غلط. نفس اللي /warranty بيعمله. */
+        let body = null;
+        try { body = await outRes.text(); } catch (e) { body = null; }
+        if (body == null) return new Response(outRes.body, { status: outRes.status, headers: h });
+        const en = shellLang(body, true);
+        h.delete('content-length');
+        return new Response(en, { status: outRes.status, headers: h });
       }
     } catch (e) { /* لو الترويسات مش قابلة للتعديل نكمّل بالرد زي ما هو */ }
     try {
