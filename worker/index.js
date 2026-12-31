@@ -1132,6 +1132,12 @@ function kvMemBust(key) {
    الـwrapper اللي بيفضّي الكاش. التست بينده الدالة دي بعد الكتابة المباشرة. */
 export function resetKvMemo() { KV_MEM.clear(); }
 
+/* حصة التخزين اليومية بتتحسب على القراءات اللي بتوصل لكلاودفلير. القراءة
+   المتخزنة على الحافة (cacheTtl) مش بتتحسب، فكل مفتاح بياخد ٦٠ ثانية كاش
+   افتراضي، وأي كتابة على المفتاح بتفضّي الكاش لوحده. المعاينة مستثناة. */
+const KV_CACHE_TTL = 60;
+let KVGETS = 0;
+
 async function kvJson(env, key, ttl) {
   /* في وضع المعاينة ممنوع نقرا أو نكتب كاش الذاكرة: القيمة هناك هي المنشور
      بعد ما المسودة اتحطت عليه، ولو دخلت الكاش بتظهر للزوار. */
@@ -1142,7 +1148,9 @@ async function kvJson(env, key, ttl) {
   }
   try {
     if (!env.CATALOGUE_KV) return null;
-    const v = await env.CATALOGUE_KV.get(key, ttl ? { type: 'json', cacheTtl: ttl } : 'json');
+    const useTtl = pv ? 0 : (ttl || KV_CACHE_TTL);
+    KVGETS++;
+    const v = useTtl ? await env.CATALOGUE_KV.get(key, { type: 'json', cacheTtl: useTtl }) : await env.CATALOGUE_KV.get(key, 'json');
     return pv ? v : kvMemSet(key, v);
   } catch (e) { return null; }
 }
@@ -8552,6 +8560,7 @@ export default {
     })());
   },
   async fetch(request, env, ctx) {
+    KVGETS = 0;
     /* الدومين الجديد هو العنوان الرسمي للموقع. أي طلب جاي على لينك workers.dev
        بيحوّل 301 على inshieldprotection.com بنفس المسار والاستعلام، عشان جوجل
        ما يشوفش نسختين من نفس الصفحة. الدومين الجديد ما بيتحوّلش على نفسه. */
@@ -8603,6 +8612,14 @@ export default {
         return new Response(outRes.body, { status: outRes.status, headers: h });
       }
     } catch (e) { /* لو الترويسات مش قابلة للتعديل نكمّل بالرد زي ما هو */ }
+    try {
+      if (new URL(request.url).searchParams.get('kvstats') === '1') {
+        const h = new Headers(outRes.headers);
+        h.set('x-kv-gets', String(KVGETS));
+        h.set('cache-control', 'no-store');
+        return new Response(outRes.body, { status: outRes.status, headers: h });
+      }
+    } catch (e) {}
     return outRes;
   }
 };
