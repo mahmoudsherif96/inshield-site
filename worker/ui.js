@@ -2050,7 +2050,9 @@ function paintWarranty(){
     var d=x.at?new Date(x.at).toLocaleDateString('ar-EG'):'—';
     var cert=x.cert||('/api/admin/warranty/cert?id='+encodeURIComponent(x.id));
     return '<tr><td dir="ltr" style="font-weight:700">'+h(x.num||'')+'</td><td dir="ltr">'+h(d)+'</td><td>'+h(x.name||'')+'</td><td dir="ltr">'+h(x.phone||'')+'</td><td>'+h(x.plate||'')+'</td><td>'+h(x.model||'')+'</td><td class="muted">'+h(x.pieces||'')+'</td>'+
-      '<td style="white-space:nowrap"><a class="ghost" href="'+h(cert)+'" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px;border:1px solid var(--line2);border-radius:8px;font-size:12px">الشهادة</a>  <button class="ghost" data-wedit="'+h(x.id)+'" type="button">تعديل</button> <button class="ghost" data-wdel="'+h(x.id)+'" type="button">حذف</button></td></tr>';
+      '<td style="white-space:nowrap"><a class="ghost" href="'+h(cert)+'" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px;border:1px solid var(--line2);border-radius:8px;font-size:12px">الشهادة</a>'
+      +(x.wa?' <a class="ghost" href="'+h(x.wa)+'" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px;border:1px solid #8CC63E;border-radius:8px;font-size:12px;font-weight:700">ابعت على واتساب</a>':'')
+      +' <button class="ghost" data-wedit="'+h(x.id)+'" type="button">تعديل</button> <button class="ghost" data-wdel="'+h(x.id)+'" type="button">حذف</button></td></tr>';
   }).join('');
   [].forEach.call(tb.querySelectorAll('[data-wedit]'),function(b){b.addEventListener('click',function(){
     var x=wById(b.getAttribute('data-wedit'));if(!x)return;

@@ -4075,8 +4075,15 @@ async function apiInner(request, env, url, ctx) {
          وإلا الرقم القديم المحسوب - نفس الرقم اللي اطبع. */
       const num = warrantyNum(x);
       const cert = '/api/cert.pdf?id=' + encodeURIComponent(String(x.id || '')) + '&t=' + (await certToken(env, String(x.id || '')));
-      try { return Object.assign({}, x, { num: num, cert: cert, pdf: warrantyPdfData(x) }); }
-      catch (e) { return Object.assign({}, x, { num: num, cert: cert }); }
+      /* لينك الشهادة اللي بيتبعت للعميل: صالح ٢٠ سنة، وبيعرض الشهادة في المتصفح
+         من غير تسجيل دخول. الرقم السري جوه اللينك هو اللي بيمنع التخمين. */
+      const forever = await certToken(env, String(x.id || ''), Date.now() + 20 * 365 * 864e5);
+      const view = url.origin + '/cert?id=' + encodeURIComponent(String(x.id || '')) + '&t=' + forever;
+      const waPhone = String(x.phone || '').replace(/[^0-9]/g, '').replace(/^0+/, '');
+      const waText = 'شهادة ضمان InShield لسيارة ' + String(x.model || '') + ': ' + view;
+      const wa = waPhone ? 'https://wa.me/2' + waPhone.replace(/^20/, '') + '?text=' + encodeURIComponent(waText) : '';
+      try { return Object.assign({}, x, { num: num, cert: cert, certView: view, wa: wa, pdf: warrantyPdfData(x) }); }
+      catch (e) { return Object.assign({}, x, { num: num, cert: cert, certView: view, wa: wa }); }
     }));
     /* تسخين الملفات في الخلفية: اللي بيفتح اللوحة بيجهّز ملفات الشهادات
        مرة واحدة، فالتحميل بعد كده ما بيستناش الرسم. */
@@ -6204,6 +6211,31 @@ async function handleRequest(request, env, ctx) {
       if (path === '/' || path === '/index.html') return await homePage(env, request, path, memo);
       /* صفحة فحص الضمان: صفحة عامة، بنفس الهيدر والفوتر. السكربت بتاعها ملف
          منفصل عشان سياسة المحتوى ما بتسمحش بسكربت جوّه الصفحة. */
+      /* شهادة الضمان للعميل: صفحة مفتوحة، بس محمية بتوقيع اللينك. */
+      if (path === '/cert' && request.method === 'GET') {
+        const id = String(url.searchParams.get('id') || '');
+        const tok = String(url.searchParams.get('t') || '');
+        const okTok = id && tok ? await certTokenOk(env, id, tok) : false;
+        if (!okTok) return new Response(plainPage('الشهادة مش موجودة', 'اللينك ده مش صالح. اطلب مننا لينك جديد.', ''), { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+        const items = await warrantyList(env);
+        const rec = items.filter(function (x) { return String(x.id) === id; })[0];
+        if (!rec) return new Response(plainPage('الشهادة مش موجودة', 'مفيش سجل بالرقم ده.', ''), { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+        const win = warrantyWindow(rec.at ? String(rec.at).slice(0, 10) : '', cairoToday());
+        const num = String(warrantyNum(rec) || '');
+        const pdf = '/api/cert.pdf?id=' + encodeURIComponent(id) + '&t=' + tok;
+        const body = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+          + '<meta name="viewport" content="width=device-width,initial-scale=1">'
+          + '<title>شهادة ضمان InShield</title><meta name="robots" content="noindex,nofollow">'
+          + '<style>body{margin:0;background:#f5f7f5;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:14px}'
+          + '.bar{display:flex;gap:10px;justify-content:center;margin:0 auto 14px;max-width:560px}'
+          + '.bar a{flex:1;text-align:center;text-decoration:none;padding:14px;border-radius:12px;font-weight:700;background:#8CC63E;color:#111}'
+          + '.bar a.ghost{background:#fff;border:1px solid #d8d8d8;color:#222}'
+          + CERT_VIEW_CSS + '</style></head><body>'
+          + '<div class="bar"><a href="' + pdf + '">نزّل الشهادة PDF</a><a class="ghost" href="https://inshieldprotection.com/warranty">افحص الضمان</a></div>'
+          + certViewHtml(Object.assign({}, rec, { num: num }), win, num)
+          + '</body></html>';
+        return new Response(body, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, max-age=0', 'x-robots-tag': 'noindex, nofollow' } });
+      }
       if (path === '/book') {
         const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString(), { headers: request.headers }));
         let html = await assetRes.text();
