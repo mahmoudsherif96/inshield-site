@@ -10966,8 +10966,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/chery-fulwin-a8l-2025.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/chery-fulwin-a8l-2025.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "chery-fulwin-a8-2024",
@@ -11411,8 +11411,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/chery-arrizo-8-pro-2025.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/chery-arrizo-8-pro-2025.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "chery-arrizo-5-2023-2027",
@@ -12068,8 +12068,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/chery-tiggo-8-pro-2025-2027.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/chery-tiggo-8-pro-2025-2027.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "chery-tiggo-8-pro-max-2025-2027",

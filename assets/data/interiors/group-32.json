@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 43,
+ "count": 46,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -548,6 +548,45 @@
    "license_class": "gallery",
    "source_url": "https://www.sohu.com/a/681134390_588935",
    "evidence": "Sohu Autos photograph of a Yuan Pro cabin (2023 facelift, the current Yuan Pro - no newer generation exists): front seats, dashboard, centre screen and console, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "chery-arrizo-8-pro-2025",
+   "file": "assets/img/interiors/chery-arrizo-8-pro-2025.jpg",
+   "serve_as": "assets/img/interiors/chery-arrizo-8-pro-2025.jpg?v=2",
+   "supersedes": true,
+   "title": "Chery Arrizo 8 Pro interior (Autohome gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.autohome.com.cn/cars/imgs-8041-71778-10-x/11021207.html",
+   "evidence": "Autohome gallery photograph of an Arrizo 8 Pro cabin: whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "chery-fulwin-a8l-2025",
+   "file": "assets/img/interiors/chery-fulwin-a8l-2025.jpg",
+   "serve_as": "assets/img/interiors/chery-fulwin-a8l-2025.jpg?v=2",
+   "supersedes": true,
+   "title": "Chery Fulwin A8L interior (Autohome gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.autohome.com.cn/cars/imgs-7863-69918-10-553/10465702.html",
+   "evidence": "Autohome gallery photograph of a Fulwin A8L cabin: whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "chery-tiggo-8-pro-2025-2027",
+   "file": "assets/img/interiors/chery-tiggo-8-pro-2025-2027.jpg",
+   "serve_as": "assets/img/interiors/chery-tiggo-8-pro-2025-2027.jpg?v=2",
+   "supersedes": true,
+   "title": "Chery Tiggo 8 Pro interior (Autohome gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.autohome.com.cn/cars/imgs-6547-69953-10-3684/10302864.html",
+   "evidence": "Autohome gallery photograph of a Tiggo 8 Pro cabin (2025): whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
    "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
   }
  ]
