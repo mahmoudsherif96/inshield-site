@@ -1,8 +1,8 @@
 {
- "version": 40,
+ "version": 41,
  "updated": "2026-12-31",
  "note": "كروت الكيت الجديدة (ستايل ٣٠ ديسمبر). الـhandle هنا هو الوحيد اللي بيعرض كارت على صفحة الموديل. الملف: assets/img/cards2/<handle>.webp",
- "count": 652,
+ "count": 653,
  "handles": [
   "acura-adx-2025-2027-interior-protection-kit-pre-cut-film",
   "acura-integra-2023-2027-interior-protection-kit",
@@ -31,6 +31,7 @@
   "arcfox-kaola-2023-2026-interior-protection-kit-pre-cut-film",
   "aston-martin-db11type2-interior-protector-advanced-kit-2018-2023",
   "aston-martin-db12-interior-protection-kit-2024",
+  "aston-martin-dbs-2018-2023-interior-protection-kit",
   "aston-martin-dbx-2021-interior-protection-kit",
   "aston-martin-dbx-2025-2027-interior-protection-kit-pre-cut-film",
   "aston-martin-dbx-interior-protection-kit-2022-2024",
