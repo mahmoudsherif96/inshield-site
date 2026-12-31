@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 70,
+ "count": 71,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -899,6 +899,19 @@
    "license_class": "gallery",
    "source_url": "https://www.southmorangmotorgroup.com.au/models/j8",
    "evidence": "Dealer photograph of a Jaecoo J8 cabin, the car sold in Egypt as the JAC J8 (the J7/J8 rows on this site follow Jaecoo naming; Jaecoo J8 is the export version of the Chery Tiggo 9): whole dashboard, twin screens, console and front seats, no watermark. This row showed an exterior shot; it now carries a real cabin photo.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "xpeng-g6-2025",
+   "file": "assets/img/interiors/xpeng-g6-2025.jpg",
+   "serve_as": "assets/img/interiors/xpeng-g6-2025.jpg?v=2",
+   "supersedes": true,
+   "title": "XPeng G6 interior (Autohome gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://car3.autoimg.cn/cardfs/product/g31/M07/6F/EA/autohomecar__ChxoHmfTIe2ADZXIAC9bhqJmwdA255.jpg",
+   "evidence": "Autohome 内饰图库, XPeng G6 2025款 625 长续航 Max 科技版, image 1/39 (black/deep-space-grey cabin): full dashboard, steering wheel, centre screen, console and front seats, photographed outdoors, no watermark.",
    "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
   }
  ]

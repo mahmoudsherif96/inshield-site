@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 195,
+ "count": 194,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -686,17 +686,6 @@
    "evidence": "commons-category-tree",
    "years_hit": [],
    "note": ""
-  },
-  {
-   "model": "xpeng-g6-2025",
-   "file": "assets/img/interiors/xpeng-g6-2025.jpg",
-   "title": "XPENG G6 dashboard in Dark Gray (xpeng.com/g6)",
-   "artist": "XPENG",
-   "license": "Manufacturer press asset",
-   "license_class": "official-press",
-   "evidence": "manufacturer-model-page",
-   "years_hit": [],
-   "note": "manufacturer press photograph"
   },
   {
    "model": "baic-u5-plus-2023-2027",
@@ -3028,6 +3017,17 @@
     800
    ],
    "bytes": 212839
+  },
+  {
+   "model": "xpeng-g6-2025",
+   "file": "assets/img/interiors/xpeng-g6-2025.jpg",
+   "title": "XPENG G6 dashboard in Dark Gray (xpeng.com/g6)",
+   "artist": "XPENG",
+   "license": "Manufacturer press asset",
+   "license_class": "official-press",
+   "evidence": "manufacturer-model-page",
+   "years_hit": [],
+   "note": "manufacturer press photograph"
   }
  ]
 }

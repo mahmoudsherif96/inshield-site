@@ -53511,8 +53511,8 @@
        "canonical": "Screen"
       }
      ],
-     "interior": "assets/img/interiors/xpeng-g6-2025.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/xpeng-g6-2025.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "xpeng-g7-2025-2027",
