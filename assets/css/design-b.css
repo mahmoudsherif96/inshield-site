@@ -595,7 +595,7 @@ footer.site-foot .foot-social a{border-color:rgba(255,255,255,.16) !important}
 /* --- phones: a big sheet under the field, never over it, list scrolls --- */
 @media (max-width:759px){
   #chooserBar .sel-pop{top:calc(100% + 6px) !important;bottom:auto !important;
-    height:auto !important;max-height:min(50vh,400px) !important;
+    height:auto !important;max-height:min(52vh,420px) !important;
     border-radius:16px !important;overflow:hidden !important;z-index:9999 !important}
   #chooserBar .sel-pop .sel-list{max-height:none !important;overflow-y:auto !important;
     -webkit-overflow-scrolling:touch !important;overscroll-behavior:contain !important}
@@ -691,3 +691,28 @@ body.has-pagebg #view-app .scr-card .scr-sub{color:#f2f7f4 !important}
 body.has-pagebg #view-app #mFilter,
 body.has-pagebg #view-app #mFilter .bi-ar,
 body.has-pagebg #view-app #mFilter .bi-en{color:#0d1a12 !important}
+
+/* letter rail on a wide screen: all 27 fit without scrolling */
+@media (min-width:760px){
+  .sel-pop .sel-rail{padding:8px 0 6px !important}
+  .sel-pop .sel-rail button{height:19px !important;min-height:19px !important;line-height:19px !important}
+  .sel-pop .sel-rail .sr-all{height:20px !important;line-height:20px !important;margin-bottom:3px !important}
+}
+
+/* the chooser card must never clip its own pickers, at any width */
+html body #chooserBar,
+html body #chooserBar .wrap,
+html body #chooserBar #selRow,
+html body #chooserBar #selRow .sel-row{overflow:visible !important}
+
+/* =====================================================================
+   pass 13 — /screens (الشاشات والعدادات): the brand chips are white
+   cards, so their words must be dark at rest, never only on hover
+   ===================================================================== */
+body.has-pagebg #view-app #scrChips .scr-chip{color:#0d1a12 !important;background:#fff !important}
+body.has-pagebg #view-app #scrChips .scr-chip.on,
+body.has-pagebg #view-app #scrChips .scr-chip[aria-pressed="true"]{color:#0b6b31 !important;background:#e8f7ee !important}
+body.has-pagebg #view-app #scrChips .scr-chip:hover{color:#0d1a12 !important;background:#f2f6f3 !important}
+body.has-pagebg #view-app #scrRes .scr-hint,
+body.has-pagebg #view-app .scr-hint{color:rgba(242,247,244,.82) !important}
+body.has-pagebg #view-app .scr-lab{color:rgba(242,247,244,.72) !important}
