@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 90,
+ "count": 89,
  "entries": [
   {
    "model": "bentley-bentayga-2021-2024",
@@ -118,17 +118,6 @@
    "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Changan_CS75_Plus_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "evidence": "commons-category",
    "years_hit": []
-  },
-  {
-   "model": "changan-cs75-plus-2024-2027",
-   "file": "assets/img/interiors/changan-cs75-plus-2024-2027.jpg",
-   "title": "CS-75-PLUS-CS75-feature3_0.webp",
-   "artist": "Changan",
-   "license": "official distributor marketing image",
-   "license_class": "official",
-   "evidence": "official-importer",
-   "years_hit": [],
-   "note": "Changan Saudi Arabia (official distributor) CS75 Plus gallery"
   },
   {
    "model": "changan-uni-k-interior-protection-kit-2022",
@@ -1226,6 +1215,17 @@
    "evidence": "official-importer",
    "years_hit": [],
    "note": "Sibra (Saudi Haval dealer) V7 dashboard gallery"
+  },
+  {
+   "model": "changan-cs75-plus-2024-2027",
+   "file": "assets/img/interiors/changan-cs75-plus-2024-2027.jpg",
+   "title": "CS-75-PLUS-CS75-feature3_0.webp",
+   "artist": "Changan",
+   "license": "official distributor marketing image",
+   "license_class": "official",
+   "evidence": "official-importer",
+   "years_hit": [],
+   "note": "Changan Saudi Arabia (official distributor) CS75 Plus gallery"
   }
  ]
 }

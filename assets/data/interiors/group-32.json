@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 73,
+ "count": 74,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -938,6 +938,19 @@
    "license_class": "gallery",
    "source_url": "https://www.sibra.com/sa/en/new-cars/haval/v7/images",
    "evidence": "Sibra (Saudi dealer) Haval V7 2026 interior gallery, dashboard view: full dashboard, steering wheel, centre screen, console and front seats, Saudi-spec car with Arabic UI on screen, no watermark.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "changan-cs75-plus-2024-2027",
+   "file": "assets/img/interiors/changan-cs75-plus-2024-2027.jpg",
+   "serve_as": "assets/img/interiors/changan-cs75-plus-2024-2027.jpg?v=2",
+   "supersedes": true,
+   "title": "Changan CS75 Plus interior (Autohome gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://car2.autoimg.cn/cardfs/product/g32/M0A/69/02/autohomecar__ChxkPWbZZdiAJ0vQACtIwxHNxoA687.jpg",
+   "evidence": "Autohome 内饰图库, Changan CS75 Plus 2025款 第四代 1.5T 新蓝鲸 智慧旗舰型, image 1/64 (mystic red cabin): full dashboard, steering wheel, twin screens, console and front seats, photographed on the street, no watermark.",
    "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
   }
  ]

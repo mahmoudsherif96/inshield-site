@@ -28307,8 +28307,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/changan-cs75-plus-2024-2027.jpg",
-     "interiorKind": "studio",
+     "interior": "assets/img/interiors/changan-cs75-plus-2024-2027.jpg?v=2",
+     "interiorKind": "photo",
      "pieces": [
       {
        "n": "1",
