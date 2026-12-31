@@ -2863,6 +2863,7 @@ function slug(s) {
 function pgKeyForPath(path) {
   const map = {
     '/privacy': 'privacy', '/terms': 'terms', '/about': 'about',
+    '/screens': 'screens', '/garage': 'garage',
     '/guides/interior-protection': 'guide-interior',
     '/guides/screens': 'guide-screens',
     '/guides/gauges-console': 'guide-gauges',
@@ -2883,6 +2884,15 @@ async function defaultPageInner(env, request, key) {
   if (body && body.body) {
     const html = body.body.replace('<article class="guide">', '<article class="guide" data-pg="' + key + '">');
     return pgRootInner(html, key);
+  }
+  if (key === 'garage') return garageBody(false);
+  if (key === 'screens') {
+    let doc = { cards: [] };
+    try {
+      const jr = await env.ASSETS.fetch(new Request(new URL('/assets/data/screen-cards.json', request.url).toString()));
+      if (jr.ok) doc = await jr.json();
+    } catch (e) { doc = { cards: [] }; }
+    return screensBody(doc, false);
   }
   if (key === 'material' || key === 'credits') {
     let cat = null;
@@ -3764,12 +3774,12 @@ async function apiInner(request, env, url, ctx) {
       { name: 'الخطوط', path: '/', state: 'شغّال', go: 'fonts', edit: 'الخطوط' },
       { name: 'الأرقام والعدّاد', path: '/', state: 'شغّال', go: 'texts', edit: 'النصوص' },
       { name: 'الخامات', path: '/material', state: 'شغّال', go: 'pagetext', edit: 'نصوص الخامات', page: 'material' },
-      { name: 'الشاشات والعدادات', path: '/screens', state: 'شغّال', go: '', edit: '' },
+      { name: 'الشاشات والعدادات', path: '/screens', state: 'شغّال', go: 'pagetext', edit: 'نصوص الشاشات', page: 'screens' },
       { name: 'من نحن', path: '/about', state: 'شغّال', go: 'pagetext', edit: 'نصوص من نحن', page: 'about' },
       { name: 'احجز تركيب', path: '/book', state: 'شغّال', go: 'bookform', edit: 'حقول الحجز' },
       { name: 'الشروط والأحكام', path: '/terms', state: 'شغّال', go: 'pagetext', edit: 'نصوص الشروط', page: 'terms' },
       { name: 'البحث', path: '/search', state: 'شغّال', go: '', edit: '' },
-      { name: 'الجراج', path: '/garage', state: 'شغّال', go: '', edit: '' },
+      { name: 'الجراج', path: '/garage', state: 'شغّال', go: 'pagetext', edit: 'نصوص الجراج', page: 'garage' },
       { name: 'الأدلة', path: '/guides', state: 'شغّال', go: 'pagetext', edit: 'نصوص الأدلة', page: 'guide-interior' },
       { name: 'الخصوصية والشروط', path: '/privacy', state: 'شغّال', go: 'pagetext', edit: 'نصوص الخصوصية والشروط', page: 'privacy' },
       { name: 'كروت المشاركة', path: '/credits', state: 'شغّال', go: 'pagetext', edit: 'نصوص كروت المشاركة', page: 'credits' }
@@ -6930,7 +6940,7 @@ async function handleRequest(request, env, ctx) {
         let html = await assetRes.text();
         const before = html;
         html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
-        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + garageBody(wantsEn(request)) + '</section>');
+        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page"><div data-pg="garage">' + garageBody(wantsEn(request)) + '</div></section>');
         html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
         if (html === before) return new Response('garage shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
         html = html.replace('<html', '<html data-static-page="1"');
@@ -6963,7 +6973,7 @@ async function handleRequest(request, env, ctx) {
           one = (doc.cards || []).filter(function (c) { return c.brand === sb && c.modelId === sm; })[0] || null;
           if (!one) return new Response('404', { status: 404, headers: { 'cache-control': 'no-store' } });
         }
-        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + (one ? screenItemBody(one, wantsEn(request)) : screensBody(doc, wantsEn(request))) + '</section>');
+        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + (one ? screenItemBody(one, wantsEn(request)) : '<div data-pg="screens">' + screensBody(doc, wantsEn(request)) + '</div>') + '</section>');
         html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
         if (html === before) return new Response('screens shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
         html = html.replace('<html', '<html data-static-page="1"');

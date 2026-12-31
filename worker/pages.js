@@ -34,6 +34,8 @@ export async function readImageOverrides(env) {
 
 export const PAGE_DEFS = [
   { key: 'about', label: 'من نحن', path: '/about' },
+  { key: 'screens', label: 'الشاشات والعدادات', path: '/screens' },
+  { key: 'garage', label: 'الجراج', path: '/garage' },
   { key: 'privacy', label: 'الخصوصية', path: '/privacy' },
   { key: 'terms', label: 'الشروط والأحكام', path: '/terms' },
   { key: 'material', label: 'الخامات', path: '/material' },
