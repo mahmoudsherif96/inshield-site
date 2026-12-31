@@ -6189,8 +6189,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-seal-ev-2025.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/byd-seal-ev-2025.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "byd-seal-06-gt-ev-2024",

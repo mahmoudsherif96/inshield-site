@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 21,
+ "count": 22,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -262,6 +262,19 @@
    "license_class": "gallery",
    "source_url": "https://www.motorone.gr/odigoume/dokimes/159456/dokimazoume-to-neo-ilektriko-byd-dolphin-surf/",
    "evidence": "Photograph of the Dolphin Surf (the European name of the Seagull) cabin from a road-test gallery: steering wheel, cluster, centre screen and console in frame, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "byd-seal-ev-2025",
+   "file": "assets/img/interiors/byd-seal-ev-2025.jpg",
+   "serve_as": "assets/img/interiors/byd-seal-ev-2025.jpg?v=2",
+   "supersedes": true,
+   "title": "BYD Seal interior (dongchedi gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.dongchedi.com/series-5579/images/ns-x-FFFFFF_-21",
+   "evidence": "Dongchedi gallery photograph of a BYD Seal cabin: steering wheel, cluster, centre screen and console, LHD, no watermark. Replaces a manufacturer studio image that was on this row.",
    "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
   }
  ]
