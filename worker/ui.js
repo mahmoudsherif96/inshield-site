@@ -5723,29 +5723,53 @@ function openPreview(url){
     {k:'iphone',label:'آيفون',w:390,h:844},
     {k:'desktop',label:'ديسكتوب',w:1280,h:800}
   ];
-  var avail=Math.max(220,(window.innerWidth-90)/3);
+  /* مقاس واحد كبير في المرة، والتنقّل بين التلاتة من فوق. التلاتة جنب بعض
+     كانوا بيبقوا أصغر من إن حد يشوف فيهم حاجة، والمعاينة اللي مش بتتشافش
+     مش معاينة. */
+  var cur = window.innerWidth < 900 ? 1 : 2;
   var wrap=document.createElement('div');
   wrap.id='pvwrap';
-  wrap.setAttribute('style','position:fixed;inset:0;z-index:9999;background:rgba(6,10,8,.9);display:flex;flex-direction:column;direction:rtl;font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif');
-  var head='<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0f1a14;color:#eaf3ee;border-bottom:1px solid #23392c">'
+  wrap.setAttribute('style','position:fixed;inset:0;z-index:9999;background:rgba(6,10,8,.94);display:flex;flex-direction:column;direction:rtl;font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif');
+  var head='<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0f1a14;color:#eaf3ee;border-bottom:1px solid #23392c;flex-wrap:wrap">'
     +'<b style="font-size:15px">معاينة قبل النشر</b>'
     +'<span style="opacity:.65;font-size:12px">دي المسودة — الزوار مش بيشوفوها</span>'
+    +'<div id="pvdevs" style="display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:12px"></div>'
     +'<a href="'+h(url)+'" target="_blank" rel="noopener" style="margin-inline-start:auto;color:#8fe3b0;text-decoration:none;font-size:13px">افتح في تاب جديد</a>'
     +'<button type="button" id="pvclose" style="background:#1d2c23;color:#eaf3ee;border:1px solid #2f4a3a;border-radius:10px;padding:6px 12px;cursor:pointer">قفل</button>'
     +'</div>';
-  var body='<div style="flex:1;display:flex;gap:16px;padding:16px;overflow:auto;align-items:flex-start;justify-content:center">';
-  devices.forEach(function(d){
-    var sc=Math.min(1,avail/d.w);
-    var ow=Math.round(d.w*sc), oh=Math.round(d.h*sc);
-    body+='<div style="flex:0 0 auto;text-align:center">'
-      +'<div style="color:#cfe3d7;font-size:12px;margin-bottom:6px">'+h(d.label)+' · '+d.w+'px</div>'
-      +'<div style="width:'+ow+'px;height:'+oh+'px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)">'
-      +'<iframe src="'+h(url)+'" title="'+h(d.label)+'" style="width:'+d.w+'px;height:'+d.h+'px;border:0;display:block;transform:scale('+sc+');transform-origin:top left" loading="lazy"></iframe>'
-      +'</div></div>';
-  });
-  body+='</div>';
+  var body='<div id="pvstage" style="flex:1;display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto">'
+    +'<div id="pvframe" style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)">'
+    +'<iframe id="pvif" src="'+h(url)+'" title="معاينة" style="border:0;display:block;transform-origin:top left" loading="eager"></iframe>'
+    +'</div></div>';
   wrap.innerHTML=head+body;
   document.body.appendChild(wrap);
+  var stage=document.getElementById('pvstage'), frame=document.getElementById('pvframe'), ifr=document.getElementById('pvif'), devs=document.getElementById('pvdevs');
+  function apply(i){
+    cur=i;
+    var d=devices[i];
+    var availW=Math.max(200,stage.clientWidth-28);
+    var availH=Math.max(240,stage.clientHeight-28);
+    var sc=Math.min(1,availW/d.w,availH/d.h);
+    ifr.style.width=d.w+'px';ifr.style.height=d.h+'px';
+    ifr.style.transform='scale('+sc+')';
+    frame.style.width=Math.round(d.w*sc)+'px';
+    frame.style.height=Math.round(d.h*sc)+'px';
+    [].forEach.call(devs.children,function(b,k){
+      b.style.background=(k===i?'#8CC63E':'transparent');
+      b.style.color=(k===i?'#04120b':'#cfe3d7');
+      b.style.borderColor=(k===i?'#8CC63E':'#2f4a3a');
+      b.style.fontWeight=(k===i?'700':'400');
+    });
+  }
+  devices.forEach(function(d,i){
+    var b=document.createElement('button');
+    b.type='button';b.textContent=d.label+' · '+d.w+'px';
+    b.setAttribute('style','font:inherit;font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid #2f4a3a;background:transparent;color:#cfe3d7;cursor:pointer');
+    b.addEventListener('click',function(){apply(i);});
+    devs.appendChild(b);
+  });
+  apply(cur);
+  window.addEventListener('resize',function(){apply(cur);});
   document.getElementById('pvclose').addEventListener('click',function(){if(wrap.parentNode)wrap.parentNode.removeChild(wrap);});
   document.addEventListener('keydown',function esc(e){if(e.key==='Escape'){if(wrap.parentNode)wrap.parentNode.removeChild(wrap);document.removeEventListener('keydown',esc);}});
 }
