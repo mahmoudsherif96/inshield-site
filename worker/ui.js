@@ -131,7 +131,7 @@ async function load(){
   var ov=document.getElementById('ovline');
   if(ov){
     var o=s.overrides||{total:0,unpushed:0,conflicts:[]};
-    if(!o.total){ov.textContent='مفيش تعديلات من اللوحة على الموقع دلوقتي.';ov.className='muted';}
+    if(!o.total){ov.textContent='كل حاجة منشورة.';ov.className='muted';}
     else if(o.conflicts&&o.conflicts.length){
       ov.className='err';
       /* تحذير أحمر لازم يقول الحل بالعربي ويفتح الشاشة اللي فيها الحل.
@@ -140,18 +140,18 @@ async function load(){
       var ar={gallery:'gallery',slides:'slider',reviews:'reviews',featured:'featured',pieces:'cars',photos:'cars'};
       var first=o.conflicts[0];
       var label=nm[first.field]||first.field;
-      ov.innerHTML='تعديل من اللوحة مش نازل على الموقع دلوقتي: <b>'+h(label)+'</b>.'+
-        ' معناها إن الملف اللي على الموقع اتغير بعد ما حفظت التعديل، فاللوحة وقفت التعديل بدل ما تكتب فوق التغيير.'+
-        ' تعديلك محفوظ ومش ضايع: افتح '+h(label)+' ودوس «انشر على الموقع» تاني، وبكده ينزل.'+
-        ' <button class="ghost" id="ovgo" type="button" style="margin-top:8px">افتح '+h(label)+'</button>';
+      /* سطر واحد وزرار واحد. مفيش فقرة شرح في اللوحة. */
+      ov.className='muted';
+      ov.innerHTML='<span style="display:inline-block;background:#eef4e6;color:#3f5a2a;border-radius:12px;padding:4px 10px;font-size:12px">فيه تعديل مش منشور · '+h(label)+'</span>'
+        +' <button class="ghost" id="ovgo" type="button" style="padding:6px 12px">انشر</button>';
       var go=document.getElementById('ovgo');
       if(go)go.addEventListener('click',function(){showArea(ar[first.field]||'gallery');window.scrollTo(0,0);});
     } else if(o.unpushed){
       ov.className='muted';
-      ov.textContent=o.unpushed+' تعديل لسه مش متسجل في الريبو، وشغّال على الموقع.';
+      ov.innerHTML='<span style="display:inline-block;background:#eef4e6;color:#3f5a2a;border-radius:12px;padding:4px 10px;font-size:12px">'+o.unpushed+' تعديل مش منشور</span>';
     } else {
       ov.className='muted';
-      ov.textContent='كل تعديلات اللوحة اتسجلت في الريبو.';
+      ov.textContent='كل حاجة منشورة.';
     }
   }
   renderDraft(s.draft);
