@@ -682,6 +682,9 @@
         var en = TEXTS_EN[key];
         if (en) {
           if (TEXT_ORIG.has(n)) continue;
+          if (parent && parent.classList && parent.classList.contains('c-ar') && !parent.getAttribute('data-ar-orig')) {
+            parent.setAttribute('data-ar-orig', raw);
+          }
           TEXT_ORIG.set(n, raw);
           n.nodeValue = raw.replace(key, en);
           continue;
@@ -746,6 +749,9 @@
       '[data-pg="credits"] .cred-list a{color:#0b7a3b}',
       '[data-pg="credits"] .m-head{margin-top:22px}',
       '[data-pg="credits"] li::marker{color:#0b7a3b}',
+      /* كل بند فيه نسختين عربي وإنجليزي؛ بنعرض نسخة اللغة الحالية بس */
+      'html[lang="en"] [data-pg="credits"] .c-ar{display:none!important}',
+      'html[lang="ar"] [data-pg="credits"] .c-en{display:none!important}',
       '@media(max-width:760px){[data-pg="credits"]{border-radius:16px;padding:20px 16px 26px;',
       'margin:14px 12px 30px;font-size:14px}[data-pg="credits"] .cred-list li{line-height:1.85}}'
     ].join('');
@@ -767,8 +773,27 @@
     });
   }
 
+  /* صفحة الحقوق بقت فيها نسختين لكل بند: عربي (c-ar) وإنجليزي (c-en) جايين من
+     السيرفر، والإنجليزي فيها ناقص سنين الموديل. بنكمّل الإنجليزي من الترجمات
+     اللي عندنا، وبنقرا العربي قبل ما نستبدله. */
+  function fillCreditTitles() {
+    if (LANG !== 'en' || location.pathname.indexOf('/credits') !== 0) return;
+    [].forEach.call(document.querySelectorAll('.c-en'), function (enEl) {
+      var box = enEl.parentElement;
+      /* العنوان بس هو اللي جوه <b> ومعه نسخته العربية. غير كده (سطر حقوق
+         المصور) ليه نسخته الخاصة، فما نلمسوش. */
+      if (!box || box.tagName !== 'B') return;
+      var arEl = box.querySelector ? box.querySelector('.c-ar') : null;
+      if (!arEl) return;
+      var ar = (arEl.getAttribute('data-ar-orig') || arEl.textContent || '').trim();
+      var en = TEXTS_EN[ar];
+      if (en && (enEl.textContent || '').trim() !== en) enEl.textContent = en;
+    });
+  }
+
   function scheduleAttrs() {
     creditsPanel();
+    fillCreditTitles();
     translateAttrs();
     if (ATTR_TIMERS) return;
     ATTR_TIMERS = [300, 1200, 2500].map(function (ms) {
