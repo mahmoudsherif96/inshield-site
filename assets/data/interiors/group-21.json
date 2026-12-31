@@ -1,22 +1,7 @@
 {
  "note": "Nine accepted cabins placed after main inspected each at full size against the glass bar: three from cabin lane A (re-sent as 1200x800 house cards after the plain-photo hold), three from cabin lane B, the BJ30 pair (the second row replaces a CG render), and the Cadillac CT5 replacement whose bytes change without changing the row's path, so its ledger entry carries serve_as with a cache-busting query. Ledger titles and notes are main's -final wording.",
- "count": 4,
+ "count": 3,
  "entries": [
-  {
-   "model": "chevrolet-equinox-ev-interior-protection-kit-2024-2025",
-   "file": "assets/img/interiors/chevrolet-equinox-ev-interior-protection-kit-2024-2025.jpg",
-   "title": "composed 1200x800 cabin card, source not recorded",
-   "artist": "unknown",
-   "license": "unknown - recorded as unknown rather than guessed",
-   "license_class": "unknown",
-   "evidence": "none",
-   "years_hit": [],
-   "note": "Provenance unknown. The file was added in commit c889227 on 2026-12-16 with no ledger entry and no source recorded: that commit has an empty body, and the image itself carries no EXIF, XMP or URL. What is known is only what the file is - a composed 1200x800 card - so the source is recorded as unknown rather than guessed. Recovering it needs whoever supplied the card to say where it came from.",
-   "md5": "3c3cdeac341899d7dd30d87ff7ba4e21",
-   "bytes": 174771,
-   "date": "2026-12-17",
-   "backfilled": "true"
-  },
   {
    "model": "chevrolet-corvette-interior-protection-kit-2023-2024",
    "file": "assets/img/interiors/chevrolet-corvette-interior-protection-kit-2023-2024.jpg",
@@ -63,5 +48,22 @@
    "backfilled": "true"
   }
  ],
- "pulled": []
+ "pulled": [],
+ "superseded_entries": [
+  {
+   "model": "chevrolet-equinox-ev-interior-protection-kit-2024-2025",
+   "file": "assets/img/interiors/chevrolet-equinox-ev-interior-protection-kit-2024-2025.jpg",
+   "title": "composed 1200x800 cabin card, source not recorded",
+   "artist": "unknown",
+   "license": "unknown - recorded as unknown rather than guessed",
+   "license_class": "unknown",
+   "evidence": "none",
+   "years_hit": [],
+   "note": "Provenance unknown. The file was added in commit c889227 on 2026-12-16 with no ledger entry and no source recorded: that commit has an empty body, and the image itself carries no EXIF, XMP or URL. What is known is only what the file is - a composed 1200x800 card - so the source is recorded as unknown rather than guessed. Recovering it needs whoever supplied the card to say where it came from.",
+   "md5": "3c3cdeac341899d7dd30d87ff7ba4e21",
+   "bytes": 174771,
+   "date": "2026-12-17",
+   "backfilled": "true"
+  }
+ ]
 }

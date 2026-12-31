@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 65,
+ "count": 68,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -834,6 +834,45 @@
    "license_class": "gallery",
    "source_url": "https://www.autohome.com.cn/cars/imgs-7574-73003-10-x/0.html",
    "evidence": "Autohome gallery photograph of a Yep Plus cabin: whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "chevrolet-equinox-ev-interior-protection-kit-2024-2025",
+   "file": "assets/img/interiors/chevrolet-equinox-ev-interior-protection-kit-2024-2025.jpg",
+   "serve_as": "assets/img/interiors/chevrolet-equinox-ev-interior-protection-kit-2024-2025.jpg?v=2",
+   "supersedes": true,
+   "title": "Chevrolet Equinox EV interior (Road & Track)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.roadandtrack.com/reviews/a62784926/2024-chevrolet-equinox-ev-tested/",
+   "evidence": "Road & Track test photograph of an Equinox EV cabin: whole dashboard, twin screens, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "deepal-s09-2025",
+   "file": "assets/img/interiors/deepal-s09-2025.jpg",
+   "serve_as": "assets/img/interiors/deepal-s09-2025.jpg?v=2",
+   "supersedes": true,
+   "title": "Deepal S09 interior (zigwheels gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.zigwheels.ae/new-cars/deepal/s09/colors",
+   "evidence": "zigwheels gallery photograph of a Deepal S09 cabin: whole dashboard, twin screens, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "jetour-x50-2024",
+   "file": "assets/img/interiors/jetour-x50-2024.jpg",
+   "serve_as": "assets/img/interiors/jetour-x50-2024.jpg?v=2",
+   "supersedes": true,
+   "title": "Jetour X50 interior (zigwheels gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.zigwheels.ph/new-cars/jetour/x50/sport",
+   "evidence": "zigwheels gallery photograph of a Jetour X50 cabin: whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
    "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
   }
  ]

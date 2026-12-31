@@ -19,17 +19,6 @@
    "evidence": "commons-file, cabin matches the generation on the source page; wheel badge confirms brand",
    "years_hit": [],
    "serve_as": "assets/img/interiors/chevrolet-corvette-interior-protection-kit-2025-2026.jpg?v=2"
-  },
-  {
-   "model": "deepal-s09-2025",
-   "file": "assets/img/interiors/deepal-s09-2025.jpg",
-   "title": "深蓝S09  深蓝汽车 1/916张图片大全_汽车图库-汽车之家",
-   "artist": "汽车之家 autohome (third-party photo)",
-   "license": "unclear",
-   "license_class": "unclear",
-   "evidence": "autohome 中控 interior gallery, image 1 of the series gallery; page names the model and the gallery is 2025款; GWM/GAC/Deepal badge on the wheel matches the row",
-   "years_hit": [],
-   "serve_as": "assets/img/interiors/deepal-s09-2025.jpg?v=2"
   }
  ],
  "pulled": [
@@ -176,7 +165,7 @@
    "superseded_note": "a different photograph of the same row was placed on 17 Dec from the audit lane manifest (ZOL gallery, 2024 cabin), so this record no longer forbids a photo on the row"
   }
  ],
- "count": 2,
+ "count": 1,
  "superseded_entries": [
   {
    "model": "geely-ex5-2024-2027",
@@ -190,6 +179,17 @@
     2024
    ],
    "serve_as": "assets/img/interiors/geely-ex5-2024-2027.jpg?v=2"
+  },
+  {
+   "model": "deepal-s09-2025",
+   "file": "assets/img/interiors/deepal-s09-2025.jpg",
+   "title": "深蓝S09  深蓝汽车 1/916张图片大全_汽车图库-汽车之家",
+   "artist": "汽车之家 autohome (third-party photo)",
+   "license": "unclear",
+   "license_class": "unclear",
+   "evidence": "autohome 中控 interior gallery, image 1 of the series gallery; page names the model and the gallery is 2025款; GWM/GAC/Deepal badge on the wheel matches the row",
+   "years_hit": [],
+   "serve_as": "assets/img/interiors/deepal-s09-2025.jpg?v=2"
   }
  ]
 }
