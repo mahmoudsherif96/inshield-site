@@ -64,6 +64,12 @@ f.addEventListener('submit',async function(ev){
 });`;
 
 export const PANEL_JS = String.raw`var S={state:null,models:[],file:null};
+/* زرار «جرّب تاني» في رسايل الحفظ: بيعيد تحميل اللوحة عشان المستخدم يعيد
+   العملية من مكانها، من غير أي onclick جوّه الصفحة (سياسة المحتوى بتمنعها). */
+document.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('[data-retry]'):null;
+  if(b){e.preventDefault();location.reload();}
+},false);
 function h(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 
 /* صناديق الصور فيها input[type=file] جواها. أي كتابة textContent على الصندوق
@@ -2627,12 +2633,11 @@ function pubOk(j,repoText,liveText){
     return '<p class="ok">'+repoText+'</p>'+
       (j&&j.commit&&j.commit.url?'<p style="margin:6px 0 0"><a href="'+h(j.commit.url)+'" target="_blank" rel="noopener">شوف الكوميت في جيتهاب ←</a></p>':'');
   }
-  saveWarn('التغيير نزل على الموقع بس مش محفوظ. أول ديبلوي جديد هيرجّعه زي ما كان — احفظه من هنا تاني أو قول لنا.');
-  toast('نزل على الموقع، مش محفوظ');
-  return '<p class="ok">التغيير نزل على الموقع وشغّال دلوقتي.</p>'+
-    '<p class="err" style="margin:6px 0 0">بس مش محفوظ. الديبلوي بيعيد بناء الموقع من الريبو، فأول ديبلوي جديد هيرجّع الصفحة زي ما كانت والتغيير ده هيضيع.</p>'+
-    '<p class="muted" style="margin:6px 0 0">'+h(commitReason(j.commitError))+'</p>'+
-    '<p class="muted" style="margin:6px 0 0">سطر «تعديلات مش متسجلة» فوق في اللوحة بيوريك كام تعديل في نفس الحالة.</p>';
+  saveWarn('ماحصلش حفظ، والتعديل مظهرش على الموقع.');
+  toast('ماحصلش حفظ');
+  return '<p class="err" style="margin:6px 0 0">ماحصلش حفظ، والتعديل مظهرش على الموقع.</p>'+
+    '<p style="margin:10px 0 0"><button class="primary" type="button" data-retry="1">جرّب تاني</button></p>'+
+    '<details style="margin:8px 0 0"><summary class="muted" style="cursor:pointer;font-size:12px">تفاصيل</summary><p class="muted" style="margin:6px 0 0;font-size:12px">'+h(commitReason(j.commitError))+'</p></details>';
 }
 var FT={featured:[],electric:[],title:{ar:'',en:''}};
 function paintKeyList(hostId,arr,attr){
@@ -2779,7 +2784,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={system:'النظام',seo:'السيو',orders:'الطلبات',cars:'الكتالوج',home:'الصفحة الرئيسية',texts:'النصوص',settings:'الإعدادات',warranty:'الضمان',index:'فهرس الموقع',texts2:'نصوص الموقع',pagetext:'نصوص الصفحات'};
+var AREA_LABEL={stats:'الإحصائيات',users:'المستخدمين',system:'النظام',seo:'السيو',orders:'الطلبات',cars:'الكتالوج',home:'الصفحة الرئيسية',texts:'النصوص',settings:'الإعدادات',warranty:'الضمان',index:'فهرس الموقع',texts2:'نصوص الموقع',pagetext:'نصوص الصفحات'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -3235,7 +3240,7 @@ function buildNav(){
     if(!id||seen[id])return;
     seen[id]=1;ids.push(id);
   });
-  var ORDER=['orders','index','cars','home','texts','seo','settings','warranty','system'];
+  var ORDER=['orders','stats','index','cars','home','texts','seo','users','settings','warranty','system'];
   ids.sort(function(a,b){
     var ia=ORDER.indexOf(a),ib=ORDER.indexOf(b);
     if(ia<0)ia=99;if(ib<0)ib=99;
@@ -4619,7 +4624,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div id="ordlist"></div>
     </section>
   </div>
-  <div class="area" data-area="settings">
+  <div class="area" data-area="stats">
     <section class="card" data-perm="views.read">
       <h2>الأرقام</h2>
       <p class="muted" style="margin:0 0 12px">الزيارات في آخر ٧ أيام وآخر ٣٠ يوم، وعدد الموديلات، وعدد سجلات الضمان. كل رقم من مصدره، ولو مصدر مش مربوط بنقول مش عارف بدل ما نحط صفر.</p>
@@ -4632,7 +4637,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <p class="muted" id="nnote" style="margin-top:10px"></p>
     </section>
   </div>
-  <div class="area" data-area="settings">
+  <div class="area" data-area="stats">
     <section class="card" data-perm="views.read">
       <h2>الحد اليومي</h2>
       <p class="muted" style="margin:0 0 10px">الموقع بيقف لو تعدّى حد كلاودفلير المجاني في اليوم. الكارت ده بيقولك إحنا فين من الحد، والزيارات النهاردة.</p>
@@ -4823,7 +4828,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
       </form>
     </section>
   </div>
-  <div class="area" data-area="settings">
+  <div class="area" data-area="users">
     <section class="card" data-perm="team.manage">
       <h2>المستخدمين والصلاحيات</h2>
       <p class="muted" style="margin:0 0 12px">كل حد بتضيفه بياخد الأقسام اللي تعلّم عليها بس، والباقي مش بيشوفه. حسابك انت فيه كل حاجة، والنشر مقفول عليك انت بس.</p>
