@@ -4690,7 +4690,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
   <div class="area" data-area="seo">
     <section class="card" data-perm="seo.edit">
       <h2>السيو والظهور في جوجل</h2>
-      <p class="muted" style="margin:0 0 12px">عنوان ووصف أي صفحة، والكلمات اللي بتظهر في جوجل، وتحويل أي رابط قديم لرابط جديد من غير ما حد يشوف صفحة «مش موجود»، وأكواد جوجل وفيسبوك، وملف robots. كل حاجة بتتطبق على الموقع بعد الحفظ.</p>
+      <p class="muted" style="margin:0 0 12px">عنوان ووصف الصفحة زي ما بتظهر في جوجل. الباقي (تحويلات، أكواد، robots) مطوي تحت.</p>
       <div id="seobox"><p class="muted">بقرا…</p></div>
     </section>
   </div>
@@ -5206,26 +5206,26 @@ export const SEO_JS = String.raw`(function(){
       +field('sp-alt','نص بديل لصورة الصفحة','','حماية داخلية لسيارة BMW X5')+'</div></details>'
       +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><button class="primary" type="button" id="sp-save">احفظ الصفحة</button></div>'
       +'<p class="err" id="sp-err"></p>'
-      +'<h3 style="margin:14px 0 8px">الصفحات المعدّلة</h3>'+listHtml
-      +'<h3 style="margin:22px 0 8px">تحويل رابط قديم</h3>'
-      +'<p class="muted" style="margin:0 0 8px;font-size:13px">أي حد يفتح الرابط القديم بيروح للجديد تلقائي، من غير صفحة «مش موجود».</p>'
+      +'<details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700;font-size:15px;color:#fff">الصفحات المعدّلة ('+list.length+')</summary><div style="margin-top:10px">'+listHtml+'</div></details>'
+      +'<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;font-size:15px;color:#fff">تحويل رابط قديم لجديد</summary>'
+      +'<p class="muted" style="margin:8px 0;font-size:13px">أي حد يفتح الرابط القديم بيروح للجديد تلقائي، من غير صفحة «مش موجود».</p>'
       +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">'
       +'<div style="flex:1 1 160px;min-width:140px"><label style="'+LBL+'">الرابط القديم</label><input id="rd-from" dir="ltr" placeholder="/old-page" style="'+INP+'"></div>'
       +'<div style="flex:1 1 160px;min-width:140px"><label style="'+LBL+'">الرابط الجديد</label><input id="rd-to" dir="ltr" placeholder="/new-page" style="'+INP+'"></div>'
       +'<button class="ghost" type="button" id="rd-add" style="min-height:46px">ضيف</button></div>'
-      +'<div style="margin-top:10px">'+redHtml+'</div>'
-      +'<h3 style="margin:22px 0 8px">أكواد التتبع</h3>'
-      +'<p class="muted" style="margin:0 0 10px;font-size:13px">حط المعرّف بس (زي G-XXXXXXX أو GTM-XXXXXX أو رقم البيكسل). الأكواد بتتحمّل على كل صفحات الموقع.</p>'
+      +'<div style="margin-top:10px">'+redHtml+'</div></details>'
+      +'<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;font-size:15px;color:#fff">أكواد التتبع (جوجل / فيسبوك)</summary>'
+      +'<p class="muted" style="margin:8px 0 10px;font-size:13px">حط المعرّف بس (زي G-XXXXXXX أو GTM-XXXXXX أو رقم البيكسل). الأكواد بتتحمّل على كل صفحات الموقع.</p>'
       +field('tr-ga','Google Analytics (GA4)','','G-XXXXXXX')
       +field('tr-gtm','Google Tag Manager','','GTM-XXXXXX')
       +field('tr-px','Facebook Pixel','','123456789012345')
       +'<details style="margin:0 0 12px"><summary style="cursor:pointer;font-size:14px;color:#555">متقدم: كود إضافي</summary>'
       +'<div style="margin-top:10px">'+field('tr-head','كود في رأس الصفحة (اختياري)',tr.head,'','true')+field('tr-body','كود في آخر الصفحة (اختياري)',tr.body,'','true')+'</div></details>'
-      +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><button class="primary" type="button" id="tr-save">احفظ الأكواد</button></div>'
-      +'<h3 style="margin:22px 0 8px">robots.txt</h3>'
-      +'<p class="muted" style="margin:0 0 8px;font-size:13px">سايبه فاضي = الملف الافتراضي (بيمنع /admin و /api ويعلن السايت ماب).</p>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><button class="primary" type="button" id="tr-save">احفظ الأكواد</button></div></details>'
+      +'<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;font-size:15px;color:#fff">robots.txt</summary>'
+      +'<p class="muted" style="margin:8px 0;font-size:13px">سايبه فاضي = الملف الافتراضي (بيمنع /admin و /api ويعلن السايت ماب).</p>'
       +'<textarea id="rb-txt" rows="6" dir="ltr" style="'+INP+'">'+esc(D.robots||'')+'</textarea>'
-      +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" type="button" id="rb-save">احفظ robots</button></div>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" type="button" id="rb-save">احفظ robots</button></div></details>'
       +'<p class="muted" id="sx-note" style="margin-top:14px;font-size:12px"></p>';
     wire();
   }
@@ -5511,7 +5511,9 @@ export const BOOKADMIN_JS = String.raw`(function(){
    بس (الزوار مش بيشوفوها)، وبيفتحها في أوفرلاي التلات مقاسات. الحاجة
    اللي على السيرفر في worker/preview.js: بتلفّ التخزين وقت الطلب ده بس. */
 (function(){
-  var PVB={slides:['slides','/'],faq:['faq','/#faq'],gallery:['gallery','/work'],brands:['brands','/brands'],reviews:['reviews','/#reviews'],featured:['featured','/electric'],theme:['theme','/'],fonts:['fonts','/']};
+  /* كل الأجزاء بقى ليها شريط في أول شاشتها (admin-parts.js)، فمفيش داعي
+     لزرار معاينة تاني مدفون تحت الفورم. الخريطة فاضية عن قصد. */
+  var PVB={};
   Object.keys(PVB).forEach(function(area){
     var card=document.querySelector('.area[data-area="'+area+'"] section.card');
     if(!card||card.querySelector('[data-pv]'))return;
@@ -5981,6 +5983,7 @@ export const PARTS_JS = String.raw`(function(){
   function simplify(){
     /* الأرقام التلاتة الكبيرة كانت فوق كل شاشة. مكانها الفهرس، مش فوق كل
        خانة بتعدّلها. */
+    foldForms();
     var st=document.querySelector('.stats');
     if(st){var onIndex=document.querySelector('.area[data-area="index"].on');st.style.display=onIndex?'':'none';}
     /* الجملة دي كانت متكررة في كل كارت تقريبًا. بتتقال مرة واحدة في الفهرس. */
@@ -6029,6 +6032,20 @@ export const PARTS_JS = String.raw`(function(){
       });
     });
     box.setAttribute('data-done','1');
+    /* كارت الألوان بيفضل مفتوح، وكارت الخطوط بيتطوى تحته بسطر — الاتنين
+       موجودين، بس الشاشة بقت أقصر بالنص. */
+    var moved=[].slice.call(box.children).filter(function(el){return el.tagName==='SECTION';});
+    moved.slice(1).forEach(function(c){
+      var h2=c.querySelector('h2');
+      if(!h2||c.closest('details'))return;
+      var d=document.createElement('details');
+      d.setAttribute('style','margin-top:14px;border-top:1px solid var(--line);padding-top:12px');
+      var sm=document.createElement('summary');
+      sm.innerHTML='<span style="color:#8CC63E;margin-inline-end:8px">▸</span>'+esc(h2.textContent.trim());
+      sm.setAttribute('style','cursor:pointer;font-weight:700;font-size:16px;color:#fff');
+      h2.style.display='none';
+      c.parentNode.insertBefore(d,c);d.appendChild(sm);d.appendChild(c);
+    });
     var bar=document.getElementById('zinabar');
     if(bar&&!bar.getAttribute('data-ready')){
       bar.setAttribute('data-ready','1');
@@ -6070,6 +6087,30 @@ export const PARTS_JS = String.raw`(function(){
       refresh();
     }
     if(window.buildNav)window.buildNav();
+  }
+  /* فورمات «أضف جديد» في الشاشات اللي فيها قايمة أو جدول فوقها: بتتطوى في
+     سطر واحد، واللي عايز يضيف بيدوس عليه. مش بتتطوى في الشاشات اللي كلها
+     فورم، عشان مايتقفلش على صاحب الموقع الشاشة الوحيدة اللي بيشتغل فيها. */
+  function foldForms(){
+    [].forEach.call(document.querySelectorAll('.area'), function(area){
+      var card=area.querySelector('section.card');
+      if(!card)return;
+      if(!card.querySelector('.list, .tbox, table'))return;
+      [].forEach.call(card.querySelectorAll('form'), function(f){
+        if(f.closest('details[data-foldform]'))return;
+        var prev=f.previousElementSibling, title='';
+        if(prev && /^H[23]$/.test(prev.tagName)) title=prev.textContent.replace(/\s+/g,' ').trim();
+        var d=document.createElement('details');
+        d.setAttribute('data-foldform','1');
+        d.setAttribute('style','margin-top:18px;border-top:1px solid var(--line);padding-top:12px');
+        var sm=document.createElement('summary');
+        sm.innerHTML='<span style="color:#8CC63E;margin-inline-end:8px">＋</span>'+esc(title||'أضف جديد');
+        sm.setAttribute('style','cursor:pointer;font-weight:700;font-size:15px;color:#fff');
+        if(prev && /^H[23]$/.test(prev.tagName)) prev.style.display='none';
+        f.parentNode.insertBefore(d,f);
+        d.appendChild(sm);d.appendChild(f);
+      });
+    });
   }
   function boot(){
     zina();
