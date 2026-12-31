@@ -1,8 +1,8 @@
 {
- "version": 18,
+ "version": 19,
  "updated": "2026-12-31",
  "note": "كروت الكيت الجديدة (ستايل ٣٠ ديسمبر). الـhandle هنا هو الوحيد اللي بيعرض كارت على صفحة الموديل. الملف: assets/img/cards2/<handle>.webp",
- "count": 677,
+ "count": 679,
  "handles": [
   "acura-adx-2025-2027-interior-protection-kit-pre-cut-film",
   "acura-integra-2023-2027-interior-protection-kit",
@@ -384,6 +384,7 @@
   "infiniti-qx80-interior-protection-kit-2018",
   "infiniti-qx80-interior-protection-kit-2020",
   "jac-j7-2023-2024-interior-protection-kit-pre-cut-film",
+  "jac-j8-2024-interior-protection-kit-pre-cut-film",
   "jac-js4-interior-protection-kit-2020-2025",
   "jac-js6-interior-protection-kit-2020-2024",
   "jaecoo-5-2026-2027-interior-protection-kit-pre-cut-film",
@@ -513,6 +514,7 @@
   "mg-cloud-2023-2027-interior-protection-kit-pre-cut-film",
   "mg-cyberster-2023-2025-interior-protection-kit-pre-cut-film",
   "mg-d5x-2024-interior-protection-kit-pre-cut-film",
+  "mg-d7-2023-interior-protection-kit-pre-cut-film",
   "mg-er6-2021-interior-protection-kit-pre-cut-film",
   "mg-f7-2023-interior-protection-kit-pre-cut-film",
   "mg-gt-2025-2027-interior-protection-kit",
