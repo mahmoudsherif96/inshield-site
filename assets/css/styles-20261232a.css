@@ -4958,14 +4958,14 @@ html:not(.is-app-ready) .ap-art { visibility: hidden; }
   body.is-home #chooserBar.chooser{padding:10px!important;margin:118px 6px 6px!important;border-radius:16px!important}
   #chooserBar>.wrap{padding:0!important}
   #chooserBar #selRow{gap:9px!important}
-  .ins-search{height:42px!important;padding:0 10px!important;border-radius:12px!important;gap:7px!important}
+  #chooserBar .ins-search,.screens-page .scr-card .ins-search{height:42px!important;padding:0 10px!important;border-radius:12px!important;gap:7px!important}
   .ins-search-ico{width:17px!important;height:17px!important}
   .ins-search-inp{font-size:12px!important}
-  #selRow>.sel-row,#scrRow>.sel-row{display:flex!important;flex-wrap:nowrap!important;gap:4px!important;align-items:flex-end!important;width:100%!important}
-  #selRow .sel-f,#scrRow .sel-f{flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important}
-  #selRow .sel-lbl,#scrRow .sel-lbl{font-size:9px!important;line-height:1.1!important;margin:0 0 2px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important}
-  #selRow .sel-inp,#scrRow .sel-inp{height:34px!important;font-size:9.5px!important;line-height:34px!important;padding:0 3px!important;border-radius:9px!important;width:100%!important;box-sizing:border-box!important;text-overflow:ellipsis!important;min-width:0!important;margin:0!important}
-  #selGo,#scrGo{flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;height:34px!important;font-size:9px!important;padding:0 7px!important;border-radius:9px!important;white-space:nowrap!important;margin:0!important;align-self:flex-end!important;box-sizing:border-box!important}
+  #chooserBar #selRow>.sel-row,#scrCard #scrRow>.sel-row{display:flex!important;flex-wrap:nowrap!important;gap:4px!important;align-items:flex-end!important;width:100%!important}
+  #chooserBar #selRow .sel-f,#scrCard #scrRow .sel-f{flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important}
+  #chooserBar #selRow .sel-lbl,#scrCard #scrRow .sel-lbl{font-size:9px!important;line-height:1.1!important;margin:0 0 2px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important}
+  #chooserBar #selRow .sel-inp,#scrCard #scrRow .sel-inp{height:34px!important;font-size:9.5px!important;line-height:34px!important;padding:0 3px!important;border-radius:9px!important;width:100%!important;box-sizing:border-box!important;text-overflow:ellipsis!important;min-width:0!important;margin:0!important}
+  #chooserBar #selRow #selGo,#scrCard #scrRow #scrGo{flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;height:34px!important;font-size:9px!important;padding:0 7px!important;border-radius:9px!important;white-space:nowrap!important;margin:0!important;align-self:flex-end!important;box-sizing:border-box!important}
 }
 /* كارت صفحة الشاشات = نفس كارت الرئيسية */
 .screens-page .scr-card{max-width:760px;margin:22px auto 8px;background:#0b2418;border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:14px}
@@ -4975,3 +4975,9 @@ html:not(.is-app-ready) .ap-art { visibility: hidden; }
 .screens-page .scr-card .sel-lbl{color:rgba(255,255,255,.82);font-size:10px}
 .screens-page .scr-card .sel-inp{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);color:#fff}
 .screens-page .scr-card .btn-primary{background:#8CC63E;color:#04120a;border:0}
+
+/* الكارت معتم زي المعاينة اللي محمود وافق عليها — بلاش شفافية البلاطة الزجاجية. */
+@media (max-width:759px){
+  body.is-home #chooserBar.chooser{background:#0b2418!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 10px 30px rgba(0,0,0,.28)!important}
+  body.is-home #chooserBar.chooser::before{display:none!important}
+}
