@@ -1249,3 +1249,29 @@ button.rb-btn{
   color:#f2f7f4 !important;box-shadow:none !important}
 button.rb-btn *{color:inherit !important}
 body.has-pagebg .wrap.page-work{background:transparent !important}
+
+/* ============================================================
+   PASS 32 — صف الحروف A–Z على /screens على الديسكتوب كان مضغوط في
+   سطر واحد بحروف ١١px وترتيب مقلوب. بقى سطر خاص بيه، حروفه من A لـZ
+   من الشمال لليمين، و«كل» في آخره على اليمين. الموبايل زي ما هو.
+   ============================================================ */
+@media (min-width:900px){
+  .screens-az{
+    display:flex !important;flex-wrap:wrap !important;
+    direction:ltr !important;justify-content:flex-start !important;
+    gap:8px !important;width:100% !important;height:auto !important;
+    margin:12px 0 6px !important}
+  .screens-az .az{
+    direction:ltr !important;unicode-bidi:isolate !important;
+    min-width:38px !important;width:auto !important;height:36px !important;
+    font-size:13px !important;line-height:34px !important;
+    padding:0 12px !important;border-radius:999px !important;
+    background:rgba(255,255,255,.05) !important;
+    border:1px solid rgba(255,255,255,.13) !important;
+    color:#f2f7f4 !important;box-shadow:none !important}
+  .screens-az .az.on{
+    background:#2fb45a !important;border-color:#2fb45a !important;color:#04120b !important}
+  .screens-az .az:first-child{order:2 !important}
+}
+body.has-pagebg #view-app .screens-az .az{background:rgba(255,255,255,.05) !important;border:1px solid rgba(255,255,255,.13) !important;color:#f2f7f4 !important}
+body.has-pagebg #view-app .screens-az .az.on{background:#2fb45a !important;border-color:#2fb45a !important;color:#04120b !important}
