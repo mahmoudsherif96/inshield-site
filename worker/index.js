@@ -7,7 +7,7 @@
    Secrets used: ADMIN_USER, ADMIN_PASS_HASH, SESSION_SECRET.
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
-import { loginPage, panelPage, LOGIN_JS, PANEL_JS, ORDERS_JS, SEO_JS, OPS_JS, STATS_JS, STOCK_JS, BOOKADMIN_JS, WARRANTY_JS, GARAGE_JS, INLINE_JS } from './ui.js';
+import { loginPage, panelPage, LOGIN_JS, PANEL_JS, ORDERS_JS, SEO_JS, OPS_JS, STATS_JS, STOCK_JS, BOOKADMIN_JS, WARRANTY_JS, GARAGE_JS, INLINE_JS, PARTS_JS } from './ui.js';
 import { certViewHtml, CERT_VIEW_CSS } from './certview.js';
 import { buildPdfFromJpeg } from './certpdf.js';
 import { certPdfData } from './certdata.js';
@@ -128,9 +128,10 @@ async function sessionEpoch(env) {
    الصلاحيات بتتقرا من التخزين مع كل طلب، مش من الكوكي: الكوكي بيقول «مين»،
    والتخزين بيقول «ليه إيه». عشان كده سحب صلاحية من حد بيمشي من أول طلب بعده. */
 export const PERMS = [
-  { id: 'sections.edit', ar: 'الأقسام', desc: 'يضيف قسم جديد ويعدّل عنوانه ونصه وصوره وترتيبه، ويخفي قسم أو يظهره. القسم المخفي بيطلع من القائمة وصفحته بترجع 404.' },
+  { id: 'sections.edit', ar: 'الأقسام', desc: 'يضيف قسم جديد ويعدّل عنوانه ونصه وصوره وترتيبه، ويخفي قسم أو يظهره. التعديل بيتحفظ في مسودة لحد ما صاحب الحساب ينشرها.' },
+  { id: 'sections.publish', ar: 'نشر الأقسام', desc: 'ينشر تعديلات الأقسام على الموقع.', ownerOnly: true },
   { id: 'banners.edit', ar: 'البانرات', desc: 'يضيف بانر، ويغيّر صورته ولينكه ومكانه ونطاقه، ويشغّله أو يوقفه.' },
-  { id: 'banners.publish', ar: 'تشغيل وإيقاف كل البانرات', desc: 'المفتاح الواحد اللي بيطفي كل البانرات على الموقع مرة واحدة.', ownerOnly: true },
+  { id: 'banners.publish', ar: 'نشر البانرات', desc: 'ينشر البانرات على الموقع، والمفتاح الواحد اللي بيطفي كل البانرات مرة واحدة.', ownerOnly: true },
   { id: 'cars.add', ar: 'إضافة عربية أو ماركة', desc: 'يضيف عربية جديدة أو ماركة جديدة، وتفضل مسودة لحد ما حد ينشرها.' },
   { id: 'cars.edit', ar: 'تعديل بيانات عربية أو ماركة', desc: 'يغيّر اسم عربية موجودة أو ماركة موجودة، وعنوانها وسنينها وفئاتها.' },
   { id: 'cars.remove', ar: 'شيل عربية أو ماركة', desc: 'يشيل عربية أو ماركة من الموقع. الشيل بيفضل في المسودة الأول، والرجوع عنه دوسة واحدة.' },
@@ -162,7 +163,8 @@ export const PERMS = [
   { id: 'texts.publish', ar: 'تثبيت نصوص الموقع', desc: 'يسجّل تعديلات النصوص في الريبو عشان تفضل بعد أي ديبلوي.', ownerOnly: true },
   { id: 'stock.read', ar: 'مخزون الرولات', desc: 'يشوف الرولات والباقي منها، ويسجّل استهلاك.' },
   { id: 'stock.manage', ar: 'إضافة رول أو حذفه', desc: 'يضيف رول جديد بالمتر أو يشيل رول.' },
-  { id: 'seo.edit', ar: 'السيو وأكواد التتبع', desc: 'يعدّل عنوان ووصف أي صفحة، ويحوّل رابط قديم لرابط جديد، ويحط أكواد جوجل وفيسبوك وملف robots.' },
+  { id: 'seo.edit', ar: 'السيو وأكواد التتبع', desc: 'يعدّل عنوان ووصف أي صفحة، ويحوّل رابط قديم لرابط جديد، ويحط أكواد جوجل وفيسبوك وملف robots. التعديل بيتحفظ في مسودة.' },
+  { id: 'seo.publish', ar: 'نشر السيو', desc: 'ينشر عناوين وأوصاف الصفحات وأكواد التتبع على الموقع.', ownerOnly: true },
   { id: 'orders.read', ar: 'الطلبات والحجوزات', desc: 'يشوف الطلبات اللي جاية من الموقع، والحالة بتاعة كل طلب، وينزّل الشيت. قراءة وتعديل الحالة.' },
   { id: 'orders.manage', ar: 'إضافة طلب أو حذفه', desc: 'يضيف طلب بالإيد (طلب جاي على التليفون أو واتساب) أو يشيل طلب.' },
   { id: 'team.manage', ar: 'المستخدمين والصلاحيات', desc: 'يضيف حد ويحدد هو يشوف إيه، ويغيّر صلاحياته، ويشيله.' }
@@ -226,7 +228,9 @@ export const ROUTE_PERMS = {
   'POST texts/preview': ['texts.edit'],
   'POST texts/discard': ['texts.edit'],
   /* معاينة قبل النشر: توكن مؤقت بيعرض المسودة لصاحب الموقع بس */
-  'POST preview/mint': ['slides.edit', 'faq.edit', 'gallery.edit', 'brands.edit', 'reviews.edit', 'featured.edit', 'theme.edit', 'fonts.edit', 'sections.edit', 'banners.edit'],
+  'POST preview/mint': ['slides.edit', 'faq.edit', 'gallery.edit', 'brands.edit', 'reviews.edit', 'featured.edit', 'theme.edit', 'fonts.edit', 'sections.edit', 'banners.edit', 'seo.edit'],
+  /* شاشة أجزاء الموقع: حالة كل جزء (فيه مسودة ولا لأ) */
+  'GET parts': [],
   /* بيانات الموقع: الأرقام والروابط واللوجو */
   'GET site-data': ['site.edit', 'site.publish'],
   'POST site-data/save': ['site.edit'],
@@ -254,6 +258,8 @@ export const ROUTE_PERMS = {
   'POST maintenance': ['team.manage'],
   'GET seo': ['seo.edit'],
   'POST seo/save': ['seo.edit'],
+  'POST seo/publish': ['seo.publish'],
+  'POST seo/discard': ['seo.edit'],
   'GET rolls': ['stock.read'],
   'GET rolls/export': ['stock.read'],
   'POST rolls/save': ['stock.manage'],
@@ -282,10 +288,14 @@ export const ROUTE_PERMS = {
   'POST sections/save': ['sections.edit'],
   'POST sections/delete': ['sections.edit'],
   'POST sections/order': ['sections.edit'],
+  'POST sections/publish': ['sections.publish'],
+  'POST sections/discard': ['sections.edit'],
   'GET banners': ['banners.edit', 'banners.publish'],
   'POST banners/save': ['banners.edit'],
   'POST banners/delete': ['banners.edit'],
   'POST banners/off': ['banners.publish'],
+  'POST banners/publish': ['banners.publish'],
+  'POST banners/discard': ['banners.edit'],
   'GET sheet': ['cars.pieces', 'cars.edit'],
   'POST sheet': ['cars.pieces', 'cars.edit'],
   'GET gallery': ['gallery.edit', 'gallery.publish'],
@@ -1521,6 +1531,30 @@ async function warrantyCheckApi(request, env) {
     });
   }
 
+/* ---------- مسودة الجزء ----------
+   كل جزء من أجزاء الموقع ليه مسودة منفصلة عن المنشور. الحفظ بيكتب في
+   «<الجزء>:draft»، والموقع بيفضل على المنشور، والمعاينة بتلفّ التخزين
+   (worker/preview.js) عشان صاحب الموقع يشوف المسودة من غير ما الزوار يشوفوها،
+   والنشر بينقل المسودة على المنشور ويمسحها. */
+function partLiveKey(part) { return part + ':v1'; }
+function partDraftKey(part) { return part + ':draft'; }
+async function partDraftDoc(env, part, liveDoc) {
+  const d = await kvJson(env, partDraftKey(part));
+  if (d && Array.isArray(d.items)) return d;
+  return liveDoc || { version: 1, items: [] };
+}
+async function partDraftSave(env, part, doc) {
+  doc.version = 1;
+  doc.updatedAt = new Date().toISOString();
+  await env.CATALOGUE_KV.put(partDraftKey(part), JSON.stringify(doc));
+  return doc;
+}
+async function partPublishDoc(env, part, doc) {
+  await env.CATALOGUE_KV.put(partLiveKey(part), JSON.stringify(doc));
+  await env.CATALOGUE_KV.delete(partDraftKey(part));
+  return doc;
+}
+
 async function readBanners(env) {
   try { const d = await kvJson(env, 'banners:v1'); return d && Array.isArray(d.items) ? d : { version: 1, allOff: false, items: [] }; }
   catch (e) { return { version: 1, allOff: false, items: [] }; }
@@ -2661,6 +2695,39 @@ function withSiteName(html) {
   return html.replace('</head>', () => block + '\n</head>');
 }
 
+/* تعديلات السيو من اللوحة للصفحات الثابتة (الرئيسية وكروت المشاركة).
+   الصفحات دي مش بتعدي على injectHead، فالعنوان والوصف اللي بيتكتبوا في شاشة
+   السيو كانوا بيتحفظوا وما بيتطبقوش على الرئيسية — واللوحة تقول إنهم اتنشروا. */
+async function withSeoStatic(env, request, res) {
+  try {
+    if (!res || res.status !== 200) return res;
+    if (String(res.headers.get('content-type') || '').indexOf('text/html') < 0) return res;
+    const path = new URL(request.url).pathname;
+    const doc = await seoRead(env);
+    const o = doc && doc.pages && doc.pages[path];
+    if (!o || (!o.title && !o.desc && !o.keywords)) return res;
+    const html = await res.text();
+    const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    let out = html;
+    if (o.title) {
+      out = out.replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(o.title) + '</title>');
+      out = out.replace(/<meta property="og:title" content="[\s\S]*?">/, '<meta property="og:title" content="' + esc(o.title) + '">');
+      out = out.replace(/<meta name="twitter:title" content="[\s\S]*?">/, '<meta name="twitter:title" content="' + esc(o.title) + '">');
+    }
+    if (o.desc) {
+      out = out.replace(/<meta name="description" content="[\s\S]*?">/, '<meta name="description" content="' + esc(o.desc) + '">');
+      out = out.replace(/<meta property="og:description" content="[\s\S]*?">/, '<meta property="og:description" content="' + esc(o.desc) + '">');
+      out = out.replace(/<meta name="twitter:description" content="[\s\S]*?">/, '<meta name="twitter:description" content="' + esc(o.desc) + '">');
+    }
+    if (o.keywords) out = out.replace(/<meta name="keywords" content="[\s\S]*?">/, '<meta name="keywords" content="' + esc(o.keywords) + '">');
+    if (out === html) return res;
+    const h = new Headers(res.headers);
+    h.delete('content-length');
+    h.delete('content-encoding');
+    return new Response(out, { status: res.status, headers: h });
+  } catch (e) { return res; }
+}
+
 async function homePage(env, request, path, memo) {
   BANNER_DOC = await readBanners(env);
   SECTION_DOC = await readSections(env);
@@ -3690,15 +3757,25 @@ async function apiInner(request, env, url, ctx) {
 
   /* ---------- الأقسام ---------- */
   if (path === 'sections' && method === 'GET') {
-    const doc = await readSections(env);
-    return jsonResp({ ok: true, items: doc.items || [], live: liveSections(doc).map(function (x) { return x.slug; }) });
+    const shipped = await readSections(env);
+    const draft = await kvJson(env, partDraftKey('sections'));
+    const hasDraft = !!(draft && Array.isArray(draft.items));
+    const doc = hasDraft ? draft : shipped;
+    return jsonResp({
+      ok: true,
+      items: doc.items || [],
+      live: liveSections(shipped).map(function (x) { return x.slug; }),
+      hasDraft: hasDraft,
+      differs: hasDraft && canonJson(docContent(doc.items)) !== canonJson(docContent(shipped.items)),
+      draftUpdatedAt: (draft && draft.updatedAt) || null
+    });
   }
   if (path === 'sections/save' && method === 'POST') {
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
     let body = {};
     try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
     const it = (body && body.item) || {};
-    const doc = await readSections(env);
+    const doc = await partDraftDoc(env, 'sections', await readSections(env));
     const items = doc.items || [];
     const slug = String(it.slug || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
     if (!slug) return jsonResp({ ok: false, error: 'اكتب اسم اللينك بالإنجليزي (حروف وأرقام وشرطات)' }, 400);
@@ -3741,45 +3818,63 @@ async function apiInner(request, env, url, ctx) {
     if (rec.on && !sectionHasContent(rec)) return jsonResp({ ok: false, error: 'القسم مفيهوش نص ولا صورة، فمش هينفع يتشغّل - القسم الفاضي مش بيظهر في القائمة' }, 400);
     const next = items.filter(function (x) { return x.id !== rec.id; });
     next.push(rec);
-    doc.version = 1; doc.items = next;
-    await env.CATALOGUE_KV.put('sections:v1', JSON.stringify(doc));
-    return jsonResp({ ok: true, item: rec, items: next });
+    doc.items = next;
+    await partDraftSave(env, 'sections', doc);
+    return jsonResp({ ok: true, item: rec, items: next, hasDraft: true });
   }
   if (path === 'sections/delete' && method === 'POST') {
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
     let body = {};
     try { body = await request.json(); } catch (e) {}
-    const doc = await readSections(env);
+    const doc = await partDraftDoc(env, 'sections', await readSections(env));
     doc.items = (doc.items || []).filter(function (x) { return x.id !== String((body && body.id) || ''); });
-    await env.CATALOGUE_KV.put('sections:v1', JSON.stringify(doc));
-    return jsonResp({ ok: true, items: doc.items });
+    await partDraftSave(env, 'sections', doc);
+    return jsonResp({ ok: true, items: doc.items, hasDraft: true });
   }
   if (path === 'sections/order' && method === 'POST') {
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
     let body = {};
     try { body = await request.json(); } catch (e) {}
     const ids = (body && body.ids) || [];
-    const doc = await readSections(env);
+    const doc = await partDraftDoc(env, 'sections', await readSections(env));
     const pos = {};
     ids.forEach(function (id, i) { pos[id] = i + 1; });
     doc.items = (doc.items || []).map(function (x) { return pos[x.id] ? Object.assign({}, x, { order: pos[x.id] }) : x; });
-    await env.CATALOGUE_KV.put('sections:v1', JSON.stringify(doc));
-    return jsonResp({ ok: true, items: doc.items });
+    await partDraftSave(env, 'sections', doc);
+    return jsonResp({ ok: true, items: doc.items, hasDraft: true });
+  }
+  if (path === 'sections/publish' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const draft = await kvJson(env, partDraftKey('sections'));
+    if (!draft || !Array.isArray(draft.items)) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة تنشرها' }, 400);
+    const live = await partPublishDoc(env, 'sections', draft);
+    SECTION_DOC = live;
+    auditAdd(env, 'sections/publish', 'نشر الأقسام من اللوحة');
+    return jsonResp({ ok: true, items: live.items || [], publishedAt: new Date().toISOString() });
+  }
+  if (path === 'sections/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete(partDraftKey('sections'));
+    const live = await readSections(env);
+    return jsonResp({ ok: true, items: live.items || [], hasDraft: false });
   }
 
   /* ---------- البانرات ---------- */
   if (path === 'banners' && method === 'GET') {
-    const doc = await readBanners(env);
+    const shipped = await readBanners(env);
+    const bdraft = await kvJson(env, partDraftKey('banners'));
+    const bhas = !!(bdraft && Array.isArray(bdraft.items));
+    const doc = bhas ? bdraft : shipped;
     let pages = BANNER_PAGES.slice();
     try { for (const x of (await readSections(env)).items || []) if (x.slug && x.on) pages.push(['/' + x.slug, (x.titleAr || x.slug) + ' (قسم)']); } catch (e) {}
-    return jsonResp({ ok: true, positions: BANNER_POSITIONS, pages: pages, allOff: !!doc.allOff, items: doc.items || [] });
+    return jsonResp({ ok: true, positions: BANNER_POSITIONS, pages: pages, allOff: !!doc.allOff, items: doc.items || [],
+      hasDraft: bhas, draftUpdatedAt: (bdraft && bdraft.updatedAt) || null });
   }
   if (path === 'banners/save' && method === 'POST') {
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
     let body = {};
     try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
     const it = body && body.item ? body.item : {};
-    const doc = await readBanners(env);
+    const doc = await partDraftDoc(env, 'banners', await readBanners(env));
     const items = doc.items || [];
     const pos = String(it.pos || '');
     if (!BANNER_POSITIONS.some(function (p) { return p.id === pos; })) return jsonResp({ ok: false, error: 'اختار مكان البانر' }, 400);
@@ -3812,28 +3907,47 @@ async function apiInner(request, env, url, ctx) {
     };
     const next = items.filter(function (x) { return x.id !== id; });
     next.push(rec);
-    doc.version = 1; doc.items = next;
-    await env.CATALOGUE_KV.put('banners:v1', JSON.stringify(doc));
-    return jsonResp({ ok: true, item: rec, items: next, allOff: !!doc.allOff });
+    doc.items = next;
+    await partDraftSave(env, 'banners', doc);
+    return jsonResp({ ok: true, item: rec, items: next, allOff: !!doc.allOff, hasDraft: true });
   }
   if (path === 'banners/delete' && method === 'POST') {
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
     let body = {};
     try { body = await request.json(); } catch (e) {}
     const id = String((body && body.id) || '');
-    const doc = await readBanners(env);
+    const doc = await partDraftDoc(env, 'banners', await readBanners(env));
     doc.items = (doc.items || []).filter(function (x) { return x.id !== id; });
-    await env.CATALOGUE_KV.put('banners:v1', JSON.stringify(doc));
-    return jsonResp({ ok: true, items: doc.items, allOff: !!doc.allOff });
+    await partDraftSave(env, 'banners', doc);
+    return jsonResp({ ok: true, items: doc.items, allOff: !!doc.allOff, hasDraft: true });
   }
   if (path === 'banners/off' && method === 'POST') {
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
     let body = {};
     try { body = await request.json(); } catch (e) {}
+    /* المفتاح الكبير بيمشي على المنشور والمسودة مع بعض: وظيفته إنه يطفي
+       البانرات حالًا، مش يستنى نشر. */
     const doc = await readBanners(env);
     doc.allOff = !!(body && body.allOff);
-    await env.CATALOGUE_KV.put('banners:v1', JSON.stringify(doc));
+    await env.CATALOGUE_KV.put(partLiveKey('banners'), JSON.stringify(doc));
+    const bd = await kvJson(env, partDraftKey('banners'));
+    if (bd) { bd.allOff = doc.allOff; await env.CATALOGUE_KV.put(partDraftKey('banners'), JSON.stringify(bd)); }
+    BANNER_DOC = doc;
     return jsonResp({ ok: true, allOff: doc.allOff });
+  }
+  if (path === 'banners/publish' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const draft = await kvJson(env, partDraftKey('banners'));
+    if (!draft || !Array.isArray(draft.items)) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة تنشرها' }, 400);
+    const live = await partPublishDoc(env, 'banners', draft);
+    BANNER_DOC = live;
+    auditAdd(env, 'banners/publish', 'نشر البانرات من اللوحة');
+    return jsonResp({ ok: true, items: live.items || [], allOff: !!live.allOff, publishedAt: new Date().toISOString() });
+  }
+  if (path === 'banners/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete(partDraftKey('banners'));
+    const live = await readBanners(env);
+    return jsonResp({ ok: true, items: live.items || [], allOff: !!live.allOff, hasDraft: false });
   }
 
   if (path === 'numbers' && method === 'GET') {
@@ -4321,18 +4435,65 @@ async function apiInner(request, env, url, ctx) {
     return jsonResp({ ok: true, state: st });
   }
 
+  /* ---- أجزاء الموقع: حالة كل جزء في صف واحد ---- */
+  if (path === 'parts' && method === 'GET') {
+    const list = [
+      { id: 'slides', label: 'السلايدر', area: 'slides', path: '/', pub: 'slides/publish', draft: 'slides:draft' },
+      { id: 'faq', label: 'الأسئلة الشائعة', area: 'faq', path: '/#faq', pub: 'faq/publish', draft: 'faq:draft' },
+      { id: 'gallery', label: 'سابقة الأعمال', area: 'gallery', path: '/work', pub: 'gallery/publish', draft: 'gallery:draft' },
+      { id: 'brands', label: 'الماركات', area: 'brands', path: '/brands', pub: 'brands/publish', draft: 'brands:draft' },
+      { id: 'reviews', label: 'آراء العملاء', area: 'reviews', path: '/#reviews', pub: 'reviews/publish', draft: 'reviews:draft' },
+      { id: 'featured', label: 'الأكثر مبيعاً والكهربا', area: 'featured', path: '/electric', pub: 'featured/publish', draft: 'featured:draft' },
+      { id: 'theme', label: 'ألوان الموقع', area: 'theme', path: '/', pub: 'theme/publish', draft: 'theme:draft' },
+      { id: 'fonts', label: 'الخطوط', area: 'fonts', path: '/', pub: 'fonts/publish', draft: 'fonts:draft' },
+      { id: 'texts', label: 'نصوص الموقع', area: 'texts', path: '/', pub: 'texts/publish', draft: 'texts:draft' },
+      { id: 'sitedata', label: 'بيانات الموقع', area: 'sitedata', path: '/', pub: 'site-data/publish', draft: 'site:draft' },
+      { id: 'sections', label: 'الأقسام', area: 'settings', path: '/', pub: 'sections/publish', draft: 'sections:draft' },
+      { id: 'banners', label: 'البانرات', area: 'banners', path: '/', pub: 'banners/publish', draft: 'banners:draft' },
+      { id: 'seo', label: 'السيو', area: 'seo', path: '/', pub: 'seo/publish', draft: 'seo:draft' },
+      { id: 'cars', label: 'الكتالوج والموديلات', area: 'cars', path: '/models', pub: 'publish', draft: 'draft:v1' }
+    ];
+    for (const x of list) {
+      let d = null;
+      try { d = await env.CATALOGUE_KV.get(x.draft); } catch (e) { d = null; }
+      x.hasDraft = !!d;
+    }
+    return jsonResp({ ok: true, parts: list, canPublish: !!env.GITHUB_TOKEN });
+  }
+
   /* ---- السيو وأكواد التتبع ---- */
   if (path === 'seo' && method === 'GET') {
-    const doc = await seoRead(env);
-    return jsonResp({ ok: true, doc: doc });
+    const live = await seoRead(env);
+    const draft = await kvJson(env, partDraftKey('seo'));
+    const doc = draft ? cleanSeo(draft) : live;
+    return jsonResp({ ok: true, doc: doc, live: live, hasDraft: !!draft,
+      differs: !!draft && canonJson(cleanSeo(draft)) !== canonJson(live),
+      draftUpdatedAt: (draft && draft.updatedAt) || null });
   }
   if (path === 'seo/save' && method === 'POST') {
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
     let body = {};
     try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
-    const doc = await seoSave(env, (body && body.doc) || {});
+    /* الحفظ بيكتب مسودة: السيو مش بيتغيّر على الموقع غير لما ينشر. */
+    const clean = cleanSeo((body && body.doc) || {});
+    clean.updated = new Date().toISOString();
+    await env.CATALOGUE_KV.put(partDraftKey('seo'), JSON.stringify(clean));
+    return jsonResp({ ok: true, doc: clean, hasDraft: true });
+  }
+  if (path === 'seo/publish' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const draft = await kvJson(env, partDraftKey('seo'));
+    if (!draft) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة تنشرها' }, 400);
+    const doc = await seoSave(env, draft);
+    await env.CATALOGUE_KV.delete(partDraftKey('seo'));
     SEO_DOC = doc; TRACK_HOSTS = trackHosts(doc.track);
-    return jsonResp({ ok: true, doc: doc });
+    auditAdd(env, 'seo/publish', 'نشر السيو من اللوحة');
+    return jsonResp({ ok: true, doc: doc, publishedAt: new Date().toISOString() });
+  }
+  if (path === 'seo/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete(partDraftKey('seo'));
+    const live = await seoRead(env);
+    return jsonResp({ ok: true, doc: live, hasDraft: false });
   }
   if (path === 'seo/track.js' && method === 'GET') {
     const js = trackJs(SEO_DOC && SEO_DOC.track);
@@ -6598,8 +6759,8 @@ async function handleRequest(request, env, ctx) {
       if (path === '/admin-inline.js') {
         return new Response(INLINE_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=600' } });
       }
-      if (path === '/admin-login.js' || path === '/admin-panel.js' || path === '/admin-orders.js' || path === '/admin-seo.js' || path === '/admin-ops.js' || path === '/admin-stats.js' || path === '/admin-stock.js' || path === '/admin-book.js') {
-        return new Response(path === '/admin-login.js' ? LOGIN_JS : (path === '/admin-orders.js' ? ORDERS_JS : (path === '/admin-seo.js' ? SEO_JS : (path === '/admin-ops.js' ? OPS_JS : (path === '/admin-stats.js' ? STATS_JS : (path === '/admin-stock.js' ? STOCK_JS : (path === '/admin-book.js' ? BOOKADMIN_JS : PANEL_JS)))))), {
+      if (path === '/admin-login.js' || path === '/admin-panel.js' || path === '/admin-orders.js' || path === '/admin-seo.js' || path === '/admin-ops.js' || path === '/admin-stats.js' || path === '/admin-stock.js' || path === '/admin-book.js' || path === '/admin-parts.js') {
+        return new Response(path === '/admin-login.js' ? LOGIN_JS : (path === '/admin-orders.js' ? ORDERS_JS : (path === '/admin-seo.js' ? SEO_JS : (path === '/admin-ops.js' ? OPS_JS : (path === '/admin-stats.js' ? STATS_JS : (path === '/admin-stock.js' ? STOCK_JS : (path === '/admin-book.js' ? BOOKADMIN_JS : (path === '/admin-parts.js' ? PARTS_JS : PANEL_JS))))))), {
           headers: {
             'content-type': 'application/javascript; charset=utf-8',
             'cache-control': 'no-store',
@@ -6659,7 +6820,7 @@ async function handleRequest(request, env, ctx) {
         if (to && to !== path) return Response.redirect(url.origin + to, 301);
         if (gm.paths.indexOf(path) > -1) return await guidePage(env, request, url, path);
       }
-      if (path === '/' || path === '/index.html') return await homePage(env, request, path, memo);
+      if (path === '/' || path === '/index.html') return await withSeoStatic(env, request, await homePage(env, request, path, memo));
       /* صفحة فحص الضمان: صفحة عامة، بنفس الهيدر والفوتر. السكربت بتاعها ملف
          منفصل عشان سياسة المحتوى ما بتسمحش بسكربت جوّه الصفحة. */
       /* شهادة الضمان للعميل: صفحة مفتوحة، بس محمية بتوقيع اللينك. */
@@ -7542,11 +7703,37 @@ export default {
     }
     /* معاينة: لو الطلب جاي بلينك معاينة، التخزين بيرجّع المسودة للطلب ده بس */
     let pvToken = '';
-    try { pvToken = new URL(request.url).searchParams.get('pv') || ''; } catch (e) { pvToken = ''; }
+    try {
+      pvToken = new URL(request.url).searchParams.get('pv') || '';
+      /* صفحات كتير بترسم من ملفات JSON بتتجاب بعد تحميل الصفحة (سابقة الأعمال،
+         الماركات، الأكثر مبيعاً، التقييمات). الطلبات دي مش شايلة توكن المعاينة،
+         فبنلاقيه في الـreferer — نفس الأصل، فالمتصفح بيبعته كامل. من غير كده
+         المعاينة كانت بتورّي المنشور في الأجزاء دي وانت فاكرها شغالة. */
+      if (!pvToken) {
+        const ref = request.headers.get('referer') || '';
+        if (ref) { try { pvToken = new URL(ref).searchParams.get('pv') || ''; } catch (e2) { pvToken = ''; } }
+      }
+    } catch (e) { pvToken = ''; }
     const effEnv = pvToken ? await previewEnv(env, pvToken) : env;
+    /* كاش الـisolate بيتفتح للمعاينة: من غيره، طلب زائر قبله بيدّي الصفحة
+       المنشورة، وقراية المسودة بتتخزن في الكاش فتطلع للزوار بعد كده.
+       بنفضّي الكاش قبل الطلب وبعده، والطلب ده لوحده اللي بيشوف المسودة. */
+    if (pvToken) kvMemBust();
     const siteRes = await withTexts(effEnv, request, withSeason(request, withSecurityHeaders(await handleRequest(request, effEnv, ctx))));
     /* بيانات الموقع آخر طبقة: الأرقام والروابط بتتستبدل في الـHTML النهائي،
        فبتغطي الصفحات الثابتة والـSSR وأي صفحة جديدة من غير ما تلمسها. */
-    return await withSiteData(effEnv, request, siteRes);
+    const outRes = await withSiteData(effEnv, request, siteRes);
+    if (pvToken) {
+      kvMemBust();
+      /* رد المعاينة ما بيتخزنش على كلاودفلير ولا على المتصفح: الرد ده فيه مسودة،
+         ولو اتخزن ممكن يوصل لزائر عادي. */
+      try {
+        const h = new Headers(outRes.headers);
+        h.set('cache-control', 'no-store, no-cache, must-revalidate');
+        h.set('x-robots-tag', 'noindex, nofollow');
+        return new Response(outRes.body, { status: outRes.status, headers: h });
+      } catch (e) { return outRes; }
+    }
+    return outRes;
   }
 };

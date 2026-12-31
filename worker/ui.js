@@ -4949,7 +4949,8 @@ border-radius:12px;padding:10px;background:var(--panel)}
 <script src="/admin-ops.js" defer></script>
 <script src="/admin-stats.js" defer></script>
 <script src="/admin-stock.js" defer></script>
-<script src="/admin-book.js" defer></script></body></html>`;
+<script src="/admin-book.js" defer></script>
+<script src="/admin-parts.js" defer></script></body></html>`;
 }
 
 /* محرّر النصوص على الصفحة نفسها: بيتحمّل بس لو اللوحة فتحت الموقع بـ?edit=1،
@@ -5749,3 +5750,198 @@ function openPreview(url){
   document.addEventListener('keydown',function esc(e){if(e.key==='Escape'){if(wrap.parentNode)wrap.parentNode.removeChild(wrap);document.removeEventListener('keydown',esc);}});
 }
 `;
+
+/* ---------- أجزاء الموقع: مسودة ← معاينة ← نشر ----------
+   كل جزء على الموقع في صف واحد: حالته (فيه مسودة مش منشورة ولا لأ)، معاينة
+   بتلات مقاسات للجزء ده، ونشر بيطلّع المسودة على الموقع. والشريط ده محطوط
+   كمان في شاشة كل جزء، عشان اللي بيعدّل ما يدوّرش على الزرار في مكان تاني. */
+export const PARTS_JS = String.raw`(function(){
+  var PARTS=[
+    {id:'slides',label:'السلايدر',area:'slides',path:'/',pub:'slides/publish'},
+    {id:'faq',label:'الأسئلة الشائعة',area:'faq',path:'/#faq',pub:'faq/publish'},
+    {id:'gallery',label:'سابقة الأعمال',area:'gallery',path:'/work',pub:'gallery/publish'},
+    {id:'brands',label:'الماركات',area:'brands',path:'/brands',pub:'brands/publish'},
+    {id:'reviews',label:'آراء العملاء',area:'reviews',path:'/#reviews',pub:'reviews/publish'},
+    {id:'featured',label:'الأكثر مبيعاً والكهربا',area:'featured',path:'/electric',pub:'featured/publish'},
+    {id:'theme',label:'ألوان الموقع',area:'theme',path:'/',pub:'theme/publish'},
+    {id:'fonts',label:'الخطوط',area:'fonts',path:'/',pub:'fonts/publish'},
+    {id:'texts',label:'نصوص الموقع',area:'texts',path:'/',pub:'texts/publish'},
+    {id:'sitedata',label:'بيانات الموقع',area:'sitedata',path:'/',pub:'site-data/publish'},
+    {id:'sections',label:'الأقسام',area:'settings',path:'/',pub:'sections/publish'},
+    {id:'banners',label:'البانرات',area:'banners',path:'/',pub:'banners/publish'},
+    {id:'seo',label:'السيو (عناوين وأوصاف الصفحات)',area:'seo',path:'/',pub:'seo/publish'},
+    {id:'cars',label:'الكتالوج والموديلات',area:'cars',path:'/models',pub:''}
+  ];
+  var byId={};
+  PARTS.forEach(function(x){byId[x.id]=x;});
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function api(p,o){o=o||{};o.headers=o.headers||{};o.headers['x-inshield']='1';return fetch('/api/admin/'+p,o).then(function(r){if(r.status===401){location.replace('/admin');throw new Error('401');}return r.json();});}
+  function jpost(p,body){return api(p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body||{})});}
+  function preview(part,path,btn){
+    if(btn)btn.disabled=true;
+    return jpost('preview/mint',{part:part,path:path}).then(function(j){
+      if(btn)btn.disabled=false;
+      if(!j||!j.ok){alert((j&&j.error)||'المعاينة مش متاحة دلوقتي');return;}
+      openPreview(j.url);
+    }).catch(function(){if(btn)btn.disabled=false;alert('المعاينة مش متاحة دلوقتي');});
+  }
+  function go(area){
+    if(window.showArea)showArea(area);
+    var b=document.querySelector('#anav [data-go="'+area+'"]');
+    if(b){b.classList.add('on');}
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- شريط المسودة في شاشة الجزء ---------- */
+  var BARS=[['settings','sections','/'],['banners','banners','/'],['seo','seo','/']];
+  BARS.forEach(function(b){
+    var area=document.querySelector('.area[data-area="'+b[0]+'"]');
+    if(!area)return;
+    var card=area.querySelector('section.card');
+    if(!card||card.querySelector('[data-partbar]'))return;
+    var bar=document.createElement('div');
+    bar.setAttribute('data-partbar',b[1]);
+    bar.setAttribute('style','margin:0 0 14px;padding:10px 12px;border:1px solid #2c4636;border-radius:12px;background:#0e1a14;color:#eaf3ee;display:flex;gap:8px;align-items:center;flex-wrap:wrap');
+    bar.innerHTML='<span data-st style="font-size:13px;color:#cfe3d7;flex:1 1 220px">بقرا…</span>'
+      +'<button class="ghost" type="button" data-act="pv" style="min-height:40px">معاينة قبل النشر</button>'
+      +'<button class="primary" type="button" data-act="pub" style="min-height:40px">انشر على الموقع</button>'
+      +'<button class="ghost" type="button" data-act="drop" style="min-height:40px">امسح المسودة</button>';
+    card.insertBefore(bar,card.firstChild);
+    var st=bar.querySelector('[data-st]');
+    function paint(has){
+      st.textContent=has?'فيه مسودة لسه مش منشورة — الموقع دلوقتي على النسخة القديمة':'كله منشور — مفيش حاجة مستنية';
+      st.style.color=has?'#ffd479':'#8fe3b0';
+    }
+    function refresh(){
+      api(b[1]).then(function(j){
+        if(!j||!j.ok){st.textContent=(j&&j.error)||'مش قادر أقرا حالة الجزء';st.style.color='#b00';return;}
+        paint(!!j.hasDraft);
+      }).catch(function(){st.textContent='مش قادر أقرا حالة الجزء';});
+    }
+    bar.querySelector('[data-act="pv"]').addEventListener('click',function(){preview(b[1],b[2],this);});
+    bar.querySelector('[data-act="pub"]').addEventListener('click',function(){
+      var btn=this;btn.disabled=true;
+      jpost(b[1]+'/publish',{}).then(function(j){
+        btn.disabled=false;
+        if(!j||!j.ok){st.textContent=(j&&j.error)||'النشر مش عارف يتم';st.style.color='#b00';return;}
+        paint(false);
+        st.textContent='اتنشر على الموقع ✓';
+        st.style.color='#8fe3b0';
+        if(window.toast)toast('اتنشر على الموقع');
+        loadHub();
+      }).catch(function(){btn.disabled=false;st.textContent='النشر مش عارف يتم';st.style.color='#b00';});
+    });
+    bar.querySelector('[data-act="drop"]').addEventListener('click',function(){
+      if(!confirm('تمسح المسودة وترجع للنسخة المنشورة؟'))return;
+      var btn=this;btn.disabled=true;
+      jpost(b[1]+'/discard',{}).then(function(j){
+        btn.disabled=false;
+        paint(false);
+        if(j&&j.ok){st.textContent='المسودة اتمسحت — رجعنا للمنشور';st.style.color='#cfe3d7';loadHub();}
+      }).catch(function(){btn.disabled=false;});
+    });
+    refresh();
+  });
+
+  /* ---------- شاشة أجزاء الموقع في الفهرس ---------- */
+  function chip(has){
+    return has
+      ? '<span style="display:inline-block;padding:3px 9px;border-radius:999px;background:#fff3d1;color:#8a5b00;font-size:12px">فيه مسودة</span>'
+      : '<span style="display:inline-block;padding:3px 9px;border-radius:999px;background:#e7f6ec;color:#1f7a3d;font-size:12px">منشور</span>';
+  }
+  function hubCard(){
+    var area=document.querySelector('.area[data-area="index"]');
+    if(!area||document.getElementById('partshub'))return;
+    var card=document.createElement('section');
+    card.className='card';card.id='partshub';card.setAttribute('data-perm','*');
+    card.innerHTML='<h2>أجزاء الموقع: مسودة ← معاينة ← نشر</h2>'
+      +'<p class="muted" style="margin:0 0 12px">كل جزء لوحده. اللي بتعدّله بيتحفظ في مسودة والموقع بيفضل زي ما هو. «معاينة» بتوريك المسودة بتلات مقاسات (أندرويد، آيفون، ديسكتوب) وانت بس اللي بتشوفها. «نشر» بيطلّع المسودة على الموقع.</p>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px">'
+      +'<button class="primary" type="button" id="pvsite" style="min-height:44px">معاينة الموقع كله بالمسودات</button>'
+      +'<span class="muted" style="font-size:12.5px">بيفتح الرئيسية بتلات مقاسات وكل المسودات اللي لسه ما اتنشرتش ظاهرة فيها</span></div>'
+      +'<div class="tbox" style="max-height:none"><table><thead><tr><th>الجزء</th><th>الحالة</th><th>معاينة</th><th>نشر</th><th>تعديل</th></tr></thead><tbody id="ptb"><tr><td colspan="5" class="muted">بقرا…</td></tr></tbody></table></div>'
+      +'<p class="muted" id="ptnote" style="margin:10px 0 0">—</p>';
+    area.insertBefore(card,area.firstChild);
+    card.querySelector('#pvsite').addEventListener('click',function(){preview('all','/',this);});
+    loadHub();
+  }
+  function loadHub(){
+    var tb=document.getElementById('ptb');
+    if(!tb)return;
+    api('parts').then(function(j){
+      if(!j||!j.ok){tb.innerHTML='<tr><td colspan="5" class="muted">مش قادر أقرا حالة الأجزاء.</td></tr>';return;}
+      var rows=j.parts||[];
+      var pending=rows.filter(function(r){return r.hasDraft;}).length;
+      tb.innerHTML=rows.map(function(r){
+        return '<tr>'
+          +'<td>'+esc(r.label)+'</td>'
+          +'<td>'+chip(r.hasDraft)+'</td>'
+          +'<td><button class="ghost" type="button" data-hpv="'+esc(r.id)+'" style="min-height:36px;padding:5px 10px;font-size:12.5px">معاينة</button></td>'
+          +'<td>'+(r.pub?'<button class="primary" type="button" data-hpub="'+esc(r.id)+'" style="min-height:36px;padding:5px 10px;font-size:12.5px"'+(!r.hasDraft?' disabled':'')+'>نشر</button>':'<span class="muted" style="font-size:12.5px">من شاشته</span>')+'</td>'
+          +'<td><button class="ghost" type="button" data-hgo="'+esc(r.area)+'" style="min-height:36px;padding:5px 10px;font-size:12.5px">افتح</button></td>'
+          +'</tr>';
+      }).join('');
+      var note=document.getElementById('ptnote');
+      if(note)note.textContent=pending?('فيه '+pending+' جزء عليه مسودة مستنية النشر.'):'مفيش حاجة مستنية النشر — كل الأجزاء اللي على الموقع هي اللي في اللوحة.';
+      [].forEach.call(tb.querySelectorAll('[data-hpv]'),function(b){
+        b.addEventListener('click',function(){var r=byId[b.getAttribute('data-hpv')];if(r)preview(r.id,r.path,b);});
+      });
+      [].forEach.call(tb.querySelectorAll('[data-hpub]'),function(b){
+        b.addEventListener('click',function(){
+          var r=byId[b.getAttribute('data-hpub')];if(!r)return;
+          b.disabled=true;
+          jpost(r.pub,{}).then(function(x){
+            if(!x||!x.ok){b.disabled=false;alert((x&&x.error)||'النشر مش عارف يتم');return;}
+            if(window.toast)toast('اتنشر: '+r.label);
+            loadHub();
+          }).catch(function(){b.disabled=false;alert('النشر مش عارف يتم');});
+        });
+      });
+      [].forEach.call(tb.querySelectorAll('[data-hgo]'),function(b){
+        b.addEventListener('click',function(){go(b.getAttribute('data-hgo'));});
+      });
+    }).catch(function(){tb.innerHTML='<tr><td colspan="5" class="muted">مش قادر أقرا حالة الأجزاء.</td></tr>';});
+  }
+
+  /* ---------- السيو: شكل النتيجة في جوجل ---------- */
+  function serpCard(){
+    var area=document.querySelector('.area[data-area="seo"]');
+    if(!area||document.getElementById('serpcard'))return;
+    var card=document.createElement('section');
+    card.className='card';card.id='serpcard';
+    card.innerHTML='<h2>شكل الصفحة في نتيجة جوجل</h2>'
+      +'<p class="muted" style="margin:0 0 10px">ده شكل النتيجة اللي بتكتبها فوق زي ما بتظهر في البحث — بيتحدّث وانت بتكتب، وده اللي بيتنشر.</p>'
+      +'<div id="serpbox" dir="ltr" style="font-family:Arial,sans-serif;border:1px solid #e6e6e6;border-radius:12px;padding:14px;max-width:640px;background:#fff"></div>';
+    area.appendChild(card);
+    paintSerp();
+  }
+  function paintSerp(){
+    var box=document.getElementById('serpbox');
+    if(!box)return;
+    function val(id){var el=document.getElementById(id);return el?String(el.value||''):'';}
+    var path=val('sp-path')||'/';
+    var title=val('sp-title')||'InShield — حماية داخلية للعربيات';
+    var desc=val('sp-desc')||'كيتات حماية داخلية بالقص الإلكتروني لكل موديل، شحن لكل المحافظات، وتركيب عند البيت.';
+    box.innerHTML='<div style="font-size:13px;color:#202124;margin-bottom:2px">inshieldprotection.com<span style="color:#5f6368">'+esc(path)+'</span></div>'
+      +'<div style="font-size:19px;color:#1a0dab;line-height:1.3;margin-bottom:3px">'+esc(title.slice(0,70))+'</div>'
+      +'<div style="font-size:14px;color:#4d5156;line-height:1.5">'+esc(desc.slice(0,200))+'</div>';
+  }
+
+  function boot(){
+    hubCard();
+    serpCard();
+  }
+  document.addEventListener('input',function(e){
+    var t=e.target;
+    if(t&&(t.id==='sp-title'||t.id==='sp-desc'||t.id==='sp-path'))paintSerp();
+  },false);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('#anav [data-go]'):null;
+    if(!b)return;
+    var g=b.getAttribute('data-go');
+    if(g==='index')setTimeout(function(){hubCard();loadHub();},60);
+    if(g==='seo')setTimeout(function(){serpCard();paintSerp();},120);
+  },false);
+  if(document.readyState!=='loading')setTimeout(boot,400);
+  else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,400);});
+})();`

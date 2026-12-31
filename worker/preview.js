@@ -18,14 +18,36 @@ const PV_TTL_MS = 6 * 60 * 60 * 1000;
 /* كل جزء: المسودة بتاعته، والحقول اللي بتتبدّل جوه published:v1.
    الأجزاء اللي ليها مفتاح لوحدها (الألوان والخطوط) بتتبدّل بالمفتاح. */
 export const PV_PARTS = {
-  slides: { draft: 'slides:draft', fields: ['slides'] },
-  faq: { draft: 'faq:draft', fields: ['faq'] },
-  gallery: { draft: 'gallery:draft', fields: ['gallery'] },
-  brands: { draft: 'brands:draft', fields: ['brands'] },
-  reviews: { draft: 'reviews:draft', fields: ['reviews'] },
-  featured: { draft: 'featured:draft', fields: ['featured', 'electric'] },
+  /* pick: بيحوّل مستند المسودة للشكل اللي الموقع بيقراه من published:v1.
+     كل جزء عنده شكل مسودة مختلف (items، slides، names/order…)، والتحويل ده
+     هو اللي بيخلي المعاينة تعرض المسودة فعلًا بدل ما تعرض المنشور. */
+  slides: { draft: 'slides:draft', pick: function (d) { return { slides: d.slides }; } },
+  faq: { draft: 'faq:draft', pick: function (d) { return { faq: d.items }; } },
+  gallery: { draft: 'gallery:draft', pick: function (d) { return { gallery: { items: d.items } }; } },
+  brands: { draft: 'brands:draft', pick: function (d, pub) {
+    return {
+      brands: Object.assign({}, (pub && pub.brands) || {}, { names: d.names, order: d.order }),
+      brandMarks: Object.assign({}, (pub && pub.brandMarks) || {}, d.marks || {})
+    };
+  } },
+  reviews: { draft: 'reviews:draft', pick: function (d, pub) {
+    const a = d.aggregate || {};
+    const cards = (d.cards || []).map(function (c) { return Object.assign({}, c); });
+    return {
+      reviews: Object.assign({}, (pub && pub.reviews) || {}, { rating: a.rating, count: a.count, listing: a.listing, readAt: a.readAt }),
+      googleReviews: Object.assign({}, (pub && pub.googleReviews) || {}, { listing: a.listing, rating: a.rating, count: a.count, readAt: a.readAt, reviews: cards })
+    };
+  } },
+  featured: { draft: 'featured:draft', pick: function (d) { return { featured: { keys: d.featured, electric: d.electric, title: d.title } }; } },
   theme: { swap: ['theme:live', 'theme:draft'] },
-  fonts: { swap: ['fonts:live', 'fonts:draft'] }
+  fonts: { swap: ['fonts:live', 'fonts:draft'] },
+  /* الأقسام والبانرات والسيو: المسودة مفتاح لوحده، والمنشور مفتاح تاني،
+     فالمعاينة بتقرا مفتاح المسودة مكان المنشور وقت الطلب ده بس. */
+  sections: { swap: ['sections:v1', 'sections:draft'] },
+  banners: { swap: ['banners:v1', 'banners:draft'] },
+  seo: { swap: ['seo:v1', 'seo:draft'] },
+  /* كل الموقع بمسوداته مرة واحدة: زرار «معاينة الموقع كله». */
+  all: { all: true }
 };
 
 export const PV_PART_IDS = Object.keys(PV_PARTS);
@@ -60,24 +82,45 @@ export async function previewEnv(env, token) {
   const cfg = PV_PARTS[doc.part];
   if (!cfg) return env;
   const kv = env.CATALOGUE_KV;
-  let draft = null;
-  if (cfg.draft) {
-    try { draft = await kv.get(cfg.draft, { type: 'json' }); } catch (e) { draft = null; }
+  /* «all» = كل المسودات مع بعض. غير كده الجزء المطلوب لوحده. */
+  const parts = cfg.all
+    ? Object.keys(PV_PARTS).filter(function (k) { return k !== 'all'; }).map(function (k) { return PV_PARTS[k]; })
+    : [cfg];
+  const drafts = {};
+  let any = false;
+  for (const p of parts) {
+    if (p.draft) {
+      try { drafts[p.draft] = await kv.get(p.draft, { type: 'json' }); } catch (e) { drafts[p.draft] = null; }
+      if (drafts[p.draft]) any = true;
+    }
+    if (p.swap) {
+      try { drafts[p.swap[1]] = await kv.get(p.swap[1], { type: 'json' }); } catch (e) { drafts[p.swap[1]] = null; }
+      if (drafts[p.swap[1]]) any = true;
+    }
   }
   /* مفيش مسودة: المعاينة بتورّي المنشور زي ما هو، مش صفحة فاضية */
-  if (cfg.draft && !draft) return env;
+  if (!any) return env;
   const proxied = {
     get: function (k, o) {
-      if (cfg.swap && k === cfg.swap[0]) return kv.get(cfg.swap[1], o);
-      if (cfg.fields && k === 'published:v1') {
-        return Promise.resolve(kv.get(k, o)).then(function (pub) {
-          const out = Object.assign({}, (pub && typeof pub === 'object') ? pub : {});
-          for (let i = 0; i < cfg.fields.length; i++) {
-            const f = cfg.fields[i];
-            if (draft && draft[f] !== undefined) out[f] = draft[f];
-          }
-          return out;
-        });
+      for (const p of parts) {
+        if (p.swap && k === p.swap[0] && drafts[p.swap[1]]) return kv.get(p.swap[1], o);
+      }
+      if (k === 'published:v1') {
+        const ready = [];
+        for (const p of parts) {
+          if (p.pick && drafts[p.draft]) ready.push(p);
+        }
+        if (ready.length) {
+          return Promise.resolve(kv.get(k, o)).then(function (pub) {
+            const out = Object.assign({}, (pub && typeof pub === 'object') ? pub : {});
+            for (const p of ready) {
+              const patch = p.pick(drafts[p.draft], out);
+              if (!patch) continue;
+              for (const f of Object.keys(patch)) if (patch[f] !== undefined) out[f] = patch[f];
+            }
+            return out;
+          });
+        }
       }
       return kv.get(k, o);
     },
@@ -85,7 +128,8 @@ export async function previewEnv(env, token) {
     delete: function (k) { return kv.delete(k); },
     list: function (o) { return kv.list(o); }
   };
-  const out = Object.create(env);
-  out.CATALOGUE_KV = proxied;
-  return out;
+  /* نسخة سطحية مش Object.create: handleRequest بيعمل Object.assign({}, env)
+     على الـenv، والـassign بينسخ الحقول اللي على الكائن نفسه بس — فلو الـenv
+     اتبنى بالبروتوتايب، كل الروابط (ASSETS وغيره) بتضيع والصفحة بتقع. */
+  return Object.assign({}, env, { CATALOGUE_KV: proxied });
 }
