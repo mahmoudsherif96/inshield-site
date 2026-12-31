@@ -3227,15 +3227,28 @@ function buildNav(){
   var areas=[].filter.call(document.querySelectorAll('.area'),function(a){
     return !!a.querySelector('section.card[data-perm]:not([hidden]), #credcard:not([hidden])');
   });
-  nav.innerHTML=areas.map(function(a){
+  /* زرار واحد لكل قسم: اللوحة فيها أكتر من بلوك لنفس القسم، وكان كل بلوك
+     بيعمل زرار لوحده فالقايمة كانت بتتكرر ٣ و٤ مرات. */
+  var seen={}, ids=[];
+  areas.forEach(function(a){
     var id=a.getAttribute('data-area');
+    if(!id||seen[id])return;
+    seen[id]=1;ids.push(id);
+  });
+  var ORDER=['orders','index','cars','home','texts','settings','warranty'];
+  ids.sort(function(a,b){
+    var ia=ORDER.indexOf(a),ib=ORDER.indexOf(b);
+    if(ia<0)ia=99;if(ib<0)ib=99;
+    return ia-ib;
+  });
+  nav.innerHTML=ids.map(function(id){
     return '<button type="button" data-go="'+id+'">'+h(AREA_LABEL[id]||id)+'</button>';
   }).join('');
   [].forEach.call(nav.querySelectorAll('[data-go]'),function(b){
     b.addEventListener('click',function(){showArea(b.getAttribute('data-go'));window.scrollTo(0,0);});
   });
   nav.hidden=!areas.length;
-  if(areas.length)showArea(areas[0].getAttribute('data-area'));
+  if(ids.length)showArea(ids[0]);
 }
 function applyPerms(){
   var cards=document.querySelectorAll('section.card[data-perm]');
