@@ -2,7 +2,7 @@
  "version": 4,
  "updated": "2026-12-31",
  "note": "كروت الشاشات والعدادات. handle هنا هو مفتاح الصورة في assets/img/screens2/.",
- "count": 507,
+ "count": 509,
  "cards": [
   {
    "handle": "acura-adx-2025-2027-screen",
@@ -11311,6 +11311,40 @@
    "image": "/assets/img/screens2/alfa-romeo-stelvio-2024-screen.webp",
    "labelScore": 0.001,
    "interior": "",
+   "parts": []
+  },
+  {
+   "handle": "alfa-romeo-tonale-2023-2024-screen",
+   "brand": "alfa-romeo",
+   "brandName": "Alfa Romeo",
+   "model": "Tonale",
+   "modelId": "alfa-romeo-tonale-2023-2024",
+   "years": [
+    [
+     2023,
+     2024
+    ]
+   ],
+   "image": "/assets/img/screens2/alfa-romeo-tonale-2023-2024-screen.webp",
+   "labelScore": 0.001,
+   "interior": "/assets/img/interiors/alfa-romeo-tonale-2023-2024.jpg",
+   "parts": []
+  },
+  {
+   "handle": "citroen-c3-2027-screen",
+   "brand": "citroen",
+   "brandName": "Citroen",
+   "model": "C3",
+   "modelId": "citroen-c3-2027",
+   "years": [
+    [
+     2027,
+     2027
+    ]
+   ],
+   "image": "/assets/img/screens2/citroen-c3-2027-screen.webp",
+   "labelScore": 0.001,
+   "interior": "/assets/img/interiors/citroen-c3-2027.jpg",
    "parts": []
   }
  ]
