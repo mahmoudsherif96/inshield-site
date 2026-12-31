@@ -1,8 +1,8 @@
 {
- "version": 36,
+ "version": 37,
  "updated": "2026-12-31",
  "note": "كروت الكيت الجديدة (ستايل ٣٠ ديسمبر). الـhandle هنا هو الوحيد اللي بيعرض كارت على صفحة الموديل. الملف: assets/img/cards2/<handle>.webp",
- "count": 648,
+ "count": 649,
  "handles": [
   "acura-adx-2025-2027-interior-protection-kit-pre-cut-film",
   "acura-integra-2023-2027-interior-protection-kit",
@@ -519,6 +519,7 @@
   "mini-cooper-country-man-protection-kit-2021-2024",
   "mini-cooper-hatch-protection-kit-2022-2024",
   "mini-cooper-works-interior-protection-2020-2024",
+  "mitsubishi-destinator-2025-2027-interior-protection-kit",
   "mitsubishi-eclipse-cross-interior-protection-2020-2025",
   "mitsubishi-outlander-phev-protection-kit-2022-2024",
   "mitsubishi-outlander-protection-kit-2022-2024",
