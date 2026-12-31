@@ -19,7 +19,9 @@
   window.__insQuickSearch = true;
 
   var IDX = window.INSHIELD_SINDEX || [];
-  if (!IDX.length) return;
+  var ROWS = [];
+  var READY = false;
+  var pending = '';   /* last thing typed before the index arrived */
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -42,12 +44,38 @@
       .trim();
   }
 
-  var ROWS = [];
-  for (var i = 0; i < IDX.length; i++) {
-    var r = IDX[i];
-    if (!r || !r[0]) continue;
-    ROWS.push({ href: r[0], ar: r[1], lat: r[2], name: r[3], yrs: r[4],
-      hay: norm([r[1], r[2], r[3]].join(' ')) });
+  function setIndex(list) {
+    if (!list || !list.length) return;
+    ROWS = [];
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      if (!r || !r[0]) continue;
+      ROWS.push({ href: r[0], ar: r[1], lat: r[2], name: r[3], yrs: r[4],
+        hay: norm([r[1], r[2], r[3]].join(' ')) });
+    }
+    READY = ROWS.length > 0;
+    if (READY && pending) { refreshAll(pending); pending = ''; }
+  }
+
+  /* the index rides inline in the page; this is the fallback for the
+     case where that inline copy did not run (or an older cached page) */
+  function loadIndex() {
+    setIndex(IDX);
+    if (READY) return;
+    try {
+      var cached = localStorage.getItem('inshield.qidx');
+      if (cached) { setIndex(JSON.parse(cached)); if (READY) return; }
+    } catch (e) {}
+    try {
+      fetch('/assets/data/search-index.json', { cache: 'force-cache' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j) return;
+          setIndex(j);
+          try { localStorage.setItem('inshield.qidx', JSON.stringify(j)); } catch (e) {}
+        })
+        .catch(function () {});
+    } catch (e) {}
   }
 
   function isEn() {
@@ -95,17 +123,33 @@
     return out;
   }
 
+  var FIELDS = [];
+  var PAINTERS = [];
+
+  function paintField(inp, box) {
+    var q = (inp.value || '').trim();
+    if (!q) { box.hidden = true; box.innerHTML = ''; return; }
+    if (!READY) { box.hidden = true; box.innerHTML = ''; return; }
+    box.innerHTML = listHTML(q);
+    box.hidden = false;
+  }
+
+  function refreshAll(q) {
+    for (var i = 0; i < FIELDS.length; i++) {
+      var f = FIELDS[i];
+      if (!(f.inp.value || '').trim()) f.inp.value = q;
+      paintField(f.inp, f.box);
+    }
+    for (var j = 0; j < PAINTERS.length; j++) { try { PAINTERS[j](); } catch (e) {} }
+  }
+
   function bindField(inputId, boxId) {
     var inp = document.getElementById(inputId);
     var box = document.getElementById(boxId);
     if (!inp || !box || inp.__insQuick) return;
     inp.__insQuick = true;
-    inp.addEventListener('input', function () {
-      var q = (inp.value || '').trim();
-      if (!q) { box.hidden = true; box.innerHTML = ''; return; }
-      box.innerHTML = listHTML(q);
-      box.hidden = false;
-    });
+    FIELDS.push({ inp: inp, box: box });
+    inp.addEventListener('input', function () { paintField(inp, box); });
     inp.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter') return;
       var first = box.querySelector('.sr-item');
@@ -119,9 +163,11 @@
   var drewFast = false;
   function drawSearchPage() {
     if (location.pathname.replace(/\/+$/, '') !== '/search') return;
-    if (document.getElementById('spInput')) return;
     var host = document.getElementById('view-app');
     if (!host) return;
+    /* the app draws its own /search page with class .search-page; if it is
+       there (or arrives later) we stay out of the way */
+    if (host.querySelector('.search-page')) return;
     if (!host.querySelector('.search-page')) {
       host.innerHTML = '<div class="wrap page search-page">' +
         '<h1 class="sp-h">' + esc(isEn() ? 'Protection kit search — InShield' : 'بحث قطع الحماية — إن شيلد') + '</h1>' +
@@ -141,11 +187,15 @@
     }
     var inp = document.getElementById('spInput');
     var grid = document.getElementById('spGrid');
+    if (!inp || !grid) return;
+    var mine = function () { paint(); };
+    PAINTERS.push(mine);
     var cnt = document.getElementById('spCount');
     var none = document.getElementById('spNone');
     if (!inp || !grid) return;
 
     function paint() {
+      if (!inp.isConnected) { PAINTERS.length = 0; return; }
       var q = (inp.value || '').trim();
       var hits = q ? find(q) : ROWS;
       cnt.innerHTML = '<b>' + hits.length + '</b> ' + esc(isEn() ? 'kits' : 'كيت');
@@ -169,6 +219,7 @@
     try { bindField('headSearch', 'headSearchResults'); } catch (e) {}
     try { bindField('sheetSearch', 'sheetResults'); } catch (e) {}
     try { drawSearchPage(); } catch (e) {}
+    try { loadIndex(); } catch (e) {}
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
@@ -178,7 +229,8 @@
      and its own page somehow did not land, put the fast page back */
   setTimeout(function () {
     if (location.pathname.replace(/\/+$/, '') !== '/search') return;
-    if (document.getElementById('spInput')) return;
+    var host = document.getElementById('view-app');
+    if (!host || host.querySelector('.search-page')) return;
     try { drawSearchPage(); } catch (e) {}
-  }, 4000);
+  }, 6000);
 })();
