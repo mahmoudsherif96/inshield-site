@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 15,
+ "count": 18,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -185,6 +185,45 @@
    "source_url": "https://commons.wikimedia.org/wiki/File:2025_Haval_F7x_Premium_4WD_interior.jpg",
    "evidence": "Commons photograph of an F7x Premium cabin, LHD, full dashboard, no watermark. Replaces a manufacturer studio image with a painted backdrop that was on this row.",
    "note": "CC0, credit-free."
+  },
+  {
+   "model": "lynk-co-06-2024",
+   "file": "assets/img/interiors/lynk-co-06-2024.jpg",
+   "serve_as": "assets/img/interiors/lynk-co-06-2024.jpg?v=2",
+   "supersedes": true,
+   "title": "领克06 2020款 1.5T 耀Halo 内饰 (autohome gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.autohome.com.cn/cars/imgs-5555-43240-10-x/5844973.html",
+   "evidence": "Autohome gallery photograph of a Lynk & Co 06 cabin, whole dashboard and console, no watermark. Replaces a manufacturer CGI render that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "mg-whales-2022",
+   "file": "assets/img/interiors/mg-whales-2022.jpg",
+   "serve_as": "assets/img/interiors/mg-whales-2022.jpg?v=2",
+   "supersedes": true,
+   "title": "鲸 2022款 2.0T 虎鲸版 内饰实拍 (pcauto gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://price.pcauto.com.cn/image/sg27475-m112946-ns-0-2.html",
+   "evidence": "Pcauto gallery photograph of the Whale (sold in the Gulf as the MG Whale) cabin, whole dashboard and console, no watermark. Replaces a brochure render that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "baic-x55-2023-2027",
+   "file": "assets/img/interiors/baic-x55-2023-2027.jpg",
+   "serve_as": "assets/img/interiors/baic-x55-2023-2027.jpg?v=2",
+   "supersedes": true,
+   "title": "Beijing X55 interior at the Malaysian launch (mywheels.my)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://mywheels.my/20240517/baic正式进军大马-x55预售价12-15万令吉/",
+   "evidence": "Press photograph of a Beijing X55 (BAIC X55) cabin at its Malaysian launch, dashboard, console and front seats in frame, no watermark. Replaces a brochure studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
   }
  ]
 }

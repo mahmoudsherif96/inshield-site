@@ -20009,8 +20009,9 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/mg-whales-2022.jpg",
-     "nameAr": "ويل"
+     "interior": "assets/img/interiors/mg-whales-2022.jpg?v=2",
+     "nameAr": "ويل",
+     "interiorKind": "photo"
     },
     {
      "id": "mg-rx5-max-2022",
@@ -34385,7 +34386,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/baic-x55-2023-2027.jpg?v=2"
+     "interior": "assets/img/interiors/baic-x55-2023-2027.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "baic-x7-2023-2027",
@@ -45913,8 +45915,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/lynk-co-06-2024.jpg",
-     "interiorKind": "",
+     "interior": "assets/img/interiors/lynk-co-06-2024.jpg?v=2",
+     "interiorKind": "photo",
      "pieces": [
       {
        "n": "1",
@@ -45941,12 +45943,7 @@
        "en": "Door Trim",
        "ar": "البيانو بلاك في الأبواب"
       }
-     ],
-     "photoCredit": {
-      "ar": "صورة: User3204 / ويكيميديا كومنز / CC BY-SA 4.0",
-      "en": "Photo: User3204 / Wikimedia Commons / CC BY-SA 4.0",
-      "url": "https://commons.wikimedia.org/wiki/File:2023_Lynk_%26_Co_06_PHEV_interior.jpg"
-     }
+     ]
     },
     {
      "id": "lynk-co-08-2024-2027",

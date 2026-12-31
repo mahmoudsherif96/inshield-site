@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 202,
+ "count": 199,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -382,17 +382,6 @@
    ],
    "md5": "116c8518da8243648f48c24aaeb36d42",
    "bytes": 196284
-  },
-  {
-   "model": "lynk-co-06-2024",
-   "file": "assets/img/interiors/lynk-co-06-2024.jpg",
-   "title": "Lynk & Co 06 front cabin with panoramic roof (lynkco.com/lynkco06, interior-pc02)",
-   "artist": "Lynk & Co",
-   "license": "Manufacturer press asset",
-   "license_class": "official-press",
-   "evidence": "manufacturer-model-page",
-   "years_hit": [],
-   "note": "manufacturer render, not a photograph"
   },
   {
    "model": "lynk-co-08-2024-2027",
@@ -2208,22 +2197,6 @@
    "kind": "manufacturer studio image, empty sky backdrop"
   },
   {
-   "model": "baic-x55-2023-2027",
-   "file": "assets/img/interiors/baic-x55-2023-2027.jpg",
-   "md5": "e10d44070b7541ccfe04d07924519efc",
-   "title": "BAIC X55 Luxury brochure (BAIC Argentina), page 7, object i-049",
-   "artist": "BAIC Argentina importer brochure",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "evidence": "manufacturer-press-site",
-   "years_hit": [],
-   "kind": "manufacturer studio image",
-   "note": "manufacturer studio image. Not a photograph of a customer car; manufacturer art of the real cabin. Replaces the baicglobal.com press-site webp placed earlier the same hour: same cabin at 1694x1129 instead of 1268x846, and the press-site copy carried a BAIC logo lockup in the top-left corner that this one does not. Full frame, no trim, scaled to 1200x800. Cross-checked against the Egyptian importer page (same seats, same yellow-green stitching, BEIJING embossed) and the Chinese product introduction (same dash, screen, console).",
-   "placed_at": "2026-12-17",
-   "resolution_note": "1694x1129 source, full frame",
-   "serve_as": "assets/img/interiors/baic-x55-2023-2027.jpg?v=2"
-  },
-  {
    "model": "kaiyi-x3-pro-2023-2027",
    "file": "assets/img/interiors/kaiyi-x3-pro-2023-2027.jpg",
    "md5": "f592290926c7c29d26908ac6999a35ed",
@@ -2358,22 +2331,6 @@
    "placed_at": "2026-12-17",
    "resolution_note": "984x656 window on the 1200x800 ground",
    "serve_as": "assets/img/interiors/honda-stepwgn-2022-2027.jpg"
-  },
-  {
-   "model": "mg-whales-2022",
-   "file": "assets/img/interiors/mg-whales-2022.jpg",
-   "md5": "7b95fd7c0e9e3fd02fbc02c7832e8531",
-   "title": "MG Whale interior, MG Gulf brochure, page image object 8",
-   "artist": "MG (Gulf brochure)",
-   "license": "Manufacturer press image",
-   "license_class": "official-press",
-   "evidence": "manufacturer-brochure",
-   "years_hit": [],
-   "kind": "manufacturer studio image",
-   "note": "manufacturer brochure art against a composited Doha backdrop, a studio image and not a photograph: the same class as the f7x, and the earlier outdoor-photograph caveat does not apply. MG octagon badge sharp on the hub, left-hand drive, the same cabin as the Roewe-badged version the row was built from - twin 12.3in screens under one glass, the blue dash, the floating tunnel - which is what MG's Gulf car is. No other brand mark, no people, no overlay, no legible printed material; the sun-visor airbag label was cut out by dropping the top 600px. 2907x1938 crop, composed on the house card with the lockup.",
-   "placed_at": "2026-12-17",
-   "resolution_note": "2907x1938 crop, house card window 984x656 at (108,72)",
-   "serve_as": "assets/img/interiors/mg-whales-2022.jpg"
   },
   {
    "model": "kia-sorento-prime-2018-2021",
@@ -3028,6 +2985,49 @@
    "placed_at": "2026-12-17",
    "serve_as": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg?v=2",
    "kind": "manufacturer studio image, painted sunset backdrop"
+  },
+  {
+   "model": "lynk-co-06-2024",
+   "file": "assets/img/interiors/lynk-co-06-2024.jpg",
+   "title": "Lynk & Co 06 front cabin with panoramic roof (lynkco.com/lynkco06, interior-pc02)",
+   "artist": "Lynk & Co",
+   "license": "Manufacturer press asset",
+   "license_class": "official-press",
+   "evidence": "manufacturer-model-page",
+   "years_hit": [],
+   "note": "manufacturer render, not a photograph"
+  },
+  {
+   "model": "baic-x55-2023-2027",
+   "file": "assets/img/interiors/baic-x55-2023-2027.jpg",
+   "md5": "e10d44070b7541ccfe04d07924519efc",
+   "title": "BAIC X55 Luxury brochure (BAIC Argentina), page 7, object i-049",
+   "artist": "BAIC Argentina importer brochure",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "evidence": "manufacturer-press-site",
+   "years_hit": [],
+   "kind": "manufacturer studio image",
+   "note": "manufacturer studio image. Not a photograph of a customer car; manufacturer art of the real cabin. Replaces the baicglobal.com press-site webp placed earlier the same hour: same cabin at 1694x1129 instead of 1268x846, and the press-site copy carried a BAIC logo lockup in the top-left corner that this one does not. Full frame, no trim, scaled to 1200x800. Cross-checked against the Egyptian importer page (same seats, same yellow-green stitching, BEIJING embossed) and the Chinese product introduction (same dash, screen, console).",
+   "placed_at": "2026-12-17",
+   "resolution_note": "1694x1129 source, full frame",
+   "serve_as": "assets/img/interiors/baic-x55-2023-2027.jpg?v=2"
+  },
+  {
+   "model": "mg-whales-2022",
+   "file": "assets/img/interiors/mg-whales-2022.jpg",
+   "md5": "7b95fd7c0e9e3fd02fbc02c7832e8531",
+   "title": "MG Whale interior, MG Gulf brochure, page image object 8",
+   "artist": "MG (Gulf brochure)",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "evidence": "manufacturer-brochure",
+   "years_hit": [],
+   "kind": "manufacturer studio image",
+   "note": "manufacturer brochure art against a composited Doha backdrop, a studio image and not a photograph: the same class as the f7x, and the earlier outdoor-photograph caveat does not apply. MG octagon badge sharp on the hub, left-hand drive, the same cabin as the Roewe-badged version the row was built from - twin 12.3in screens under one glass, the blue dash, the floating tunnel - which is what MG's Gulf car is. No other brand mark, no people, no overlay, no legible printed material; the sun-visor airbag label was cut out by dropping the top 600px. 2907x1938 crop, composed on the house card with the lockup.",
+   "placed_at": "2026-12-17",
+   "resolution_note": "2907x1938 crop, house card window 984x656 at (108,72)",
+   "serve_as": "assets/img/interiors/mg-whales-2022.jpg"
   }
  ]
 }
