@@ -1,6 +1,6 @@
 {
  "note": "group 4 (cabin-batch-2): MG rows first; Soueast S06/S07 frames held back pending a photographic (non-studio) frame",
- "count": 6,
+ "count": 5,
  "entries": [
   {
    "model": "mg-rx9-2023-2027",
@@ -20,16 +20,6 @@
    "license": "",
    "license_class": "unclear",
    "evidence": "dealer gallery keyed to the MG GT model page; MG octagon on the wheel, dash and centre console in frame, photographic cabin with the city through the glass",
-   "years_hit": []
-  },
-  {
-   "model": "soueast-s08-2026-2027",
-   "file": "assets/img/interiors/soueast-s08-2026-2027.jpg",
-   "title": "Soueast S08 cabin (Sibra KSA model gallery, file soueast-s08-dm-dashboard-view-506745)",
-   "artist": "Sibra (Saudi dealer) Soueast S08 gallery",
-   "license": "",
-   "license_class": "unclear",
-   "evidence": "dealer gallery keyed to the S08 DM model page; dash, screen, console and front seats, and the infotainment shows the S08; official studio image of the real cabin",
    "years_hit": []
   },
   {
@@ -255,6 +245,16 @@
    "years_hit": [
     2024
    ]
+  },
+  {
+   "model": "soueast-s08-2026-2027",
+   "file": "assets/img/interiors/soueast-s08-2026-2027.jpg",
+   "title": "Soueast S08 cabin (Sibra KSA model gallery, file soueast-s08-dm-dashboard-view-506745)",
+   "artist": "Sibra (Saudi dealer) Soueast S08 gallery",
+   "license": "",
+   "license_class": "unclear",
+   "evidence": "dealer gallery keyed to the S08 DM model page; dash, screen, console and front seats, and the infotainment shows the S08; official studio image of the real cabin",
+   "years_hit": []
   }
  ]
 }

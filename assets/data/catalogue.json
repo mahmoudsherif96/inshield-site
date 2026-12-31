@@ -52805,8 +52805,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/soueast-s08-2026-2027.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/soueast-s08-2026-2027.jpg?v=2",
+     "interiorKind": "car"
     },
     {
      "id": "soueast-s05-2024-2027",
@@ -52911,7 +52911,7 @@
       }
      ],
      "interior": "assets/img/interiors/soueast-s05-2024-2027.jpg?v=2",
-     "interiorKind": "studio"
+     "interiorKind": "car"
     },
     {
      "id": "soueast-s06-2024-2027",

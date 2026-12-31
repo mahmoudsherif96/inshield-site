@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 74,
+ "count": 76,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -952,6 +952,32 @@
    "source_url": "https://car2.autoimg.cn/cardfs/product/g32/M0A/69/02/autohomecar__ChxkPWbZZdiAJ0vQACtIwxHNxoA687.jpg",
    "evidence": "Autohome 内饰图库, Changan CS75 Plus 2025款 第四代 1.5T 新蓝鲸 智慧旗舰型, image 1/64 (mystic red cabin): full dashboard, steering wheel, twin screens, console and front seats, photographed on the street, no watermark.",
    "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "soueast-s05-2024-2027",
+   "file": "assets/img/interiors/soueast-s05-2024-2027.jpg",
+   "serve_as": "assets/img/interiors/soueast-s05-2024-2027.jpg?v=2",
+   "supersedes": true,
+   "title": "Soueast S05 exterior (launch photo)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://marchdair.com/2025/7/large/17511326383552202507250926262626.jpg",
+   "evidence": "No real cabin photograph of the S05 exists in any source reachable (the maker's own interior art is CGI). Per Mahmoud's rule, the row carries a real photograph of the car itself: Egyptian launch event, front three-quarter, no watermark.",
+   "note": "Exterior photograph of the car itself, used because no real cabin photo exists; source page recorded here."
+  },
+  {
+   "model": "soueast-s08-2026-2027",
+   "file": "assets/img/interiors/soueast-s08-2026-2027.jpg",
+   "serve_as": "assets/img/interiors/soueast-s08-2026-2027.jpg?v=2",
+   "supersedes": true,
+   "title": "Soueast S08 DM exterior (DriveMiddle East review photo)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://drivemeonline.com/soueast-s08-dm-review-2026-hybrid-identity/",
+   "evidence": "No real cabin photograph of the S08 exists in any source reachable (maker art and dealer art are CGI; review cabin shots are watermarked or under 500 px). Per Mahmoud's rule, the row carries a real photograph of the car itself: UAE road-test car, rear three-quarter, no watermark.",
+   "note": "Exterior photograph of the car itself, used because no real cabin photo exists; source page recorded here."
   }
  ]
 }
