@@ -7242,8 +7242,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-e9-2023.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/byd-e9-2023.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "byd-e2-2023",
@@ -8002,8 +8002,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-seagull-2023-2025.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/byd-seagull-2023-2025.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "byd-dolphin-2025",

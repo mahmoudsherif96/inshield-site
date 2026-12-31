@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 159,
+ "count": 157,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -727,10 +727,6 @@
    "serve_as": "assets/img/interiors/baojun-yep-plus-2024.jpg"
   },
   {
-   "model": "byd-seagull-2023-2025",
-   "file": "assets/img/interiors/byd-seagull-2023-2025.jpg"
-  },
-  {
    "model": "byd-ultra-ev-2026-2027",
    "file": "assets/img/interiors/byd-ultra-ev-2026-2027.jpg"
   },
@@ -795,10 +791,6 @@
    "model": "baojun-yep-2023",
    "file": "assets/img/interiors/baojun-yep-2023.jpg",
    "serve_as": "assets/img/interiors/baojun-yep-2023.jpg"
-  },
-  {
-   "model": "byd-e9-2023",
-   "file": "assets/img/interiors/byd-e9-2023.jpg"
   },
   {
    "model": "byd-qin-l-ev-2025",
@@ -1214,6 +1206,14 @@
   {
    "model": "byd-yuan-up-2024",
    "file": "assets/img/interiors/byd-yuan-up-2024.jpg"
+  },
+  {
+   "model": "byd-seagull-2023-2025",
+   "file": "assets/img/interiors/byd-seagull-2023-2025.jpg"
+  },
+  {
+   "model": "byd-e9-2023",
+   "file": "assets/img/interiors/byd-e9-2023.jpg"
   }
  ]
 }
