@@ -580,12 +580,26 @@ async function readSlides(env, request) {
    الريبو fallback بس لو التخزين لسه فاضي. اللوحة لازم تقرا نفس الحاجة اللي
    الموقع بيقراها، وإلا بعد النشر بترجع لنسخة الديبلوي وتكتب فوق تعديله. */
 async function readShippedSlides(env, request) {
-  const pub = await readPublished(env);
-  if (pub && Array.isArray(pub.slides) && pub.slides.length) {
-    const v = validateSlides(pub.slides);
-    if (v.ok) return v.slides;
+  return (await livePublishedSlides(env, request)) || readSlides(env, request);
+}
+
+/* المنشور من اللوحة بيكسب طول ما slides.json ما اتغيرش من ساعة ما اتنشر. لو الريبو
+   اتغير بعدها، الملف هو الأحدث وهو اللي يتخدم، وإلا نشرة قديمة بتغطي على أي
+   تعديل جاي من الريبو. البصمة المتسجلة ساعة النشر على المستند كله، ومقارنة
+   التعارض على القايمة بس، فبنقبل الاتنين. */
+async function livePublishedSlides(env, request, memo) {
+  const pub = await readPublished(env, memo);
+  if (!pub || !Array.isArray(pub.slides) || !pub.slides.length) return null;
+  const v = validateSlides(pub.slides);
+  if (!v.ok) return null;
+  const base = pub.base && pub.base.slides;
+  if (base) {
+    const doc = await assetJson(env, request, '/assets/data/slides.json');
+    if (doc && Array.isArray(doc.slides) &&
+        base !== await baseHash(docContent(doc)) &&
+        base !== await baseHash(docContent(doc.slides))) return null;
   }
-  return readSlides(env, request);
+  return v.slides;
 }
 
 /* أسئلة الصفحة الرئيسية: الملف في الريبو هو الأصل، والمنشور من اللوحة بيكسب. */
@@ -3115,9 +3129,7 @@ async function homePage(env, request, path, memo) {
        من غير كده تغيير شريحة كان محتاج كوميت وديبلوي، والتوكن هو اللي بيقف. */
     const pub = await readPublished(env, memo);
     if (pub && Array.isArray(pub.slides) && pub.slides.length) {
-      const v = validateSlides(pub.slides);
-      if (!v.ok) throw new Error('شرائح مش مظبوطة: ' + v.error);
-      const next = replaceSlider(html, v.slides);
+      const next = replaceSlider(html, await readShippedSlides(env, request));
       if (next === null) throw new Error('مش لاقي قسم السلايدر في الصفحة');
       html = next;
     }
@@ -4678,12 +4690,7 @@ async function apiInner(request, env, url, ctx) {
   /* ---- السلايدر ---- */
   if (path === 'slides' && method === 'GET') {
     const shipped = await readShippedSlides(env, request);
-    const pubSlides = await publishedArea(env, 'slides');
-    let published = null;
-    if (Array.isArray(pubSlides)) {
-      const pv = validateSlides(pubSlides);
-      if (pv.ok) published = pv.slides;
-    }
+    const published = await livePublishedSlides(env, request);
     /* اللي على الموقع فعلاً: المنشور من اللوحة، وإلا الملف. */
     const effective = published || shipped;
     const draftDoc = await kvJson(env, 'slides:draft');
@@ -4721,10 +4728,8 @@ async function apiInner(request, env, url, ctx) {
 
   if (path === 'slides/reset' && method === 'POST') {
     const shipped = await readShippedSlides(env, request);
-    const pubSlides = await publishedArea(env, 'slides');
-    const pv = Array.isArray(pubSlides) ? validateSlides(pubSlides) : { ok: false };
-    /* «رجّع الشرائح المنشورة» يعني اللي على الموقع، مش اللي في الريبو. */
-    const live = pv.ok ? pv.slides : shipped;
+    /* «رجّع الشرائح المنشورة» يعني اللي على الموقع فعلاً. */
+    const live = shipped;
     if (!live.length) return jsonResp({ ok: false, error: 'مفيش شرائح منشورة أقراها' }, 503);
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
     const doc = { slides: live, updatedAt: new Date().toISOString() };
