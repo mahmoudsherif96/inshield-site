@@ -7480,6 +7480,20 @@ const SEASON_CSS = '<style id="ny27-css">'
   + '</style>';
 const SEASON_MARK = '';
 
+/* الشكل الثابت (placeholder) لازم يطابق الكارت الحقيقي، وإلا المستخدم بيشوف
+   الشكل القديم لحظة قبل ما app.js يبني الجديد — نفس ملاحظة محمود على الريفريش. */
+const PH_MARKUP = '<div class="ins-search" aria-hidden="true">' +
+  '<svg class="ins-search-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg>' +
+  '<input class="ins-search-inp" type="text" placeholder="دور على ماركة أو موديل…" readonly tabindex="-1">' +
+  '</div>' +
+  '<div class="sel-row" aria-hidden="true">' +
+  '<label class="sel-f"><span class="sel-lbl">الماركة</span><input class="sel-inp" type="text" placeholder="اختار" readonly tabindex="-1"></label>' +
+  '<label class="sel-f"><span class="sel-lbl">الموديل</span><input class="sel-inp" type="text" placeholder="اختار" readonly tabindex="-1"></label>' +
+  '<label class="sel-f"><span class="sel-lbl">الفئة</span><input class="sel-inp" type="text" placeholder="اختار" readonly tabindex="-1"></label>' +
+  '<label class="sel-f"><span class="sel-lbl">السنة</span><input class="sel-inp" type="text" placeholder="اختار" readonly tabindex="-1"></label>' +
+  '<button class="btn btn-primary" id="selGo" type="button" disabled tabindex="-1">شوف الكيت</button>' +
+  '</div>';
+
 async function withSeason(request, res) {
   try {
     const u = new URL(request.url);
@@ -7489,6 +7503,8 @@ async function withSeason(request, res) {
     const html = await res.text();
     if (html.indexOf('id="ny27-frame"') > -1) return new Response(html, res);
     let out = html.replace('</head>', SEASON_CSS + '</head>');
+    /* استبدال الشكل الثابت القديم بالشكل الحالي (بحث + ٤ خانات + زرار تحت). */
+    out = out.replace(/<div class="sel-row" aria-hidden="true">[\s\S]*?<\/button>\s*<\/div>/, PH_MARKUP);
     /* الشريط بيتحط تحت الهيدر مباشرة لو الصفحة فيها هيدر، وإلا أول البودي. */
     const head = /<header[^>]*class="[^"]*site-head[^"]*"[^>]*>[\s\S]*?<\/header>/i.exec(out);
     if (head) {

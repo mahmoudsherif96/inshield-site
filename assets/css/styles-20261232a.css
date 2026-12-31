@@ -5001,3 +5001,10 @@ html:not(.is-app-ready) .ap-art { visibility: hidden; }
   #chooserBar .sel-pop,.screens-page .sel-pop{position:absolute!important;z-index:9000!important;background:#fff!important;border:1px solid #cfdcd4!important;border-radius:14px!important;box-shadow:0 18px 44px rgba(4,14,8,.32)!important;max-height:46vh!important;overflow:auto!important;margin-top:6px!important}
   .ins-search-res{z-index:9100!important;background:#fff!important;border:1px solid #cfdcd4!important;max-height:46vh!important;overflow:auto!important}
 }
+
+/* شريط A–Z في صفحة الشاشات: سطر واحد بيتزحلق أفقي بدل ما الحروف تتزنق (٣١ ديسمبر) */
+@media (max-width:759px){
+  #scrCard .screens-az{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;gap:6px!important;padding:2px 0 6px!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important}
+  #scrCard .screens-az>*{flex:0 0 auto!important;min-width:32px!important;height:30px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:12px!important;margin:0!important}
+  #scrCard .screens-az::-webkit-scrollbar{display:none!important}
+}
