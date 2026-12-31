@@ -6086,8 +6086,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-sealion-05-ev-2025.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/byd-sealion-05-ev-2025.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "byd-seal-ev-2025",

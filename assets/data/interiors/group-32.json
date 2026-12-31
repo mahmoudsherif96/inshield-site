@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 34,
+ "count": 35,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -431,6 +431,19 @@
    "license_class": "gallery",
    "source_url": "https://www.autohome.com.cn/cars/imgs-8005-71390-10-x/11474704.html",
    "evidence": "Autohome gallery photograph of a Tang L cabin (the Chinese-market car sold abroad as the Atto 8): whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "byd-sealion-05-ev-2025",
+   "file": "assets/img/interiors/byd-sealion-05-ev-2025.jpg",
+   "serve_as": "assets/img/interiors/byd-sealion-05-ev-2025.jpg?v=2",
+   "supersedes": true,
+   "title": "BYD Sealion 05 EV interior (Autohome gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.autohome.com.cn/cars/imgs-7807-71057-10-x/0.html",
+   "evidence": "Autohome gallery photograph of a Sealion 05 EV cabin (2025, 520KM): whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
    "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
   }
  ]
