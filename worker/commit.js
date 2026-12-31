@@ -7,6 +7,8 @@
    المحاولة: بنقرا الهيد الجديد، ونبني نفس الملفات فوقه. من غير كده كان النشر
    بيرجع «تم» والريبو يفضل مش متزامن. */
 
+const GH_REPO = 'mahmoudsherif96/inshield-site';
+
 export function ghHeaders(env) {
   return {
     authorization: 'Bearer ' + env.GITHUB_TOKEN,
@@ -95,7 +97,7 @@ async function commitOnce(env, repo, branch, message, files) {
 export async function commitFiles(env, message, files, opts) {
   /* opts.repo بيسمح بالكتابة في ريبو تاني (خاص مثلًا) بنفس التوكن، زي سجل
      الضمان اللي مش مكانه الريبو العام. */
-  const repo = (opts && opts.repo) || env.GITHUB_REPO || 'mahmoudsherif96/inshield-site';
+  const repo = (opts && opts.repo) || GH_REPO;
   const branch = (opts && opts.branch) || 'main';
   const attempts = (opts && opts.attempts) || 3;
   const wait = [400, 900];

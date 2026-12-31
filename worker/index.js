@@ -15,6 +15,10 @@ import { warrantyWindow, cairoToday } from './certdates.js';
 import { ordersList, ordersSave, ordersDelete, ordersCsv, publicOrder, ORDER_STATUSES, ORDER_SERVICES } from './orders.js';
 import { bookBody, BOOK_JS } from './book.js';
 import { seoRead, seoSave, seoHead, seoRedirect, trackHosts, trackJs, emptySeo, normPath, cleanSeo } from './seo.js';
+/* الريبو اللي اللوحة بتحفظ فيه. كان فيه متغيّر بيئة على السيرفر بيشاور
+   على ريبو مش موجود (inshield-catalogue)، فكل حفظ من اللوحة كان بيفشل
+   والتعديل يفضل شغّال على الموقع ومش محفوظ. الريبو بقى ثابت في الكود. */
+const GH_REPO = 'mahmoudsherif96/inshield-site';
 import { auditList, auditAdd, auditCsv, maintenanceGet, maintenanceSet, maintenancePage, backupBundle } from './audit.js';
 import { piecesPhrase, homeBlocks, fillHome } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
@@ -567,7 +571,7 @@ function b64(bytes) {
    غير توكن بدل ما اللوحة تقول «مش عارف اقرا الكتالوج». الكتابة لسه محتاجة
    توكن شغال؛ ده بيفصل القراءة عن الكتابة عشان عطل في التوكن ما يوقفش الاتنين. */
 async function readRepoFile(env, file) {
-  const repo = env.GITHUB_REPO || 'mahmoudsherif96/inshield-site';
+  const repo = GH_REPO;
   const rawUrl = 'https://raw.githubusercontent.com/' + repo + '/main/' + file;
   const readRaw = async function () {
     const pub = await fetch(rawUrl, { headers: { 'user-agent': 'inshield-admin-panel' } });
@@ -1082,7 +1086,7 @@ async function readRepoModels(env, request) {
      unseeded KV can never hide a row the panel published */
   try {
     if (env.GITHUB_TOKEN) {
-      const repo = env.GITHUB_REPO || 'mahmoudsherif96/inshield-site';
+      const repo = GH_REPO;
       const r = await fetch('https://api.github.com/repos/' + repo + '/contents/assets/data/admin-models.json', {
         headers: { authorization: 'Bearer ' + env.GITHUB_TOKEN, accept: 'application/vnd.github.raw', 'user-agent': 'inshield-admin-panel' }
       });
@@ -4206,7 +4210,7 @@ async function apiInner(request, env, url, ctx) {
     let restore = null;
     if (body && body.restore) {
       const key = String(body.restore);
-      const repo = env.GITHUB_REPO || 'mahmoudsherif96/inshield-site';
+      const repo = GH_REPO;
       const safe = key.replace(/[/:]/g, '_');
       try {
         const raw = await fetch('https://raw.githubusercontent.com/' + repo + '/refs/heads/' + BACKUP_BRANCH + '/backups/' + safe + '.json', { headers: { 'cache-control': 'no-cache' } });
@@ -6855,7 +6859,7 @@ async function ensureBranch(env, repo, branch) {
 }
 
 async function runKvBackup(env) {
-  const repo = env.GITHUB_REPO || 'mahmoudsherif96/inshield-site';
+  const repo = GH_REPO;
   const status = { at: new Date().toISOString(), keys: {}, images: 0, ok: false, error: null };
   const files = [];
   try {
