@@ -1,0 +1,8 @@
+/*
+  HTML ما يتخزنش على الحافة: أي تعديل في القالب لازم يوصل فورًا.
+  الملفات اللي اسمها فيه نسخة (app-<date>.js) هي اللي تتخزن طويل.
+*/
+/*
+  Cache-Control: no-store
+/*.html
+  Cache-Control: no-store

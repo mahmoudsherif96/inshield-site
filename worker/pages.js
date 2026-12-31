@@ -489,7 +489,7 @@ export async function readI18nMap(env) {
   if (I18N_MEM.map && now - I18N_MEM.at < 600000) return I18N_MEM.map;
   const map = {};
   try {
-    const res = await env.ASSETS.fetch(new Request('https://site.local/assets/js/app.js', { headers: { accept: 'application/javascript' } }));
+    const res = await env.ASSETS.fetch(new Request('https://site.local/assets/js/app-20261231g.js', { headers: { accept: 'application/javascript' } }));
     if (res && res.ok) {
       const src = await res.text();
       const re = /"([a-zA-Z0-9._-]{2,60})"\s*:\s*\[\s*("(?:[^"\\]|\\.)*")\s*,\s*("(?:[^"\\]|\\.)*")\s*\]/g;
