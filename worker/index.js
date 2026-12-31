@@ -406,6 +406,11 @@ async function readUsersDoc(env) {
 }
 
 /* الحساب القديم (اسم + هاش في KV) قبل ما يبقى فيه ملف مستخدمين. */
+/* حساب المالك في الكود: بيشتغل لما التخزين مايقدرش يتقرأ (تعدّي حد القراءة
+   اليومي على الخطة المجانية). التخزين لو رجع فيه ملف مستخدمين، الملف هو اللي
+   بيسري مش البلوك ده. */
+const CODE_OWNER = { user: "admin", hash: "pbkdf2$sha256$100000$iG5B6fTA_1ByEZxZJgjvcg$PxENhbyvpNHLfwsnlBFBWOSEkfgVJ5E9zGXtCRt0WMA" };
+
 async function legacyOwner(env) {
   const hash = await effectiveHash(env);
   if (!hash) return null;
@@ -460,6 +465,9 @@ async function ensureAdminSeed(env) {
 async function listUsers(env) {
   const doc = await readUsersDoc(env);
   if (doc) return doc.users;
+  if (CODE_OWNER.hash) {
+    return [{ id: "u1", user: CODE_OWNER.user, hash: CODE_OWNER.hash, perms: [OWNER], epoch: 0, owner: true, mustChange: false, createdAt: null }];
+  }
   const owner = await legacyOwner(env);
   return owner ? [owner] : [];
 }
