@@ -1,7 +1,7 @@
 import puppeteer from 'puppeteer-core';
 const BASE = process.env.BASE || 'http://127.0.0.1:8099';
 const PAGES = (process.env.PAGES || '/,/models,/brands,/search,/book,/work,/admin,/brands/abarth/600e-2024-2027').split(',');
-const WIDTHS = [1440, 390];
+const WIDTHS = (process.env.WIDTHS || '1440,390').split(',').map(Number);
 
 function parseRGB(s) {
   const m = /rgba?\(([^)]+)\)/.exec(s || '');

@@ -944,7 +944,7 @@
       ? '<div style="margin:14px 0;padding:12px;border:1px dashed currentColor;border-radius:12px;text-align:center">'
         + '<div style="font-size:12px;opacity:.8;margin-bottom:6px">كود الخصم</div>'
         + '<b dir="ltr" style="font-size:20px;letter-spacing:2px">' + esc(cfg.code) + '</b>'
-        + '<div><button type="button" id="shPopCopy" style="margin-top:8px;background:none;border:1px solid currentColor;border-radius:8px;padding:6px 12px;color:inherit;font:inherit;font-size:13px;cursor:pointer">انسخ الكود</button></div>'
+        + '<div><button type="button" id="shPopCopy" style="margin-top:8px;min-height:40px;background:none;border:1px solid currentColor;border-radius:8px;padding:8px 14px;color:inherit;font:inherit;font-size:13px;cursor:pointer">انسخ الكود</button></div>'
         + '</div>'
       : '';
     box.innerHTML = '<b style="display:block;font-size:20px;margin-bottom:8px">' + esc(cfg.title || '') + '</b>'
@@ -994,7 +994,7 @@
     }).join('');
     return '<div class="nudge nl-nudge" style="max-width:420px;margin:0 auto;text-align:right"><p>' + esc(cfg.title || '') + '</p>' +
       '<form class="nl-form" id="nlForm">' + fields +
-      '<button class="btn btn-wa btn-sm" type="submit">' + ICON.wa + '<span>' + esc(cfg.button || t('cta.whatsapp')) + '</span></button>' +
+      '<button class="btn btn-wa btn-sm" type="submit" style="min-height:44px">' + ICON.wa + '<span>' + esc(cfg.button || t('cta.whatsapp')) + '</span></button>' +
       '</form></div>';
   }
   function wireNotListed() {
