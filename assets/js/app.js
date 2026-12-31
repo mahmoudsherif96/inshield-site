@@ -4035,7 +4035,13 @@
     if (!modelPhoto(m)) return '';
     var pcs = photoCropOf(m);
     return '<figure class="km-cabin-card">' +
+      /* شريط أخضر باسم العربية + واتر مارك صغير: الصورة بقت جوه كادر الموقع
+         بدل الإطار الرمادي، والاسم ظاهر مع الصورة نفسها. */
+      '<div class="km-cabin-wrap">' +
       '<img' + (pcs ? ' class="crop-img"' + pcs : '') + ' src="' + esc(modelPhoto(m)) + '" alt="' + esc((b.ar + ' ' + (m.nameAr || m.name)).trim()) + '" loading="lazy" decoding="async">' +
+      '<span class="km-cabin-mark" aria-hidden="true">InShield</span>' +
+      '<span class="km-cabin-bar">' + esc(latLine(b, m)) + '</span>' +
+      '</div>' +
       '<figcaption>' + ((!m.interior && m.exterior) || m.interiorKind === 'car'
         ? bi('\u0627\u0644\u0639\u0631\u0628\u064a\u0629', 'The car')
         : bi('\u0627\u0644\u062f\u0627\u062e\u0644\u064a\u0629', 'The interior') +
