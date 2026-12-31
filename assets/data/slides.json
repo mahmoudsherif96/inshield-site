@@ -1,6 +1,7 @@
 {
   "version": 1,
-  "note": "شرائح السلايدر اللي فوق في الرئيسية، بالترتيب. الملف ده هو المصدر، و index.html بيتولد منه: اللوحة (/admin) بتكتب الاتنين في كوميت واحد، و tools/check-slides.mjs بيفشل الديبلوي لو الاتنين اختلفوا. مفيش حد تاني بيكتب فيهم.",
+  "note": "شرائح السلايدر اللي فوق في الرئيسية، بالترتيب. الملف ده هو المصدر، و index.html بيتولد منه.",
+  "updated": "2026-12-31T00:51:07.150Z",
   "slides": [
     {
       "id": "s1",
@@ -23,8 +24,8 @@
       "img": "assets/img/hero/admin-mxrzitxd-0o5hj.webp",
       "imgD": "assets/img/hero/admin-mxrzj5j4-cf8b3.webp",
       "alt": "",
-      "w": 780,
-      "h": 820,
+      "w": 1600,
+      "h": 1000,
       "href": "/electric",
       "clearDelivery": false,
       "arH": "قسم خاص بالسيارات الكهربائية",
@@ -57,8 +58,8 @@
       "h": 1688,
       "href": "/search?delivery=install",
       "clearDelivery": false,
-      "arH": "بنركب قدام بيتك أو في الفرع",
-      "enH": "We fit it at your door or at our branch.",
+      "arH": "بنركب قدام بيتك",
+      "enH": "We fit it at your door.",
       "arCta": "اختار عربيتك وقولنا المكان",
       "enCta": "Choose your car and tell us the place"
     }
