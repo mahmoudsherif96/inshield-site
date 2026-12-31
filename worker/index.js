@@ -8508,10 +8508,22 @@ async function runKvBackup(env) {
       files.push({ path: 'backups/' + k.replace(/[/:]/g, '_') + '.json', content: v });
       status.keys[k] = v.length;
     }
+    /* الصور: بنقرا القيمة بس للصور الجديدة. الفهرس بيتحفظ في التخزين، وكل
+       نسخة بتقرا اللي اتضاف من النسخة اللي قبلها — مش الـ٣٨٠٠ صورة كل ٦ ساعات. */
+    let known = null;
+    try {
+      const rawIdx = await env.CATALOGUE_KV.get('backup:img-index');
+      known = rawIdx ? JSON.parse(rawIdx) : null;
+    } catch (e) { known = null; }
+    const knownSet = new Set(Array.isArray(known) ? known : []);
+    const firstRun = !Array.isArray(known);
+    const seen = [];
     let cursor = null;
     do {
       const page = await env.CATALOGUE_KV.list({ prefix: 'img:', limit: 1000, cursor: cursor || undefined });
       for (const key of page.keys) {
+        seen.push(key.name);
+        if (knownSet.has(key.name)) continue;
         const buf = await env.CATALOGUE_KV.get(key.name, 'arrayBuffer');
         if (!buf) continue;
         files.push({ path: 'backups/img/' + key.name.slice(4), content: new Uint8Array(buf) });
@@ -8519,11 +8531,18 @@ async function runKvBackup(env) {
       }
       cursor = page.list_complete ? null : page.cursor;
     } while (cursor);
+    status.newImages = status.images;
+    status.totalImages = seen.length;
+    /* الفهرس بيتكتب بعد نجاح الكوميت (تحت) عشان لو الكوميت فشل ما نعلّمش
+       صور إنها اتنسخت وهي ما اتنسختش. */
+    status.indexFirstRun = firstRun;
     status.ok = true;
     files.push({ path: 'backups/_status.json', content: JSON.stringify(status, null, 2) + '\n' });
     await ensureBranch(env, repo, BACKUP_BRANCH);
     const commit = await commitFiles(env, 'backup: ' + status.at, files, { branch: BACKUP_BRANCH });
     status.commit = commit && commit.sha;
+    /* الفهرس بيتحدّث بعد الكوميت الناجح بس. */
+    try { await env.CATALOGUE_KV.put('backup:img-index', JSON.stringify(seen)); } catch (e) {}
   } catch (e) {
     /* فشل النسخة لازم يبان: بنكتب الحالة في التخزين حتى لو الكوميت نفسه فشل.
        العلامة اللي حد بيشوفها: آخر كوميت على فرع backup — لو وقف، النسخة وقفت. */
