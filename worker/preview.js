@@ -48,6 +48,8 @@ export const PV_PARTS = {
   install: { swap: ['install:live', 'install:draft'] },
   /* القائمة اللي فوق وروابط الفوتر. */
   chrome: { swap: ['chrome:live', 'chrome:draft'] },
+  /* فورم «العربية مش موجودة». */
+  notlisted: { swap: ['notlisted:live', 'notlisted:draft'] },
   fonts: { swap: ['fonts:live', 'fonts:draft'] },
   /* الأقسام والبانرات والسيو: المسودة مفتاح لوحده، والمنشور مفتاح تاني،
      فالمعاينة بتقرا مفتاح المسودة مكان المنشور وقت الطلب ده بس. */
