@@ -392,37 +392,28 @@ body{color:#fff !important}
   #chooserBar #selRow .sel-row #selGo{flex:0 0 60px !important;width:60px !important;max-width:60px !important;font-size:9px !important}
 }
 
-/* ---------- hero: two panels, photo left / copy right (the render) ---------- */
-#view-home .hslider.is-two{min-height:0 !important;height:auto !important;background:transparent !important}
-#view-home .hslider.is-two .hs-slides{height:clamp(360px,42vw,460px) !important;background:transparent !important}
-#view-home .hslider.is-two .hs-slide{
-  display:flex !important;align-items:stretch !important;gap:14px !important;
-  padding:14px !important;box-sizing:border-box !important;background:transparent !important}
-#view-home .hslider.is-two .hs-slide .hs-photo{
-  position:relative !important;inset:auto !important;left:auto !important;right:auto !important;
-  top:auto !important;bottom:auto !important;flex:0 0 48% !important;height:100% !important;
-  border-radius:20px !important;overflow:hidden !important;background:#0a1410 !important}
-#view-home .hslider.is-two .hs-slide .hs-photo img,
-#view-home .hslider.is-two .hs-slide .hs-img{
-  position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;object-fit:cover !important}
-#view-home .hslider.is-two .hs-slide .hs-body{
-  position:relative !important;inset:auto !important;flex:1 1 auto !important;
-  margin:0 !important;max-width:none !important;width:auto !important;
-  display:flex !important;flex-direction:column !important;justify-content:center !important;
-  padding:26px 30px !important;border-radius:20px !important}
-#view-home .hslider.is-two .hs-slide .hs-h{margin:0 0 10px !important}
-@media (max-width:900px){
-  #view-home .hslider.is-two .hs-slides{height:auto !important}
-  #view-home .hslider.is-two .hs-slide{flex-direction:column !important;gap:10px !important;padding:10px !important}
-  #view-home .hslider.is-two .hs-slide .hs-photo{flex:0 0 auto !important;height:230px !important;border-radius:16px !important}
-  #view-home .hslider.is-two .hs-slide .hs-body{padding:16px 16px !important;border-radius:16px !important}
+/* ---------- hero split (desktop only; mobile keeps the site overlay hero) ---------- */
+@media (min-width:901px){
+  #view-home .hslider.is-two{min-height:0 !important;height:auto !important;background:transparent !important}
+  #view-home .hslider.is-two .hs-slides{height:clamp(360px,42vw,460px) !important;background:transparent !important}
+  #view-home .hslider.is-two .hs-slide{
+    display:flex !important;flex-direction:row-reverse !important;align-items:stretch !important;gap:14px !important;
+    padding:14px !important;box-sizing:border-box !important;background:transparent !important}
+  #view-home .hslider.is-two .hs-slide .hs-photo{
+    position:relative !important;inset:auto !important;left:auto !important;right:auto !important;
+    top:auto !important;bottom:auto !important;flex:0 0 48% !important;height:100% !important;
+    border-radius:20px !important;overflow:hidden !important;background:#0a1410 !important}
+  #view-home .hslider.is-two .hs-slide .hs-photo img,
+  #view-home .hslider.is-two .hs-slide .hs-img{
+    position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;object-fit:cover !important}
+  #view-home .hslider.is-two .hs-slide .hs-body{
+    position:relative !important;inset:auto !important;flex:1 1 auto !important;
+    margin:0 !important;max-width:none !important;width:auto !important;
+    display:flex !important;flex-direction:column !important;justify-content:center !important;
+    padding:26px 30px !important;border-radius:20px !important}
+  #view-home .hslider.is-two .hs-slide .hs-h{margin:0 0 10px !important}
 }
-
 
 /* photo left / copy right; console row directly under the hero */
-#view-home .hslider.is-two .hs-slide{flex-direction:row-reverse !important}
 #view-home .hslider.is-two{margin-top:18px !important;position:relative !important;z-index:0 !important}
 #chooserBar{position:relative !important;z-index:3 !important}
-@media (max-width:900px){
-  #view-home .hslider.is-two .hs-slide{flex-direction:column !important}
-}
