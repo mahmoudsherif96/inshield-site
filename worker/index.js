@@ -210,6 +210,10 @@ export const ROUTE_PERMS = {
   'POST shipping/save': ['cars.edit'],
   'POST shipping/discard': ['cars.edit'],
   'POST shipping/publish': ['cars.publish'],
+  'GET install': ['cars.edit', 'cars.publish'],
+  'POST install/save': ['cars.edit'],
+  'POST install/discard': ['cars.edit'],
+  'POST install/publish': ['cars.publish'],
   'POST shape/save': ['theme.edit'],
   'POST shape/discard': ['theme.edit'],
   'POST shape/publish': ['theme.publish'],
@@ -2392,10 +2396,25 @@ function dropBrands(cat, ids) {
 async function mergedCatalogue(env, request, memo) {
   const data = await assetJson(env, request, '/assets/data/catalogue.json');
   stripSourceFields(data);
-  /* محافظات الشحن المنشورة من اللوحة بتغلب اللي في الملف، والملف بيفضل زي ما هو. */
+  /* محافظات الشحن المنشورة من اللوحة بتغلب اللي في الملف، والملف بيفضل زي ما هو.
+     الموقع بيقرا المحافظة ككائن {ar, en}، فبنطابق الاسم المنشور مع اللي في
+     الملف عشان الاسم الإنجليزي ما يضيعش، والجديد بيتحط عربي=إنجليزي. */
   try {
     const ship = await readShippingLive(env);
-    if (data && ship && ship.length) data.shipping = Object.assign({}, data.shipping || {}, { governorates: ship });
+    if (data && ship && ship.length) {
+      const known = {};
+      for (const g of ((data.shipping && data.shipping.governorates) || [])) if (g && g.ar) known[g.ar] = g;
+      const rows = ship.map(function (name) {
+        const hit = known[name];
+        return hit ? { ar: hit.ar, en: hit.en || hit.ar } : { ar: name, en: name };
+      });
+      data.shipping = Object.assign({}, data.shipping || {}, { governorates: rows, count: rows.length });
+    }
+  } catch (e) {}
+  /* مناطق التركيب عند البيت: نفس الفكرة، والموقع بيقراها من هنا. */
+  try {
+    const areas = await readInstallLive(env);
+    if (data) data.install = { areas: (areas && areas.length) ? areas : INSTALL_DEFAULT.slice() };
   } catch (e) {}
   if (!data) return env.ASSETS.fetch(request);
   let rows = [];
@@ -2529,6 +2548,29 @@ function shipClean(doc) {
   return out;
 }
 async function readShippingLive(env) { return shipClean(await kvJson(env, SHIP_KEY_LIVE)); }
+
+/* ---- مناطق التركيب عند البيت ---------------------------------------------
+   المحافظات اللي بنركّب فيها عند العميل. اختيار التركيب في فورم الحجز بيتضيّق
+   عليها، وأي محافظة برّاها بتختفي من التركيب وبتفضل في الشحن. */
+const INSTALL_KEY_LIVE = 'install:live';
+const INSTALL_KEY_DRAFT = 'install:draft';
+const INSTALL_DEFAULT = ['القاهرة', 'الجيزة'];
+const INSTALL_MAX = 30;
+function installClean(doc) {
+  const src = (doc && typeof doc === 'object' && Array.isArray(doc.areas)) ? doc.areas : (Array.isArray(doc) ? doc : null);
+  if (!src) return null;
+  const out = [];
+  const seen = {};
+  for (const raw of src) {
+    const v = String(raw == null ? '' : raw).trim().slice(0, 40);
+    if (!v || seen[v]) continue;
+    seen[v] = 1;
+    out.push(v);
+    if (out.length >= INSTALL_MAX) break;
+  }
+  return out;
+}
+async function readInstallLive(env) { return installClean(await kvJson(env, INSTALL_KEY_LIVE)); }
 
 /* ---- شكل الموقع: المسافات والاستدارة وحجم الكارت والظل ---------------------
    كل القيم اختيارية، والفاضي معناه «زي ما هو». لو ما اتلمستش، /theme.css ما
@@ -3763,6 +3805,37 @@ async function apiInner(request, env, url, ctx) {
     return jsonResp({ ok: true, commit: commit, commitError: commitError, fonts: fonts, publishedAt: doc.updated });
   }
 
+  /* مناطق التركيب عند البيت: قايمة، ومسودة ونشر زي أي جزء. */
+  if (path === 'install' && method === 'GET') {
+    const live = await readInstallLive(env);
+    const draftDoc = await kvJson(env, INSTALL_KEY_DRAFT);
+    const draft = draftDoc ? installClean(draftDoc) : null;
+    return jsonResp({ ok: true, published: live || INSTALL_DEFAULT.slice(), isDefault: !live, draft: draft, hasDraft: !!draft, max: INSTALL_MAX, canPublish: hasPerm(session.user, ['cars.publish']) });
+  }
+  if (path === 'install/save' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات مش مقروءة' }, 400); }
+    const list = installClean(body && body.areas);
+    if (!list || !list.length) return jsonResp({ ok: false, error: 'سيب محافظة واحدة على الأقل' }, 400);
+    await env.CATALOGUE_KV.put(INSTALL_KEY_DRAFT, JSON.stringify({ areas: list, updatedAt: new Date().toISOString() }));
+    return jsonResp({ ok: true, areas: list, draft: true });
+  }
+  if (path === 'install/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete(INSTALL_KEY_DRAFT);
+    return jsonResp({ ok: true });
+  }
+  if (path === 'install/publish' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const draftDoc = await kvJson(env, INSTALL_KEY_DRAFT);
+    const list = draftDoc ? installClean(draftDoc) : null;
+    if (!list || !list.length) return jsonResp({ ok: false, error: 'مفيش قايمة في المسودة تنشرها' }, 400);
+    const publishedAt = new Date().toISOString();
+    await env.CATALOGUE_KV.put(INSTALL_KEY_LIVE, JSON.stringify({ areas: list, publishedAt: publishedAt }));
+    await env.CATALOGUE_KV.delete(INSTALL_KEY_DRAFT);
+    return jsonResp({ ok: true, areas: list, publishedAt: publishedAt, publishCount: await bumpPublish(env, 'install') });
+  }
+
   /* محافظات الشحن: قايمة بتتضاف وتتشال وتترتب، ومسودة ونشر زي أي جزء. */
   if (path === 'shipping' && method === 'GET') {
     const live = await readShippingLive(env);
@@ -4711,6 +4784,7 @@ async function apiInner(request, env, url, ctx) {
       { id: 'fonts', label: 'الزينة — الخطوط', area: 'zina', path: '/', pub: 'fonts/publish', draft: 'fonts:draft' },
       { id: 'shape', label: 'الزينة — الشكل', area: 'zina', path: '/', pub: 'shape/publish', draft: 'shape:draft' },
       { id: 'shipping', label: 'محافظات الشحن', area: 'shipping', path: '/book', pub: 'shipping/publish', draft: 'shipping:draft' },
+      { id: 'install', label: 'مناطق التركيب عند البيت', area: 'install', path: '/book', pub: 'install/publish', draft: 'install:draft' },
       { id: 'texts', label: 'نصوص الموقع', area: 'texts', path: '/', pub: 'texts/publish', draft: 'texts:draft' },
       { id: 'sitedata', label: 'بيانات الموقع', area: 'sitedata', path: '/', pub: 'site-data/publish', draft: 'site:draft' },
       { id: 'sections', label: 'الأقسام', area: 'settings', path: '/', pub: 'sections/publish', draft: 'sections:draft' },

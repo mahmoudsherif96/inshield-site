@@ -734,10 +734,13 @@
       var sel = scope.querySelector('.kp-gov-sel[data-mode-gov="' + k + '"]');
       if (!sel) return;
       var list = sel.querySelector('.kp-gov-list');
-      /* التركيب المنزلي في القاهرة والجيزة بس: القايمة نفسها بتتضيّق،
-         مش بنعرض محافظة ونرفضها بعدين. الشحن زي ما هو، كل المحافظات. */
+      /* التركيب المنزلي في المناطق اللي اللوحة منشراها بس: القايمة نفسها
+         بتتضيّق، مش بنعرض محافظة ونرفضها بعدين. الشحن زي ما هو، كل المحافظات.
+         المناطق بتيجي من /assets/data/catalogue.json (install.areas)، ولو
+         مش موجودة بنرجع للقاهرة والجيزة. */
+      var fitAreas = (CAT.install && CAT.install.areas && CAT.install.areas.length) ? CAT.install.areas : ['القاهرة', 'الجيزة'];
       var govs = (k === 'install') ? govList().filter(function (g) {
-        return g.ar === 'القاهرة' || g.ar === 'الجيزة';
+        return fitAreas.indexOf(g.ar) > -1;
       }) : govList();
       govs.forEach(function (g) {
         var li = document.createElement('li');
