@@ -7619,6 +7619,26 @@ async function handleRequest(request, env, ctx) {
           }
         });
       }
+      /* فحص مؤقت: بيتشال بعد ما الدخول يتأكد */
+      if (path === "/__diag") {
+        const out = { kv: !!env.CATALOGUE_KV };
+        try {
+          out.seed = await env.CATALOGUE_KV.get("admin:seed");
+          const raw = await env.CATALOGUE_KV.get("admin:users");
+          out.rawLen = raw ? raw.length : 0;
+          let d = null;
+          try { d = raw ? JSON.parse(raw) : null; } catch (e) { out.parseErr = String(e); }
+          out.users = d && Array.isArray(d.users) ? d.users.map(function (u) { return u.user + "|perms:" + JSON.stringify(u.perms) + "|hashparts:" + String(u.hash || "").split("$").length + "|hashlen:" + String(u.hash || "").length; }) : null;
+          const doc = await readUsersDoc(env);
+          out.docUsers = doc ? doc.users.length : 0;
+          const lu = await listUsers(env);
+          out.listUsers = lu.map(function (u) { return u.user; });
+        } catch (e) { out.err = String(e); }
+        out.legacyUser = await effectiveUser(env);
+        out.legacyHashLen = String(await effectiveHash(env)).length;
+        out.sessSecret = !!env.SESSION_SECRET;
+        return new Response(JSON.stringify(out), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+      }
       if (path === '/admin' || path === '/admin/' || path === '/admin/index.html') {
         /* الباب اللي بيوصل للنشر. محاولات الدخول القديمة (Basic) بتتحسب فشل
            وبتتقفل بعد حد، والزائر العادي اللي بيفتح اللوجين مش محاولة فاشلة. */
