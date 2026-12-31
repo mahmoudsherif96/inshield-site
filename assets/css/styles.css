@@ -3634,6 +3634,25 @@ body.has-host-badge .kp-bar { bottom: calc(72px + env(safe-area-inset-bottom)); 
 .kp-mode-warn { margin: 0; font-size: var(--t1); color: var(--sf-other-13, #b3261e); }
 .kp-mode-warn[hidden] { display: none; }
 
+/* «إتمام الطلب»: القسم اللي فيه التلات اختيارات وزرار الإرسال على واتساب.
+   العنوان بيربط الاختيار بالرسالة اللي بتوصلنا، فمش محتاج شرح تحت. */
+.kp-order { margin: 22px 0 0; padding: 16px 16px 18px; border: 1px solid var(--line);
+  border-radius: 16px; background: var(--panel, #fff);
+  display: flex; flex-direction: column; gap: 12px; }
+.kp-order-head { display: flex; flex-direction: column; gap: 4px; }
+.kp-order-h { margin: 0; font-size: var(--t3); font-weight: 800; color: var(--text); line-height: 1.3; }
+.kp-order-sub { margin: 0; font-size: var(--t1); color: var(--muted); line-height: 1.6; }
+.kp-order .kp-mode-warn { margin: -4px 0 0; }
+.kp-order-go { display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  align-self: flex-start; padding: 12px 20px; border-radius: 999px; border: 1px solid transparent;
+  background: var(--sf-green-05, #25d366); color: var(--sf-dark-40, #06210f);
+  font: inherit; font-size: var(--t2); font-weight: 700; text-decoration: none; cursor: pointer; }
+.kp-order-go:hover { filter: brightness(1.04); }
+.kp-order-go .bi-ar, .kp-order-go .bi-en { font-size: var(--t2); font-weight: 700; color: inherit; }
+.kp-order-go.is-off { opacity: .45; pointer-events: none; }
+@media (max-width: 420px) { .kp-order { padding: 14px; } .kp-order-go { width: 100%; align-self: stretch; } }
+@media (min-width: 900px) { .kit-solo > .kp-order { grid-column: 2; align-self: start; } }
+
 /* الكارت بيعرض صفحة الموديل كاملة، مش خلية من شبكة مضغوطة */
 .mc-photo img.km-page.is-full, .fc-img img.km-page.is-full { width: 100%; height: 100%;
   object-fit: contain; object-position: top center; display: block; }
