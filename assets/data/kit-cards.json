@@ -1,8 +1,8 @@
 {
- "version": 27,
+ "version": 28,
  "updated": "2026-12-31",
  "note": "كروت الكيت الجديدة (ستايل ٣٠ ديسمبر). الـhandle هنا هو الوحيد اللي بيعرض كارت على صفحة الموديل. الملف: assets/img/cards2/<handle>.webp",
- "count": 635,
+ "count": 636,
  "handles": [
   "acura-adx-2025-2027-interior-protection-kit-pre-cut-film",
   "acura-integra-2023-2027-interior-protection-kit",
@@ -274,6 +274,7 @@
   "copy-of-kia-sorento-interior-protection-kit-2021-2023",
   "cupra-ateca-interior-protection-kit-2021-2024",
   "cupra-leon-protection-kit-2021-2027",
+  "deepal-g318-2024-2027-interior-protection-kit",
   "deepal-l07-2024-interior-protection-kit-pre-cut-film",
   "deepal-s05-2024-2027-interior-protection-kit-pre-cut-film",
   "deepal-s07-2024-interior-protection-kit-pre-cut-film",
