@@ -3860,6 +3860,31 @@
     return ' style="--cxm:' + a.x + '%;--cym:' + a.y + '%;--czm:' + a.z + ';--cxd:' + b.x + '%;--cyd:' + b.y + '%;--czd:' + b.z + '"';
   }
 
+  /* صورة كارت فشلت (404 أو الشبكة): الكارت ما يفضلش فاضي. بنجرب كارت الكيت
+     من cards2، ولو مفيش كارت أصلاً بنشيل الصورة ونعرض علامة بدلها. */
+  (function () {
+    if (window.__mcImgGuard) return;
+    window.__mcImgGuard = 1;
+    document.addEventListener('error', function (ev) {
+      var img = ev.target;
+      if (!img || img.tagName !== 'IMG' || img.__fbTried) return;
+      var card = img.closest ? img.closest('.model-card') : null;
+      if (!card) return;
+      img.__fbTried = 1;
+      var h = card.getAttribute('data-h') || '';
+      if (h && CARD_SET[h]) { img.src = '/assets/img/cards2/' + h + '.webp'; return; }
+      img.style.display = 'none';
+      if (!card.querySelector('.mc-noimg')) {
+        var s2 = document.createElement('span');
+        s2.className = 'mc-noimg';
+        s2.setAttribute('aria-hidden', 'true');
+        s2.innerHTML = '<img src="/assets/img/hero/mark-96.png" alt="">';
+        var holder = card.querySelector('.mc-photo') || card;
+        holder.appendChild(s2);
+      }
+    }, true);
+  })();
+
   function modelPhoto(m) {
     /* photoUnusable حكم على الصورة نفسها: الكارت بيطيعه حتى لو الملف موجود،
        عشان أي حد يرفع الصورة تاني ما يلغيش الحكم من غير ما يعرف. */
@@ -3957,7 +3982,7 @@
     if (!art) {
       /* مفيش رسم ومفيش صورة: كارت مقصود، مش سطر في جدول.
          الاسم والسنين وحالة واحدة صريحة: الرسم بيتجهز. */
-      return '<div class="model-card is-drawing">' +
+      return '<div class="model-card is-drawing" data-h="' + esc(r.m.handle || '') + '">' +
         '<a class="mc-hit" href="#/kit/' + r.b.id + '/' + r.m.id + '" aria-label="' + esc(r.b.ar + ' ' + (r.m.nameAr || r.m.name)) + '"></a>' +
         '<span class="mc-draw" aria-hidden="true"><img src="/assets/img/hero/mark-96.png" alt=""></span>' +
         '<span class="mc-body">' +
@@ -3966,7 +3991,7 @@
         '<span class="m-ask">' + t('ask.cta') + '</span>' +
         '</span>' + contactRow() + '</div>';
     }
-    return '<div class="model-card is-' + st + '">' +
+    return '<div class="model-card is-' + st + '" data-h="' + esc(r.m.handle || '') + '">' +
       '<a class="mc-hit" href="#/kit/' + r.b.id + '/' + r.m.id + '" aria-label="' + esc(r.b.ar + ' ' + (r.m.nameAr || r.m.name)) + '"></a>' +
       '<span class="mc-photo' + (src ? (own ? ' has-swap' : '') : ' mc-kit') + '">' + art + '</span>' +
       '<span class="mc-body">' +
