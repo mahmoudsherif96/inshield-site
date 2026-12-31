@@ -1320,3 +1320,25 @@ body.has-pagebg #view-app .screens-az .az.on{background:#2fb45a !important;borde
 .gov.is-on{background:#2fb45a !important;border-color:#2fb45a !important;box-shadow:none !important}
 .gov.is-on .gov-ar{color:#04120b !important}
 .gov.is-on .gov-en{color:rgba(4,18,11,.66) !important}
+
+/* ============================================================
+   PASS 35 — hero slide "بنركب قدام بيتك" (.hs-slide.is-home)
+   The desktop file (home-d.jpg, 1600x1000) holds the full man, but the
+   1300x460 frame with object-fit:cover + object-position:50% 50% eats
+   217px off the top, which takes the head. picker-fix.js writes that
+   position inline with !important, so the image is repainted on the
+   slide's ::after layer, anchored to the top. Desktop widths only;
+   the mobile crop is unchanged.
+   ============================================================ */
+@media (min-width:760px){
+  #view-home .hs-slide.is-home::after{
+    content:"" !important;display:block !important;position:absolute !important;inset:0 !important;
+    z-index:1 !important;pointer-events:none !important;
+    background-color:transparent !important;
+    background-image:url(/assets/img/hero/home-d.jpg) !important;
+    background-position:50% 0% !important;
+    background-size:cover !important;
+    background-repeat:no-repeat !important}
+  #view-home .hs-slide.is-home::before{z-index:2 !important}
+  #view-home .hs-slide.is-home .hs-photo{opacity:0 !important}
+}
