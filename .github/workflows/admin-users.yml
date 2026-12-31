@@ -1,0 +1,59 @@
+name: admin-users
+
+# تعديل حسابات لوحة الإدارة في التخزين (KV) من غير ما الباسورد يعدي على أي حد.
+# بيتشغل بالإيد بس (workflow_dispatch) وبيدخل اللي يترفع في ops.
+on:
+  workflow_dispatch:
+    inputs:
+      ops:
+        description: 'JSON: {"upsert":[{"user":"x","hash":"pbkdf2$..."}],"remove":["y"]}'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Apply admin users change
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          OPS: ${{ inputs.ops }}
+        run: |
+          set -euo pipefail
+          ACCT=05c8b21915ac24240b44db40dc84da85
+          NS=d042972394a3456b89aec26254e12010
+          BASE="https://api.cloudflare.com/client/v4/accounts/$ACCT/storage/kv/namespaces/$NS/values"
+          curl -sS "$BASE/admin:users" -H "Authorization: Bearer $CF_TOKEN" -o cur.json || echo '{"users":[]}' > cur.json
+          node -e '
+            const fs = require("fs");
+            let cur = { users: [] };
+            try { const t = fs.readFileSync("cur.json", "utf8").trim(); if (t) cur = JSON.parse(t); } catch (e) { cur = { users: [] }; }
+            if (!Array.isArray(cur.users)) cur.users = [];
+            const ops = JSON.parse(process.env.OPS || "{}");
+            const now = new Date().toISOString();
+            (ops.upsert || []).forEach(function (u) {
+              const name = String(u.user || "").trim();
+              if (!name) return;
+              const found = cur.users.filter(function (x) { return String(x.user || "").toLowerCase() === name.toLowerCase(); })[0];
+              if (found) {
+                found.user = name; found.hash = u.hash; found.perms = ["*"];
+                found.owner = true; found.mustChange = false; found.epoch = Date.now();
+              } else {
+                cur.users.push({
+                  id: "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+                  user: name, hash: u.hash, perms: ["*"], owner: true,
+                  mustChange: false, epoch: Date.now(), createdAt: now
+                });
+              }
+            });
+            (ops.remove || []).forEach(function (n) {
+              cur.users = cur.users.filter(function (x) { return String(x.user || "").toLowerCase() !== String(n).toLowerCase(); });
+            });
+            cur.version = 1; cur.updated = now;
+            fs.writeFileSync("out.json", JSON.stringify(cur));
+            console.log("users now: " + cur.users.map(function (u) { return u.user + (u.owner ? "(owner)" : ""); }).join(", "));
+          '
+          curl -sS -X PUT "$BASE/admin:users" -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" --data-binary @out.json | head -c 300
+          echo
