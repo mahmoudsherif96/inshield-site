@@ -1734,7 +1734,10 @@
         /* من غير controls بتاعة المتصفح: شريط التشغيل فيه قائمة تنزيل بتسلّم
            ملفاته لأي حد. بدالها غلاف وصورة، ودوسة واحدة تشغّل بالصوت. */
         '<video class="wt-video" src="' + esc(it.src) + (it.poster ? '' : '#t=0.5') + '" poster="' + esc(it.poster || '') + '"' +
-        (it.poster ? ' preload="none"' : ' preload="metadata"') + ' playsinline' + (capV ? ' aria-label="' + esc(it.capAr || it.capEn || '') + '"' : '') + '></video>' +
+        /* preload=metadata على كروت الشغل بس: من غيره الميتاداتا ما بتحملش
+           (readyState=0) فالطول والعرض بيفضلوا صفر، وكلاس is-vert عمره ما
+           بيتحط، والفيديو الطولي بيتقص. باقي فيديوهات الموقع تفضل none. */
+        ' preload="metadata" playsinline' + (capV ? ' aria-label="' + esc(it.capAr || it.capEn || '') + '"' : '') + '></video>' +
         '<span class="wt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>' +
         (capV ? '<figcaption class="wt-cap">' + capV + '</figcaption>' : '') +
         '</figure>';
