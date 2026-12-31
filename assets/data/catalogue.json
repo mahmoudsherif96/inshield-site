@@ -31483,8 +31483,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/geely-starray-interior-protection-kit-2023-2025.jpg",
-     "interiorKind": "studio",
+     "interior": "assets/img/interiors/geely-starray-interior-protection-kit-2023-2025.jpg?v=2",
+     "interiorKind": "photo",
      "pieces": [
       {
        "n": "1",
@@ -31580,8 +31580,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/geely-emgrand-interior-protection-kit-2021-2027.jpg",
-     "interiorKind": "studio",
+     "interior": "assets/img/interiors/geely-emgrand-interior-protection-kit-2021-2027.jpg?v=2",
+     "interiorKind": "photo",
      "pieces": [
       {
        "n": "1",

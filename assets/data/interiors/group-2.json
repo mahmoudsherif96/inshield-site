@@ -1,6 +1,6 @@
 {
  "note": "group-2 interiors: sourced by brand group (Cadillac, Volkswagen, Haval, Changan, Kia, Geely, Land Rover, BAIC, Chevrolet, Porsche, Skoda, Zeekr, Citroen, GAC, Peugeot, Toyota, Bentley, Deepal). One photo may serve several catalogue rows of the same generation; shares_cabin_with records which. Sources are Wikimedia Commons plus, where marked evidence=official-importer, the Egyptian importer gallery; every photo was inspected by eye.",
- "count": 93,
+ "count": 91,
  "entries": [
   {
    "model": "bentley-bentayga-2021-2024",
@@ -184,26 +184,6 @@
    "license_class": "licensed",
    "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/GAC_GN8_Interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "evidence": "commons-category",
-   "years_hit": []
-  },
-  {
-   "model": "geely-emgrand-interior-protection-kit-2021-2027",
-   "file": "assets/img/interiors/geely-emgrand-interior-protection-kit-2021-2027.jpg",
-   "title": "Geely Egypt importer interior gallery image",
-   "artist": "Geely Egypt",
-   "license": "official importer marketing image",
-   "license_class": "official",
-   "evidence": "official-importer",
-   "years_hit": []
-  },
-  {
-   "model": "geely-starray-interior-protection-kit-2023-2025",
-   "file": "assets/img/interiors/geely-starray-interior-protection-kit-2023-2025.jpg",
-   "title": "Geely Egypt importer interior gallery image",
-   "artist": "Geely Egypt",
-   "license": "official importer marketing image",
-   "license_class": "official",
-   "evidence": "official-importer",
    "years_hit": []
   },
   {
@@ -1226,6 +1206,26 @@
    "duplicate_of_group": "group-32",
    "duplicate_of_file": "assets/img/interiors/group-32.json",
    "duplicate_note": "Superseded 31 Dec 2026: the row now carries a real Mulsanne cabin photo (group-32); this car stand-in is kept as history only."
+  },
+  {
+   "model": "geely-emgrand-interior-protection-kit-2021-2027",
+   "file": "assets/img/interiors/geely-emgrand-interior-protection-kit-2021-2027.jpg",
+   "title": "Geely Egypt importer interior gallery image",
+   "artist": "Geely Egypt",
+   "license": "official importer marketing image",
+   "license_class": "official",
+   "evidence": "official-importer",
+   "years_hit": []
+  },
+  {
+   "model": "geely-starray-interior-protection-kit-2023-2025",
+   "file": "assets/img/interiors/geely-starray-interior-protection-kit-2023-2025.jpg",
+   "title": "Geely Egypt importer interior gallery image",
+   "artist": "Geely Egypt",
+   "license": "official importer marketing image",
+   "license_class": "official",
+   "evidence": "official-importer",
+   "years_hit": []
   }
  ]
 }
