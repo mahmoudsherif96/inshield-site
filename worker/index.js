@@ -7,7 +7,7 @@
    Secrets used: ADMIN_USER, ADMIN_PASS_HASH, SESSION_SECRET.
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
-import { loginPage, panelPage, LOGIN_JS, PANEL_JS, ORDERS_JS, SEO_JS, WARRANTY_JS, GARAGE_JS, INLINE_JS } from './ui.js';
+import { loginPage, panelPage, LOGIN_JS, PANEL_JS, ORDERS_JS, SEO_JS, OPS_JS, WARRANTY_JS, GARAGE_JS, INLINE_JS } from './ui.js';
 import { certViewHtml, CERT_VIEW_CSS } from './certview.js';
 import { buildPdfFromJpeg } from './certpdf.js';
 import { certPdfData } from './certdata.js';
@@ -15,6 +15,7 @@ import { warrantyWindow, cairoToday } from './certdates.js';
 import { ordersList, ordersSave, ordersDelete, ordersCsv, publicOrder, ORDER_STATUSES, ORDER_SERVICES } from './orders.js';
 import { bookBody, BOOK_JS } from './book.js';
 import { seoRead, seoSave, seoHead, seoRedirect, trackHosts, trackJs, emptySeo, normPath, cleanSeo } from './seo.js';
+import { auditList, auditAdd, auditCsv, maintenanceGet, maintenanceSet, maintenancePage, backupBundle } from './audit.js';
 import { piecesPhrase, homeBlocks, fillHome } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateFaq, replaceFaq, MAX_FAQ } from './faq.js';
@@ -225,6 +226,11 @@ export const ROUTE_PERMS = {
   'POST backup/run': ['brands.publish'],
   /* سجل الضمان: بيانات عملا - بتتخزن في التخزين بس، ومش بتتكتب في الريبو
      العام ولا في نسخة الاحتياط اللي على فرع عام. */
+  'GET audit': ['team.manage'],
+  'GET audit/export': ['team.manage'],
+  'GET backup': ['team.manage'],
+  'GET maintenance': ['team.manage'],
+  'POST maintenance': ['team.manage'],
   'GET seo': ['seo.edit'],
   'POST seo/save': ['seo.edit'],
   'GET orders': ['orders.read'],
@@ -1522,6 +1528,7 @@ function injectBanners(html, path) {
    وصفحته بترجع 404، ومفيش قسم بيطلع صفحة فاضية في المنيو. */
 let SECTION_DOC = null;
 let SEO_DOC = emptySeo();
+let MAINT = { on: false, msg: '' };
 let TRACK_HOSTS = [];
 /* سلاجات ماركات مكتوبة غلط وانتشرت برّه الموقع (لينك قديم على فيسبوك مثلاً).
    المفتاح هو الغلط والقيمة هي الصح: /brands/avartr/... بقى /brands/avatr/...
@@ -2490,7 +2497,28 @@ async function defaultPageInner(env, request, key) {
   return null;
 }
 
+/* كل تعديل من اللوحة بيتسجل في سجل التعديلات بعد ما ينجح. القراءة مش بتتسجل
+   عشان السجل يفضل مفيد. */
 async function api(request, env, url, ctx) {
+  const res = await apiInner(request, env, url, ctx);
+  try {
+    const method = String(request.method || 'GET').toUpperCase();
+    const p = url.pathname.slice('/api/admin/'.length).replace(/\/+$/, '');
+    if (method !== 'GET' && p !== 'login' && p !== 'logout' && res.status < 400) {
+      const clone = res.clone();
+      let body = null;
+      try { body = await clone.json(); } catch (e) { body = null; }
+      if (!body || body.ok !== false) {
+        let who = '';
+        try { const ses = await sessionFrom(request, env); who = ses && ses.user ? String(ses.user) : ''; } catch (e) {}
+        await auditAdd(env, { user: who, action: p, detail: '' });
+      }
+    }
+  } catch (e) {}
+  return res;
+}
+
+async function apiInner(request, env, url, ctx) {
   const path = url.pathname.slice('/api/admin/'.length).replace(/\/+$/, '');
   const method = request.method.toUpperCase();
 
@@ -3913,6 +3941,41 @@ async function api(request, env, url, ctx) {
 
   /* تشغيل النسخة الاحتياطية بالإيد. نفس اللي الكرون بيعمله، والزرار ده موجود
      عشان تتأكد إنها شغالة من غير ما تستنى ٦ ساعات. */
+  /* ---- سجل التعديلات والنسخة الاحتياطية ووضع الصيانة ---- */
+  if (path === 'audit' && method === 'GET') {
+    const items = await auditList(env);
+    items.reverse();
+    return jsonResp({ ok: true, items: items.slice(0, 200), count: items.length });
+  }
+  if (path === 'audit/export' && method === 'GET') {
+    const items = await auditList(env);
+    items.reverse();
+    return new Response(auditCsv(items), { status: 200, headers: {
+      'content-type': 'text/csv; charset=utf-8',
+      'content-disposition': 'attachment; filename="inshield-log-' + cairoToday() + '.csv"',
+      'cache-control': 'no-store'
+    } });
+  }
+  if (path === 'backup' && method === 'GET') {
+    const bundle = await backupBundle(env);
+    return new Response(JSON.stringify(bundle, null, 1), { status: 200, headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'content-disposition': 'attachment; filename="inshield-backup-' + cairoToday() + '.json"',
+      'cache-control': 'no-store'
+    } });
+  }
+  if (path === 'maintenance' && method === 'GET') {
+    const st = await maintenanceGet(env);
+    return jsonResp({ ok: true, state: st });
+  }
+  if (path === 'maintenance' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const st = await maintenanceSet(env, !!(body && body.on), (body && body.msg) || '', (body && body.until) || null);
+    MAINT = st;
+    return jsonResp({ ok: true, state: st });
+  }
+
   /* ---- السيو وأكواد التتبع ---- */
   if (path === 'seo' && method === 'GET') {
     const doc = await seoRead(env);
@@ -5968,6 +6031,19 @@ async function handleRequest(request, env, ctx) {
     try { flushUsage(env, ctx); } catch (e) { /* never break a page */ }
     /* ذاكرة الطلب الواحد: نفس المستند بيتقرا مرة واحدة مهما اتطلب كام مرة. */
     const memo = {};
+    /* وضع الصيانة: الزوار بيشوفوا رسالة، واللوحة والـAPI والأصول شغالين عادي
+       عشان صاحب الموقع يقدر يطفي الوضع من جوه. */
+    if (!/^\/(admin|api|assets|admin-[A-Za-z0-9-]+\.js|track\.js|book\.js|screens\.js|robots\.txt|sitemap\.xml|favicon)/.test(path)) {
+      try {
+        const st = await maintenanceGet(env);
+        if (st && st.on) {
+          return new Response(maintenancePage(st.msg, /(^|\/)en(\/|$)/.test(path)), {
+            status: 503,
+            headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'retry-after': '3600' }
+          });
+        }
+      } catch (e) {}
+    }
     /* أي طلب جاي على http بيتحول لـhttps بـ308 دائم، بنفس المسار والاستعلام. */
     const proto = (request.headers.get('x-forwarded-proto') || url.protocol.replace(':', '')).toLowerCase();
     if (proto === 'http') {
@@ -6032,8 +6108,8 @@ async function handleRequest(request, env, ctx) {
       if (path === '/admin-inline.js') {
         return new Response(INLINE_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=600' } });
       }
-      if (path === '/admin-login.js' || path === '/admin-panel.js' || path === '/admin-orders.js' || path === '/admin-seo.js') {
-        return new Response(path === '/admin-login.js' ? LOGIN_JS : (path === '/admin-orders.js' ? ORDERS_JS : (path === '/admin-seo.js' ? SEO_JS : PANEL_JS)), {
+      if (path === '/admin-login.js' || path === '/admin-panel.js' || path === '/admin-orders.js' || path === '/admin-seo.js' || path === '/admin-ops.js') {
+        return new Response(path === '/admin-login.js' ? LOGIN_JS : (path === '/admin-orders.js' ? ORDERS_JS : (path === '/admin-seo.js' ? SEO_JS : (path === '/admin-ops.js' ? OPS_JS : PANEL_JS))), {
           headers: {
             'content-type': 'application/javascript; charset=utf-8',
             'cache-control': 'no-store',

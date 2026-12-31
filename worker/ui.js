@@ -2779,7 +2779,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={seo:'السيو',orders:'الطلبات',cars:'الكتالوج',home:'الصفحة الرئيسية',texts:'النصوص',settings:'الإعدادات',warranty:'الضمان',index:'فهرس الموقع',texts2:'نصوص الموقع',pagetext:'نصوص الصفحات'};
+var AREA_LABEL={system:'النظام',seo:'السيو',orders:'الطلبات',cars:'الكتالوج',home:'الصفحة الرئيسية',texts:'النصوص',settings:'الإعدادات',warranty:'الضمان',index:'فهرس الموقع',texts2:'نصوص الموقع',pagetext:'نصوص الصفحات'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -3235,7 +3235,7 @@ function buildNav(){
     if(!id||seen[id])return;
     seen[id]=1;ids.push(id);
   });
-  var ORDER=['orders','index','cars','home','texts','settings','warranty'];
+  var ORDER=['orders','index','cars','home','texts','seo','settings','warranty','system'];
   ids.sort(function(a,b){
     var ia=ORDER.indexOf(a),ib=ORDER.indexOf(b);
     if(ia<0)ia=99;if(ib<0)ib=99;
@@ -4591,6 +4591,13 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div class="list" id="blist" style="margin-top:14px"></div>
     </section>
   </div>
+  <div class="area" data-area="system">
+    <section class="card" data-perm="team.manage">
+      <h2>النظام</h2>
+      <p class="muted" style="margin:0 0 12px">وضع الصيانة، نسخة احتياطية تنزّلها بضغطة، وسجل بكل تعديل اتعمل من اللوحة — مين عمله وإمتى.</p>
+      <div id="sysbox"><p class="muted">بقرا…</p></div>
+    </section>
+  </div>
   <div class="area" data-area="seo">
     <section class="card" data-perm="seo.edit">
       <h2>السيو والظهور في جوجل</h2>
@@ -4847,7 +4854,8 @@ border-radius:12px;padding:10px;background:var(--panel)}
 
 <script src="/admin-panel.js" defer></script>
 <script src="/admin-orders.js" defer></script>
-<script src="/admin-seo.js" defer></script></body></html>`;
+<script src="/admin-seo.js" defer></script>
+<script src="/admin-ops.js" defer></script></body></html>`;
 }
 
 /* محرّر النصوص على الصفحة نفسها: بيتحمّل بس لو اللوحة فتحت الموقع بـ?edit=1،
@@ -5157,6 +5165,72 @@ export const SEO_JS = String.raw`(function(){
   document.addEventListener('click',function(e){
     var b=e.target.closest?e.target.closest('#anav [data-go]'):null;
     if(b&&b.getAttribute('data-go')==='seo')setTimeout(boot,60);
+  },false);
+  if(document.readyState!=='loading')setTimeout(boot,500);else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,500);});
+})();`;
+
+/* قسم النظام: صيانة + نسخة احتياطية + سجل التعديلات. */
+export const OPS_JS = String.raw`(function(){
+  var box=null,loaded=false,st={on:false,msg:''};
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function api(p,o){o=o||{};o.headers=o.headers||{};o.headers['x-inshield']='1';return fetch('/api/admin/'+p,o).then(function(r){if(r.status===401){location.replace('/admin');throw new Error('401');}return r.json();});}
+  var INP='width:100%;min-height:46px;padding:11px;border:1px solid #d8d8d8;border-radius:10px;font:inherit;box-sizing:border-box';
+  function when(iso){if(!iso)return '';var d=new Date(iso);if(isNaN(d.getTime()))return '';var p=function(n){return (n<10?'0':'')+n;};return d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());}
+  function render(){
+    if(!box)return;
+    box.innerHTML=
+      '<h3 style="margin:0 0 8px">وضع الصيانة</h3>'
+      +'<p class="muted" style="margin:0 0 10px;font-size:13px">لما يكون شغال، الزوار بيشوفوا الرسالة اللي تحت. اللوحة والموقع الداخلي بيفضلوا شغالين عشان تقدر تطفي الوضع في أي وقت.</p>'
+      +'<label style="display:flex;gap:10px;align-items:center;min-height:46px;font:inherit"><input id="mt-on" type="checkbox" '+(st.on?'checked':'')+' style="width:22px;height:22px"> الوضع شغال دلوقتي</label>'
+      +'<div style="margin:10px 0"><textarea id="mt-msg" rows="3" placeholder="رسالة للزوار" style="'+INP+'">'+esc(st.msg||'')+'</textarea></div>'
+      +'<button class="primary" type="button" id="mt-save">احفظ</button>'
+      +'<p class="err" id="mt-err"></p>'
+      +'<h3 style="margin:24px 0 8px">نسخة احتياطية</h3>'
+      +'<p class="muted" style="margin:0 0 10px;font-size:13px">بتنزّل كل بيانات الموقع في ملف واحد: الكتالوج، الأقسام، النصوص، الطلبات، الضمان، إعدادات السيو. خد نسخة قبل أي تعديل كبير.</p>'
+      +'<a class="ghost" href="/api/admin/backup" style="text-decoration:none;display:inline-flex;align-items:center;min-height:46px;padding:10px 16px;border-radius:10px">نزّل النسخة</a>'
+      +'<h3 style="margin:24px 0 8px">سجل التعديلات</h3>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="ghost" type="button" id="au-reload">حدّث</button>'
+      +'<a class="ghost" href="/api/admin/audit/export" style="text-decoration:none;display:inline-flex;align-items:center;padding:10px 14px;border-radius:8px">نزّل السجل (CSV)</a></div>'
+      +'<div id="aulist"><p class="muted">…</p></div>';
+    wire();
+  }
+  function wire(){
+    var b=document.getElementById('mt-save');
+    if(b)b.onclick=function(){
+      b.disabled=true;
+      api('maintenance',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({on:document.getElementById('mt-on').checked,msg:document.getElementById('mt-msg').value})}).then(function(j){
+        b.disabled=false;
+        if(j&&j.ok){st=j.state;render();}else{document.getElementById('mt-err').textContent='مش قادر أحفظ';}
+      }).catch(function(){b.disabled=false;});
+    };
+    var r=document.getElementById('au-reload');
+    if(r)r.onclick=loadAudit;
+    loadAudit();
+  }
+  function loadAudit(){
+    var l=document.getElementById('aulist');if(!l)return;
+    api('audit').then(function(j){
+      if(!j||!j.ok){l.innerHTML='<p class="err">مش قادر أقرا السجل.</p>';return;}
+      var items=j.items||[];
+      if(!items.length){l.innerHTML='<p class="muted">مفيش تعديلات مسجّلة لسه.</p>';return;}
+      l.innerHTML=items.map(function(r){
+        return '<div style="display:flex;gap:8px;justify-content:space-between;border-bottom:1px solid #eee;padding:8px 0;font-size:13px">'
+          +'<span style="min-width:0"><b dir="ltr">'+esc(r.action)+'</b><div class="muted">'+esc(r.user||'—')+'</div></span>'
+          +'<span class="muted" style="white-space:nowrap">'+esc(when(r.at))+'</span></div>';
+      }).join('');
+    }).catch(function(){l.innerHTML='<p class="err">مش قادر أقرا السجل.</p>';});
+  }
+  function load(){
+    box=document.getElementById('sysbox');if(!box||loaded)return;
+    api('maintenance').then(function(j){
+      if(j&&j.ok&&j.state)st=j.state;
+      loaded=true;render();
+    }).catch(function(){box.innerHTML='<p class="err">مش قادر أقرا إعدادات النظام.</p>';});
+  }
+  function boot(){var a=document.querySelector('.area[data-area="system"]');if(a&&a.classList.contains('on'))load();}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('#anav [data-go]'):null;
+    if(b&&b.getAttribute('data-go')==='system')setTimeout(boot,60);
   },false);
   if(document.readyState!=='loading')setTimeout(boot,500);else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,500);});
 })();`;
