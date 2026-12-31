@@ -2633,9 +2633,9 @@ function pubOk(j,repoText,liveText){
     return '<p class="ok">'+repoText+'</p>'+
       (j&&j.commit&&j.commit.url?'<p style="margin:6px 0 0"><a href="'+h(j.commit.url)+'" target="_blank" rel="noopener">شوف الكوميت في جيتهاب ←</a></p>':'');
   }
-  saveWarn('ماحصلش حفظ، والتعديل مظهرش على الموقع.');
-  toast('ماحصلش حفظ');
-  return '<p class="err" style="margin:6px 0 0">ماحصلش حفظ، والتعديل مظهرش على الموقع.</p>'+
+  saveWarn('اتنشر على الموقع — النسخة الاحتياطية في جيت لسه.');
+  toast('اتنشر على الموقع');
+  return '<p class="ok">اتنشر على الموقع — النسخة الاحتياطية في جيت لسه.</p>'+
     '<p style="margin:10px 0 0"><button class="primary" type="button" data-retry="1">جرّب تاني</button></p>'+
     '<details style="margin:8px 0 0"><summary class="muted" style="cursor:pointer;font-size:12px">تفاصيل</summary><p class="muted" style="margin:6px 0 0;font-size:12px">'+h(commitReason(j.commitError))+'</p></details>';
 }

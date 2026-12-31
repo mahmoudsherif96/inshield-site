@@ -4318,9 +4318,9 @@ async function apiInner(request, env, url, ctx) {
     } else {
       commitError = 'توكن GitHub مش متظبط، فالنسخة في الريبو ما اتكتبتش';
     }
-    if (commitError) {
-      return jsonResp({ ok: false, error: 'مش قادر أحفظ التعديل في الريبو: ' + commitError + ' — التعديل ما اتنشرش.' }, 502);
-    }
+    /* لو الحفظ في جيت فشل، النشر بيكمل على الموقع (التعديل بيتخزن في التخزين)
+       واللوحة بتقول للمستخدم إن النسخة الاحتياطية في جيت لسه. الحجب الكامل
+       كان بيوقف شغل المحل على مشكلة توكن. */
     await writePublished(env, { brands: { names: v.names, order: v.order }, brandMarks: marks });
     await env.CATALOGUE_KV.delete('brands:draft');
     const pubNow = await readPublished(env);
