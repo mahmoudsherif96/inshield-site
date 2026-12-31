@@ -44,6 +44,10 @@ export const PV_PARTS = {
   shape: { swap: ['shape:live', 'shape:draft'] },
   /* محافظات الشحن: قايمة واحدة، والمنشور مفتاح والمسودة مفتاح. */
   shipping: { swap: ['shipping:live', 'shipping:draft'] },
+  /* مناطق التركيب عند البيت. */
+  install: { swap: ['install:live', 'install:draft'] },
+  /* القائمة اللي فوق وروابط الفوتر. */
+  chrome: { swap: ['chrome:live', 'chrome:draft'] },
   fonts: { swap: ['fonts:live', 'fonts:draft'] },
   /* الأقسام والبانرات والسيو: المسودة مفتاح لوحده، والمنشور مفتاح تاني،
      فالمعاينة بتقرا مفتاح المسودة مكان المنشور وقت الطلب ده بس. */

@@ -2801,7 +2801,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={zina:'الزينة',prices:'الأسعار',stock:'المخزون',bookform:'حقول الحجز',orders:'الطلبات',stats:'الإحصائيات',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الكابينة',gallery:'سابقة الأعمال',slides:'السلايدر',banners:'البانرات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'النصوص',texts2:'نصوص الصفحات',warranty:'الضمان',seo:'السيو',users:'المستخدمين',settings:'الإعدادات',index:'فهرس الموقع',system:'النظام',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'بيانات الموقع'};
+var AREA_LABEL={zina:'شكل الموقع',prices:'الأسعار',stock:'المخزون',bookform:'خانات فورم الحجز',orders:'الطلبات',stats:'أرقام الموقع',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الصالون',gallery:'سابقة الأعمال',slides:'الشرائح اللي بتتقلب',banners:'الإعلانات في الصفحات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'كلام الموقع',texts2:'كلام الصفحات',warranty:'الضمان',seo:'ظهور الموقع في جوجل',users:'الناس اللي بتدخل البانل',settings:'أقسام الموقع',index:'فهرس الموقع',system:'إعدادات متقدمة',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'تليفونات ولينكات التواصل',chrome:'القائمة وروابط الفوتر',shape:'شكل الموقع',shipping:'محافظات الشحن',install:'مناطق التركيب'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -3243,6 +3243,71 @@ function showArea(id){
   [].forEach.call(document.querySelectorAll('.area'),function(a){a.classList.toggle('on',a.getAttribute('data-area')===id);});
   [].forEach.call(document.querySelectorAll('#anav [data-go]'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===id);});
 }
+/* ---------- الرئيسية: كروت كبيرة بأسماء عادية -----------------------------
+   البانل كان ٢٨ زرار صغير في صف واحد. دلوقتي الرئيسية كروت قليلة، كل كارت
+   بيفتح شاشة واحدة فيها صفوف كبيرة، وكل صف بيفتح شاشة تعديل واحدة. */
+var ROOMS=[
+  {id:'orders',name:'الطلبات',desc:'الطلبات والحجوزات والأرقام',areas:['orders','bookform','stats','stock']},
+  {id:'cars',name:'العربيات والأسعار',desc:'الكتالوج والأسعار والماركات وقطع الكيت وصور الصالون',areas:['cars','prices','brands','pieces','photos']},
+  {id:'site',name:'كلام الموقع وصفحاته',desc:'أقسام الموقع، وكلام كل صفحة، والقائمة اللي فوق، وروابط الفوتر، وتليفونات ولينكات التواصل',areas:['settings','texts','texts2','chrome','sitedata','home','index']},
+  {id:'media',name:'الصور والشرائح',desc:'الشرائح اللي بتتقلب، والإعلانات، وسابقة الأعمال، والتقييمات',areas:['slides','banners','gallery','reviews','faq','featured']},
+  {id:'look',name:'شكل الموقع',desc:'الألوان والخطوط والمسافات واستدارة الكروت وأحجام الخط',areas:['zina']},
+  {id:'ship',name:'الشحن والتركيب',desc:'محافظات الشحن، ومناطق التركيب عند البيت',areas:['shipping','install']},
+  {id:'warranty',name:'الضمان',desc:'سجل الضمان والشهادات',areas:['warranty']},
+  {id:'google',name:'ظهور الموقع في جوجل',desc:'عناوين الصفحات ووصفها',areas:['seo']},
+  {id:'admin',name:'الناس والإعدادات',desc:'المستخدمين وصلاحياتهم، وإعدادات متقدمة',areas:['users','system']}
+];
+function areaReady(id){
+  var a=document.querySelector('.area[data-area="'+id+'"]');
+  if(!a)return false;
+  return !!a.querySelector('section.card[data-perm]:not([hidden]), #credcard:not([hidden])');
+}
+function roomAreas(room){
+  return room.areas.filter(areaReady);
+}
+function openScreen(id){
+  document.getElementById('rooms').hidden=true;
+  document.getElementById('homebar').hidden=false;
+  showArea(id);
+  if(window.panelAfterShow)window.panelAfterShow(id);
+  window.scrollTo(0,0);
+}
+function renderRooms(){
+  var box=document.getElementById('rooms');
+  if(!box)return;
+  document.getElementById('homebar').hidden=true;
+  box.hidden=false;
+  var cards=ROOMS.map(function(r){
+    var n=roomAreas(r).length;
+    if(!n)return '';
+    return '<button type="button" class="roomcard" data-room="'+r.id+'" style="text-align:right;width:100%;margin:0 0 10px;padding:18px 16px;border:1px solid #2c4636;border-radius:16px;background:#0e1a14;color:#eaf3ee;display:block;cursor:pointer">'
+      +'<b style="display:block;font-size:20px;margin-bottom:4px">'+h(r.name)+'</b>'
+      +'<span style="display:block;font-size:13px;color:#a9c3b4">'+h(r.desc)+'</span>'
+      +'</button>';
+  }).join('');
+  box.innerHTML='<div style="margin:0 0 14px"><b style="font-size:18px">تحب تعدّل إيه؟</b></div>'+cards;
+  [].forEach.call(box.querySelectorAll('[data-room]'),function(b){
+    b.addEventListener('click',function(){openRoom(b.getAttribute('data-room'));});
+  });
+}
+function openRoom(id){
+  var room=null;
+  for(var i=0;i<ROOMS.length;i++)if(ROOMS[i].id===id)room=ROOMS[i];
+  if(!room)return;
+  var box=document.getElementById('rooms');
+  var rows=roomAreas(room).map(function(a){
+    return '<button type="button" class="roomrow" data-screen="'+a+'" style="text-align:right;width:100%;margin:0 0 8px;padding:16px;border:1px solid #2c4636;border-radius:14px;background:#0b1710;color:#eaf3ee;display:block;cursor:pointer;font-size:17px">'+h(AREA_LABEL[a]||a)+'</button>';
+  }).join('');
+  box.innerHTML='<button type="button" id="roomback" class="ghost" style="min-height:44px;margin:0 0 12px">‹ رجوع</button>'
+    +'<div style="margin:0 0 12px"><b style="font-size:18px">'+h(room.name)+'</b></div>'+rows;
+  box.hidden=false;
+  document.getElementById('homebar').hidden=true;
+  document.getElementById('roomback').addEventListener('click',renderRooms);
+  [].forEach.call(box.querySelectorAll('[data-screen]'),function(b){
+    b.addEventListener('click',function(){openScreen(b.getAttribute('data-screen'));});
+  });
+  window.scrollTo(0,0);
+}
 function buildNav(){
   var nav=document.getElementById('anav');
   if(!nav)return;
@@ -3269,8 +3334,13 @@ function buildNav(){
   [].forEach.call(nav.querySelectorAll('[data-go]'),function(b){
     b.addEventListener('click',function(){showArea(b.getAttribute('data-go'));window.scrollTo(0,0);});
   });
-  nav.hidden=!areas.length;
-  if(ids.length)showArea(ids[0]);
+  nav.hidden=true;
+  var hb=document.getElementById('homego');
+  if(hb&&!hb.getAttribute('data-ready')){
+    hb.setAttribute('data-ready','1');
+    hb.addEventListener('click',renderRooms);
+  }
+  renderRooms();
 }
 function applyPerms(){
   var cards=document.querySelectorAll('section.card[data-perm]');
@@ -3285,8 +3355,14 @@ function applyPerms(){
     el.hidden=!(need.length&&need.some(has));
   });
   buildNav();
-  var any=document.querySelector('.area.on section.card:not([hidden])');
-  if(!any)showNoPerm();
+  /* الرئيسية بقت كروت مش شاشة مفتوحة، فمعيار «مفيش حاجة متاحة» بقى:
+     مفيش ولا شاشة عليها صلاحية، مش مفيش شاشة مفتوحة. */
+  var anyArea=[].some.call(document.querySelectorAll('.area'),function(a){
+    return !!a.querySelector('section.card[data-perm]:not([hidden]), #credcard:not([hidden])');
+  });
+  var np=document.getElementById('noperm');
+  if(anyArea&&np)np.hidden=true;
+  if(!anyArea)showNoPerm();
 }
 function showNoPerm(){
   var box=document.getElementById('noperm');
@@ -4035,6 +4111,8 @@ border-radius:12px;padding:10px;background:var(--panel)}
     <div class="stat"><b id="s2">—</b><span>ضفتها من اللوحة<em id="s2b">الرقم ده يزيد أول ما تضيف موديل</em></span></div>
     <div class="stat"><b id="s3">—</b><span>مرة نشر من اللوحة<em id="s3b">بيعد كل أنواع النشر: الموديلات، الصور، سابقة الأعمال، الشرائح، الألوان، الخطوط</em></span></div>
   </div>
+  <div id="homebar" hidden><button type="button" id="homego" class="ghost" style="min-height:44px;margin:0 0 12px">‹ الرئيسية</button></div>
+  <div id="rooms"></div>
   <nav class="anav" id="anav" hidden></nav>
   <div class="area" data-area="index">
     <section class="card" data-perm="*">
@@ -4326,10 +4404,35 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div class="pub" id="sdpubout"></div>
     </section>
   </div>
+  <div class="area" data-area="chrome">
+    <section class="card" data-perm="sections.edit,sections.publish">
+      <h2>القائمة وروابط الفوتر</h2>
+      <p class="muted" style="margin:0 0 12px">بنود القائمة اللي فوق، وروابط عمودين الفوتر. تكتب الكلام واللينك، وتشيل وترتب بالأسهم. اللي مش موجود في القايمة بيختفي من الموقع. النشر بيغيّر القائمة والفوتر في كل صفحات الموقع مرة واحدة.</p>
+      <div id="chromeBox"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="primary" type="button" id="chromeSave">احفظ في المسودة</button>
+      </div>
+      <p class="tstate" id="chromest">—</p>
+    </section>
+  </div>
+  <div class="area" data-area="install">
+    <section class="card" data-perm="cars.edit,cars.publish">
+      <h2>مناطق التركيب عند البيت</h2>
+      <p class="muted" style="margin:0 0 12px">المحافظات اللي بنركّب فيها عند العميل. اللي تشيله يختفي من اختيار «تركيب عند المنزل» في الحجز، ويفضل موجود في الشحن. النشر بيغيّر الاختيار ده بس. القيمة اللي على الموقع دلوقتي: القاهرة والجيزة.</p>
+      <p class="muted" style="margin:0 0 10px;font-size:12px">كل سطر = محافظة واحدة بنركّب فيها عند البيت. المحافظة اللي مش هنا بيفضل الشحن متاح فيها عادي.</p>
+      <div id="fitrows"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="ghost" type="button" id="fitadd">+ محافظة</button>
+        <button class="primary" type="button" id="fitsave">احفظ في المسودة</button>
+      </div>
+      <p class="tstate" id="fitst">—</p>
+    </section>
+  </div>
   <div class="area" data-area="shipping">
     <section class="card" data-perm="cars.edit,cars.publish">
       <h2>محافظات الشحن</h2>
-      <p class="muted" style="margin:0 0 12px">القايمة اللي الزائر بيختار منها محافظته في الحجز. اللي تشيله يختفي من الاختيار على الموقع، والترتيب هنا هو ترتيب ظهوره.</p>
+      <p class="muted" style="margin:0 0 12px">القايمة اللي الزائر بيختار منها محافظته في الحجز. اللي تشيله يختفي من الاختيار على الموقع، والترتيب هنا هو ترتيب ظهوره. النشر بيغيّر القايمة اللي في صفحة الحجز بس — الأسعار والعربيات ما بتتغيرش.</p>
+      <p class="muted" style="margin:0 0 10px;font-size:12px">كل سطر = محافظة واحدة. اكتب اسم المحافظة زي ما تحب يظهر للزائر، والأسهم بتغيّر ترتيبه في القايمة.</p>
       <div id="shiprows"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
         <button class="ghost" type="button" id="shipadd">+ محافظة</button>
@@ -4344,12 +4447,12 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <p class="muted" style="margin:0 0 12px">المسافات بين الأقسام، واستدارة الكروت، وحجم الكارت، وظله. أي خانة تسيبها فاضية معناها «زي ما هو» — مفيش أي تغيير في الموقع منها.</p>
       <form id="shpform">
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <div style="flex:1 1 200px"><label for="shpgap">المسافة بين الأقسام (بكسل)</label><input id="shpgap" type="number" min="0" max="160" step="1" dir="ltr" placeholder="زي ما هو"></div>
-          <div style="flex:1 1 200px"><label for="shprad">استدارة الكروت (بكسل)</label><input id="shprad" type="number" min="0" max="40" step="1" dir="ltr" placeholder="زي ما هو"></div>
+          <div style="flex:1 1 200px"><label for="shpgap">المسافة بين الأقسام (بكسل)</label><input id="shpgap" type="number" min="0" max="160" step="1" dir="ltr" placeholder="زي ما هو"><span class="muted" style="display:block;font-size:12px;margin-top:4px">قد إيه مسافة فاضية بين قسم والتاني في كل صفحات الموقع. أكبر رقم = مسافة أوسع.</span></div>
+          <div style="flex:1 1 200px"><label for="shprad">استدارة الكروت (بكسل)</label><input id="shprad" type="number" min="0" max="40" step="1" dir="ltr" placeholder="زي ما هو"><span class="muted" style="display:block;font-size:12px;margin-top:4px">قد إيه الكروت (كروت العربيات والأقسام) تبقى مدوّرة من الأركان. صفر = مربعة.</span></div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
-          <div style="flex:1 1 200px"><label for="shppad">حشو الكارت (بكسل) — بيكبّر ويصغّر الكارت</label><input id="shppad" type="number" min="0" max="40" step="1" dir="ltr" placeholder="زي ما هو"></div>
-          <div style="flex:1 1 200px"><label for="shpshad">ظل الكروت</label><select id="shpshad"><option value="auto">زي ما هو</option><option value="none">مفيش ظل</option><option value="soft">خفيف</option><option value="strong">واضح</option></select></div>
+          <div style="flex:1 1 200px"><label for="shppad">حشو الكارت (بكسل) — بيكبّر ويصغّر الكارت</label><input id="shppad" type="number" min="0" max="40" step="1" dir="ltr" placeholder="زي ما هو"><span class="muted" style="display:block;font-size:12px;margin-top:4px">المسافة جوه الكارت بين الكلام وحوافه. أكبر رقم = كارت أوسع وأفخم، وأصغر = أضيق.</span></div>
+          <div style="flex:1 1 200px"><label for="shpshad">ظل الكروت</label><select id="shpshad"><option value="auto">زي ما هو</option><option value="none">مفيش ظل</option><option value="soft">خفيف</option><option value="strong">واضح</option></select><span class="muted" style="display:block;font-size:12px;margin-top:4px">الظل اللي تحت الكروت، اللي بيدي إحساس إنها مرفوعة عن الصفحة.</span></div>
         </div>
         <details style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
           <summary style="cursor:pointer;font-weight:700">أحجام الخط — ٩ مقاسات، كل واحد ليه مقاس للموبايل</summary>
@@ -4366,8 +4469,8 @@ border-radius:12px;padding:10px;background:var(--panel)}
   </div>
   <div class="area" data-area="zina">
     <section class="card" data-perm="theme.edit,theme.publish,fonts.edit,fonts.publish">
-      <h2>الزينة</h2>
-      <p class="muted" style="margin:0 0 12px">كل حاجة شكل الموقع في مكان واحد: الألوان والخطوط. أي تعديل بيتحفظ في مسودة، والمعاينة بتوريك المسودة بتلات مقاسات قبل النشر، والنشر بيطلّع الاتنين مع بعض.</p>
+      <h2>شكل الموقع</h2>
+      <p class="muted" style="margin:0 0 12px">الألوان والخطوط والمسافات واستدارة الكروت وأحجام الخط، في مكان واحد. عدّل، دوس «شوفها الأول» تعاين قبل النشر، وبعدين «انشر على الموقع».</p>
       <div id="zinabar"></div>
       <div id="zinabox"></div>
     </section>
@@ -5856,7 +5959,9 @@ export const PARTS_JS = String.raw`(function(){
     {id:'banners',label:'البانرات',area:'banners',path:'/',pub:'banners/publish'},
     {id:'seo',label:'السيو (عناوين وأوصاف الصفحات)',area:'seo',path:'/',pub:'seo/publish'},
     {id:'cars',label:'الكتالوج والموديلات',area:'cars',path:'/models',pub:''},
-    {id:'shipping',label:'محافظات الشحن',area:'shipping',path:'/book',pub:'shipping/publish'}
+    {id:'shipping',label:'محافظات الشحن',area:'shipping',path:'/book',pub:'shipping/publish'},
+    {id:'install',label:'مناطق التركيب عند البيت',area:'install',path:'/book',pub:'install/publish'},
+    {id:'chrome',label:'القائمة وروابط الفوتر',area:'chrome',path:'/',pub:'chrome/publish'}
   ];
   var byId={};
   PARTS.forEach(function(x){byId[x.id]=x;});
@@ -5878,12 +5983,24 @@ export const PARTS_JS = String.raw`(function(){
     window.scrollTo(0,0);
   }
 
+  /* اللي بيحصل بعد ما شاشة تتفتح: تحميل بياناتها وتهيئة الكروت. بيتنادى من
+     كروت الرئيسية ومن أزرار الأقسام الاتنين. */
+  window.panelAfterShow=function(g){
+    if(g==='index')setTimeout(function(){hubCard();loadHub();},60);
+    if(g==='seo')setTimeout(function(){serpCard();paintSerp();},120);
+    if(g==='prices'&&window.loadPrices)setTimeout(window.loadPrices,80);
+    if(g==='zina')setTimeout(zina,80);
+    if(g==='shipping'&&window.shipInit)setTimeout(window.shipInit,80);
+    if(g==='install'&&window.fitInit)setTimeout(window.fitInit,80);
+    if(g==='chrome'&&window.chromeInit)setTimeout(window.chromeInit,80);
+    setTimeout(simplify,150);
+  };
   /* ---------- شريط المسودة في شاشة الجزء ---------- */
   /* شريط واحد في أول كل شاشة: الحالة، معاينة، انشر، امسح المسودة.
      قبل كده كان في ٣ شاشات بس، والزرار كان مدفون تحت الفورم في الباقي. */
   var BARS=[['slides','slides','/'],['faq','faq','/#faq'],['gallery','gallery','/work'],['brands','brands','/brands'],
     ['reviews','reviews','/#reviews'],['featured','featured','/electric'],
-    ['texts','texts','/'],['sitedata','sitedata','/'],['settings','sections','/'],['banners','banners','/'],['seo','seo','/'],['prices','prices','/models'],['shipping','shipping','/book']];
+    ['texts','texts','/'],['sitedata','sitedata','/'],['settings','sections','/'],['banners','banners','/'],['seo','seo','/'],['prices','prices','/models'],['shipping','shipping','/book'],['install','install','/book'],['chrome','chrome','/']];
   BARS.forEach(function(b){
     var area=document.querySelector('.area[data-area="'+b[0]+'"]');
     if(!area)return;
@@ -5893,13 +6010,13 @@ export const PARTS_JS = String.raw`(function(){
     bar.setAttribute('data-partbar',b[1]);
     bar.setAttribute('style','margin:0 0 14px;padding:10px 12px;border:1px solid #2c4636;border-radius:12px;background:#0e1a14;color:#eaf3ee;display:flex;gap:8px;align-items:center;flex-wrap:wrap');
     bar.innerHTML='<span data-st style="font-size:13px;color:#cfe3d7;flex:1 1 220px">بقرا…</span>'
-      +'<button class="ghost" type="button" data-act="pv" style="min-height:40px">معاينة قبل النشر</button>'
-      +'<button class="primary" type="button" data-act="pub" style="min-height:40px">انشر على الموقع</button>'
-      +'<button class="ghost" type="button" data-act="drop" style="min-height:40px">امسح المسودة</button>';
+      +'<button class="ghost" type="button" data-act="pv" style="min-height:40px">شوفها الأول</button>'
+      +'<button class="primary" type="button" data-act="pub" style="min-height:44px;font-size:16px">انشر على الموقع</button>'
+      +'<button type="button" data-act="drop" style="min-height:36px;background:none;border:0;color:#8aa79a;font-size:12px;text-decoration:underline;cursor:pointer">امسح المسودة</button>';
     card.insertBefore(bar,card.firstChild);
     var st=bar.querySelector('[data-st]');
     function paint(has){
-      st.textContent=has?'فيه مسودة لسه مش منشورة — الموقع دلوقتي على النسخة القديمة':'كله منشور — مفيش حاجة مستنية';
+      st.textContent=has?'فيه تعديل محفوظ لسه ما نزلش على الموقع — دوس «انشر على الموقع»':'الموقع ماشي على آخر نسخة — مفيش حاجة مستنية';
       st.style.color=has?'#ffd479':'#8fe3b0';
     }
     function refresh(){
@@ -6123,6 +6240,119 @@ export const PARTS_JS = String.raw`(function(){
       }).catch(function(){b.disabled=false;});
     });
   }
+  /* القائمة وروابط الفوتر: تلات قوايم، كل بند ليه كلام ولينك. */
+  window.chromeInit=function(){
+    var box=document.getElementById('chromeBox');
+    if(!box||box.getAttribute('data-done')==='1')return;
+    box.setAttribute('data-done','1');
+    var st=document.getElementById('chromest');
+    var LISTS=[['menu','القائمة اللي فوق'],['footShop','عمود الفوتر الأول'],['footGuide','عمود الفوتر التاني (دليل الحماية)']];
+    function row(label,href){
+      var d=document.createElement('div');
+      d.setAttribute('style','display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap');
+      d.innerHTML='<input type="text" value="'+esc(label||'')+'" maxlength="40" placeholder="الكلام" style="flex:1 1 160px" aria-label="الكلام">'
+        +'<input type="text" value="'+esc(href||'')+'" maxlength="200" placeholder="/models" dir="ltr" style="flex:1 1 160px" aria-label="اللينك">'
+        +'<button class="ghost" type="button" data-cmv="up" style="min-height:36px" aria-label="فوق">▲</button>'
+        +'<button class="ghost" type="button" data-cmv="down" style="min-height:36px" aria-label="تحت">▼</button>'
+        +'<button class="ghost" type="button" data-cmv="del" style="min-height:36px">حذف</button>';
+      return d;
+    }
+    function build(doc){
+      doc=doc||{};
+      box.innerHTML='';
+      LISTS.forEach(function(L){
+        var wrap=document.createElement('div');
+        wrap.setAttribute('data-list',L[0]);
+        wrap.setAttribute('style','margin-bottom:14px');
+        wrap.innerHTML='<b style="display:block;margin-bottom:4px">'+esc(L[1])+'</b>'
+          +'<span class="muted" style="display:block;font-size:12px;margin-bottom:8px">الخانة الأولى الكلام اللي الزائر بيقراه، والتانية الصفحة اللي بتفتح لما يدوس عليه (تبدأ بـ / أو #).</span>';
+        var rows=document.createElement('div');
+        rows.setAttribute('data-rows',L[0]);
+        (doc[L[0]]||[]).forEach(function(it){rows.appendChild(row(it.label,it.href));});
+        wrap.appendChild(rows);
+        var add=document.createElement('button');
+        add.type='button';add.className='ghost';add.textContent='+ بند';
+        add.setAttribute('style','min-height:36px');
+        add.addEventListener('click',function(){rows.appendChild(row('',''));});
+        wrap.appendChild(add);
+        box.appendChild(wrap);
+      });
+    }
+    function collect(){
+      var out={};
+      LISTS.forEach(function(L){
+        var rows=box.querySelector('[data-rows="'+L[0]+'"]');
+        out[L[0]]=[].slice.call(rows.children).map(function(r){
+          var ins=r.querySelectorAll('input');
+          return {label:ins[0].value.trim(),href:ins[1].value.trim()};
+        }).filter(function(x){return x.label&&x.href;});
+      });
+      return out;
+    }
+    box.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('[data-cmv]'):null;if(!b)return;
+      var r=b.closest('div');var mv=b.getAttribute('data-cmv');
+      if(mv==='del'){if(r.parentNode)r.parentNode.removeChild(r);return;}
+      if(mv==='up'&&r.previousElementSibling)r.parentNode.insertBefore(r,r.previousElementSibling);
+      if(mv==='down'&&r.nextElementSibling)r.parentNode.insertBefore(r.nextElementSibling,r);
+    });
+    document.getElementById('chromeSave').addEventListener('click',function(){
+      var b=this;b.disabled=true;
+      jpost('chrome/save',collect()).then(function(r){
+        b.disabled=false;
+        if(!r||!r.ok){if(st){st.textContent=(r&&r.error)||'الحفظ مش عارف يتم';st.style.color='#b00';}return;}
+        build(r.doc);
+        if(st){st.textContent='اتحفظ في المسودة — شوفه في المعاينة قبل النشر';st.style.color='#ffd479';}
+      }).catch(function(){b.disabled=false;if(st){st.textContent='الحفظ مش عارف يتم';st.style.color='#b00';}});
+    });
+    api('chrome').then(function(r){
+      if(!r||!r.ok){if(st)st.textContent='مش قادر أقرا القائمة';return;}
+      var doc=(r.hasDraft&&r.draft)?r.draft:r.published;
+      build(doc||{});
+      if(!doc){if(st){st.textContent='مفيش قايمة محفوظة — القايمة الحالية اللي في الصفحة';st.style.color='#cfe3d7';}return;}
+      if(st){st.textContent=r.hasDraft?'فيه مسودة لسه مش منشورة — الموقع على القايمة القديمة':'القايمة دي هي اللي على الموقع';st.style.color=r.hasDraft?'#ffd479':'#8fe3b0';}
+    }).catch(function(){if(st)st.textContent='مش قادر أقرا القائمة';});
+  };
+  /* مناطق التركيب عند البيت: نفس محرّر محافظات الشحن. */
+  window.fitInit=function(){
+    var box=document.getElementById('fitrows');
+    if(!box||box.getAttribute('data-done')==='1')return;
+    box.setAttribute('data-done','1');
+    var st=document.getElementById('fitst');
+    function row(v){
+      var d=document.createElement('div');
+      d.setAttribute('style','display:flex;gap:6px;align-items:center;margin-bottom:6px');
+      d.innerHTML='<input type="text" value="'+esc(v||'')+'" maxlength="40" style="flex:1 1 auto" aria-label="اسم المنطقة">'
+        +'<button class="ghost" type="button" data-fmv="up" style="min-height:36px" aria-label="فوق">▲</button>'
+        +'<button class="ghost" type="button" data-fmv="down" style="min-height:36px" aria-label="تحت">▼</button>'
+        +'<button class="ghost" type="button" data-fmv="del" style="min-height:36px">حذف</button>';
+      return d;
+    }
+    function list(){return [].slice.call(box.querySelectorAll('input')).map(function(i){return i.value.trim();}).filter(Boolean);}
+    function fill(arr){box.innerHTML='';(arr||[]).forEach(function(v){box.appendChild(row(v));});}
+    box.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('[data-fmv]'):null;if(!b)return;
+      var r=b.closest('div');var mv=b.getAttribute('data-fmv');
+      if(mv==='del'){if(r.parentNode)r.parentNode.removeChild(r);return;}
+      if(mv==='up'&&r.previousElementSibling)box.insertBefore(r,r.previousElementSibling);
+      if(mv==='down'&&r.nextElementSibling)box.insertBefore(r.nextElementSibling,r);
+    });
+    document.getElementById('fitadd').addEventListener('click',function(){box.appendChild(row(''));});
+    document.getElementById('fitsave').addEventListener('click',function(){
+      var b=this;b.disabled=true;
+      jpost('install/save',{areas:list()}).then(function(r){
+        b.disabled=false;
+        if(!r||!r.ok){if(st){st.textContent=(r&&r.error)||'الحفظ مش عارف يتم';st.style.color='#b00';}return;}
+        fill(r.areas);
+        if(st){st.textContent='اتحفظ في المسودة — شوفه في المعاينة قبل النشر';st.style.color='#ffd479';}
+      }).catch(function(){b.disabled=false;if(st){st.textContent='الحفظ مش عارف يتم';st.style.color='#b00';}});
+    });
+    api('install').then(function(r){
+      if(!r||!r.ok){if(st)st.textContent='مش قادر أقرا المناطق';return;}
+      fill(r.hasDraft&&r.draft?r.draft:r.published);
+      if(st){st.textContent=r.hasDraft?'فيه مسودة لسه مش منشورة — الموقع على القايمة القديمة':'القايمة دي هي اللي على الموقع';st.style.color=r.hasDraft?'#ffd479':'#8fe3b0';}
+    }).catch(function(){if(st)st.textContent='مش قادر أقرا المناطق';});
+  };
   /* محافظات الشحن: قايمة بتتضاف وتتشال وتترتب، والحفظ في المسودة. */
   window.shipInit=function(){
     var box=document.getElementById('shiprows');
@@ -6193,12 +6423,12 @@ export const PARTS_JS = String.raw`(function(){
       bar.setAttribute('data-ready','1');
       bar.setAttribute('style','margin:0 0 14px;padding:10px 12px;border:1px solid #2c4636;border-radius:12px;background:#0e1a14;color:#eaf3ee;display:flex;gap:8px;align-items:center;flex-wrap:wrap');
       bar.innerHTML='<span data-zst style="font-size:13px;color:#cfe3d7;flex:1 1 220px">بقرا…</span>'
-        +'<button class="ghost" type="button" data-zact="pv" style="min-height:40px">معاينة قبل النشر</button>'
-        +'<button class="primary" type="button" data-zact="pub" style="min-height:40px">انشر على الموقع</button>'
-        +'<button class="ghost" type="button" data-zact="drop" style="min-height:40px">امسح المسودة</button>';
+        +'<button class="ghost" type="button" data-zact="pv" style="min-height:40px">شوفها الأول</button>'
+        +'<button class="primary" type="button" data-zact="pub" style="min-height:44px;font-size:16px">انشر على الموقع</button>'
+        +'<button type="button" data-zact="drop" style="min-height:36px;background:none;border:0;color:#8aa79a;font-size:12px;text-decoration:underline;cursor:pointer">امسح المسودة</button>';
       var st=bar.querySelector('[data-zst]');
       function paint(has){
-        st.textContent=has?'فيه مسودة لسه مش منشورة — الموقع دلوقتي على الشكل القديم':'كله منشور — مفيش حاجة مستنية';
+        st.textContent=has?'فيه تعديل محفوظ لسه ما نزلش على الموقع — دوس «انشر على الموقع»':'الموقع ماشي على آخر نسخة — مفيش حاجة مستنية';
         st.style.color=has?'#ffd479':'#8fe3b0';
       }
       function refresh(){
@@ -6268,13 +6498,7 @@ export const PARTS_JS = String.raw`(function(){
   document.addEventListener('click',function(e){
     var b=e.target.closest?e.target.closest('#anav [data-go]'):null;
     if(!b)return;
-    var g=b.getAttribute('data-go');
-    if(g==='index')setTimeout(function(){hubCard();loadHub();},60);
-    if(g==='seo')setTimeout(function(){serpCard();paintSerp();},120);
-    if(g==='prices'&&window.loadPrices)setTimeout(window.loadPrices,80);
-    if(g==='zina')setTimeout(zina,80);
-    if(g==='shipping'&&window.shipInit)setTimeout(window.shipInit,80);
-    setTimeout(simplify,150);
+    panelAfterShow(b.getAttribute('data-go'));
   },false);
   if(document.readyState!=='loading')setTimeout(boot,400);
   else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,400);});

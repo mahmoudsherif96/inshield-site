@@ -210,6 +210,14 @@ export const ROUTE_PERMS = {
   'POST shipping/save': ['cars.edit'],
   'POST shipping/discard': ['cars.edit'],
   'POST shipping/publish': ['cars.publish'],
+  'GET install': ['cars.edit', 'cars.publish'],
+  'POST install/save': ['cars.edit'],
+  'POST install/discard': ['cars.edit'],
+  'POST install/publish': ['cars.publish'],
+  'GET chrome': ['sections.edit', 'sections.publish'],
+  'POST chrome/save': ['sections.edit'],
+  'POST chrome/discard': ['sections.edit'],
+  'POST chrome/publish': ['sections.publish'],
   'POST shape/save': ['theme.edit'],
   'POST shape/discard': ['theme.edit'],
   'POST shape/publish': ['theme.publish'],
@@ -1458,6 +1466,7 @@ const BANNER_PAGES = [
   ['/guides/which-kit-fits', 'دليل: كيت عربيتك'], ['/privacy', 'سياسة الخصوصية'], ['/terms', 'الشروط والأحكام']
 ];
 let BANNER_DOC = null;
+let CHROME_DOC = null;
   /* ---------- فحص الضمان للعميل ----------
      العميل بيكتب رقم لوحته أو تليفونه، وبيشوف سجله هو بس. الشروط:
      - مطابقة تامة: بعد تطبيع الأرقام والمسافات، مفيش أي «قريب من».
@@ -2392,10 +2401,25 @@ function dropBrands(cat, ids) {
 async function mergedCatalogue(env, request, memo) {
   const data = await assetJson(env, request, '/assets/data/catalogue.json');
   stripSourceFields(data);
-  /* محافظات الشحن المنشورة من اللوحة بتغلب اللي في الملف، والملف بيفضل زي ما هو. */
+  /* محافظات الشحن المنشورة من اللوحة بتغلب اللي في الملف، والملف بيفضل زي ما هو.
+     الموقع بيقرا المحافظة ككائن {ar, en}، فبنطابق الاسم المنشور مع اللي في
+     الملف عشان الاسم الإنجليزي ما يضيعش، والجديد بيتحط عربي=إنجليزي. */
   try {
     const ship = await readShippingLive(env);
-    if (data && ship && ship.length) data.shipping = Object.assign({}, data.shipping || {}, { governorates: ship });
+    if (data && ship && ship.length) {
+      const known = {};
+      for (const g of ((data.shipping && data.shipping.governorates) || [])) if (g && g.ar) known[g.ar] = g;
+      const rows = ship.map(function (name) {
+        const hit = known[name];
+        return hit ? { ar: hit.ar, en: hit.en || hit.ar } : { ar: name, en: name };
+      });
+      data.shipping = Object.assign({}, data.shipping || {}, { governorates: rows, count: rows.length });
+    }
+  } catch (e) {}
+  /* مناطق التركيب عند البيت: نفس الفكرة، والموقع بيقراها من هنا. */
+  try {
+    const areas = await readInstallLive(env);
+    if (data) data.install = { areas: (areas && areas.length) ? areas : INSTALL_DEFAULT.slice() };
   } catch (e) {}
   if (!data) return env.ASSETS.fetch(request);
   let rows = [];
@@ -2529,6 +2553,121 @@ function shipClean(doc) {
   return out;
 }
 async function readShippingLive(env) { return shipClean(await kvJson(env, SHIP_KEY_LIVE)); }
+
+/* ---- القائمة اللي فوق وروابط الفوتر --------------------------------------
+   الاتنين مكتوبين في index.html. اللوحة بتحفظ نسختها في التخزين، والوركر
+   بيبدّل محتواهم وقت الخدمة — الصفحة نفسها ما بتتلمسش، فمفيش ديبلوي. */
+const CHROME_KEY_LIVE = 'chrome:live';
+const CHROME_KEY_DRAFT = 'chrome:draft';
+const CHROME_MAX = 14;
+const CHROME_LISTS = ['menu', 'footShop', 'footGuide'];
+function chromeLinkClean(v) {
+  const label = String((v && v.label) || '').trim().slice(0, 40);
+  let href = String((v && v.href) || '').trim().slice(0, 200);
+  if (!label || !href) return null;
+  if (!/^(\/|#|https?:\/\/)/.test(href)) return null;
+  return { label: label, href: href };
+}
+function chromeClean(doc) {
+  const src = (doc && typeof doc === 'object') ? doc : null;
+  if (!src) return null;
+  const out = {};
+  for (const k of CHROME_LISTS) {
+    const arr = Array.isArray(src[k]) ? src[k] : null;
+    if (!arr) { out[k] = null; continue; }
+    const list = [];
+    for (const item of arr) {
+      const row = chromeLinkClean(item);
+      if (!row) continue;
+      list.push(row);
+      if (list.length >= CHROME_MAX) break;
+    }
+    out[k] = list;
+  }
+  return out;
+}
+async function readChromeLive(env) { return chromeClean(await kvJson(env, CHROME_KEY_LIVE)); }
+/* القايمة الحالية اللي في الصفحة — عشان شاشة اللوحة تفتح على اللي على الموقع
+   مش على خانة فاضية. بتتقري من index.html وقت الطلب. */
+async function chromeDefaults(env, request) {
+  const out = { menu: [], footShop: [], footGuide: [] };
+  try {
+    const res = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString()));
+    const html = await res.text();
+    function links(block) {
+      const list = [];
+      const re = /<a\s+([^>]*)>([\s\S]*?)<\/a>/g;
+      let m;
+      while ((m = re.exec(block))) {
+        const href = /href="([^"]*)"/.exec(m[1]);
+        const text = m[2].replace(/<[^>]*>/g, '').trim();
+        if (!href || !text) continue;
+        list.push({ label: text.slice(0, 40), href: href[1].slice(0, 200) });
+      }
+      return list;
+    }
+    const nav = /<nav class="nav" aria-label="التنقل">([\s\S]*?)<\/nav>/.exec(html);
+    if (nav) out.menu = links(nav[1]).slice(0, CHROME_MAX);
+    const shop = /<nav class="foot-col" aria-label="تسوّق">[\s\S]*?<\/h3>([\s\S]*?)<\/nav>/.exec(html);
+    if (shop) out.footShop = links(shop[1]).slice(0, CHROME_MAX);
+    const guide = /<nav class="foot-col" aria-label="دليل الحماية">[\s\S]*?<\/h3>([\s\S]*?)<\/nav>/.exec(html);
+    if (guide) out.footGuide = links(guide[1]).slice(0, CHROME_MAX);
+  } catch (e) { /* من غير الملف: قوايم فاضية والشاشة بتقول كده */ }
+  return out;
+}
+function chromeLinksHtml(list) {
+  return list.map(function (it) {
+    const lab = String(it.label).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const href = String(it.href).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    return '<a href="' + href + '">' + lab + '</a>';
+  }).join('');
+}
+/* بيبدّل محتوى القائمة (الديسكتوب والموبايل) وقوائم الفوتر. أي قايمة فاضية أو
+   ناقصة بتسيب الصفحة زي ما هي — يعني ما فيش خطر إن القائمة تختفي. */
+function withChrome(html, doc) {
+  if (!doc || typeof html !== 'string') return html;
+  try {
+    if (Array.isArray(doc.menu) && doc.menu.length) {
+      const inner = chromeLinksHtml(doc.menu);
+      html = html.replace(/(<nav class="nav" aria-label="التنقل">)[\s\S]*?(<\/nav>)/, '$1' + inner + '$2');
+      html = html.replace(/(<nav class="nav-panel-in" aria-label="التنقل">)[\s\S]*?(<\/nav>)/, '$1' + inner + '$2');
+    }
+    if (Array.isArray(doc.footShop) && doc.footShop.length) {
+      html = html.replace(/(<nav class="foot-col" aria-label="تسوّق">\s*<h3[^>]*>[\s\S]*?<\/h3>)[\s\S]*?(<\/nav>)/, '$1' + chromeLinksHtml(doc.footShop) + '$2');
+    }
+    if (Array.isArray(doc.footGuide) && doc.footGuide.length) {
+      html = html.replace(/(<nav class="foot-col" aria-label="دليل الحماية">\s*<h3[^>]*>[\s\S]*?<\/h3>)[\s\S]*?(<\/nav>)/, '$1' + chromeLinksHtml(doc.footGuide) + '$2');
+    }
+  } catch (e) { return html; }
+  return html;
+}
+
+async function withChromeFor(env, html) {
+  try { return withChrome(html, await readChromeLive(env)); } catch (e) { return html; }
+}
+
+/* ---- مناطق التركيب عند البيت ---------------------------------------------
+   المحافظات اللي بنركّب فيها عند العميل. اختيار التركيب في فورم الحجز بيتضيّق
+   عليها، وأي محافظة برّاها بتختفي من التركيب وبتفضل في الشحن. */
+const INSTALL_KEY_LIVE = 'install:live';
+const INSTALL_KEY_DRAFT = 'install:draft';
+const INSTALL_DEFAULT = ['القاهرة', 'الجيزة'];
+const INSTALL_MAX = 30;
+function installClean(doc) {
+  const src = (doc && typeof doc === 'object' && Array.isArray(doc.areas)) ? doc.areas : (Array.isArray(doc) ? doc : null);
+  if (!src) return null;
+  const out = [];
+  const seen = {};
+  for (const raw of src) {
+    const v = String(raw == null ? '' : raw).trim().slice(0, 40);
+    if (!v || seen[v]) continue;
+    seen[v] = 1;
+    out.push(v);
+    if (out.length >= INSTALL_MAX) break;
+  }
+  return out;
+}
+async function readInstallLive(env) { return installClean(await kvJson(env, INSTALL_KEY_LIVE)); }
 
 /* ---- شكل الموقع: المسافات والاستدارة وحجم الكارت والظل ---------------------
    كل القيم اختيارية، والفاضي معناه «زي ما هو». لو ما اتلمستش، /theme.css ما
@@ -2885,6 +3024,7 @@ async function withSeoStatic(env, request, res) {
 async function homePage(env, request, path, memo) {
   BANNER_DOC = await readBanners(env);
   SECTION_DOC = await readSections(env);
+  try { CHROME_DOC = await readChromeLive(env); } catch (e) { CHROME_DOC = null; }
   const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString()));
   const base = await assetRes.text();
   /* بنقرا النص الخام مش kvJson: لازم نفرّق بين «مفيش قايمة» و«قايمة مش مقروءة»،
@@ -2955,13 +3095,13 @@ async function homePage(env, request, path, memo) {
   const rmap = await routeMapTagFor(env, request, memo);
   const withMap = (doc) => (rmap && doc.indexOf('id="route-map"') < 0) ? doc.replace('</body>', rmap + '\n</body>') : doc;
   if (html) {
-    return new Response(withMap(withHomeSchema(withSiteName(injectBanners(injectSectionNav(html, SECTION_DOC, wantsEn(request)), path)))), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cacheControlFor(path, '') } });
+    return new Response(withChrome(withMap(withHomeSchema(withSiteName(injectBanners(injectSectionNav(html, SECTION_DOC, wantsEn(request)), path)))), CHROME_DOC), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cacheControlFor(path, '') } });
   }
   let last = null;
   try { last = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get(HOME_LASTGOOD) : null; } catch (e) { last = null; }
   const served = last ? 'last-good' : 'file';
   await logHomeFallback(env, reason || 'render failed', served, path);
-  return new Response(withMap(withHomeSchema(withSiteName(injectBanners(injectSectionNav(last || base, SECTION_DOC, wantsEn(request)), path)))), {
+  return new Response(withChrome(withMap(withHomeSchema(withSiteName(injectBanners(injectSectionNav(last || base, SECTION_DOC, wantsEn(request)), path)))), CHROME_DOC), {
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-inshield-fallback': served }
   });
 }
@@ -3763,12 +3903,87 @@ async function apiInner(request, env, url, ctx) {
     return jsonResp({ ok: true, commit: commit, commitError: commitError, fonts: fonts, publishedAt: doc.updated });
   }
 
+  /* القائمة اللي فوق وروابط الفوتر. */
+  if (path === 'chrome' && method === 'GET') {
+    const live = await readChromeLive(env);
+    const draftDoc = await kvJson(env, CHROME_KEY_DRAFT);
+    const draft = draftDoc ? chromeClean(draftDoc) : null;
+    const published = live || await chromeDefaults(env, request);
+    return jsonResp({ ok: true, published: published, isDefault: !live, draft: draft, hasDraft: !!draft, max: CHROME_MAX, canPublish: hasPerm(session.user, ['sections.publish']) });
+  }
+  if (path === 'chrome/save' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات مش مقروءة' }, 400); }
+    const doc = chromeClean(body);
+    if (!doc || !CHROME_LISTS.some(function (k) { return doc[k] && doc[k].length; })) {
+      return jsonResp({ ok: false, error: 'اكتب بند واحد على الأقل، واللينك يبدأ بـ / أو # أو http' }, 400);
+    }
+    await env.CATALOGUE_KV.put(CHROME_KEY_DRAFT, JSON.stringify(Object.assign({}, doc, { updatedAt: new Date().toISOString() })));
+    return jsonResp({ ok: true, doc: doc, draft: true });
+  }
+  if (path === 'chrome/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete(CHROME_KEY_DRAFT);
+    return jsonResp({ ok: true });
+  }
+  if (path === 'chrome/publish' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const draftDoc = await kvJson(env, CHROME_KEY_DRAFT);
+    const doc = draftDoc ? chromeClean(draftDoc) : null;
+    if (!doc) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة تنشرها' }, 400);
+    const publishedAt = new Date().toISOString();
+    await env.CATALOGUE_KV.put(CHROME_KEY_LIVE, JSON.stringify(Object.assign({}, doc, { publishedAt: publishedAt })));
+    await env.CATALOGUE_KV.delete(CHROME_KEY_DRAFT);
+    return jsonResp({ ok: true, doc: doc, publishedAt: publishedAt, publishCount: await bumpPublish(env, 'chrome') });
+  }
+
+  /* مناطق التركيب عند البيت: قايمة، ومسودة ونشر زي أي جزء. */
+  if (path === 'install' && method === 'GET') {
+    const live = await readInstallLive(env);
+    const draftDoc = await kvJson(env, INSTALL_KEY_DRAFT);
+    const draft = draftDoc ? installClean(draftDoc) : null;
+    return jsonResp({ ok: true, published: live || INSTALL_DEFAULT.slice(), isDefault: !live, draft: draft, hasDraft: !!draft, max: INSTALL_MAX, canPublish: hasPerm(session.user, ['cars.publish']) });
+  }
+  if (path === 'install/save' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات مش مقروءة' }, 400); }
+    const list = installClean(body && body.areas);
+    if (!list || !list.length) return jsonResp({ ok: false, error: 'سيب محافظة واحدة على الأقل' }, 400);
+    await env.CATALOGUE_KV.put(INSTALL_KEY_DRAFT, JSON.stringify({ areas: list, updatedAt: new Date().toISOString() }));
+    return jsonResp({ ok: true, areas: list, draft: true });
+  }
+  if (path === 'install/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete(INSTALL_KEY_DRAFT);
+    return jsonResp({ ok: true });
+  }
+  if (path === 'install/publish' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const draftDoc = await kvJson(env, INSTALL_KEY_DRAFT);
+    const list = draftDoc ? installClean(draftDoc) : null;
+    if (!list || !list.length) return jsonResp({ ok: false, error: 'مفيش قايمة في المسودة تنشرها' }, 400);
+    const publishedAt = new Date().toISOString();
+    await env.CATALOGUE_KV.put(INSTALL_KEY_LIVE, JSON.stringify({ areas: list, publishedAt: publishedAt }));
+    await env.CATALOGUE_KV.delete(INSTALL_KEY_DRAFT);
+    return jsonResp({ ok: true, areas: list, publishedAt: publishedAt, publishCount: await bumpPublish(env, 'install') });
+  }
+
   /* محافظات الشحن: قايمة بتتضاف وتتشال وتترتب، ومسودة ونشر زي أي جزء. */
   if (path === 'shipping' && method === 'GET') {
     const live = await readShippingLive(env);
     const draftDoc = await kvJson(env, SHIP_KEY_DRAFT);
     const draft = draftDoc ? shipClean(draftDoc) : null;
-    return jsonResp({ ok: true, published: live || [], draft: draft, hasDraft: !!draft, max: SHIP_MAX, canPublish: hasPerm(session.user, ['cars.publish']) });
+    /* أول مرة: بنعرض المحافظات اللي على الموقع فعلاً (من ملف الكتالوج) عشان
+       الشاشة تفتح على القايمة الحقيقية مش على خانة فاضية. */
+    let published = live;
+    if (!published) {
+      try {
+        const cat = await assetJson(env, request, '/assets/data/catalogue.json');
+        const rows = (cat && cat.shipping && cat.shipping.governorates) || [];
+        published = rows.map(function (g) { return (g && (g.ar || g)) || ''; }).filter(Boolean);
+      } catch (e) { published = []; }
+    }
+    return jsonResp({ ok: true, published: published || [], isDefault: !live, draft: draft, hasDraft: !!draft, max: SHIP_MAX, canPublish: hasPerm(session.user, ['cars.publish']) });
   }
   if (path === 'shipping/save' && method === 'POST') {
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
@@ -4711,6 +4926,8 @@ async function apiInner(request, env, url, ctx) {
       { id: 'fonts', label: 'الزينة — الخطوط', area: 'zina', path: '/', pub: 'fonts/publish', draft: 'fonts:draft' },
       { id: 'shape', label: 'الزينة — الشكل', area: 'zina', path: '/', pub: 'shape/publish', draft: 'shape:draft' },
       { id: 'shipping', label: 'محافظات الشحن', area: 'shipping', path: '/book', pub: 'shipping/publish', draft: 'shipping:draft' },
+      { id: 'install', label: 'مناطق التركيب عند البيت', area: 'install', path: '/book', pub: 'install/publish', draft: 'install:draft' },
+      { id: 'chrome', label: 'القائمة وروابط الفوتر', area: 'chrome', path: '/', pub: 'chrome/publish', draft: 'chrome:draft' },
       { id: 'texts', label: 'نصوص الموقع', area: 'texts', path: '/', pub: 'texts/publish', draft: 'texts:draft' },
       { id: 'sitedata', label: 'بيانات الموقع', area: 'sitedata', path: '/', pub: 'site-data/publish', draft: 'site:draft' },
       { id: 'sections', label: 'الأقسام', area: 'settings', path: '/', pub: 'sections/publish', draft: 'sections:draft' },
@@ -6502,6 +6719,8 @@ function injectHead(html, head, canonical, noindex) {
   let headPath = '/';
   try { headPath = new URL(canonical).pathname; } catch (e) {}
   try { html = injectBanners(html, headPath); } catch (e) {}
+  /* القائمة وروابط الفوتر من اللوحة (لو اتنشرت). */
+  try { html = withChrome(html, CHROME_DOC); } catch (e) {}
   /* تعديلات السيو اللي من اللوحة بتغلب اللي الكود بيحسبه. */
   try { head = seoHead(head, headPath, SEO_DOC); } catch (e) {}
   try { html = injectSectionNav(html, SECTION_DOC, false); } catch (e) {}
@@ -6651,6 +6870,7 @@ async function serveRoute(env, request, url, memo) {
   }
   BANNER_DOC = await readBanners(env);
   SECTION_DOC = await readSections(env);
+  try { CHROME_DOC = await readChromeLive(env); } catch (e) { CHROME_DOC = null; }
   try { SEO_DOC = await seoRead(env); TRACK_HOSTS = trackHosts(SEO_DOC.track); } catch (e) { SEO_DOC = emptySeo(); TRACK_HOSTS = []; }
   /* تحويل 301 من اللوحة: رابط قديم بيروح للجديد قبل أي حاجة تانية. */
   try { const to = seoRedirect(url.pathname, SEO_DOC); if (to) return Response.redirect(url.origin + to, 301); } catch (e) {}
@@ -6796,6 +7016,7 @@ async function guidePage(env, request, url, path) {
   }
   BANNER_DOC = await readBanners(env);
   SECTION_DOC = await readSections(env);
+  try { CHROME_DOC = await readChromeLive(env); } catch (e) { CHROME_DOC = null; }
   const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString(), { headers: request.headers }));
   let html = await assetRes.text();
   const before = html;
