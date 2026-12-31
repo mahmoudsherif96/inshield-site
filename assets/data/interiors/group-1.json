@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 127,
+ "count": 125,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -897,22 +897,10 @@
    "file": "assets/img/interiors/mercedes-benz-x-2018.jpg"
   },
   {
-   "model": "mercedes-benz-gle-class-2027",
-   "name": "Mercedes-Benz GLE (V167 facelift)",
-   "years": "2026-2027",
-   "file": "assets/img/interiors/mercedes-benz-gle-class-2027.jpg"
-  },
-  {
    "model": "mercedes-benz-eqe-class-2023-2027",
    "name": "Mercedes-Benz EQE",
    "years": "2023-2027",
    "file": "assets/img/interiors/mercedes-benz-eqe-class-2023-2027.jpg"
-  },
-  {
-   "model": "mercedes-benz-eqs-class-2024-2026",
-   "name": "Mercedes-Benz EQS",
-   "years": "2024-2026",
-   "file": "assets/img/interiors/mercedes-benz-eqs-class-2024-2026.jpg"
   },
   {
    "model": "mercedes-benz-gt-class-2019-2023",
@@ -1214,6 +1202,18 @@
    "license_class": "unclear",
    "evidence": "importer media library, file named for the model; page dated 2026-11/2026-12 upload folder",
    "years_hit": []
+  },
+  {
+   "model": "mercedes-benz-gle-class-2027",
+   "name": "Mercedes-Benz GLE (V167 facelift)",
+   "years": "2026-2027",
+   "file": "assets/img/interiors/mercedes-benz-gle-class-2027.jpg"
+  },
+  {
+   "model": "mercedes-benz-eqs-class-2024-2026",
+   "name": "Mercedes-Benz EQS",
+   "years": "2024-2026",
+   "file": "assets/img/interiors/mercedes-benz-eqs-class-2024-2026.jpg"
   }
  ]
 }

@@ -13162,8 +13162,8 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/mercedes-benz-gle-class-2027.jpg",
-     "interiorKind": "studio",
+     "interior": "assets/img/interiors/mercedes-benz-gle-class-2027.jpg?v=2",
+     "interiorKind": "photo",
      "pieces": [
       {
        "n": "1",
@@ -14973,8 +14973,8 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/mercedes-benz-eqs-class-2024-2026.jpg",
-     "interiorKind": "studio",
+     "interior": "assets/img/interiors/mercedes-benz-eqs-class-2024-2026.jpg?v=2",
+     "interiorKind": "photo",
      "pieces": [
       {
        "n": "1-3",
