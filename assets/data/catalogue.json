@@ -65940,8 +65940,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/baojun-yep-2023.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/baojun-yep-2023.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "baojun-yep-plus-2024",
