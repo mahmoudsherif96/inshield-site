@@ -1,8 +1,8 @@
 {
- "version": 29,
+ "version": 30,
  "updated": "2026-12-31",
  "note": "كروت الكيت الجديدة (ستايل ٣٠ ديسمبر). الـhandle هنا هو الوحيد اللي بيعرض كارت على صفحة الموديل. الملف: assets/img/cards2/<handle>.webp",
- "count": 638,
+ "count": 640,
  "handles": [
   "acura-adx-2025-2027-interior-protection-kit-pre-cut-film",
   "acura-integra-2023-2027-interior-protection-kit",
@@ -619,10 +619,12 @@
   "volkswagen-tiguan-interior-protection-kit-2017",
   "volkswagen-tiguan-interior-protection-kit-2027-2024",
   "volkswagen-touareg-interior-protection-kit-2019-2026",
+  "volvo-ex30-2025-2027-interior-protection-kit",
   "volvo-s90-interior-protection-kit-2020-2024",
   "volvo-v60-interior-protection-kit-2019-2024",
   "volvo-v90-interior-protection-kit-2020-2024",
   "volvo-xc40-interior-protection-kit-2019-2024",
+  "volvo-xc60-2023-2024-interior-protection-kit",
   "volvo-xc60-interior-protection-kit-2019-2024",
   "volvo-xc90-interior-protection-kit-2020-2024",
   "vwt-interior-protection-kit-2020-2023",
