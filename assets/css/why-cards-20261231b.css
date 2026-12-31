@@ -66,3 +66,26 @@
   #why .feat-grid > .feat:last-child .feat-ico.is-art { width: 100%; }
   #why .feat-grid > .feat:last-child h3 { flex: 0 0 auto; }
 }
+
+/* ---- desktop: seven cards that all read the same ------------------------
+   The last card used to span two columns and lay its plate beside its
+   caption, which left a big empty white half and pushed its picture lower
+   than the rest of the row. Instead the grid is 12 columns: the first four
+   cards take 3 each (four across), the last three take 4 each (three
+   across), so every card keeps the same plate-on-top shape and each row
+   ends flush with no empty cell. */
+@media (min-width: 1000px) {
+  #why .feat-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  #why .feat-grid > .feat { grid-column: span 3; }
+  #why .feat-grid > .feat:nth-child(n + 5) { grid-column: span 4; }
+  #why .feat-grid > .feat:last-child {
+    display: block;
+    grid-column: span 4;
+  }
+  #why .feat-grid > .feat:last-child .feat-ico.is-art {
+    width: auto;
+    flex: none;
+    margin-bottom: 14px;
+  }
+  #why .feat-grid > .feat:last-child h3 { flex: none; }
+}
