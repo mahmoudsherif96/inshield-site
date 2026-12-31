@@ -1642,6 +1642,10 @@ const SCREENS_CSS = `
 @media(min-width:760px){.screens-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .scr-hint{grid-column:1/-1;margin:0 0 4px;font-size:13.5px;color:#5d6b64}
 .scr-search{position:relative}
+.screens-page .scr-search{max-width:none}
+.screens-page .scr-search input{border:1px solid var(--line-2);border-radius:14px;background:var(--panel,#fff);padding-block:14px;padding-inline:52px;font:inherit;font-size:var(--t3);color:var(--text)}
+.screens-page .scr-search input:focus{outline:none;border-color:rgba(var(--sf-rgb-green-01,49,212,101),.55);box-shadow:0 0 0 4px rgba(var(--sf-rgb-green-01,49,212,101),.12)}
+.screens-page .scr-search .hs-ico{inset-inline-start:auto;inset-inline-end:17px;width:19px;height:19px;fill:var(--muted)}
 .screens-page .scr-qres{margin:6px -12px 0;padding:8px 12px 4px;max-height:420px;overflow:auto}
 .scr-qres[hidden]{display:none}
 .screens-page .sr-item{background:#fff}
@@ -1909,8 +1913,7 @@ function screensBody(doc, en) {
     '<div class="scr-search ss-bar">' +
     '<svg class="hs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg>' +
     '<input id="scrQ" type="search" dir="auto" autocomplete="off" placeholder="دور على ماركة أو موديل…" aria-label="بحث">' +
-    '<button type="button" class="ss-x" id="scrQx" hidden>إلغاء</button>' +
-    '</div>' +
+        '</div>' +
     '<div class="ss-results scr-qres" id="scrQRes" hidden></div>' +
     '<div class="scr-chips" id="scrChips" role="group" aria-label="' + T.letters + '"></div>' +
     '<div class="scr-sub" id="scrMwrap" hidden><span class="scr-sub-lab">' + T.model + '</span><div class="scr-chips" id="scrMchips"></div></div>' +
