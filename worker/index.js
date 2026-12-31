@@ -1172,6 +1172,13 @@ function canonJson(v) { try { return JSON.stringify(v === undefined ? null : v);
    المستند كامل بتقول «مش متسجل» حتى لما المحتوى هو هو. المقارنة هنا على المحتوى
    بس: أسماء الطوابع بتتشال قبل المقارنة. */
 const DOC_TIME_KEYS = ['updated', 'updatedAt', 'publishedAt', 'readAt'];
+/* ملف الشرائح في الريبو بيتخزن كـ{version, updated, slides}, والمنشور في التخزين
+   بيتخزن كقايمة. المقارنة كانت بتقارن كائن بقايمة فتقول «مختلف» دايمًا وتعمل
+   تعارض وهمي يمنع تعديل السلايدر من إنه يظهر. */
+function shippedDocContent(docKey, shipped) {
+  if (docKey === 'slides') return docContent(shipped && shipped.slides);
+  return docContent(shipped);
+}
 function docContent(v) {
   /* الطوابع بتتشال من أي عمق، مش من الجذر بس: شريحة جوه السلايدر ليها
      updatedAt بتاعها، وبيفضل يخلي المستند يبان مختلف وهو هو. */
@@ -1239,7 +1246,7 @@ async function overridesReport(env, request) {
   for (const docKey of ['slides', 'gallery', 'reviews']) {
     if (pub[docKey] === undefined) continue;
     const shipped = await assetJson(env, request, '/assets/data/' + docKey + '.json');
-    const want = docContent(pub[docKey]), cur = docContent(shipped);
+    const want = docContent(pub[docKey]), cur = shippedDocContent(docKey, shipped);
     await check(docKey, docKey, want, cur);
     /* النشرة نفسها بتكوميت الملف في الريبو، فالملف بيتغير بعد النشرة، والبصمة
        القديمة بتبقى غلط من غير أي خلاف حقيقي. لو المحتوى نفسه، مفيش تعارض:
@@ -1275,8 +1282,8 @@ async function conflictSet(env, data, request, memo) {
     /* لو المنشور هو نفسه اللي في الريبو، البصمة القديمة مش تعارض: مفيش حاجة
        بتتخطى، وتطبيق المنشور مش بيغيّر حاجة. من غير السطر ده، كل نشرة من اللوحة
        بتعمل تعارض وهمي مع نفسها ويفضل ظاهر له للأبد. */
-    if (canonJson(docContent(pub[docKey])) === canonJson(docContent(shipped))) continue;
-    await test(docKey, docContent(shipped));
+    if (canonJson(docContent(pub[docKey])) === canonJson(shippedDocContent(docKey, shipped))) continue;
+    await test(docKey, shippedDocContent(docKey, shipped));
   }
   return bad;
 }
