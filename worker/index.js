@@ -7015,8 +7015,26 @@ function headFor(kind, cat, hit, index, en) {
   const ORIGIN = 'https://inshieldprotection.com';
   if (kind.kind === 'model' && hit) {
     const b = hit.brand, m = hit.model;
-    const nm = (b.ar || b.name) + ' ' + (m.nameAr || m.name || '');
+    const nm = en
+      ? ((b.name || b.ar) + ' ' + (m.name || m.nameAr || ''))
+      : ((b.ar || b.name) + ' ' + (m.nameAr || m.name || ''));
     const yrs = yearsText(m);
+    /* الزائر الإنجليزي بياخد عنوان ووصف إنجليزي في السيرفر: جوجل والتاب
+       بيقروا اللي في الرد، مش اللي الجافاسكريبت بيحطه بعدين. */
+    if (en) {
+      const ORIGIN_EN = 'https://inshieldprotection.com';
+      const imgEn = m.interior ? ('/' + String(m.interior).replace(/^\/+/, '')) : (m.exterior ? ('/' + String(m.exterior).replace(/^\/+/, '')) : '/assets/img/og/inshield-share-1200x630.jpg');
+      return {
+        title: 'Interior protection film ' + nm + (yrs ? ' ' + yrs : '') + ' | InShield',
+        desc: 'Pre-cut TPU interior protection kit for ' + nm + (yrs ? ' ' + yrs : '') + ': screen, gauges and piano black. A clear film that guards the cabin against scratches.',
+        image: ORIGIN_EN + imgEn,
+        imageType: m.status === 'no_diagram' ? 'image/jpeg' : 'image/webp',
+        imageWidth: m.status === 'no_diagram' ? 1200 : 558,
+        imageHeight: m.status === 'no_diagram' ? 630 : 370,
+        twitterImage: ORIGIN_EN + imgEn,
+        noindex: false
+      };
+    }
     /* مفيش عدد قطع في أي عنوان أو وصف (قرار محمود، ٣٠ ديسمبر): العنوان ماركة
        وموديل وسنة وبس. */
     const some = 'الشاشة، العدادات، البيانو بلاك';
@@ -8740,7 +8758,14 @@ export default {
         let body = null;
         try { body = await outRes.text(); } catch (e) { body = null; }
         if (body == null) return new Response(outRes.body, { status: outRes.status, headers: h });
-        const en = shellLang(body, true);
+        let en = shellLang(body, true);
+        /* الرئيسية: عنوانها ووصفها في الملف عربي، فبيتبدلوا هنا للزائر الإنجليزي. */
+        if (reqUrl.pathname === '/' || reqUrl.pathname === '/index.html') {
+          en = en.replace(/<title>[^<]*<\/title>/, '<title>InShield | Car interior protection in TPU film</title>');
+          en = en.replace(/<meta name="description" content="[^"]*"/, '<meta name="description" content="Interior protection for your car in pre-cut TPU film: screen, gauges and piano black, with a 5-year warranty. Pick your model and year and see the kit."');
+          en = en.replace(/<meta property="og:title" content="[^"]*"/, '<meta property="og:title" content="InShield | Car interior protection in TPU film"');
+          en = en.replace(/<meta property="og:description" content="[^"]*"/, '<meta property="og:description" content="Interior protection for your car in pre-cut TPU film: screen, gauges and piano black, with a 5-year warranty."');
+        }
         h.delete('content-length');
         return new Response(en, { status: outRes.status, headers: h });
       }
