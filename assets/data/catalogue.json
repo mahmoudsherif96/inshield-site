@@ -25892,8 +25892,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/haval-v7-2026-2027.jpg",
-     "interiorKind": "studio",
+     "interior": "assets/img/interiors/haval-v7-2026-2027.jpg?v=2",
+     "interiorKind": "photo",
      "pieces": [
       {
        "n": "1",

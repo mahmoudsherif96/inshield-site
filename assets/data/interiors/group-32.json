@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 72,
+ "count": 73,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -925,6 +925,19 @@
    "license_class": "gallery",
    "source_url": "https://car3.autoimg.cn/cardfs/product/g34/M07/21/3F/autohomecar__ChxpV2kGEoiAX2MXABbJH5qnG8A731.jpg",
    "evidence": "Autohome 内饰图库, Baojun Yep (宝骏悦也) 2025 two-year anniversary edition, image 5/65: full dashboard, steering wheel, centre screen, console and front seats, photographed in a showroom, no watermark. Same cabin as the 2023 car.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "haval-v7-2026-2027",
+   "file": "assets/img/interiors/haval-v7-2026-2027.jpg",
+   "serve_as": "assets/img/interiors/haval-v7-2026-2027.jpg?v=2",
+   "supersedes": true,
+   "title": "Haval V7 interior (Sibra gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.sibra.com/sa/en/new-cars/haval/v7/images",
+   "evidence": "Sibra (Saudi dealer) Haval V7 2026 interior gallery, dashboard view: full dashboard, steering wheel, centre screen, console and front seats, Saudi-spec car with Arabic UI on screen, no watermark.",
    "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
   }
  ]
