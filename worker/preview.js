@@ -47,6 +47,8 @@ export const PV_PARTS = {
   banners: { swap: ['banners:v1', 'banners:draft'] },
   seo: { swap: ['seo:v1', 'seo:draft'] },
   prices: { swap: ['prices:v1', 'prices:draft'] },
+  /* الزينة: الألوان والخطوط مع بعض في معاينة واحدة. */
+  zina: { group: ['theme', 'fonts'] },
   /* كل الموقع بمسوداته مرة واحدة: زرار «معاينة الموقع كله». */
   all: { all: true }
 };
@@ -85,8 +87,8 @@ export async function previewEnv(env, token) {
   const kv = env.CATALOGUE_KV;
   /* «all» = كل المسودات مع بعض. غير كده الجزء المطلوب لوحده. */
   const parts = cfg.all
-    ? Object.keys(PV_PARTS).filter(function (k) { return k !== 'all'; }).map(function (k) { return PV_PARTS[k]; })
-    : [cfg];
+    ? Object.keys(PV_PARTS).filter(function (k) { return k !== 'all' && k !== 'zina'; }).map(function (k) { return PV_PARTS[k]; })
+    : (cfg.group ? cfg.group.map(function (k) { return PV_PARTS[k]; }).filter(Boolean) : [cfg]);
   const drafts = {};
   let any = false;
   for (const p of parts) {

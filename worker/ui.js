@@ -2801,7 +2801,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={prices:'الأسعار',stock:'المخزون',bookform:'حقول الحجز',orders:'الطلبات',stats:'الإحصائيات',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الكابينة',gallery:'سابقة الأعمال',slides:'السلايدر',banners:'البانرات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'النصوص',texts2:'نصوص الصفحات',warranty:'الضمان',seo:'السيو',users:'المستخدمين',settings:'الإعدادات',index:'فهرس الموقع',system:'النظام',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'بيانات الموقع'};
+var AREA_LABEL={zina:'الزينة',prices:'الأسعار',stock:'المخزون',bookform:'حقول الحجز',orders:'الطلبات',stats:'الإحصائيات',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الكابينة',gallery:'سابقة الأعمال',slides:'السلايدر',banners:'البانرات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'النصوص',texts2:'نصوص الصفحات',warranty:'الضمان',seo:'السيو',users:'المستخدمين',settings:'الإعدادات',index:'فهرس الموقع',system:'النظام',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'بيانات الموقع'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -3257,7 +3257,7 @@ function buildNav(){
     if(!id||seen[id])return;
     seen[id]=1;ids.push(id);
   });
-  var ORDER=['orders','bookform','stock','stats','cars','prices','brands','pieces','photos','gallery','slides','banners','reviews','faq','featured','texts','texts2','sitedata','home','theme','fonts','warranty','seo','users','settings','index','system'];
+  var ORDER=['orders','bookform','stock','stats','cars','prices','zina','brands','pieces','photos','gallery','slides','banners','reviews','faq','featured','texts','texts2','sitedata','home','theme','fonts','warranty','seo','users','settings','index','system'];
   ids.sort(function(a,b){
     var ia=ORDER.indexOf(a),ib=ORDER.indexOf(b);
     if(ia<0)ia=99;if(ib<0)ib=99;
@@ -4324,6 +4324,14 @@ border-radius:12px;padding:10px;background:var(--panel)}
       </div>
       <p class="tstate" id="sdst">—</p>
       <div class="pub" id="sdpubout"></div>
+    </section>
+  </div>
+  <div class="area" data-area="zina">
+    <section class="card" data-perm="theme.edit,theme.publish,fonts.edit,fonts.publish">
+      <h2>الزينة</h2>
+      <p class="muted" style="margin:0 0 12px">كل حاجة شكل الموقع في مكان واحد: الألوان والخطوط. أي تعديل بيتحفظ في مسودة، والمعاينة بتوريك المسودة بتلات مقاسات قبل النشر، والنشر بيطلّع الاتنين مع بعض.</p>
+      <div id="zinabar"></div>
+      <div id="zinabox"></div>
     </section>
   </div>
   <div class="area" data-area="theme">
@@ -5832,7 +5840,7 @@ export const PARTS_JS = String.raw`(function(){
   /* شريط واحد في أول كل شاشة: الحالة، معاينة، انشر، امسح المسودة.
      قبل كده كان في ٣ شاشات بس، والزرار كان مدفون تحت الفورم في الباقي. */
   var BARS=[['slides','slides','/'],['faq','faq','/#faq'],['gallery','gallery','/work'],['brands','brands','/brands'],
-    ['reviews','reviews','/#reviews'],['featured','featured','/electric'],['theme','theme','/'],['fonts','fonts','/'],
+    ['reviews','reviews','/#reviews'],['featured','featured','/electric'],
     ['texts','texts','/'],['sitedata','sitedata','/'],['settings','sections','/'],['banners','banners','/'],['seo','seo','/'],['prices','prices','/models']];
   BARS.forEach(function(b){
     var area=document.querySelector('.area[data-area="'+b[0]+'"]');
@@ -6006,7 +6014,65 @@ export const PARTS_JS = String.raw`(function(){
     var b=e.target.closest?e.target.closest('[data-goto]'):null;
     if(b&&window.showArea)window.showArea(b.getAttribute('data-goto'));
   },false);
+  /* ---------- الزينة ----------
+     شاشة واحدة لكل حاجة شكل الموقع. كروت الألوان والخطوط بتتنقل جوّاها زي ما
+     هي (نفس العناصر ونفس الأزرار، مفيش خانة اتشالت)، والشاشتين القديمين بيفضلوا
+     فاضيين فبيختفوا من القايمة لوحدهم. */
+  function zina(){
+    var box=document.getElementById('zinabox');
+    if(!box||box.getAttribute('data-done')==='1')return;
+    ['theme','fonts'].forEach(function(id){
+      var a=document.querySelector('.area[data-area="'+id+'"]');
+      if(!a)return;
+      [].slice.call(a.children).forEach(function(c){
+        if(c.tagName==='SECTION'&&c.classList.contains('card'))box.appendChild(c);
+      });
+    });
+    box.setAttribute('data-done','1');
+    var bar=document.getElementById('zinabar');
+    if(bar&&!bar.getAttribute('data-ready')){
+      bar.setAttribute('data-ready','1');
+      bar.setAttribute('style','margin:0 0 14px;padding:10px 12px;border:1px solid #2c4636;border-radius:12px;background:#0e1a14;color:#eaf3ee;display:flex;gap:8px;align-items:center;flex-wrap:wrap');
+      bar.innerHTML='<span data-zst style="font-size:13px;color:#cfe3d7;flex:1 1 220px">بقرا…</span>'
+        +'<button class="ghost" type="button" data-zact="pv" style="min-height:40px">معاينة قبل النشر</button>'
+        +'<button class="primary" type="button" data-zact="pub" style="min-height:40px">انشر على الموقع</button>'
+        +'<button class="ghost" type="button" data-zact="drop" style="min-height:40px">امسح المسودة</button>';
+      var st=bar.querySelector('[data-zst]');
+      function paint(has){
+        st.textContent=has?'فيه مسودة لسه مش منشورة — الموقع دلوقتي على الشكل القديم':'كله منشور — مفيش حاجة مستنية';
+        st.style.color=has?'#ffd479':'#8fe3b0';
+      }
+      function refresh(){
+        Promise.all([api('theme'),api('fonts')]).then(function(r){
+          var has=!!((r[0]&&r[0].hasDraft)||(r[1]&&r[1].hasDraft));
+          paint(has);
+        }).catch(function(){st.textContent='مش قادر أقرا حالة الزينة';});
+      }
+      bar.querySelector('[data-zact="pv"]').addEventListener('click',function(){preview('zina','/',this);});
+      bar.querySelector('[data-zact="pub"]').addEventListener('click',function(){
+        var b=this;b.disabled=true;
+        Promise.all([jpost('theme/publish',{}),jpost('fonts/publish',{})]).then(function(r){
+          b.disabled=false;
+          var bad=r.filter(function(x){return !x||!x.ok;});
+          if(bad.length){st.textContent=(bad[0]&&bad[0].error)||'النشر مش عارف يتم';st.style.color='#b00';return;}
+          paint(false);st.textContent='اتنشر على الموقع ✓';st.style.color='#8fe3b0';
+          if(window.toast)toast('الزينة اتنشرت');
+          loadHub();
+        }).catch(function(){b.disabled=false;st.textContent='النشر مش عارف يتم';st.style.color='#b00';});
+      });
+      bar.querySelector('[data-zact="drop"]').addEventListener('click',function(){
+        if(!confirm('تمسح مسودة الألوان والخطوط وترجع للمنشور؟'))return;
+        var b=this;b.disabled=true;
+        Promise.all([jpost('theme/discard',{}),jpost('fonts/discard',{})]).then(function(){
+          b.disabled=false;paint(false);st.textContent='المسودة اتمسحت — رجعنا للمنشور';st.style.color='#cfe3d7';
+        }).catch(function(){b.disabled=false;});
+      });
+      refresh();
+    }
+    if(window.buildNav)window.buildNav();
+  }
   function boot(){
+    zina();
     hubCard();
     serpCard();
     simplify();
@@ -6022,6 +6088,7 @@ export const PARTS_JS = String.raw`(function(){
     if(g==='index')setTimeout(function(){hubCard();loadHub();},60);
     if(g==='seo')setTimeout(function(){serpCard();paintSerp();},120);
     if(g==='prices'&&window.loadPrices)setTimeout(window.loadPrices,80);
+    if(g==='zina')setTimeout(zina,80);
     setTimeout(simplify,150);
   },false);
   if(document.readyState!=='loading')setTimeout(boot,400);
