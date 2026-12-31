@@ -7,12 +7,13 @@
    Secrets used: ADMIN_USER, ADMIN_PASS_HASH, SESSION_SECRET.
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
-import { loginPage, panelPage, LOGIN_JS, PANEL_JS, ORDERS_JS, SEO_JS, OPS_JS, STATS_JS, STOCK_JS, WARRANTY_JS, GARAGE_JS, INLINE_JS } from './ui.js';
+import { loginPage, panelPage, LOGIN_JS, PANEL_JS, ORDERS_JS, SEO_JS, OPS_JS, STATS_JS, STOCK_JS, BOOKADMIN_JS, WARRANTY_JS, GARAGE_JS, INLINE_JS } from './ui.js';
 import { certViewHtml, CERT_VIEW_CSS } from './certview.js';
 import { buildPdfFromJpeg } from './certpdf.js';
 import { certPdfData } from './certdata.js';
 import { warrantyWindow, cairoToday } from './certdates.js';
 import { ordersList, ordersSave, ordersDelete, ordersCsv, publicOrder, ORDER_STATUSES, ORDER_SERVICES } from './orders.js';
+import { bookFieldsList, bookFieldsSave } from './bookfields.js';
 import { bookBody, BOOK_JS } from './book.js';
 import { seoRead, seoSave, seoHead, seoRedirect, trackHosts, trackJs, emptySeo, normPath, cleanSeo } from './seo.js';
 /* الريبو اللي اللوحة بتحفظ فيه. كان فيه متغيّر بيئة على السيرفر بيشاور
@@ -246,6 +247,8 @@ export const ROUTE_PERMS = {
   'POST rolls/use': ['stock.read'],
   'POST rolls/delete': ['stock.manage'],
   'GET stats': ['views.read'],
+  'GET bookfields': ['orders.read'],
+  'POST bookfields/save': ['orders.read'],
   'GET orders': ['orders.read'],
   'POST orders/save': ['orders.read'],
   'POST orders/delete': ['orders.manage'],
@@ -4046,6 +4049,21 @@ async function apiInner(request, env, url, ctx) {
     return new Response(js, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' } });
   }
 
+  /* ---- حقول زيادة على فورم الحجز ---- */
+  if (path === 'bookfields' && method === 'GET') {
+    const items = await bookFieldsList(env);
+    return jsonResp({ ok: true, items: items, count: items.length, onCount: items.filter(function (f) { return f.on !== false; }).length });
+  }
+  if (path === 'bookfields/save' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    try {
+      const items = await bookFieldsSave(env, (body && body.items) || []);
+      return jsonResp({ ok: true, items: items, count: items.length });
+    } catch (e) { return jsonResp({ ok: false, error: String((e && e.message) || e) }, 400); }
+  }
+
   /* ---- مخزون الرولات ---- */
   if (path === 'rolls' && method === 'GET') {
     const items = await rollsList(env);
@@ -4128,7 +4146,9 @@ async function apiInner(request, env, url, ctx) {
     const counts = {};
     ORDER_STATUSES.forEach(function (st) { counts[st.id] = 0; });
     items.forEach(function (r) { const k = String(r.status || 'new'); counts[k] = (counts[k] || 0) + 1; });
-    return jsonResp({ ok: true, items: items, count: items.length, counts: counts, statuses: ORDER_STATUSES, services: ORDER_SERVICES });
+    let fields = [];
+    try { fields = await bookFieldsList(env); } catch (e) { fields = []; }
+    return jsonResp({ ok: true, items: items, count: items.length, counts: counts, statuses: ORDER_STATUSES, services: ORDER_SERVICES, fields: fields });
   }
   if (path === 'orders/save' && method === 'POST') {
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
@@ -6250,8 +6270,8 @@ async function handleRequest(request, env, ctx) {
       if (path === '/admin-inline.js') {
         return new Response(INLINE_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=600' } });
       }
-      if (path === '/admin-login.js' || path === '/admin-panel.js' || path === '/admin-orders.js' || path === '/admin-seo.js' || path === '/admin-ops.js' || path === '/admin-stats.js' || path === '/admin-stock.js') {
-        return new Response(path === '/admin-login.js' ? LOGIN_JS : (path === '/admin-orders.js' ? ORDERS_JS : (path === '/admin-seo.js' ? SEO_JS : (path === '/admin-ops.js' ? OPS_JS : (path === '/admin-stats.js' ? STATS_JS : (path === '/admin-stock.js' ? STOCK_JS : PANEL_JS))))), {
+      if (path === '/admin-login.js' || path === '/admin-panel.js' || path === '/admin-orders.js' || path === '/admin-seo.js' || path === '/admin-ops.js' || path === '/admin-stats.js' || path === '/admin-stock.js' || path === '/admin-book.js') {
+        return new Response(path === '/admin-login.js' ? LOGIN_JS : (path === '/admin-orders.js' ? ORDERS_JS : (path === '/admin-seo.js' ? SEO_JS : (path === '/admin-ops.js' ? OPS_JS : (path === '/admin-stats.js' ? STATS_JS : (path === '/admin-stock.js' ? STOCK_JS : (path === '/admin-book.js' ? BOOKADMIN_JS : PANEL_JS)))))), {
           headers: {
             'content-type': 'application/javascript; charset=utf-8',
             'cache-control': 'no-store',
@@ -6344,7 +6364,9 @@ async function handleRequest(request, env, ctx) {
         let html = await assetRes.text();
         const before = html;
         html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
-        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + bookBody(wantsEn(request)) + '</section>');
+        let bfExtra = [];
+        try { bfExtra = await bookFieldsList(env); } catch (e) { bfExtra = []; }
+        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + bookBody(wantsEn(request), bfExtra) + '</section>');
         html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
         if (html === before) return new Response('book shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
         html = html.replace('<html', '<html data-static-page="1"');

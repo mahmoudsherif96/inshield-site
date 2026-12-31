@@ -3,6 +3,8 @@
    من اللوحة. كل حاجة بتتخزن في التخزين (orders:v1) - مش في الريبو العام -
    والحالات بتتغيّر من اللوحة، والشيت بينزّل CSV. */
 
+import { bookFieldsOn } from './bookfields.js';
+
 const KEY = 'orders:v1';
 const MAX_ITEMS = 20000;
 
@@ -46,9 +48,27 @@ async function ordersPut(env, items) {
   return keep;
 }
 
+/* حقول زيادة على الفورم: مفتاح الحقل اللي عرّفه صاحب المحل، وقيمته.
+   بنشيل المفاتيح اللي شكلها غلط أو القيم الطويلة، وبنسيب حد أقصى ١٢ حقل. */
+function extrasOk(v) {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+  const out = {};
+  let n = 0;
+  Object.keys(v).forEach(function (k) {
+    if (n >= 12) return;
+    if (!/^[a-z][a-z0-9_]{1,19}$/.test(k)) return;
+    const val = cut(v[k], 200);
+    if (!val) return;
+    out[k] = val;
+    n++;
+  });
+  return n ? out : null;
+}
+
 export function orderClean(x) {
   const r = x || {};
-  return {
+  const extras = extrasOk(r.extra || r.extras);
+  const base = {
     name: cut(r.name, 80),
     phone: cut(r.phone, 40),
     model: cut(r.model, 120),
@@ -58,6 +78,8 @@ export function orderClean(x) {
     source: cut(r.source, 20) || 'site',
     status: statusOk(cut(r.status, 20))
   };
+  if (extras) base.extra = extras;
+  return base;
 }
 
 /* طلب جديد من الموقع. مفتوح للناس، فبنتحكم في اللي بيوصل:
@@ -72,6 +94,16 @@ export async function publicOrder(request, env, ip) {
   if (cut(body && body.hp, 10)) return new Response(JSON.stringify({ ok: true }), { status: 200, headers: headers });
 
   const clean = orderClean(body);
+  /* حقول الزيادة اللي الفورم بيعرضها دلوقتي بس — أي مفتاح تاني بيتشال */
+  if (clean.extra) {
+    let on = [];
+    try { on = await bookFieldsOn(env); } catch (e) { on = []; }
+    const allow = {};
+    on.forEach(function (f) { allow[f.key] = 1; });
+    const kept = {};
+    Object.keys(clean.extra).forEach(function (k) { if (allow[k]) kept[k] = clean.extra[k]; });
+    if (Object.keys(kept).length) clean.extra = kept; else delete clean.extra;
+  }
   const missing = ['name', 'phone'].filter(function (k) { return !clean[k]; });
   if (missing.length) return bad('ناقص: ' + (missing.indexOf('name') > -1 ? 'الاسم' : 'التليفون'));
 
@@ -126,7 +158,12 @@ function csvCell(v) {
 }
 
 export function ordersCsv(items) {
-  const head = ['التاريخ', 'الاسم', 'التليفون', 'العربية', 'الخدمة', 'الميعاد المطلوب', 'الحالة', 'ملاحظات', 'المصدر'];
+  const head = ['التاريخ', 'الاسم', 'التليفون', 'العربية', 'الخدمة', 'الميعاد المطلوب', 'الحالة', 'ملاحظات', 'المصدر', 'حقول زيادة'];
+  const extraTxt = function (r) {
+    const e = r && r.extra;
+    if (!e || typeof e !== 'object') return '';
+    return Object.keys(e).map(function (k) { return k + ': ' + e[k]; }).join(' / ');
+  };
   const svc = function (id) { const f = ORDER_SERVICES.filter(function (s) { return s.id === id; })[0]; return f ? f.ar : id; };
   const st = function (id) { const f = ORDER_STATUSES.filter(function (s) { return s.id === id; })[0]; return f ? f.ar : id; };
   const lines = [head.join(',')];
@@ -135,7 +172,7 @@ export function ordersCsv(items) {
       csvCell(String(r.at || '').slice(0, 16).replace('T', ' ')),
       csvCell(r.name), csvCell(r.phone), csvCell(r.model),
       csvCell(svc(r.service)), csvCell(r.date), csvCell(st(r.status)),
-      csvCell(r.note), csvCell(r.source)
+      csvCell(r.note), csvCell(r.source), csvCell(extraTxt(r))
     ].join(','));
   });
   /* BOM عشان إكسل يقرا العربي صح */

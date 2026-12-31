@@ -2797,7 +2797,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={stock:'المخزون',orders:'الطلبات',stats:'الإحصائيات',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الكابينة',gallery:'سابقة الأعمال',slides:'السلايدر',banners:'البانرات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'النصوص',texts2:'نصوص الصفحات',warranty:'الضمان',seo:'السيو',users:'المستخدمين',settings:'الإعدادات',index:'فهرس الموقع',system:'النظام',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط'};
+var AREA_LABEL={stock:'المخزون',bookform:'حقول الحجز',orders:'الطلبات',stats:'الإحصائيات',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الكابينة',gallery:'سابقة الأعمال',slides:'السلايدر',banners:'البانرات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'النصوص',texts2:'نصوص الصفحات',warranty:'الضمان',seo:'السيو',users:'المستخدمين',settings:'الإعدادات',index:'فهرس الموقع',system:'النظام',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -3253,7 +3253,7 @@ function buildNav(){
     if(!id||seen[id])return;
     seen[id]=1;ids.push(id);
   });
-  var ORDER=['orders','stock','stats','cars','brands','pieces','photos','gallery','slides','banners','reviews','faq','featured','texts','texts2','home','theme','fonts','warranty','seo','users','settings','index','system'];
+  var ORDER=['orders','bookform','stock','stats','cars','brands','pieces','photos','gallery','slides','banners','reviews','faq','featured','texts','texts2','home','theme','fonts','warranty','seo','users','settings','index','system'];
   ids.sort(function(a,b){
     var ia=ORDER.indexOf(a),ib=ORDER.indexOf(b);
     if(ia<0)ia=99;if(ib<0)ib=99;
@@ -4650,6 +4650,13 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div id="stockbox"><p class="muted">بقرا…</p></div>
     </section>
   </div>
+  <div class="area" data-area="bookform">
+    <section class="card" data-perm="orders.read">
+      <h2>حقول الحجز</h2>
+      <p class="muted" style="margin:0 0 12px">الفورم الأساسي في صفحة «احجز» فيه: الاسم، التليفون، العربية، الخدمة، اليوم، وملاحظات. من هنا تضيف حقول زيادة عليه (مدينة، فرع، نوع العربية…). الحقل اللي تقفله بيختفي من الفورم على طول، والقيمة بتوصل مع الطلب في سجل الطلبات والشيت.</p>
+      <div id="bfbox"><p class="muted">بقرا…</p></div>
+    </section>
+  </div>
   <div class="area" data-area="stats">
     <section class="card" data-perm="views.read">
       <h2>الأرقام الأساسية</h2>
@@ -4895,7 +4902,8 @@ border-radius:12px;padding:10px;background:var(--panel)}
 <script src="/admin-seo.js" defer></script>
 <script src="/admin-ops.js" defer></script>
 <script src="/admin-stats.js" defer></script>
-<script src="/admin-stock.js" defer></script></body></html>`;
+<script src="/admin-stock.js" defer></script>
+<script src="/admin-book.js" defer></script></body></html>`;
 }
 
 /* محرّر النصوص على الصفحة نفسها: بيتحمّل بس لو اللوحة فتحت الموقع بـ?edit=1،
@@ -4952,7 +4960,15 @@ export const INLINE_JS = String.raw`(function(){
 /* قسم الطلبات: بيتحمّل ملف لوحده عشان الكود ما يتلخبطش مع باقي اللوحة.
    شغّال على الموبايل الأول: كروت مش جداول، وأزرار كبيرة. */
 export const ORDERS_JS = String.raw`(function(){
-  var S={items:[],statuses:[],services:[],filter:'all',loaded:false};
+  var S={items:[],statuses:[],services:[],fields:[],filter:'all',loaded:false};
+  function extraHtml(r){
+    var e=r&&r.extra;if(!e||typeof e!=='object')return '';
+    var parts=Object.keys(e).map(function(k){
+      var f=S.fields.filter(function(x){return x.key===k;})[0];
+      return '<span style="display:inline-flex;gap:4px;background:#f4f8ec;border:1px solid #dbe8c4;border-radius:8px;padding:3px 8px;font-size:13px">'+esc(f?f.ar:k)+': <b>'+esc(e[k])+'</b></span>';
+    });
+    return parts.length?'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+parts.join('')+'</div>':'';
+  }
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function api(p,o){
     o=o||{};
@@ -5004,6 +5020,7 @@ export const ORDERS_JS = String.raw`(function(){
         +(r.date?'<span>📅 '+esc(r.date)+'</span>':'')
         +'</div>'
         +(r.note?'<p class="muted" style="margin:8px 0 0;font-size:14px">'+esc(r.note)+'</p>':'')
+        +extraHtml(r)
         +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">'+btns+'</div>'
         +'<div style="margin-top:8px"><button type="button" data-odel="'+esc(r.id)+'" style="background:none;border:0;color:#b00;font:inherit;font-size:13px;cursor:pointer;padding:6px 0">امسح الطلب</button></div>'
         +'</div>';
@@ -5014,7 +5031,7 @@ export const ORDERS_JS = String.raw`(function(){
     box.innerHTML='<p class="muted">بقرا…</p>';
     api('orders').then(function(j){
       if(!j||!j.ok){box.innerHTML='<p class="err">مش قادر أقرا الطلبات دلوقتي.</p>';return;}
-      S.items=j.items||[];S.statuses=j.statuses||[];S.services=j.services||[];S.loaded=true;
+      S.items=j.items||[];S.statuses=j.statuses||[];S.services=j.services||[];S.fields=j.fields||[];S.loaded=true;
       renderFilters();renderList();
     }).catch(function(){box.innerHTML='<p class="err">مش قادر أقرا الطلبات دلوقتي.</p>';});
   }
@@ -5327,6 +5344,98 @@ export const STATS_JS = String.raw`(function(){
 })();`;
 
 /* مخزون الرولات: كروت بسيطة على الموبايل، مفيش جداول. */
+export const BOOKADMIN_JS = String.raw`(function(){
+  var box=null,loaded=false,S={items:[]};
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function api(p,o){o=o||{};o.headers=o.headers||{};o.headers['x-inshield']='1';return fetch('/api/admin/'+p,o).then(function(r){if(r.status===401){location.replace('/admin');throw new Error('401');}return r.json();});}
+  var INP='width:100%;min-height:44px;padding:10px;border:1px solid #d8d8d8;border-radius:10px;font:inherit;box-sizing:border-box';
+  var TYPES=[['text','نص'],['tel','تليفون'],['number','رقم'],['select','قايمة اختيار'],['textarea','نص طويل'],['date','تاريخ']];
+  function optsText(f){return (f.opts||[]).map(function(o){return o.en&&o.en!==o.ar?(o.ar+' | '+o.en):o.ar;}).join('\n');}
+  function render(){
+    if(!box)return;
+    var h='<p class="muted" style="margin:0 0 10px">'+S.items.length+' حقل زيادة · '+S.items.filter(function(f){return f.on!==false;}).length+' شغّال على الموقع</p>';
+    if(!S.items.length)h+='<p class="muted">مفيش حقول زيادة. الفورم شغّال بحقوله الأساسية.</p>';
+    S.items.forEach(function(f,i){
+      h+='<div style="border:1px solid '+(f.on===false?'#e6e6e6':'#8CC63E')+';border-radius:12px;padding:12px;margin-bottom:10px">'
+        +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">'
+        +'<b style="font-size:15px">'+esc(f.ar)+'</b><span class="muted" dir="ltr" style="font-size:12px">'+esc(f.key)+'</span>'
+        +(f.req?'<span class="muted" style="font-size:12px">إجباري</span>':'')
+        +'<span style="margin-inline-start:auto;display:flex;gap:6px">'
+        +'<button class="ghost" type="button" data-up="'+i+'" style="min-height:38px;padding:4px 10px">↑</button>'
+        +'<button class="ghost" type="button" data-down="'+i+'" style="min-height:38px;padding:4px 10px">↓</button>'
+        +'<button type="button" data-del="'+i+'" style="background:none;border:0;color:#b00;font:inherit;font-size:13px;cursor:pointer">امسح</button>'
+        +'</span></div>'
+        +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
+        +'<input data-f="ar" data-i="'+i+'" value="'+esc(f.ar)+'" placeholder="الاسم بالعربي" style="'+INP+'">'
+        +'<input data-f="en" data-i="'+i+'" value="'+esc(f.en)+'" placeholder="الاسم بالإنجليزي" dir="ltr" style="'+INP+'">'
+        +'<input data-f="key" data-i="'+i+'" value="'+esc(f.key)+'" placeholder="key (english)" dir="ltr" style="'+INP+'">'
+        +'<select data-f="type" data-i="'+i+'" style="'+INP+'">'+TYPES.map(function(t){return '<option value="'+t[0]+'"'+(f.type===t[0]?' selected':'')+'>'+t[1]+'</option>';}).join('')+'</select>'
+        +'</div>'
+        +(f.type==='select'?'<textarea data-f="opts" data-i="'+i+'" rows="3" placeholder="خيار في كل سطر: القاهرة | Cairo" style="'+INP+';margin-top:8px">'+esc(optsText(f))+'</textarea>':'')
+        +'<div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:14px">'
+        +'<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-f="req" data-i="'+i+'"'+(f.req?' checked':'')+'> إجباري</label>'
+        +'<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-f="on" data-i="'+i+'"'+(f.on!==false?' checked':'')+'> شغّال على الموقع</label>'
+        +'</div></div>';
+    });
+    h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">'
+      +'<button class="primary" type="button" id="bf-save" style="min-height:46px">احفظ الحقول</button>'
+      +'<button class="ghost" type="button" id="bf-add" style="min-height:46px">أضف حقل</button>'
+      +'<a class="ghost" href="/book" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;min-height:46px;padding:10px 14px;border-radius:10px">شوف الفورم</a>'
+      +'</div><p class="err" id="bf-err"></p>';
+    box.innerHTML=h;
+    wire();
+  }
+  function collect(){
+    return S.items.map(function(f){return f;});
+  }
+  function wire(){
+    [].forEach.call(box.querySelectorAll('[data-f]'),function(el){
+      var i=Number(el.getAttribute('data-i')),k=el.getAttribute('data-f');
+      var set=function(){
+        var v=el.type==='checkbox'?!!el.checked:el.value;
+        if(k==='opts'){ S.items[i].opts=String(v||'').split('\n').map(function(x){return x.trim();}).filter(Boolean); }
+        else S.items[i][k]=v;
+        if(k==='type')render();
+      };
+      el.onchange=set; if(el.tagName==='INPUT'&&el.type!=='checkbox')el.oninput=set;
+    });
+    [].forEach.call(box.querySelectorAll('[data-up]'),function(b){b.onclick=function(){var i=Number(b.getAttribute('data-up'));if(i>0){var t=S.items[i];S.items[i]=S.items[i-1];S.items[i-1]=t;render();}};});
+    [].forEach.call(box.querySelectorAll('[data-down]'),function(b){b.onclick=function(){var i=Number(b.getAttribute('data-down'));if(i<S.items.length-1){var t=S.items[i];S.items[i]=S.items[i+1];S.items[i+1]=t;render();}};});
+    [].forEach.call(box.querySelectorAll('[data-del]'),function(b){b.onclick=function(){var i=Number(b.getAttribute('data-del'));if(!confirm('تمسح الحقل «'+S.items[i].ar+'»؟'))return;S.items.splice(i,1);render();};});
+    var add=document.getElementById('bf-add');
+    if(add)add.onclick=function(){
+      var n=S.items.length+1;
+      S.items.push({key:'field'+n,ar:'',en:'',type:'text',req:false,on:true,opts:[]});
+      render();
+    };
+    var sv=document.getElementById('bf-save');
+    if(sv)sv.onclick=function(){
+      var err=document.getElementById('bf-err');err.textContent='';
+      sv.disabled=true;
+      api('bookfields/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:collect()})})
+        .then(function(j){
+          sv.disabled=false;
+          if(j&&j.ok){S.items=j.items||[];render();var tt=document.getElementById('toast');if(tt){tt.innerHTML='<div>اتحفظت الحقول وشغالة على الموقع</div>';setTimeout(function(){tt.innerHTML='';},3200);}}
+          else err.textContent=(j&&j.error)||'مش قادر أحفظ';
+        })
+        .catch(function(){sv.disabled=false;err.textContent='مش قادر أحفظ';});
+    };
+  }
+  function load(){
+    box=document.getElementById('bfbox');if(!box)return;
+    api('bookfields').then(function(j){
+      if(!j||!j.ok){box.innerHTML='<p class="err">مش قادر أقرا الحقول.</p>';return;}
+      S.items=j.items||[];loaded=true;render();
+    }).catch(function(){box.innerHTML='<p class="err">مش قادر أقرا الحقول.</p>';});
+  }
+  function boot(){var a=document.querySelector('.area[data-area="bookform"]');if(a&&a.classList.contains('on')&&!loaded)load();}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('#anav [data-go]'):null;
+    if(b&&b.getAttribute('data-go')==='bookform')setTimeout(boot,60);
+  },false);
+  if(document.readyState!=='loading')setTimeout(boot,500);else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,500);});
+})();`;
+
 export const STOCK_JS = String.raw`(function(){
   var box=null,loaded=false,S={items:[],leftTotal:0,lowCount:0};
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
