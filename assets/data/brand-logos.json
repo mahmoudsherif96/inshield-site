@@ -3,329 +3,329 @@
  "note": "Brand marks shown beside the brand name in the search. One mark per marque, taken from the file recorded in \"source\" and re-rendered to a 192x192 canvas with equal padding. \"plate\" is the tile the mark needs behind it to stay legible: dark for light-ink marks, light for the rest.",
  "brands": {
   "abarth": {
-   "file": "assets/img/brands/brand-abarth.webp",
+   "file": "assets/img/brands-20261231b/brand-abarth.webp",
    "plate": "light"
   },
   "acura": {
-   "file": "assets/img/brands/brand-acura.webp",
+   "file": "assets/img/brands-20261231b/brand-acura.webp",
    "plate": "light"
   },
   "aion": {
-   "file": "assets/img/brands/brand-aion.webp",
+   "file": "assets/img/brands-20261231b/brand-aion.webp",
    "plate": "dark"
   },
   "aito": {
-   "file": "assets/img/brands/brand-aito.webp",
+   "file": "assets/img/brands-20261231b/brand-aito.webp",
    "plate": "dark"
   },
   "alfa-romeo": {
-   "file": "assets/img/brands/brand-alfa-romeo.webp",
+   "file": "assets/img/brands-20261231b/brand-alfa-romeo.webp",
    "plate": "light"
   },
   "alpine": {
-   "file": "assets/img/brands/brand-alpine.webp",
+   "file": "assets/img/brands-20261231b/brand-alpine.webp",
    "plate": "dark"
   },
   "arcfox": {
-   "file": "assets/img/brands/brand-arcfox.webp",
+   "file": "assets/img/brands-20261231b/brand-arcfox.webp",
    "plate": "light"
   },
   "aston-martin": {
-   "file": "assets/img/brands/brand-aston-martin.webp",
+   "file": "assets/img/brands-20261231b/brand-aston-martin.webp",
    "plate": "light"
   },
   "audi": {
-   "file": "assets/img/brands/brand-audi.webp",
+   "file": "assets/img/brands-20261231b/brand-audi.webp",
    "plate": "light"
   },
   "avatr": {
-   "file": "assets/img/brands/brand-avatr.webp",
+   "file": "assets/img/brands-20261231b/brand-avatr.webp",
    "plate": "light"
   },
   "baic": {
-   "file": "assets/img/brands/brand-baic.webp",
+   "file": "assets/img/brands-20261231b/brand-baic.webp",
    "plate": "light"
   },
   "baojun": {
-   "file": "assets/img/brands/brand-baojun.webp",
+   "file": "assets/img/brands-20261231b/brand-baojun.webp",
    "plate": "light"
   },
   "bentley": {
-   "file": "assets/img/brands/brand-bentley.webp",
+   "file": "assets/img/brands-20261231b/brand-bentley.webp",
    "plate": "light"
   },
   "bestune": {
-   "file": "assets/img/brands/brand-bestune.webp",
+   "file": "assets/img/brands-20261231b/brand-bestune.webp",
    "plate": "light"
   },
   "bmw": {
-   "file": "assets/img/brands/brand-bmw.webp",
+   "file": "assets/img/brands-20261231b/brand-bmw.webp",
    "plate": "light"
   },
   "bugatti": {
-   "file": "assets/img/brands/brand-bugatti.webp",
+   "file": "assets/img/brands-20261231b/brand-bugatti.webp",
    "plate": "light"
   },
   "buick": {
-   "file": "assets/img/brands/brand-buick.webp",
+   "file": "assets/img/brands-20261231b/brand-buick.webp",
    "plate": "light"
   },
   "byd": {
-   "file": "assets/img/brands/brand-byd.webp",
+   "file": "assets/img/brands-20261231b/brand-byd.webp",
    "plate": "light"
   },
   "cadillac": {
-   "file": "assets/img/brands/brand-cadillac.webp",
+   "file": "assets/img/brands-20261231b/brand-cadillac.webp",
    "plate": "light"
   },
   "changan": {
-   "file": "assets/img/brands/brand-changan.webp",
+   "file": "assets/img/brands-20261231b/brand-changan.webp",
    "plate": "light"
   },
   "chery": {
-   "file": "assets/img/brands/brand-chery.webp",
+   "file": "assets/img/brands-20261231b/brand-chery.webp",
    "plate": "light"
   },
   "chevrolet": {
-   "file": "assets/img/brands/brand-chevrolet.webp",
+   "file": "assets/img/brands-20261231b/brand-chevrolet.webp",
    "plate": "light"
   },
   "citroen": {
-   "file": "assets/img/brands/brand-citroen.webp",
+   "file": "assets/img/brands-20261231b/brand-citroen.webp",
    "plate": "light"
   },
   "cupra": {
-   "file": "assets/img/brands/brand-cupra.webp",
+   "file": "assets/img/brands-20261231b/brand-cupra.webp",
    "plate": "light"
   },
   "deepal": {
-   "file": "assets/img/brands/brand-deepal.webp",
+   "file": "assets/img/brands-20261231b/brand-deepal.webp",
    "plate": "light"
   },
   "dfsk": {
-   "file": "assets/img/brands/brand-dfsk.webp",
+   "file": "assets/img/brands-20261231b/brand-dfsk.webp",
    "plate": "light"
   },
   "dongfeng": {
-   "file": "assets/img/brands/brand-dongfeng.webp",
+   "file": "assets/img/brands-20261231b/brand-dongfeng.webp",
    "plate": "light"
   },
   "ds": {
-   "file": "assets/img/brands/brand-ds.webp",
+   "file": "assets/img/brands-20261231b/brand-ds.webp",
    "plate": "light"
   },
   "exeed": {
-   "file": "assets/img/brands/brand-exeed.webp",
+   "file": "assets/img/brands-20261231b/brand-exeed.webp",
    "plate": "light"
   },
   "ferrari": {
-   "file": "assets/img/brands/brand-ferrari.webp",
+   "file": "assets/img/brands-20261231b/brand-ferrari.webp",
    "plate": "light"
   },
   "fiat": {
-   "file": "assets/img/brands/brand-fiat.webp",
+   "file": "assets/img/brands-20261231b/brand-fiat.webp",
    "plate": "light"
   },
   "ford": {
-   "file": "assets/img/brands/brand-ford.webp",
+   "file": "assets/img/brands-20261231b/brand-ford.webp",
    "plate": "light"
   },
   "forthing": {
-   "file": "assets/img/brands/brand-forthing.webp",
+   "file": "assets/img/brands-20261231b/brand-forthing.webp",
    "plate": "light",
    "crop": "emblem only, wordmark left out"
   },
   "gac": {
-   "file": "assets/img/brands/brand-gac.webp",
+   "file": "assets/img/brands-20261231b/brand-gac.webp",
    "plate": "light"
   },
   "geely": {
-   "file": "assets/img/brands/brand-geely.webp",
+   "file": "assets/img/brands-20261231b/brand-geely.webp",
    "plate": "light"
   },
   "great-wall": {
-   "file": "assets/img/brands/brand-great-wall.webp",
+   "file": "assets/img/brands-20261231b/brand-great-wall.webp",
    "plate": "light"
   },
   "haval": {
-   "file": "assets/img/brands/brand-haval.webp",
+   "file": "assets/img/brands-20261231b/brand-haval.webp",
    "plate": "light"
   },
   "honda": {
-   "file": "assets/img/brands/brand-honda.webp",
+   "file": "assets/img/brands-20261231b/brand-honda.webp",
    "plate": "light"
   },
   "hongqi": {
-   "file": "assets/img/brands/brand-hongqi.webp",
+   "file": "assets/img/brands-20261231b/brand-hongqi.webp",
    "plate": "light"
   },
   "hyundai": {
-   "file": "assets/img/brands/brand-hyundai.webp",
+   "file": "assets/img/brands-20261231b/brand-hyundai.webp",
    "plate": "light"
   },
   "icar": {
-   "file": "assets/img/brands/brand-icar.webp",
+   "file": "assets/img/brands-20261231b/brand-icar.webp",
    "plate": "light"
   },
   "im": {
-   "file": "assets/img/brands/brand-im.webp",
+   "file": "assets/img/brands-20261231b/brand-im.webp",
    "plate": "light"
   },
   "infiniti": {
-   "file": "assets/img/brands/brand-infiniti.webp",
+   "file": "assets/img/brands-20261231b/brand-infiniti.webp",
    "plate": "light"
   },
   "jac": {
-   "file": "assets/img/brands/brand-jac.webp",
+   "file": "assets/img/brands-20261231b/brand-jac.webp",
    "plate": "light"
   },
   "jaecoo": {
-   "file": "assets/img/brands/brand-jaecoo.webp",
+   "file": "assets/img/brands-20261231b/brand-jaecoo.webp",
    "plate": "light"
   },
   "jaguar": {
-   "file": "assets/img/brands/brand-jaguar.webp",
+   "file": "assets/img/brands-20261231b/brand-jaguar.webp",
    "plate": "light"
   },
   "jeep": {
-   "file": "assets/img/brands/brand-jeep.webp",
+   "file": "assets/img/brands-20261231b/brand-jeep.webp",
    "plate": "light"
   },
   "jetour": {
-   "file": "assets/img/brands/brand-jetour.webp",
+   "file": "assets/img/brands-20261231b/brand-jetour.webp",
    "plate": "light"
   },
   "kaiyi": {
-   "file": "assets/img/brands/brand-kaiyi.webp",
+   "file": "assets/img/brands-20261231b/brand-kaiyi.webp",
    "plate": "light",
    "crop": "emblem only, wordmark left out"
   },
   "kgm": {
-   "file": "assets/img/brands/brand-kgm.webp",
+   "file": "assets/img/brands-20261231b/brand-kgm.webp",
    "plate": "light"
   },
   "kia": {
-   "file": "assets/img/brands/brand-kia.webp",
+   "file": "assets/img/brands-20261231b/brand-kia.webp",
    "plate": "light"
   },
   "lamborghini": {
-   "file": "assets/img/brands/brand-lamborghini.webp",
+   "file": "assets/img/brands-20261231b/brand-lamborghini.webp",
    "plate": "light"
   },
   "land-rover": {
-   "file": "assets/img/brands/brand-land-rover.webp",
+   "file": "assets/img/brands-20261231b/brand-land-rover.webp",
    "plate": "light"
   },
   "lexus": {
-   "file": "assets/img/brands/brand-lexus.webp",
+   "file": "assets/img/brands-20261231b/brand-lexus.webp",
    "plate": "light"
   },
   "li": {
-   "file": "assets/img/brands/brand-li.webp",
+   "file": "assets/img/brands-20261231b/brand-li.webp",
    "plate": "light"
   },
   "lynk-co": {
-   "file": "assets/img/brands/brand-lynk-co.webp",
+   "file": "assets/img/brands-20261231b/brand-lynk-co.webp",
    "plate": "light"
   },
   "maserati": {
-   "file": "assets/img/brands/brand-maserati.webp",
+   "file": "assets/img/brands-20261231b/brand-maserati.webp",
    "plate": "light"
   },
   "mazda": {
-   "file": "assets/img/brands/brand-mazda.webp",
+   "file": "assets/img/brands-20261231b/brand-mazda.webp",
    "plate": "light"
   },
   "mercedes-benz": {
-   "file": "assets/img/brands/brand-mercedes-benz.webp",
+   "file": "assets/img/brands-20261231b/brand-mercedes-benz.webp",
    "plate": "light"
   },
   "mg": {
-   "file": "assets/img/brands/brand-mg.webp",
+   "file": "assets/img/brands-20261231b/brand-mg.webp",
    "plate": "light"
   },
   "mitsubishi": {
-   "file": "assets/img/brands/brand-mitsubishi.webp",
+   "file": "assets/img/brands-20261231b/brand-mitsubishi.webp",
    "plate": "light"
   },
   "nissan": {
-   "file": "assets/img/brands/brand-nissan.webp",
+   "file": "assets/img/brands-20261231b/brand-nissan.webp",
    "plate": "light"
   },
   "opel": {
-   "file": "assets/img/brands/brand-opel.webp",
+   "file": "assets/img/brands-20261231b/brand-opel.webp",
    "plate": "light"
   },
   "peugeot": {
-   "file": "assets/img/brands/brand-peugeot.webp",
+   "file": "assets/img/brands-20261231b/brand-peugeot.webp",
    "plate": "light"
   },
   "porsche": {
-   "file": "assets/img/brands/brand-porsche.webp",
+   "file": "assets/img/brands-20261231b/brand-porsche.webp",
    "plate": "light"
   },
   "renault": {
-   "file": "assets/img/brands/brand-renault.webp",
+   "file": "assets/img/brands-20261231b/brand-renault.webp",
    "plate": "light"
   },
   "rising": {
-   "file": "assets/img/brands/brand-rising.webp",
+   "file": "assets/img/brands-20261231b/brand-rising.webp",
    "plate": "light"
   },
   "roewe": {
-   "file": "assets/img/brands/brand-roewe.webp",
+   "file": "assets/img/brands-20261231b/brand-roewe.webp",
    "plate": "light"
   },
   "rolls-royce": {
-   "file": "assets/img/brands/brand-rolls-royce.webp",
+   "file": "assets/img/brands-20261231b/brand-rolls-royce.webp",
    "plate": "light"
   },
   "rox": {
-   "file": "assets/img/brands/brand-rox.webp",
+   "file": "assets/img/brands-20261231b/brand-rox.webp",
    "plate": "light"
   },
   "seat": {
-   "file": "assets/img/brands/brand-seat.webp",
+   "file": "assets/img/brands-20261231b/brand-seat.webp",
    "plate": "light"
   },
   "skoda": {
-   "file": "assets/img/brands/brand-skoda.webp",
+   "file": "assets/img/brands-20261231b/brand-skoda.webp",
    "plate": "light"
   },
   "soueast": {
-   "file": "assets/img/brands/brand-soueast.webp",
+   "file": "assets/img/brands-20261231b/brand-soueast.webp",
    "plate": "dark"
   },
   "ssangyong": {
-   "file": "assets/img/brands/brand-ssangyong.webp",
+   "file": "assets/img/brands-20261231b/brand-ssangyong.webp",
    "plate": "light"
   },
   "subaru": {
-   "file": "assets/img/brands/brand-subaru.webp",
+   "file": "assets/img/brands-20261231b/brand-subaru.webp",
    "plate": "light"
   },
   "tesla": {
-   "file": "assets/img/brands/brand-tesla.webp",
+   "file": "assets/img/brands-20261231b/brand-tesla.webp",
    "plate": "light"
   },
   "toyota": {
-   "file": "assets/img/brands/brand-toyota.webp",
+   "file": "assets/img/brands-20261231b/brand-toyota.webp",
    "plate": "light"
   },
   "volkswagen": {
-   "file": "assets/img/brands/brand-volkswagen.webp",
+   "file": "assets/img/brands-20261231b/brand-volkswagen.webp",
    "plate": "light"
   },
   "volvo": {
-   "file": "assets/img/brands/brand-volvo.webp",
+   "file": "assets/img/brands-20261231b/brand-volvo.webp",
    "plate": "light"
   },
   "xpeng": {
-   "file": "assets/img/brands/brand-xpeng.webp",
+   "file": "assets/img/brands-20261231b/brand-xpeng.webp",
    "plate": "light"
   },
   "zeekr": {
-   "file": "assets/img/brands/brand-zeekr.webp",
+   "file": "assets/img/brands-20261231b/brand-zeekr.webp",
    "plate": "light"
   }
  }
