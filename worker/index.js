@@ -578,6 +578,21 @@ async function readRepoFile(env, file) {
     if (!pub.ok) return null;
     return await pub.text();
   };
+  /* الملفات الكبيرة (الكتالوج ١.١ ميجا) بترجع من contents API بحقل content فاضي،
+     والريبو خاص فالقراءة من raw من غير توكن بترجع 404. الحل: نفس المسار بترويسة
+     raw اللي بترجع الملف كامل بالتوكن. ده اللي كان بيخلي نشر «الأكثر مبيعاً»
+     وقطع الكيت يقول «الكتالوج مش موجود في الريبو». */
+  if (env.GITHUB_TOKEN) {
+    try {
+      const rr = await fetch('https://api.github.com/repos/' + repo + '/contents/' + file + '?ref=main', {
+        headers: Object.assign({}, ghHeaders(env), { accept: 'application/vnd.github.raw' })
+      });
+      if (rr.ok) {
+        const t = await rr.text();
+        if (t) return t;
+      }
+    } catch (e) {}
+  }
   let r = null;
   if (env.GITHUB_TOKEN) {
     try { r = await fetch('https://api.github.com/repos/' + repo + '/contents/' + file + '?ref=main', { headers: ghHeaders(env) }); }
