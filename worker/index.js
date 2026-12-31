@@ -1676,6 +1676,28 @@ const SCREENS_CSS = `
 .screens-az::-webkit-scrollbar{display:none}
 .screens-az .az{border:0;background:transparent;color:#4b5b52;border-radius:6px;min-width:0;padding:2px 0;font:inherit;font-size:.68rem;cursor:pointer;line-height:1;text-align:center}
 .screens-az .az.on{background:#0b7a3b;color:#fff}
+
+.scr-row{display:grid;grid-template-columns:1fr;gap:12px;align-items:end}
+@media(min-width:700px){.scr-row{grid-template-columns:1.15fr 1fr 1fr}}
+.scr-f-brand{position:relative}
+.scr-brand-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:start;cursor:pointer;min-height:44px}
+.scr-brand-btn .scr-caret{opacity:.55;font-size:.8rem}
+.scr-brand-btn img{width:22px;height:22px;object-fit:contain;vertical-align:-5px;margin-inline-end:6px}
+.scr-pop{position:absolute;z-index:80;inset-inline:0;top:calc(100% + 8px);background:#fff;border:1px solid #dbe7df;border-radius:16px;
+  box-shadow:0 18px 40px rgba(11,26,18,.18);padding:12px;display:flex;flex-direction:column;gap:10px;max-height:min(66vh,430px)}
+.scr-pop[hidden]{display:none}
+.scr-q{width:100%;font:inherit;padding:10px 12px;border:1px solid #dbe7df;border-radius:12px;background:#fff}
+.scr-brands{overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:2px}
+@media(min-width:560px){.scr-brands{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.scr-b{display:flex;align-items:center;gap:8px;border:1px solid #e3ece7;border-radius:12px;padding:8px;background:#fff;cursor:pointer;font:inherit;font-size:.85rem;text-align:start;color:inherit}
+.scr-b:hover{border-color:#b9d6c6}
+.scr-b.on{border-color:#0b7a3b;box-shadow:0 0 0 2px rgba(11,122,59,.16)}
+.scr-b .bl{width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center;border-radius:6px;background:#f4f7f5;overflow:hidden}
+.scr-b .bl.is-dark{background:#0b1a12}
+.scr-b .bl img{width:22px;height:22px;object-fit:contain;display:block}
+.scr-res{margin-top:16px}
+.scr-res:empty{display:none}
+.screens-az .az.is-off{opacity:.35}
 `;
 
 function normAscii(v) {
@@ -1687,65 +1709,166 @@ const SCREENS_JS = String.raw`(function(){
   var raw=document.getElementById('scrData');
   if(!raw) return;
   try{ D=JSON.parse(raw.textContent); }catch(e){ return; }
-  var B=document.getElementById('scrBrand'),M=document.getElementById('scrModel'),Y=document.getElementById('scrYear'),G=document.getElementById('scrGo');
-  if(!B||!M||!Y||!G) return;
   var en=document.documentElement.lang==='en';
-  var PICK=en?'Choose':'اختار';
-  var cur=[];
+  var Bbtn=document.getElementById('scrBrandBtn'),Bval=document.getElementById('scrBrandVal'),
+      Bpop=document.getElementById('scrBrandPop'),Blist=document.getElementById('scrBrandList'),
+      Bq=document.getElementById('scrQ'),Az=document.getElementById('scrAz'),
+      M=document.getElementById('scrModel'),Y=document.getElementById('scrYear'),
+      R=document.getElementById('scrRes');
+  if(!Bbtn||!M||!Y||!R) return;
+  var T={
+    allModels:en?'All models':'كل الموديلات',
+    anyYear:en?'Any year':'كل السنوات',
+    none:en?'No screens for that choice yet.':'مفيش شاشة للاختيار ده لسه.',
+    noBrand:en?'No make with that name':'مفيش ماركة بالاسم ده',
+    pick:en?'Choose the make':'اختار الماركة'
+  };
+  var st={b:'',m:'',y:''}, letter='', q='', logos={};
+
+  function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function opt(v,t){var o=document.createElement('option');o.value=v;o.textContent=t;return o;}
+
+  /* الماركات بتتاخد من الكروت نفسها: أي ماركة ليها كارت شاشة بتظهر، والباقي لأ.
+     الترتيب أبجدي لاتيني لأن أسماء الماركات لاتينية، والاسم زي ما هو مكتوب. */
+  var brands=[], seen={};
+  D.forEach(function(d){ if(!seen[d.b]){ seen[d.b]=1; brands.push({id:d.b,name:d.bn||d.b}); } });
+  brands.sort(function(a,b){return String(a.name).localeCompare(String(b.name),'en',{numeric:true,sensitivity:'base'});});
+  function initialOf(b){var c=String(b.name||'').trim().charAt(0).toUpperCase();return /[A-Z]/.test(c)?c:'';}
+
+  function mark(b){
+    var L=logos[b.id];
+    if(!L||!L.file) return '<span class="bl is-empty" aria-hidden="true"></span>';
+    return '<span class="bl'+(L.plate==='dark'?' is-dark':'')+'"><img src="'+esc(L.file)+'" alt="" width="192" height="192" loading="lazy" decoding="async"></span>';
+  }
+  function paintAz(){
+    var have={}; brands.forEach(function(b){var k=initialOf(b); if(k) have[k]=(have[k]||0)+1;});
+    var out='<button type="button" class="az'+(letter?'':' on')+'" data-letter="" aria-pressed="'+(letter?'false':'true')+'">'+(en?'ALL':'كل')+'</button>';
+    for(var i=65;i<=90;i++){
+      var L=String.fromCharCode(i),n=have[L]||0;
+      out+='<button type="button" class="az'+(n?'':' is-off')+(letter===L?' on':'')+'" data-letter="'+L+'"'+(n?'':' disabled')+
+        ' aria-pressed="'+(letter===L?'true':'false')+'">'+L+'</button>';
+    }
+    Az.innerHTML=out;
+  }
+  function paintBrands(){
+    var list=brands.filter(function(b){
+      if(letter && initialOf(b)!==letter) return false;
+      if(q && String(b.name).toLowerCase().indexOf(q)<0) return false;
+      return true;
+    });
+    Blist.innerHTML = list.length ? list.map(function(b){
+      return '<button type="button" class="scr-b'+(st.b===b.id?' on':'')+'" role="option" aria-selected="'+(st.b===b.id?'true':'false')+'" data-b="'+esc(b.id)+'">'+
+        mark(b)+'<span>'+esc(b.name)+'</span></button>';
+    }).join('') : '<p class="muted">'+T.noBrand+'</p>';
+    paintAz();
+  }
+  function yearsText(d){
+    return (d.y||[]).map(function(r){return r[0]===r[1]?String(r[0]):r[0]+'-'+r[1];}).join(' · ');
+  }
+  function covers(d,yr){ return (d.y||[]).some(function(r){return yr>=r[0]&&yr<=r[1];}); }
+  function paintRes(){
+    if(!st.b){ R.innerHTML=''; return; }
+    var list=D.filter(function(d){
+      if(d.b!==st.b) return false;
+      if(st.m && d.id!==st.m) return false;
+      if(st.y && !covers(d,+st.y)) return false;
+      return true;
+    });
+    if(!list.length){ R.innerHTML='<p class="muted">'+T.none+'</p>'; return; }
+    R.innerHTML=list.map(function(d){
+      return '<a class="screens-card" href="/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(d.id)+'">'+
+        (d.img?'<img src="'+esc(d.img)+'" alt="" loading="lazy" decoding="async">':'')+
+        '<span class="screens-name">'+esc(d.m)+'</span>'+
+        (yearsText(d)?'<span class="screens-years">'+esc(yearsText(d))+'</span>':'')+'</a>';
+    }).join('');
+  }
   function fillModels(){
-    cur=D.filter(function(d){return d.bn===B.value});
-    M.innerHTML='';M.appendChild(opt('',PICK));
-    cur.forEach(function(d,i){M.appendChild(opt(String(i),d.m))});
-    M.disabled=!cur.length;
-    Y.innerHTML='';Y.appendChild(opt('',PICK));Y.disabled=true;
-    G.disabled=true;
+    var list=D.filter(function(d){return d.b===st.b;});
+    M.innerHTML=''; M.appendChild(opt('',T.allModels));
+    list.forEach(function(d){ M.appendChild(opt(d.id,d.m)); });
+    M.disabled=!list.length;
+    Y.innerHTML=''; Y.appendChild(opt('',T.anyYear)); Y.disabled=!list.length;
+    if(list.length){
+      var ys=[];
+      list.forEach(function(d){(d.y||[]).forEach(function(r){for(var v=r[0];v<=r[1];v++) ys.push(v);});});
+      ys=ys.filter(function(v,i){return ys.indexOf(v)===i;}).sort(function(a,b){return b-a;});
+      ys.forEach(function(v){Y.appendChild(opt(String(v),String(v)));});
+    }
   }
-  function fillYears(){
-    var d=cur[+M.value];
-    Y.innerHTML='';Y.appendChild(opt('',PICK));
-    if(!d){Y.disabled=true;G.disabled=true;return}
-    var ys=[];
-    (d.y||[]).forEach(function(r){for(var y=r[0];y<=r[1];y++)ys.push(y)});
-    ys=ys.filter(function(v,i){return ys.indexOf(v)===i}).sort();
-    ys.forEach(function(y){Y.appendChild(opt(String(y),String(y)))});
-    Y.disabled=!ys.length;G.disabled=false;
+  function openPop(on){
+    Bpop.hidden=!on;
+    Bbtn.setAttribute('aria-expanded',on?'true':'false');
+    if(on){ paintBrands(); if(Bq) setTimeout(function(){Bq.focus();},30); }
   }
-  B.addEventListener('change',fillModels);
-  M.addEventListener('change',fillYears);
-  G.addEventListener('click',function(){
-    var d=cur[+M.value];if(!d)return;
-    location.href='/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(d.id);
+  Bbtn.addEventListener('click',function(e){ e.preventDefault(); openPop(Bpop.hidden); });
+  document.addEventListener('click',function(e){
+    if(Bpop.hidden) return;
+    if(Bpop.contains(e.target)||Bbtn.contains(e.target)) return;
+    openPop(false);
   });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!Bpop.hidden) openPop(false); });
+  Blist.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-b]'):null;
+    if(!b) return;
+    st.b=b.getAttribute('data-b'); st.m=''; st.y='';
+    var nm=b.textContent.trim();
+    Bval.textContent=nm;
+    fillModels(); paintRes(); paintBrands(); openPop(false);
+    if(R.scrollIntoView) R.scrollIntoView({block:'nearest'});
+  });
+  Az.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-letter]'):null;
+    if(!b) return;
+    var L=b.getAttribute('data-letter')||'';
+    letter=(L&&L!==letter)?L:'';
+    paintBrands();
+  });
+  if(Bq) Bq.addEventListener('input',function(){ q=String(Bq.value||'').trim().toLowerCase(); paintBrands(); });
+  M.addEventListener('change',function(){ st.m=M.value||''; paintRes(); });
+  Y.addEventListener('change',function(){ st.y=Y.value||''; paintRes(); });
+
+  fetch('/assets/data/brand-logos.json').then(function(r){return r.json();}).then(function(j){
+    logos=(j&&j.brands)||{};
+    if(!Bpop.hidden) paintBrands();
+  }).catch(function(){});
+  paintBrands();
 })();`;
 
 function screensBody(doc, en) {
   const cards = (doc && Array.isArray(doc.cards)) ? doc.cards : [];
   const T = en
-    ? { h1: 'Screens & gauges', p: 'Pre-cut TPU protectors for the touchscreen, the digital cluster and the piano-black surfaces. Pick your model to open its screen page.',
-        brand: 'Brand', model: 'Model', year: 'Year', go: 'Show', pick: 'Choose', empty: 'Screen cards are being added now. Check back shortly.' }
-    : { h1: 'الشاشات والعدادات', p: 'فيلم TPU مقصوص لحماية شاشة اللمس والعدادات الرقمية والبيانو بلاك. اختار موديلك تفتح صفحة الشاشة بتاعته.',
-        brand: 'الماركة', model: 'الموديل', year: 'السنة', go: 'اعرض', pick: 'اختار', empty: 'كروت الشاشات بتتضاف دلوقتي. ارجع لنا بعد شوية.' };
+    ? { h1: 'Screens & gauges', p: 'Pre-cut TPU protectors for the touchscreen, the digital cluster and the piano-black surfaces. Pick your make to see its models.',
+        brand: 'Make', model: 'Model (optional)', year: 'Year (optional)', pick: 'Choose the make', empty: 'Screen cards are being added now. Check back shortly.',
+        allModels: 'All models', anyYear: 'Any year', searchPh: 'Type the make', letters: 'Make letters',
+        none: 'No screens for that choice yet.', noBrand: 'No make with that name' }
+    : { h1: 'الشاشات والعدادات', p: 'فيلم TPU مقصوص لحماية شاشة اللمس والعدادات الرقمية والبيانو بلاك. اختار ماركتك وشوف موديلاتها.',
+        brand: 'الماركة', model: 'الموديل (اختياري)', year: 'السنة (اختياري)', pick: 'اختار الماركة', empty: 'كروت الشاشات بتتضاف دلوقتي. ارجع لنا بعد شوية.',
+        allModels: 'كل الموديلات', anyYear: 'كل السنوات', searchPh: 'اكتب اسم الماركة', letters: 'حروف الماركات',
+        none: 'مفيش شاشة للاختيار ده لسه.', noBrand: 'مفيش ماركة بالاسم ده' };
   let out = '<article class="guide screens-page"><h1>' + T.h1 + '</h1><p>' + T.p + '</p>';
   if (!cards.length) return out + '<p class="muted">' + T.empty + '</p></article>';
   /* بحث واحد بالماركة والموديل والسنة، بنفس شكل بحث الرئيسية (طلب محمود، ٣١ ديسمبر).
      مفيش شبكة كروت ولا شريط حروف. الاختيار بيفتح صفحة الشاشة على طول. */
   const data = cards.map(function (c) {
     const ys = (c.years || []).map(function (r) { return Array.isArray(r) ? r : [r, r]; });
-    return { b: c.brand, bn: c.brandName || c.brand, m: c.model, id: c.modelId, y: ys };
+    return { b: c.brand, bn: c.brandName || c.brand, m: c.model, id: c.modelId, y: ys, img: c.image || '' };
   });
-  out += '<div class="scr-pick"><div class="scr-pick-in">' +
-    '<div class="scr-f"><label class="scr-lab" for="scrBrand">' + T.brand + '</label>' +
-    '<select id="scrBrand" class="scr-sel"><option value="">' + T.pick + '</option>' +
-    Array.from(new Set(data.map(function (d) { return d.bn; }))).sort(function (a, b) { return String(a).localeCompare(String(b), 'en'); })
-      .map(function (bn) { return '<option value="' + esc(bn) + '">' + esc(bn) + '</option>'; }).join('') +
-    '</select></div>' +
-    '<div class="scr-f"><label class="scr-lab" for="scrModel">' + T.model + '</label>' +
-    '<select id="scrModel" class="scr-sel" disabled><option value="">' + T.pick + '</option></select></div>' +
-    '<div class="scr-f"><label class="scr-lab" for="scrYear">' + T.year + '</label>' +
-    '<select id="scrYear" class="scr-sel" disabled><option value="">' + T.pick + '</option></select></div>' +
-    '<button type="button" id="scrGo" class="btn btn-green scr-go" disabled>' + T.go + '</button>' +
+  out += '<div class="scr-pick"><div class="scr-row">' +
+    '<div class="scr-f scr-f-brand">' +
+    '<span class="scr-lab" id="scrBrandLab">' + T.brand + '</span>' +
+    '<button type="button" class="scr-sel scr-brand-btn" id="scrBrandBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="scrBrandLab">' +
+    '<span id="scrBrandVal">' + T.pick + '</span><span class="scr-caret" aria-hidden="true">&#9662;</span></button>' +
+    '<div class="scr-pop" id="scrBrandPop" hidden>' +
+    '<input id="scrQ" class="scr-q" type="search" autocomplete="off" placeholder="' + T.searchPh + '" aria-label="' + T.searchPh + '">' +
+    '<div class="screens-az" id="scrAz" role="group" aria-label="' + T.letters + '"></div>' +
+    '<div class="scr-brands" id="scrBrandList" role="listbox" aria-label="' + T.brand + '"></div>' +
     '</div></div>' +
+    '<div class="scr-f"><label class="scr-lab" for="scrModel">' + T.model + '</label>' +
+    '<select id="scrModel" class="scr-sel" disabled><option value="">' + T.allModels + '</option></select></div>' +
+    '<div class="scr-f"><label class="scr-lab" for="scrYear">' + T.year + '</label>' +
+    '<select id="scrYear" class="scr-sel" disabled><option value="">' + T.anyYear + '</option></select></div>' +
+    '</div>' +
+    '<div class="screens-grid scr-res" id="scrRes" aria-live="polite"></div></div>' +
     '<script type="application/json" id="scrData">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>' +
     '<script src="/screens.js" defer></script>';
   return out + '</article>';
@@ -7052,40 +7175,6 @@ async function runKvBackup(env) {
   return status;
 }
 
-/* ---- زينة رأس السنة ٢٠٢٧ (موسمية) ----
-   زينة CSS بس: إطار ذهبي رفيع على أطراف الصفحة وخط ذهبي فوق، من غير أي صورة
-   أو جافاسكريبت، فمفيش وزن على الموبايل ومفيش حاجة بتغطي نص أو زر (كل العناصر
-   pointer-events:none وبره منطقة المحتوى). لو الجهاز طالب تقليل الحركة، الوهج
-   بيتوقف. بتتحقن لكل صفحة HTML من مكان واحد. */
-const SEASON_CSS = '<style id="ny27-css">'
-  + '#ny27-frame{position:fixed;inset:10px;border:1px solid rgba(212,180,90,.20);border-radius:16px;pointer-events:none;z-index:2147483000}'
-  + '#ny27-frame:before{content:"";position:absolute;inset:-1px -1px auto -1px;height:3px;border-radius:16px 16px 0 0;background:linear-gradient(90deg,rgba(212,180,90,0),#d4b45a 16%,#efe1b0 50%,#d4b45a 84%,rgba(212,180,90,0));animation:ny27glow 7s ease-in-out infinite}'
-  + '#ny27-frame:after{content:"";position:absolute;inset:auto -1px -1px -1px;height:1px;background:linear-gradient(90deg,transparent,rgba(140,198,62,.45),transparent)}'
-  + '#ny27-year{position:fixed;inset-inline-end:22px;bottom:18px;z-index:2147483001;pointer-events:none;font:600 11px/1 system-ui,sans-serif;letter-spacing:.14em;color:#0d0d0d;background:linear-gradient(135deg,#efe1b0,#d4b45a);padding:6px 11px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35)}'
-  + '@keyframes ny27glow{0%,100%{opacity:.72}50%{opacity:1}}'
-  + '@media (max-width:900px){#ny27-year{display:none}}'
-  + '@media (max-width:640px){#ny27-frame{inset:5px;border-radius:10px}#ny27-frame:before{height:2px;border-radius:10px 10px 0 0}}'
-  + '@media (prefers-reduced-motion:reduce){#ny27-frame:before{animation:none}}'
-  + '</style>';
-const SEASON_MARK = '<div id="ny27-frame" aria-hidden="true"></div><span id="ny27-year" aria-hidden="true">2027</span>';
-
-async function withSeason(request, res) {
-  try {
-    const u = new URL(request.url);
-    if (/^\/(admin|api)\b/.test(u.pathname)) return res;
-    if (res.headers.get('content-type', '').indexOf('text/html') < 0) return res;
-    if (res.status === 204 || res.status === 206) return res;
-    const html = await res.text();
-    if (html.indexOf('id="ny27-frame"') > -1) return new Response(html, res);
-    let out = html.replace('</head>', SEASON_CSS + '</head>');
-    out = out.replace(/<body([^>]*)>/i, '<body$1>' + SEASON_MARK);
-    const h = new Headers(res.headers);
-    h.delete('content-length');
-    h.delete('content-encoding');
-    return new Response(out, { status: res.status, headers: h });
-  } catch (e) { return res; }
-}
-
 export default {
   /* كرون كلاودفلير: نسخة احتياطية من حالة البانل. مش بتلمس الموقع. */
   async scheduled(event, env, ctx) {
@@ -7098,7 +7187,6 @@ export default {
       } catch (e) { /* النسخة الجاية تحاول تاني */ }
     })());
   },
-
   async fetch(request, env, ctx) {
     /* الدومين الجديد هو العنوان الرسمي للموقع. أي طلب جاي على لينك workers.dev
        بيحوّل 301 على inshieldprotection.com بنفس المسار والاستعلام، عشان جوجل
@@ -7107,6 +7195,6 @@ export default {
     if (reqUrl.hostname === 'inshield-catalogue.inshield-eg.workers.dev') {
       return Response.redirect('https://inshieldprotection.com' + reqUrl.pathname + reqUrl.search, 301);
     }
-    return withTexts(env, request, withSeason(request, withSecurityHeaders(await handleRequest(request, env, ctx))));
+    return withTexts(env, request, withSecurityHeaders(await handleRequest(request, env, ctx)));
   }
 };
