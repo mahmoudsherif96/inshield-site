@@ -5483,7 +5483,33 @@ export const BOOKADMIN_JS = String.raw`(function(){
     if(b&&b.getAttribute('data-go')==='bookform')setTimeout(boot,60);
   },false);
   if(document.readyState!=='loading')setTimeout(boot,500);else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,500);});
-})();`;
+})();
+
+/* ---------- معاينة قبل النشر لكل الأجزاء ----------
+   كل جزء عنده مسودة، والزرار ده بيعمل توكن مؤقت بيعرض المسودة لصاحب الموقع
+   بس (الزوار مش بيشوفوها)، وبيفتحها في أوفرلاي التلات مقاسات. الحاجة
+   اللي على السيرفر في worker/preview.js: بتلفّ التخزين وقت الطلب ده بس. */
+(function(){
+  var PVB={slides:['slides','/'],faq:['faq','/#faq'],gallery:['gallery','/work'],brands:['brands','/brands'],reviews:['reviews','/#reviews'],featured:['featured','/electric'],theme:['theme','/'],fonts:['fonts','/']};
+  Object.keys(PVB).forEach(function(area){
+    var card=document.querySelector('.area[data-area="'+area+'"] section.card');
+    if(!card||card.querySelector('[data-pv]'))return;
+    var wrap=document.createElement('div');
+    wrap.setAttribute('style','margin-top:12px;display:flex;gap:8px;flex-wrap:wrap');
+    var b=document.createElement('button');
+    b.type='button';b.className='ghost';b.setAttribute('data-pv',area);b.textContent='معاينة قبل النشر';
+    b.addEventListener('click',async function(){
+      b.disabled=true;
+      var j;try{j=await api('preview/mint',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({part:PVB[area][0],path:PVB[area][1]})});}catch(e){j=null;}
+      b.disabled=false;
+      if(!j||!j.ok){toast((j&&j.error)||'المعاينة مش متاحة');return;}
+      openPreview(j.url);
+    });
+    wrap.appendChild(b);
+    card.appendChild(wrap);
+  });
+})();
+`;
 
 export const STOCK_JS = String.raw`(function(){
   var box=null,loaded=false,S={items:[],leftTotal:0,lowCount:0};

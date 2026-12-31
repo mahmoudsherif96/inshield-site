@@ -32,6 +32,7 @@ import { commitFiles, ghHeaders } from './commit.js';
 import { withTexts, textsApi } from './texts.js';
 import { pagesApi, rootInner as pgRootInner, PAGE_DEFS, pageMetaOverrides, readImageOverrides, guideMapFor } from './pages.js';
 import { siteApi, withSiteData, readSiteLive } from './sitedata.js';
+import { previewEnv, mintPreview } from './preview.js';
 import { validateItems, MAX_ITEMS } from './gallery.js';
 import { pathFor, brandPath, buildIndex, resolve as resolvePath, SECTIONS } from './routes.js';
 import { buildSsr } from './ssr.js';
@@ -224,6 +225,8 @@ export const ROUTE_PERMS = {
   'POST texts/publish': ['texts.publish'],
   'POST texts/preview': ['texts.edit'],
   'POST texts/discard': ['texts.edit'],
+  /* معاينة قبل النشر: توكن مؤقت بيعرض المسودة لصاحب الموقع بس */
+  'POST preview/mint': ['slides.edit', 'faq.edit', 'gallery.edit', 'brands.edit', 'reviews.edit', 'featured.edit', 'theme.edit', 'fonts.edit', 'sections.edit', 'banners.edit'],
   /* بيانات الموقع: الأرقام والروابط واللوجو */
   'GET site-data': ['site.edit', 'site.publish'],
   'POST site-data/save': ['site.edit'],
@@ -2837,6 +2840,14 @@ async function apiInner(request, env, url, ctx) {
   const needPerm = ROUTE_PERMS[routeKey];
   if (needPerm && needPerm.length && !hasPerm(session.user, needPerm)) {
     return jsonResp({ ok: false, code: 'no_perm', need: needPerm, error: 'القسم ده مش من صلاحياتك' }, 403);
+  }
+
+  /* معاينة: بنعمل توكن للجزء، والطلب اللي جاي بيه بيشوف المسودة */
+  if (path === 'preview/mint' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) { body = {}; }
+    const r = await mintPreview(env, body && body.part, body && body.path);
+    return jsonResp(r, r.ok ? 200 : 400);
   }
 
   /* بيانات الموقع: واتساب، تليفون، سوشيال، لوكيشن، لوجو. مسودة ونشر. */
@@ -7442,9 +7453,13 @@ export default {
     if (reqUrl.hostname === 'inshield-catalogue.inshield-eg.workers.dev') {
       return Response.redirect('https://inshieldprotection.com' + reqUrl.pathname + reqUrl.search, 301);
     }
-    const siteRes = await withTexts(env, request, withSeason(request, withSecurityHeaders(await handleRequest(request, env, ctx))));
+    /* معاينة: لو الطلب جاي بلينك معاينة، التخزين بيرجّع المسودة للطلب ده بس */
+    let pvToken = '';
+    try { pvToken = new URL(request.url).searchParams.get('pv') || ''; } catch (e) { pvToken = ''; }
+    const effEnv = pvToken ? await previewEnv(env, pvToken) : env;
+    const siteRes = await withTexts(effEnv, request, withSeason(request, withSecurityHeaders(await handleRequest(request, effEnv, ctx))));
     /* بيانات الموقع آخر طبقة: الأرقام والروابط بتتستبدل في الـHTML النهائي،
        فبتغطي الصفحات الثابتة والـSSR وأي صفحة جديدة من غير ما تلمسها. */
-    return await withSiteData(env, request, siteRes);
+    return await withSiteData(effEnv, request, siteRes);
   }
 };
