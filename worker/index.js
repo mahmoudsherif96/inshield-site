@@ -1855,7 +1855,7 @@ const SCREENS_JS = String.raw`(function(){
     QRes.innerHTML=hits.map(function(d){
       return '<a class="scr-qrow" href="/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(d.id)+'">'+
         '<span class="scr-qb">'+esc(d.bn||d.b)+'</span>'+
-        '<span class="scr-qm">'+esc(d.m)+(yearsText(d)?' <span class="scr-qy">'+esc(yearsText(d))+'</span>':'')+'</span></a>';
+        '<span class="scr-qm" dir="ltr">'+esc(d.m)+(yearsText(d)?' <span class="scr-qy">\u00b7 '+esc(yearsText(d))+'</span>':'')+'</span></a>';
     }).join('');
     QRes.hidden=false;
   }
