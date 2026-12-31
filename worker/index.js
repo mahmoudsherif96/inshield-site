@@ -416,6 +416,47 @@ async function legacyOwner(env) {
   };
 }
 
+/* ===== زرع حساب المالك (مؤقت) =====
+   التخزين ماكانش فيه ملف مستخدمين أصلاً، والباسورد القديم مرفوض، ومفيش وصول
+   للتخزين من بره الوركر. البلوك ده بيزرع/يعدّل الحسابات مرة واحدة لكل بصمة
+   (token)، وبعدها مايشتغلش تاني. بيتشال بعد ما الدخول يتأكد. */
+const ADMIN_SEED = {
+  token: "seed-2026-12-31-a",
+  upsert: [
+    { user: "admin", hash: "pbkdf2$sha256$100000$iG5B6fTA_1ByEZxZJgjvcg$PxENhbyvpNHLfwsnlBFBWOSEkfgVJ5E9zGXtCRt0WMA" },
+    { user: "admin2", hash: "pbkdf2$sha256$100000$aRs8YaGsgCyzr9Usn-i-Iw$lGbbvMxcdCZkzkztR9ZsR_m_UOLdZuXQm3sBgVRH268" }
+  ],
+  remove: []
+};
+
+async function ensureAdminSeed(env) {
+  if (!env.CATALOGUE_KV) return;
+  try {
+    if ((await env.CATALOGUE_KV.get("admin:seed")) === ADMIN_SEED.token) return;
+    const doc = await readUsersDoc(env);
+    const users = doc ? doc.users.slice() : [];
+    ADMIN_SEED.upsert.forEach(function (s) {
+      const found = users.filter(function (u) { return String(u.user || "").toLowerCase() === s.user.toLowerCase(); })[0];
+      if (found) {
+        found.hash = s.hash; found.perms = [OWNER]; found.owner = true;
+        found.mustChange = false; found.epoch = Date.now();
+      } else {
+        users.push({
+          id: "u" + (users.length + 1) + "-" + s.user, user: s.user, hash: s.hash,
+          perms: [OWNER], owner: true, mustChange: false, epoch: Date.now(),
+          createdAt: new Date().toISOString()
+        });
+      }
+    });
+    ADMIN_SEED.remove.forEach(function (n) {
+      for (let i = users.length - 1; i >= 0; i--) if (String(users[i].user || "").toLowerCase() === n.toLowerCase()) users.splice(i, 1);
+    });
+    if (!users.length) return;
+    await writeUsersDoc(env, users);
+    await env.CATALOGUE_KV.put("admin:seed", ADMIN_SEED.token);
+  } catch (e) {}
+}
+
 async function listUsers(env) {
   const doc = await readUsersDoc(env);
   if (doc) return doc.users;
@@ -3448,6 +3489,7 @@ async function apiInner(request, env, url, ctx) {
   const method = request.method.toUpperCase();
 
   if (path === 'login' && method === 'POST') {
+    await ensureAdminSeed(env);
     const ip = clientIp(request);
     const loginKey = 'lock:login:' + ip;
     /* القفل بيمنع التخمين، مش بيمنع صاحب الحساب. بنتحقق من الباسورد الأول،
