@@ -448,14 +448,28 @@ const CRED_AR = {
   'cred.mark.1': 'أسماء الماركات وشعاراتها ملك أصحابها، ومستعملة هنا للتعريف بالعربية بس. مفيش بينا وبين أي ماركة علاقة رعاية أو اعتماد، ومفيش ماركة بتراجع أو بتقر الموقع ده.',
   'cred.mark.2': 'مفيش بينا وبين أي ماركة علاقة رعاية أو اعتماد، ومفيش ماركة بتراجع أو بتقر الموقع ده.'
 };
-function creditsBlock() {
+function creditsBlock(cat) {
   const HTML_KEYS = { 'cred.cabin.3': 1 };
+  /* سطور حقوق صور الكابينة: بتتولد من بيانات الكتالوج نفسها (المصور + الرخصة
+     + لينك المصدر). الصور اللي مالهاش مصدر مسجل مالهاش سطر هنا. */
+  const cabinItems = [];
+  for (const b of (cat && cat.brands) || []) {
+    for (const m of (b.models || [])) {
+      const c = m.photoCredit;
+      if (!c || !(c.ar || c.en)) continue;
+      const label = ((b.ar || b.name || '') + ' ' + (m.ar || m.name || '')).trim();
+      const txt = c.ar || c.en;
+      cabinItems.push('<li><b>' + esc(label) + '</b> — ' + esc(txt) +
+        (c.url ? ' — <a href="' + esc(c.url) + '" target="_blank" rel="noopener nofollow">Wikimedia Commons</a>' : '') + '</li>');
+    }
+  }
   const body = CRED_SECTIONS.map(function (sec) {
     const h = sec[0];
-    const items = sec[1].map(function (k) {
+    let items = sec[1].map(function (k) {
       if (HTML_KEYS[k]) return '<li><span data-i18n-html="' + k + '">' + CRED_AR[k] + '</span></li>';
       return '<li><span data-i18n="' + k + '">' + esc(CRED_AR[k]) + '</span></li>';
     }).join('');
+    if (h === 'cred.cabin.h' && cabinItems.length) items += cabinItems.join('');
     return '<div class="m-head"><h2 data-i18n="' + h + '">' + esc(CRED_AR[h]) + '</h2></div>' +
       '<ul class="cred-list">' + items + '</ul>';
   }).join('');
@@ -502,7 +516,7 @@ export function buildSsr(opts) {
         { h1: 'work.h1', p: 'work.p' });
       if (kind.name === 'search') return simpleBlock('بحث قطع الحماية — إن شيلد', 'دوّر على عربيتك أو على قطعة حماية معينة.', 'بحث',
         '<p class="ap-back"><a href="/models" data-i18n="work.allModels">كل الموديلات</a> · <a href="/brands" data-i18n="work.allMakes">كل الماركات</a></p>');
-      if (kind.name === 'credits') return creditsBlock();
+      if (kind.name === 'credits') return creditsBlock(cat);
     }
   } catch (e) { return ''; }
   return '';
