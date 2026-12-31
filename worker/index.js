@@ -7,13 +7,14 @@
    Secrets used: ADMIN_USER, ADMIN_PASS_HASH, SESSION_SECRET.
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
-import { loginPage, panelPage, LOGIN_JS, PANEL_JS, ORDERS_JS, WARRANTY_JS, GARAGE_JS, INLINE_JS } from './ui.js';
+import { loginPage, panelPage, LOGIN_JS, PANEL_JS, ORDERS_JS, SEO_JS, WARRANTY_JS, GARAGE_JS, INLINE_JS } from './ui.js';
 import { certViewHtml, CERT_VIEW_CSS } from './certview.js';
 import { buildPdfFromJpeg } from './certpdf.js';
 import { certPdfData } from './certdata.js';
 import { warrantyWindow, cairoToday } from './certdates.js';
 import { ordersList, ordersSave, ordersDelete, ordersCsv, publicOrder, ORDER_STATUSES, ORDER_SERVICES } from './orders.js';
 import { bookBody, BOOK_JS } from './book.js';
+import { seoRead, seoSave, seoHead, seoRedirect, trackHosts, trackJs, emptySeo, normPath, cleanSeo } from './seo.js';
 import { piecesPhrase, homeBlocks, fillHome } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateFaq, replaceFaq, MAX_FAQ } from './faq.js';
@@ -148,6 +149,7 @@ export const PERMS = [
   { id: 'home.publish', ar: 'نشر أقسام الرئيسية', desc: 'ينشر تعديل الأقسام على الموقع.', ownerOnly: true },
   { id: 'texts.edit', ar: 'نصوص الموقع', desc: 'يعدّل أي كلام ظاهر على الموقع من مكان واحد: عناوين، أزرار، فوتر، صفحات، أسئلة، ورسايل الواتساب. التعديل بيبان على الموقع فورًا.' },
   { id: 'texts.publish', ar: 'تثبيت نصوص الموقع', desc: 'يسجّل تعديلات النصوص في الريبو عشان تفضل بعد أي ديبلوي.', ownerOnly: true },
+  { id: 'seo.edit', ar: 'السيو وأكواد التتبع', desc: 'يعدّل عنوان ووصف أي صفحة، ويحوّل رابط قديم لرابط جديد، ويحط أكواد جوجل وفيسبوك وملف robots.' },
   { id: 'orders.read', ar: 'الطلبات والحجوزات', desc: 'يشوف الطلبات اللي جاية من الموقع، والحالة بتاعة كل طلب، وينزّل الشيت. قراءة وتعديل الحالة.' },
   { id: 'orders.manage', ar: 'إضافة طلب أو حذفه', desc: 'يضيف طلب بالإيد (طلب جاي على التليفون أو واتساب) أو يشيل طلب.' },
   { id: 'team.manage', ar: 'المستخدمين والصلاحيات', desc: 'يضيف حد ويحدد هو يشوف إيه، ويغيّر صلاحياته، ويشيله.' }
@@ -223,6 +225,8 @@ export const ROUTE_PERMS = {
   'POST backup/run': ['brands.publish'],
   /* سجل الضمان: بيانات عملا - بتتخزن في التخزين بس، ومش بتتكتب في الريبو
      العام ولا في نسخة الاحتياط اللي على فرع عام. */
+  'GET seo': ['seo.edit'],
+  'POST seo/save': ['seo.edit'],
   'GET orders': ['orders.read'],
   'POST orders/save': ['orders.read'],
   'POST orders/delete': ['orders.manage'],
@@ -1517,6 +1521,8 @@ function injectBanners(html, path) {
    قاعدتين صارمتين: القسم المخفي أو اللي مفيش فيه أي محتوى مش بيظهر في القائمة
    وصفحته بترجع 404، ومفيش قسم بيطلع صفحة فاضية في المنيو. */
 let SECTION_DOC = null;
+let SEO_DOC = emptySeo();
+let TRACK_HOSTS = [];
 /* سلاجات ماركات مكتوبة غلط وانتشرت برّه الموقع (لينك قديم على فيسبوك مثلاً).
    المفتاح هو الغلط والقيمة هي الصح: /brands/avartr/... بقى /brands/avatr/...
    بـ301، عشان اللينك القديم ما يفضلش 404. الحتة دي بتتحوّل لصفحة الموديل
@@ -3907,6 +3913,24 @@ async function api(request, env, url, ctx) {
 
   /* تشغيل النسخة الاحتياطية بالإيد. نفس اللي الكرون بيعمله، والزرار ده موجود
      عشان تتأكد إنها شغالة من غير ما تستنى ٦ ساعات. */
+  /* ---- السيو وأكواد التتبع ---- */
+  if (path === 'seo' && method === 'GET') {
+    const doc = await seoRead(env);
+    return jsonResp({ ok: true, doc: doc });
+  }
+  if (path === 'seo/save' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const doc = await seoSave(env, (body && body.doc) || {});
+    SEO_DOC = doc; TRACK_HOSTS = trackHosts(doc.track);
+    return jsonResp({ ok: true, doc: doc });
+  }
+  if (path === 'seo/track.js' && method === 'GET') {
+    const js = trackJs(SEO_DOC && SEO_DOC.track);
+    return new Response(js, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' } });
+  }
+
   /* ---- سجل الطلبات والحجوزات ---- */
   if (path === 'orders' && method === 'GET') {
     const items = await ordersList(env);
@@ -5037,6 +5061,18 @@ const SECURITY_HEADERS = {
 function withSecurityHeaders(res) {
   const out = new Response(res.body, res);
   for (const k in SECURITY_HEADERS) if (!out.headers.has(k)) out.headers.set(k, SECURITY_HEADERS[k]);
+  /* لو فيه أكواد تتبع مسجّلة من اللوحة، بنفتح نطاقاتها هي بس. */
+  if (TRACK_HOSTS && TRACK_HOSTS.length) {
+    const csp = String(out.headers.get('content-security-policy') || '');
+    if (csp) {
+      const add = TRACK_HOSTS.join(' ');
+      const next = csp
+        .replace("script-src 'self'", "script-src 'self' " + add)
+        .replace("connect-src 'self'", "connect-src 'self' " + add + " https://www.google-analytics.com")
+        .replace("img-src 'self'", "img-src 'self' " + add);
+      out.headers.set('content-security-policy', next);
+    }
+  }
   return out;
 }
 
@@ -5133,6 +5169,10 @@ async function faviconIco(env, request) {
 }
 
 function robotsTxt(url) {
+  /* لو صاحب الموقع كتب robots من اللوحة، بنستخدمه زي ما هو. */
+  if (SEO_DOC && SEO_DOC.robots) {
+    return new Response(SEO_DOC.robots.replace(/\r\n/g, '\n'), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=600' } });
+  }
   /* العنوان الرسمي دايمًا، حتى لو الطلب جاي من دومين workers.dev — عشان
      مايطلعش في robots أو sitemap عنوان تاني للموقع. */
   const base = 'https://inshieldprotection.com';
@@ -5474,7 +5514,11 @@ function jsonLdFor(kind, cat, hit, url) {
 
 function injectHead(html, head, canonical, noindex) {
   /* البانرات بتتحقن هنا، في نقطة واحدة، عشان كل صفحة بيبنيها السيرفر تعدي عليها. */
-  try { html = injectBanners(html, new URL(canonical).pathname); } catch (e) {}
+  let headPath = '/';
+  try { headPath = new URL(canonical).pathname; } catch (e) {}
+  try { html = injectBanners(html, headPath); } catch (e) {}
+  /* تعديلات السيو اللي من اللوحة بتغلب اللي الكود بيحسبه. */
+  try { head = seoHead(head, headPath, SEO_DOC); } catch (e) {}
   try { html = injectSectionNav(html, SECTION_DOC, false); } catch (e) {}
   const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   let out = html;
@@ -5498,6 +5542,14 @@ function injectHead(html, head, canonical, noindex) {
   const extra = '<meta property="og:url" content="' + esc(canonical) + '">' +
     (noindex ? '<meta name="robots" content="noindex,follow">' : '');
   out = out.replace('</head>', (out.indexOf('rel="canonical"') > -1 ? '' : canonicalTag) + extra + '\n</head>');
+  /* الكلمات المفتاحية (لو محددة من اللوحة) وأكواد التتبع كملف، لأن سياسة
+     المحتوى بتمنع أي سكربت جوّه الصفحة. */
+  try {
+    if (head.keywords) out = out.replace('</head>', '<meta name="keywords" content="' + esc(head.keywords) + '">\n</head>');
+    if (SEO_DOC.track && (SEO_DOC.track.ga || SEO_DOC.track.gtm || SEO_DOC.track.pixel || SEO_DOC.track.head || SEO_DOC.track.body)) {
+      if (out.indexOf('/track.js') < 0) out = out.replace('</body>', '<script src="/track.js" defer></script>\n</body>');
+    }
+  } catch (e) {}
   /* structured data للصفحة اللي بيبنيها السيرفر: بلوك واحد قبل </head>. */
   if (head.jsonld) out = out.replace('</head>', () => head.jsonld + '\n</head>');
   /* بيانات المحل على كل صفحة بيبنيها السيرفر، مش على الرئيسية بس */
@@ -5614,6 +5666,9 @@ async function serveRoute(env, request, url, memo) {
   }
   BANNER_DOC = await readBanners(env);
   SECTION_DOC = await readSections(env);
+  try { SEO_DOC = await seoRead(env); TRACK_HOSTS = trackHosts(SEO_DOC.track); } catch (e) { SEO_DOC = emptySeo(); TRACK_HOSTS = []; }
+  /* تحويل 301 من اللوحة: رابط قديم بيروح للجديد قبل أي حاجة تانية. */
+  try { const to = seoRedirect(url.pathname, SEO_DOC); if (to) return Response.redirect(url.origin + to, 301); } catch (e) {}
   const shell = await env.ASSETS.fetch(new Request(new URL('/index.html', url), { headers: request.headers }));
   let html = await shell.text();
   /* خريطة المسارات: المتصفح بيبني بيها لينكات الكروت والكروت من غير ما يبقى
@@ -5977,8 +6032,8 @@ async function handleRequest(request, env, ctx) {
       if (path === '/admin-inline.js') {
         return new Response(INLINE_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=600' } });
       }
-      if (path === '/admin-login.js' || path === '/admin-panel.js' || path === '/admin-orders.js') {
-        return new Response(path === '/admin-login.js' ? LOGIN_JS : (path === '/admin-orders.js' ? ORDERS_JS : PANEL_JS), {
+      if (path === '/admin-login.js' || path === '/admin-panel.js' || path === '/admin-orders.js' || path === '/admin-seo.js') {
+        return new Response(path === '/admin-login.js' ? LOGIN_JS : (path === '/admin-orders.js' ? ORDERS_JS : (path === '/admin-seo.js' ? SEO_JS : PANEL_JS)), {
           headers: {
             'content-type': 'application/javascript; charset=utf-8',
             'cache-control': 'no-store',
@@ -6147,6 +6202,11 @@ async function handleRequest(request, env, ctx) {
       }
       if (path === '/garage.js') {
         return new Response(GARAGE_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' } });
+      }
+      if (path === '/track.js') {
+        const js = trackJs(SEO_DOC && SEO_DOC.track);
+        if (!js) return new Response('', { status: 404, headers: { 'cache-control': 'no-store' } });
+        return new Response(js, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' } });
       }
       if (path === '/book.js') {
         return new Response(BOOK_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=600' } });

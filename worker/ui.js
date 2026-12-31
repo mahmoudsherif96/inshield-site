@@ -2779,7 +2779,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={orders:'الطلبات',cars:'الكتالوج',home:'الصفحة الرئيسية',texts:'النصوص',settings:'الإعدادات',warranty:'الضمان',index:'فهرس الموقع',texts2:'نصوص الموقع',pagetext:'نصوص الصفحات'};
+var AREA_LABEL={seo:'السيو',orders:'الطلبات',cars:'الكتالوج',home:'الصفحة الرئيسية',texts:'النصوص',settings:'الإعدادات',warranty:'الضمان',index:'فهرس الموقع',texts2:'نصوص الموقع',pagetext:'نصوص الصفحات'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -4591,6 +4591,13 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div class="list" id="blist" style="margin-top:14px"></div>
     </section>
   </div>
+  <div class="area" data-area="seo">
+    <section class="card" data-perm="seo.edit">
+      <h2>السيو والظهور في جوجل</h2>
+      <p class="muted" style="margin:0 0 12px">عنوان ووصف أي صفحة، والكلمات اللي بتظهر في جوجل، وتحويل أي رابط قديم لرابط جديد من غير ما حد يشوف صفحة «مش موجود»، وأكواد جوجل وفيسبوك، وملف robots. كل حاجة بتتطبق على الموقع بعد الحفظ.</p>
+      <div id="seobox"><p class="muted">بقرا…</p></div>
+    </section>
+  </div>
   <div class="area" data-area="orders">
     <section class="card" data-perm="orders.read">
       <h2>الطلبات والحجوزات</h2>
@@ -4839,7 +4846,8 @@ border-radius:12px;padding:10px;background:var(--panel)}
 <div class="toast" id="toast"></div>
 
 <script src="/admin-panel.js" defer></script>
-<script src="/admin-orders.js" defer></script></body></html>`;
+<script src="/admin-orders.js" defer></script>
+<script src="/admin-seo.js" defer></script></body></html>`;
 }
 
 /* محرّر النصوص على الصفحة نفسها: بيتحمّل بس لو اللوحة فتحت الموقع بـ?edit=1،
@@ -5024,4 +5032,131 @@ export const ORDERS_JS = String.raw`(function(){
     if(b&&b.getAttribute('data-go')==='orders')setTimeout(boot,60);
   },false);
   if(document.readyState!=='loading')setTimeout(boot,400);else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,400);});
+})();`;
+
+/* قسم السيو: شاشة واحدة بتقرا ملف السيو كله وبتكتبه مرة واحدة. */
+export const SEO_JS = String.raw`(function(){
+  var D=null,box=null,loaded=false;
+  var MAIN=[['/','الرئيسية'],['/brands','الماركات'],['/models','الموديلات'],['/screens','الشاشات والعدادات'],['/electric','قسم الكهربا'],['/material','الماتريال'],['/work','سابقة الأعمال'],['/about','من نحن'],['/warranty','الضمان'],['/book','احجز تركيب'],['/credits','حقوق الصور']];
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function api(p,o){o=o||{};o.headers=o.headers||{};o.headers['x-inshield']='1';return fetch('/api/admin/'+p,o).then(function(r){if(r.status===401){location.replace('/admin');throw new Error('401');}return r.json();});}
+  var INP='width:100%;min-height:46px;padding:11px;border:1px solid #d8d8d8;border-radius:10px;font:inherit;box-sizing:border-box';
+  var LBL='display:block;font-size:13px;margin:0 0 6px;color:#555';
+  function field(id,label,val,ph,multi){
+    return '<div style="margin-bottom:12px"><label style="'+LBL+'" for="'+id+'">'+esc(label)+'</label>'
+      +(multi?'<textarea id="'+id+'" rows="3" placeholder="'+esc(ph||'')+'" style="'+INP+'">'+esc(val||'')+'</textarea>'
+             :'<input id="'+id+'" value="'+esc(val||'')+'" placeholder="'+esc(ph||'')+'" style="'+INP+'">')+'</div>';
+  }
+  function render(){
+    if(!box||!D)return;
+    var pages=D.pages||{}, reds=D.redirects||{}, tr=D.track||{};
+    var chips=MAIN.map(function(p){return '<button type="button" data-sp="'+p[0]+'" style="min-height:40px;padding:7px 12px;border-radius:18px;border:1px solid '+(pages[p[0]]?'#8CC63E':'#ddd')+';background:'+(pages[p[0]]?'#8CC63E':'#fff')+';color:#222;font:inherit;cursor:pointer">'+esc(p[1])+'</button>';}).join('');
+    var list=Object.keys(pages);
+    var listHtml=list.length?list.map(function(k){
+      var v=pages[k];
+      return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #eee;padding:8px 0">'
+        +'<div style="min-width:0"><b dir="ltr" style="font-size:13px">'+esc(k)+'</b><div class="muted" style="font-size:12px;overflow:hidden;text-overflow:ellipsis">'+esc(v.title||'')+'</div></div>'
+        +'<button type="button" data-sdel="'+esc(k)+'" style="background:none;border:0;color:#b00;font:inherit;font-size:13px;cursor:pointer">امسح</button></div>';
+    }).join(''):'<p class="muted" style="margin:6px 0">مفيش صفحات معدّلة لسه — كل الصفحات شغالة بعنوانها اللي الكود بيحسبه.</p>';
+    var redHtml=Object.keys(reds).length?Object.keys(reds).map(function(k){
+      return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #eee;padding:8px 0">'
+        +'<span dir="ltr" style="font-size:13px">'+esc(k)+' → '+esc(reds[k])+'</span>'
+        +'<button type="button" data-rdel="'+esc(k)+'" style="background:none;border:0;color:#b00;font:inherit;font-size:13px;cursor:pointer">امسح</button></div>';
+    }).join(''):'<p class="muted" style="margin:6px 0">مفيش تحويلات.</p>';
+    box.innerHTML=
+      '<h3 style="margin:0 0 8px">عنوان ووصف صفحة</h3>'
+      +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">'+chips+'</div>'
+      +field('sp-path','الصفحة (المسار)','/','/about أو /book')
+      +field('sp-title','العنوان اللي يظهر في جوجل','','حماية داخلية لسيارة BMW X5 2024 بالقص الإلكتروني - InShield')
+      +field('sp-desc','الوصف تحت العنوان','','سطرين بيوصفوا الصفحة',true)
+      +'<details style="margin:0 0 12px"><summary style="cursor:pointer;font-size:14px;color:#555">متقدم</summary>'
+      +'<div style="margin-top:10px">'+field('sp-kw','كلمات مفتاحية (بينها فاصلة)','','حماية داخلية, تظليل, BMW')
+      +field('sp-alt','نص بديل لصورة الصفحة','','حماية داخلية لسيارة BMW X5')+'</div></details>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><button class="primary" type="button" id="sp-save">احفظ الصفحة</button></div>'
+      +'<p class="err" id="sp-err"></p>'
+      +'<h3 style="margin:14px 0 8px">الصفحات المعدّلة</h3>'+listHtml
+      +'<h3 style="margin:22px 0 8px">تحويل رابط قديم</h3>'
+      +'<p class="muted" style="margin:0 0 8px;font-size:13px">أي حد يفتح الرابط القديم بيروح للجديد تلقائي، من غير صفحة «مش موجود».</p>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">'
+      +'<div style="flex:1 1 160px;min-width:140px"><label style="'+LBL+'">الرابط القديم</label><input id="rd-from" dir="ltr" placeholder="/old-page" style="'+INP+'"></div>'
+      +'<div style="flex:1 1 160px;min-width:140px"><label style="'+LBL+'">الرابط الجديد</label><input id="rd-to" dir="ltr" placeholder="/new-page" style="'+INP+'"></div>'
+      +'<button class="ghost" type="button" id="rd-add" style="min-height:46px">ضيف</button></div>'
+      +'<div style="margin-top:10px">'+redHtml+'</div>'
+      +'<h3 style="margin:22px 0 8px">أكواد التتبع</h3>'
+      +'<p class="muted" style="margin:0 0 10px;font-size:13px">حط المعرّف بس (زي G-XXXXXXX أو GTM-XXXXXX أو رقم البيكسل). الأكواد بتتحمّل على كل صفحات الموقع.</p>'
+      +field('tr-ga','Google Analytics (GA4)','','G-XXXXXXX')
+      +field('tr-gtm','Google Tag Manager','','GTM-XXXXXX')
+      +field('tr-px','Facebook Pixel','','123456789012345')
+      +'<details style="margin:0 0 12px"><summary style="cursor:pointer;font-size:14px;color:#555">متقدم: كود إضافي</summary>'
+      +'<div style="margin-top:10px">'+field('tr-head','كود في رأس الصفحة (اختياري)',tr.head,'','true')+field('tr-body','كود في آخر الصفحة (اختياري)',tr.body,'','true')+'</div></details>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><button class="primary" type="button" id="tr-save">احفظ الأكواد</button></div>'
+      +'<h3 style="margin:22px 0 8px">robots.txt</h3>'
+      +'<p class="muted" style="margin:0 0 8px;font-size:13px">سايبه فاضي = الملف الافتراضي (بيمنع /admin و /api ويعلن السايت ماب).</p>'
+      +'<textarea id="rb-txt" rows="6" dir="ltr" style="'+INP+'">'+esc(D.robots||'')+'</textarea>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" type="button" id="rb-save">احفظ robots</button></div>'
+      +'<p class="muted" id="sx-note" style="margin-top:14px;font-size:12px"></p>';
+    wire();
+  }
+  function save(patch,btn,msgId){
+    var doc=JSON.parse(JSON.stringify(D));
+    patch(doc);
+    if(btn)btn.disabled=true;
+    api('seo/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({doc:doc})}).then(function(j){
+      if(btn)btn.disabled=false;
+      if(j&&j.ok){D=j.doc;render();var n=document.getElementById('sx-note');if(n)n.textContent='اتحفظ ✓';}
+      else{var e=document.getElementById(msgId);if(e)e.textContent=(j&&j.error)||'مش قادر أحفظ';}
+    }).catch(function(){if(btn)btn.disabled=false;var e=document.getElementById(msgId);if(e)e.textContent='مش قادر أحفظ';});
+  }
+  function wire(){
+    [].forEach.call(box.querySelectorAll('[data-sp]'),function(b){
+      b.onclick=function(){
+        var p=b.getAttribute('data-sp');
+        var cur=(D.pages||{})[p]||{};
+        document.getElementById('sp-path').value=p;
+        document.getElementById('sp-title').value=cur.title||'';
+        document.getElementById('sp-desc').value=cur.desc||'';
+        document.getElementById('sp-kw').value=cur.keywords||'';
+        document.getElementById('sp-alt').value=cur.alt||'';
+        window.scrollTo(0,0);
+      };
+    });
+    var sp=document.getElementById('sp-save');
+    if(sp)sp.onclick=function(){
+      var p=(document.getElementById('sp-path').value||'').trim();
+      if(!p){document.getElementById('sp-err').textContent='اكتب مسار الصفحة';return;}
+      var rec={title:document.getElementById('sp-title').value,desc:document.getElementById('sp-desc').value,keywords:document.getElementById('sp-kw').value,alt:document.getElementById('sp-alt').value};
+      save(function(doc){doc.pages=doc.pages||{};doc.pages[p]=rec;},sp,'sp-err');
+    };
+    [].forEach.call(box.querySelectorAll('[data-sdel]'),function(b){
+      b.onclick=function(){var k=b.getAttribute('data-sdel');save(function(doc){delete doc.pages[k];},null,'sp-err');};
+    });
+    var ra=document.getElementById('rd-add');
+    if(ra)ra.onclick=function(){
+      var f=(document.getElementById('rd-from').value||'').trim(),t=(document.getElementById('rd-to').value||'').trim();
+      if(!f||!t){document.getElementById('sp-err').textContent='اكتب الرابطين';return;}
+      save(function(doc){doc.redirects=doc.redirects||{};doc.redirects[f]=t;},ra,'sp-err');
+    };
+    [].forEach.call(box.querySelectorAll('[data-rdel]'),function(b){
+      b.onclick=function(){var k=b.getAttribute('data-rdel');save(function(doc){delete doc.redirects[k];},null,'sp-err');};
+    });
+    var ts=document.getElementById('tr-save');
+    if(ts)ts.onclick=function(){
+      save(function(doc){doc.track={ga:document.getElementById('tr-ga').value,gtm:document.getElementById('tr-gtm').value,pixel:document.getElementById('tr-px').value,head:document.getElementById('tr-head').value,body:document.getElementById('tr-body').value};},ts,'sp-err');
+    };
+    var rb=document.getElementById('rb-save');
+    if(rb)rb.onclick=function(){save(function(doc){doc.robots=document.getElementById('rb-txt').value;},rb,'sp-err');};
+  }
+  function load(){
+    box=document.getElementById('seobox');if(!box||loaded)return;
+    api('seo').then(function(j){
+      if(!j||!j.ok){box.innerHTML='<p class="err">مش قادر أقرا إعدادات السيو.</p>';return;}
+      D=j.doc||{pages:{},redirects:{},track:{},robots:''};loaded=true;render();
+    }).catch(function(){box.innerHTML='<p class="err">مش قادر أقرا إعدادات السيو.</p>';});
+  }
+  function boot(){var a=document.querySelector('.area[data-area="seo"]');if(a&&a.classList.contains('on'))load();}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('#anav [data-go]'):null;
+    if(b&&b.getAttribute('data-go')==='seo')setTimeout(boot,60);
+  },false);
+  if(document.readyState!=='loading')setTimeout(boot,500);else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,500);});
 })();`;
