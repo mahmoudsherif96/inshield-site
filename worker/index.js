@@ -5727,7 +5727,9 @@ const SECURITY_HEADERS = {
     "font-src 'self'",
     "media-src 'self'",
     "connect-src 'self' https://connect.facebook.net https://www.facebook.com https://cloudflareinsights.com",
-    "frame-src https://www.facebook.com https://web.facebook.com",
+    /* 'self' هنا مقصود: اللوحة بتفتح معاينة الموقع جوّه إطار على نفس النطاق.
+       من غيرها المتصفح كان بيمنع المعاينة، والزرار كان بيبان وما بيعملش حاجة. */
+    "frame-src 'self' https://www.facebook.com https://web.facebook.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
