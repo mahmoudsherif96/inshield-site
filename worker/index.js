@@ -7336,16 +7336,35 @@ const NY_FOOT_URI = 'data:image/svg+xml;charset=utf8,' + encodeURIComponent(
   + nySpark(150, 14, 6, '') + nySpark(450, 14, 6, '') + nyBokeh(300, 18, 1.8, .5) + '</svg>');
 
 const SEASON_CSS = '<style id="ny27-css">'
-  + '#ny27-frame{position:fixed;inset:8px;border:2px solid rgba(230,199,106,.7);border-radius:14px;pointer-events:none;z-index:2147482999;box-shadow:inset 0 0 24px rgba(230,199,106,.08)}'
-  + '#ny27-frame:before{content:"";position:absolute;inset:-2px -2px auto -2px;height:3px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,rgba(230,199,106,0),#e6c76a 18%,#fff6cf 50%,#e6c76a 82%,rgba(230,199,106,0));animation:ny27glow 5s ease-in-out infinite}'
-  + '@keyframes ny27glow{0%,100%{opacity:.55}50%{opacity:1}}'
-  + '@media (max-width:640px){#ny27-frame{inset:5px;border-width:1.5px;border-radius:10px}#ny27-frame:before{height:2px;border-radius:10px 10px 0 0}}'
+  + '#ny27-top{position:relative;z-index:60;margin-top:65px;height:150px;overflow:hidden;pointer-events:none;background:#030604}'
+  + '#ny27-top .ny27-strip{display:block;width:100%;height:150px;object-fit:cover}'
+  + '#ny27-top .ny27-strip-m{display:none;width:100%;height:96px;object-fit:cover}'
+  + '#ny27-top .ny27-cnr{position:absolute;top:0;width:150px;height:150px;pointer-events:none}'
+  + '#ny27-top #ny27-c1{left:0}#ny27-top #ny27-c2{right:0}'
+  + '#ny27-top .ny27-year{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);height:52px;width:auto;opacity:.95;pointer-events:none}'
+  + '#ny27-c3,#ny27-c4{position:fixed;bottom:0;width:110px;height:110px;pointer-events:none;z-index:50;opacity:.95}'
+  + '#ny27-c3{left:0}#ny27-c4{right:0}'
+  + '#ny27-rail-l,#ny27-rail-r{position:fixed;top:0;bottom:0;width:76px;z-index:50;pointer-events:none;background-image:url("/assets/decor/garland-side-vertical.svg");background-repeat:repeat-y;background-position:center top;background-size:76px auto}'
+  + '#ny27-rail-l{left:0}#ny27-rail-r{right:0;transform:scaleX(-1)}'
+  + 'body{padding-left:76px;padding-right:76px}'
+  + '#ny27-frame{position:fixed;inset:8px;border:2px solid rgba(212,180,90,.7);border-radius:14px;pointer-events:none;z-index:2147482999;box-shadow:inset 0 0 24px rgba(212,180,90,.08)}'
+  + 'main>section+section:before,main>section>section+section:before{content:"";display:block;height:44px;width:min(720px,70%);margin:10px auto;pointer-events:none;opacity:.9;background:url("/assets/decor/divider.svg") center/contain no-repeat}'
+  + 'footer.site-foot:before{content:"";display:block;height:44px;margin:0 0 12px;pointer-events:none;opacity:.85;background:url("/assets/decor/divider.svg") center/100% 100% no-repeat}'
+  + '@media (max-width:640px){body{padding-left:40px;padding-right:40px}#ny27-top{margin-top:65px;height:96px}#ny27-top .ny27-strip{display:none}#ny27-top .ny27-strip-m{display:block}#ny27-top .ny27-cnr{width:96px;height:96px}#ny27-top .ny27-year{height:38px;bottom:2px}#ny27-c3,#ny27-c4{width:76px;height:76px}#ny27-rail-l,#ny27-rail-r{width:40px;background-size:40px auto}#ny27-frame{inset:5px;border-width:1.5px;border-radius:10px}main>section+section:before,main>section>section+section:before{height:26px;width:82%;margin:4px auto}footer.site-foot:before{height:26px}}'
   + '.work-grid .work-tile{aspect-ratio:9/16;background:#0b0f0b;overflow:hidden}'
   + '.work-grid .work-tile video.wt-video,.work-grid .work-tile img{width:100%;height:100%;object-fit:cover;display:block}'
-  + '.work-grid .work-tile.is-photo{background:#0b0f0b}'
-  + '@media (prefers-reduced-motion:reduce){#ny27-frame:before{animation:none}}'
   + '</style>';
-const SEASON_MARK = '<div id="ny27-frame" aria-hidden="true"></div>';
+const SEASON_MARK = '<div id="ny27-top" aria-hidden="true">'
+  + '<img class="ny27-strip" src="/assets/decor/garland-top-desktop.svg" alt="" width="1920" height="150">'
+  + '<img class="ny27-strip-m" src="/assets/decor/garland-top-mobile.svg" alt="" width="440" height="96">'
+  + '<img id="ny27-c1" class="ny27-cnr" src="/assets/decor/corner-top-left.svg" alt="" width="170" height="170">'
+  + '<img id="ny27-c2" class="ny27-cnr" src="/assets/decor/corner-top-right.svg" alt="" width="170" height="170">'
+  + '<img class="ny27-year" src="/assets/decor/year-2027.svg" alt="" width="300" height="140">'
+  + '</div>'
+  + '<img id="ny27-c3" src="/assets/decor/corner-bottom-left.svg" alt="" width="170" height="170">'
+  + '<img id="ny27-c4" src="/assets/decor/corner-bottom-right.svg" alt="" width="170" height="170">'
+  + '<div id="ny27-rail-l" aria-hidden="true"></div><div id="ny27-rail-r" aria-hidden="true"></div>'
+  + '<div id="ny27-frame" aria-hidden="true"></div>';
 
 async function withSeason(request, res) {
   try {
