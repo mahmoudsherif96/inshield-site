@@ -1679,14 +1679,16 @@ const SCREENS_CSS = `
 
 .scr-row{display:grid;grid-template-columns:1fr;gap:12px;align-items:end}
 @media(min-width:700px){.scr-row{grid-template-columns:1.15fr 1fr 1fr}}
-.scr-f-brand{position:relative}
+.scr-pick{position:relative}
+.scr-f-brand{position:static}
 .scr-brand-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:start;cursor:pointer;min-height:44px}
 .scr-brand-btn .scr-caret{opacity:.55;font-size:.8rem}
 .scr-brand-btn img{width:22px;height:22px;object-fit:contain;vertical-align:-5px;margin-inline-end:6px}
-.scr-pop{position:absolute;z-index:80;inset-inline:0;top:calc(100% + 8px);background:#fff;border:1px solid #dbe7df;border-radius:16px;
+.scr-pop{position:absolute;z-index:80;inset-inline-start:0;inset-inline-end:auto;width:min(560px,92vw);top:calc(100% + 8px);background:#fff;border:1px solid #dbe7df;border-radius:16px;
   box-shadow:0 18px 40px rgba(11,26,18,.18);padding:12px;display:flex;flex-direction:column;gap:10px;max-height:min(66vh,430px)}
 .scr-pop[hidden]{display:none}
 .scr-q{width:100%;font:inherit;padding:10px 12px;border:1px solid #dbe7df;border-radius:12px;background:#fff}
+.scr-pop .screens-az{overflow-x:auto}
 .scr-brands{overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:2px}
 @media(min-width:560px){.scr-brands{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .scr-b{display:flex;align-items:center;gap:8px;border:1px solid #e3ece7;border-radius:12px;padding:8px;background:#fff;cursor:pointer;font:inherit;font-size:.85rem;text-align:start;color:inherit}
