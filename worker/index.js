@@ -206,6 +206,10 @@ export const ROUTE_PERMS = {
   'POST fonts/discard': ['fonts.edit'],
   'POST fonts/publish': ['fonts.publish'],
   'GET shape': ['theme.edit', 'theme.publish'],
+  'GET shipping': ['cars.edit', 'cars.publish'],
+  'POST shipping/save': ['cars.edit'],
+  'POST shipping/discard': ['cars.edit'],
+  'POST shipping/publish': ['cars.publish'],
   'POST shape/save': ['theme.edit'],
   'POST shape/discard': ['theme.edit'],
   'POST shape/publish': ['theme.publish'],
@@ -2388,6 +2392,11 @@ function dropBrands(cat, ids) {
 async function mergedCatalogue(env, request, memo) {
   const data = await assetJson(env, request, '/assets/data/catalogue.json');
   stripSourceFields(data);
+  /* محافظات الشحن المنشورة من اللوحة بتغلب اللي في الملف، والملف بيفضل زي ما هو. */
+  try {
+    const ship = await readShippingLive(env);
+    if (data && ship && ship.length) data.shipping = Object.assign({}, data.shipping || {}, { governorates: ship });
+  } catch (e) {}
   if (!data) return env.ASSETS.fetch(request);
   let rows = [];
   try {
@@ -2499,6 +2508,28 @@ async function mergedPages(env, request, memo) {
 
 /* الألوان اللي الموقع بيقراها. ملف صغير (سطر واحد) وبيتجدد كل دقيقة، عشان أي
    نشر يبان بسرعة من غير ما نكسر كاش الـCSS الأساسي. */
+/* ---- محافظات الشحن -------------------------------------------------------
+   القايمة اللي الموقع بيستخدمها في اختيار المحافظة وقت الحجز. الأصل بتاعها
+   في assets/data/catalogue.json، والمنشور من اللوحة بيغلبها من غير ديبلوي. */
+const SHIP_KEY_LIVE = 'shipping:live';
+const SHIP_KEY_DRAFT = 'shipping:draft';
+const SHIP_MAX = 60;
+function shipClean(doc) {
+  const src = (doc && typeof doc === 'object' && Array.isArray(doc.governorates)) ? doc.governorates : (Array.isArray(doc) ? doc : null);
+  if (!src) return null;
+  const out = [];
+  const seen = {};
+  for (const raw of src) {
+    const v = String(raw == null ? '' : raw).trim().slice(0, 40);
+    if (!v || seen[v]) continue;
+    seen[v] = 1;
+    out.push(v);
+    if (out.length >= SHIP_MAX) break;
+  }
+  return out;
+}
+async function readShippingLive(env) { return shipClean(await kvJson(env, SHIP_KEY_LIVE)); }
+
 /* ---- شكل الموقع: المسافات والاستدارة وحجم الكارت والظل ---------------------
    كل القيم اختيارية، والفاضي معناه «زي ما هو». لو ما اتلمستش، /theme.css ما
    بيطلّعش ولا سطر زيادة والموقع بيفضل بالظبط زي ما هو. */
@@ -3732,6 +3763,37 @@ async function apiInner(request, env, url, ctx) {
     return jsonResp({ ok: true, commit: commit, commitError: commitError, fonts: fonts, publishedAt: doc.updated });
   }
 
+  /* محافظات الشحن: قايمة بتتضاف وتتشال وتترتب، ومسودة ونشر زي أي جزء. */
+  if (path === 'shipping' && method === 'GET') {
+    const live = await readShippingLive(env);
+    const draftDoc = await kvJson(env, SHIP_KEY_DRAFT);
+    const draft = draftDoc ? shipClean(draftDoc) : null;
+    return jsonResp({ ok: true, published: live || [], draft: draft, hasDraft: !!draft, max: SHIP_MAX, canPublish: hasPerm(session.user, ['cars.publish']) });
+  }
+  if (path === 'shipping/save' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات مش مقروءة' }, 400); }
+    const list = shipClean(body && body.governorates);
+    if (!list || !list.length) return jsonResp({ ok: false, error: 'اكتب محافظة واحدة على الأقل' }, 400);
+    await env.CATALOGUE_KV.put(SHIP_KEY_DRAFT, JSON.stringify({ governorates: list, updatedAt: new Date().toISOString() }));
+    return jsonResp({ ok: true, governorates: list, draft: true });
+  }
+  if (path === 'shipping/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete(SHIP_KEY_DRAFT);
+    return jsonResp({ ok: true });
+  }
+  if (path === 'shipping/publish' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const draftDoc = await kvJson(env, SHIP_KEY_DRAFT);
+    const list = draftDoc ? shipClean(draftDoc) : null;
+    if (!list || !list.length) return jsonResp({ ok: false, error: 'مفيش قايمة في المسودة تنشرها' }, 400);
+    const publishedAt = new Date().toISOString();
+    await env.CATALOGUE_KV.put(SHIP_KEY_LIVE, JSON.stringify({ governorates: list, publishedAt: publishedAt }));
+    await env.CATALOGUE_KV.delete(SHIP_KEY_DRAFT);
+    return jsonResp({ ok: true, governorates: list, publishedAt: publishedAt, publishCount: await bumpPublish(env, 'shipping') });
+  }
+
   /* شكل الموقع: مسافات، استدارة، حجم الكارت، الظل. مسودة ونشر زي أي جزء. */
   if (path === 'shape' && method === 'GET') {
     const draftDoc = await kvJson(env, SHAPE_KEY_DRAFT);
@@ -4648,6 +4710,7 @@ async function apiInner(request, env, url, ctx) {
       { id: 'theme', label: 'الزينة — الألوان', area: 'zina', path: '/', pub: 'theme/publish', draft: 'theme:draft' },
       { id: 'fonts', label: 'الزينة — الخطوط', area: 'zina', path: '/', pub: 'fonts/publish', draft: 'fonts:draft' },
       { id: 'shape', label: 'الزينة — الشكل', area: 'zina', path: '/', pub: 'shape/publish', draft: 'shape:draft' },
+      { id: 'shipping', label: 'محافظات الشحن', area: 'shipping', path: '/book', pub: 'shipping/publish', draft: 'shipping:draft' },
       { id: 'texts', label: 'نصوص الموقع', area: 'texts', path: '/', pub: 'texts/publish', draft: 'texts:draft' },
       { id: 'sitedata', label: 'بيانات الموقع', area: 'sitedata', path: '/', pub: 'site-data/publish', draft: 'site:draft' },
       { id: 'sections', label: 'الأقسام', area: 'settings', path: '/', pub: 'sections/publish', draft: 'sections:draft' },

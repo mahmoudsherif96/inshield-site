@@ -42,6 +42,8 @@ export const PV_PARTS = {
   theme: { swap: ['theme:live', 'theme:draft'] },
   /* شكل الموقع: مسافات واستدارة وحجم وظل — نفس فكرة الألوان. */
   shape: { swap: ['shape:live', 'shape:draft'] },
+  /* محافظات الشحن: قايمة واحدة، والمنشور مفتاح والمسودة مفتاح. */
+  shipping: { swap: ['shipping:live', 'shipping:draft'] },
   fonts: { swap: ['fonts:live', 'fonts:draft'] },
   /* الأقسام والبانرات والسيو: المسودة مفتاح لوحده، والمنشور مفتاح تاني،
      فالمعاينة بتقرا مفتاح المسودة مكان المنشور وقت الطلب ده بس. */

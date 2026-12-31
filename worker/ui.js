@@ -4326,6 +4326,18 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div class="pub" id="sdpubout"></div>
     </section>
   </div>
+  <div class="area" data-area="shipping">
+    <section class="card" data-perm="cars.edit,cars.publish">
+      <h2>محافظات الشحن</h2>
+      <p class="muted" style="margin:0 0 12px">القايمة اللي الزائر بيختار منها محافظته في الحجز. اللي تشيله يختفي من الاختيار على الموقع، والترتيب هنا هو ترتيب ظهوره.</p>
+      <div id="shiprows"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="ghost" type="button" id="shipadd">+ محافظة</button>
+        <button class="primary" type="button" id="shipsave">احفظ في المسودة</button>
+      </div>
+      <p class="tstate" id="shipst">—</p>
+    </section>
+  </div>
   <div class="area" data-area="shape">
     <section class="card" data-perm="theme.edit,theme.publish">
       <h2>شكل الموقع</h2>
@@ -5843,7 +5855,8 @@ export const PARTS_JS = String.raw`(function(){
     {id:'sections',label:'الأقسام',area:'settings',path:'/',pub:'sections/publish'},
     {id:'banners',label:'البانرات',area:'banners',path:'/',pub:'banners/publish'},
     {id:'seo',label:'السيو (عناوين وأوصاف الصفحات)',area:'seo',path:'/',pub:'seo/publish'},
-    {id:'cars',label:'الكتالوج والموديلات',area:'cars',path:'/models',pub:''}
+    {id:'cars',label:'الكتالوج والموديلات',area:'cars',path:'/models',pub:''},
+    {id:'shipping',label:'محافظات الشحن',area:'shipping',path:'/book',pub:'shipping/publish'}
   ];
   var byId={};
   PARTS.forEach(function(x){byId[x.id]=x;});
@@ -5870,7 +5883,7 @@ export const PARTS_JS = String.raw`(function(){
      قبل كده كان في ٣ شاشات بس، والزرار كان مدفون تحت الفورم في الباقي. */
   var BARS=[['slides','slides','/'],['faq','faq','/#faq'],['gallery','gallery','/work'],['brands','brands','/brands'],
     ['reviews','reviews','/#reviews'],['featured','featured','/electric'],
-    ['texts','texts','/'],['sitedata','sitedata','/'],['settings','sections','/'],['banners','banners','/'],['seo','seo','/'],['prices','prices','/models']];
+    ['texts','texts','/'],['sitedata','sitedata','/'],['settings','sections','/'],['banners','banners','/'],['seo','seo','/'],['prices','prices','/models'],['shipping','shipping','/book']];
   BARS.forEach(function(b){
     var area=document.querySelector('.area[data-area="'+b[0]+'"]');
     if(!area)return;
@@ -6110,6 +6123,46 @@ export const PARTS_JS = String.raw`(function(){
       }).catch(function(){b.disabled=false;});
     });
   }
+  /* محافظات الشحن: قايمة بتتضاف وتتشال وتترتب، والحفظ في المسودة. */
+  window.shipInit=function(){
+    var box=document.getElementById('shiprows');
+    if(!box||box.getAttribute('data-done')==='1')return;
+    box.setAttribute('data-done','1');
+    var st=document.getElementById('shipst');
+    function row(v){
+      var d=document.createElement('div');
+      d.setAttribute('style','display:flex;gap:6px;align-items:center;margin-bottom:6px');
+      d.innerHTML='<input type="text" value="'+esc(v||'')+'" maxlength="40" style="flex:1 1 auto" aria-label="اسم المحافظة">'
+        +'<button class="ghost" type="button" data-mv="up" style="min-height:36px" aria-label="فوق">▲</button>'
+        +'<button class="ghost" type="button" data-mv="down" style="min-height:36px" aria-label="تحت">▼</button>'
+        +'<button class="ghost" type="button" data-mv="del" style="min-height:36px">حذف</button>';
+      return d;
+    }
+    function list(){return [].slice.call(box.querySelectorAll('input')).map(function(i){return i.value.trim();}).filter(Boolean);}
+    function fill(arr){box.innerHTML='';(arr||[]).forEach(function(v){box.appendChild(row(v));});}
+    box.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('[data-mv]'):null;if(!b)return;
+      var r=b.closest('div');var mv=b.getAttribute('data-mv');
+      if(mv==='del'){if(r.parentNode)r.parentNode.removeChild(r);return;}
+      if(mv==='up'&&r.previousElementSibling)box.insertBefore(r,r.previousElementSibling);
+      if(mv==='down'&&r.nextElementSibling)box.insertBefore(r.nextElementSibling,r);
+    });
+    document.getElementById('shipadd').addEventListener('click',function(){box.appendChild(row(''));});
+    document.getElementById('shipsave').addEventListener('click',function(){
+      var b=this;b.disabled=true;
+      jpost('shipping/save',{governorates:list()}).then(function(r){
+        b.disabled=false;
+        if(!r||!r.ok){if(st){st.textContent=(r&&r.error)||'الحفظ مش عارف يتم';st.style.color='#b00';}return;}
+        fill(r.governorates);
+        if(st){st.textContent='اتحفظ في المسودة — شوفه في المعاينة قبل النشر';st.style.color='#ffd479';}
+      }).catch(function(){b.disabled=false;if(st){st.textContent='الحفظ مش عارف يتم';st.style.color='#b00';}});
+    });
+    api('shipping').then(function(r){
+      if(!r||!r.ok){if(st)st.textContent='مش قادر أقرا القايمة';return;}
+      fill(r.hasDraft&&r.draft?r.draft:r.published);
+      if(st){st.textContent=r.hasDraft?'فيه مسودة لسه مش منشورة — الموقع على القايمة القديمة':'القايمة دي هي اللي على الموقع';st.style.color=r.hasDraft?'#ffd479':'#8fe3b0';}
+    }).catch(function(){if(st)st.textContent='مش قادر أقرا القايمة';});
+  };
   function zina(){
     var box=document.getElementById('zinabox');
     if(!box||box.getAttribute('data-done')==='1')return;
@@ -6220,6 +6273,7 @@ export const PARTS_JS = String.raw`(function(){
     if(g==='seo')setTimeout(function(){serpCard();paintSerp();},120);
     if(g==='prices'&&window.loadPrices)setTimeout(window.loadPrices,80);
     if(g==='zina')setTimeout(zina,80);
+    if(g==='shipping'&&window.shipInit)setTimeout(window.shipInit,80);
     setTimeout(simplify,150);
   },false);
   if(document.readyState!=='loading')setTimeout(boot,400);
