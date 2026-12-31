@@ -222,6 +222,10 @@ export const ROUTE_PERMS = {
   'POST notlisted/save': ['cars.edit'],
   'POST notlisted/discard': ['cars.edit'],
   'POST notlisted/publish': ['cars.publish'],
+  'GET popup': ['sections.edit', 'sections.publish'],
+  'POST popup/save': ['sections.edit'],
+  'POST popup/discard': ['sections.edit'],
+  'POST popup/publish': ['sections.publish'],
   'POST shape/save': ['theme.edit'],
   'POST shape/discard': ['theme.edit'],
   'POST shape/publish': ['theme.publish'],
@@ -2439,6 +2443,11 @@ async function mergedCatalogue(env, request, memo) {
       data.shipping = Object.assign({}, data.shipping || {}, { governorates: rows, count: rows.length });
     }
   } catch (e) {}
+  /* بوب أب الخصم المنشور. */
+  try {
+    const pop = await readPopupLive(env);
+    if (data) data.popup = pop;
+  } catch (e) {}
   /* فورم «العربية مش موجودة» المنشور. */
   try {
     const nl = await readNotListedLive(env);
@@ -2581,6 +2590,30 @@ function shipClean(doc) {
   return out;
 }
 async function readShippingLive(env) { return shipClean(await kvJson(env, SHIP_KEY_LIVE)); }
+
+/* ---- بوب أب الخصم --------------------------------------------------------
+   بيظهر للزائر مرة واحدة بعد ثواني، ومعه كود الخصم. بيتخزن في المتصفح إنه
+   شافه، فمش بيطلعله في كل صفحة. */
+const POP_KEY_LIVE = 'popup:live';
+const POP_KEY_DRAFT = 'popup:draft';
+const POP_PAGES = ['all', 'home', 'models'];
+function popClean(doc) {
+  const src = (doc && typeof doc === 'object') ? doc : {};
+  const delay = Number(src.delay);
+  return {
+    on: !!src.on,
+    title: String(src.title == null ? 'خصم على أول طلب' : src.title).trim().slice(0, 60) || 'خصم على أول طلب',
+    text: String(src.text == null ? '' : src.text).trim().slice(0, 240),
+    code: String(src.code == null ? '' : src.code).trim().slice(0, 24).toUpperCase(),
+    delay: Number.isFinite(delay) ? Math.max(0, Math.min(60, Math.round(delay))) : 6,
+    pages: POP_PAGES.indexOf(String(src.pages || 'all')) > -1 ? String(src.pages || 'all') : 'all'
+  };
+}
+async function readPopupLive(env) {
+  const doc = await kvJson(env, POP_KEY_LIVE);
+  if (!doc) return null;
+  return popClean(doc);
+}
 
 /* ---- فورم «العربية مش موجودة» -------------------------------------------
    الفورم اللي بيظهر للزائر لما ما يلاقيش عربيته: عنوانه وخاناته. الخانات
@@ -3984,6 +4017,36 @@ async function apiInner(request, env, url, ctx) {
     return jsonResp({ ok: true, commit: commit, commitError: commitError, fonts: fonts, publishedAt: doc.updated });
   }
 
+  /* بوب أب الخصم. */
+  if (path === 'popup' && method === 'GET') {
+    const live = await readPopupLive(env);
+    const draftDoc = await kvJson(env, POP_KEY_DRAFT);
+    const draft = draftDoc ? popClean(draftDoc) : null;
+    return jsonResp({ ok: true, published: live || popClean({}), isDefault: !live, draft: draft, hasDraft: !!draft, pages: POP_PAGES, canPublish: hasPerm(session.user, ['sections.publish']) });
+  }
+  if (path === 'popup/save' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات مش مقروءة' }, 400); }
+    const doc = popClean(body);
+    await env.CATALOGUE_KV.put(POP_KEY_DRAFT, JSON.stringify(Object.assign({}, doc, { updatedAt: new Date().toISOString() })));
+    return jsonResp({ ok: true, doc: doc, draft: true });
+  }
+  if (path === 'popup/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete(POP_KEY_DRAFT);
+    return jsonResp({ ok: true });
+  }
+  if (path === 'popup/publish' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const draftDoc = await kvJson(env, POP_KEY_DRAFT);
+    if (!draftDoc) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة تنشرها' }, 400);
+    const doc = popClean(draftDoc);
+    const publishedAt = new Date().toISOString();
+    await env.CATALOGUE_KV.put(POP_KEY_LIVE, JSON.stringify(Object.assign({}, doc, { publishedAt: publishedAt })));
+    await env.CATALOGUE_KV.delete(POP_KEY_DRAFT);
+    return jsonResp({ ok: true, doc: doc, publishedAt: publishedAt, publishCount: await bumpPublish(env, 'popup') });
+  }
+
   /* فورم «العربية مش موجودة». */
   if (path === 'notlisted' && method === 'GET') {
     const live = await readNotListedLive(env);
@@ -5034,6 +5097,7 @@ async function apiInner(request, env, url, ctx) {
       { id: 'install', label: 'مناطق التركيب عند البيت', area: 'install', path: '/book', pub: 'install/publish', draft: 'install:draft' },
       { id: 'chrome', label: 'القائمة وروابط الفوتر', area: 'chrome', path: '/', pub: 'chrome/publish', draft: 'chrome:draft' },
       { id: 'notlisted', label: 'فورم «العربية مش موجودة»', area: 'notlisted', path: '/search', pub: 'notlisted/publish', draft: 'notlisted:draft' },
+      { id: 'popup', label: 'بوب أب الخصم', area: 'popup', path: '/', pub: 'popup/publish', draft: 'popup:draft' },
       { id: 'texts', label: 'نصوص الموقع', area: 'texts', path: '/', pub: 'texts/publish', draft: 'texts:draft' },
       { id: 'sitedata', label: 'بيانات الموقع', area: 'sitedata', path: '/', pub: 'site-data/publish', draft: 'site:draft' },
       { id: 'sections', label: 'الأقسام', area: 'settings', path: '/', pub: 'sections/publish', draft: 'sections:draft' },

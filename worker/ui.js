@@ -2801,7 +2801,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={zina:'شكل الموقع',prices:'الأسعار',stock:'المخزون',bookform:'خانات فورم الحجز',orders:'الطلبات',stats:'أرقام الموقع',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الصالون',gallery:'سابقة الأعمال',slides:'الشرائح اللي بتتقلب',banners:'الإعلانات في الصفحات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'كلام الموقع',texts2:'كلام الصفحات',warranty:'الضمان',seo:'ظهور الموقع في جوجل',users:'الناس اللي بتدخل البانل',settings:'أقسام الموقع',index:'فهرس الموقع',system:'إعدادات متقدمة',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'تليفونات ولينكات التواصل',chrome:'القائمة وروابط الفوتر',notlisted:'فورم «العربية مش موجودة»',shape:'شكل الموقع',shipping:'محافظات الشحن',install:'مناطق التركيب'};
+var AREA_LABEL={zina:'شكل الموقع',prices:'الأسعار',stock:'المخزون',bookform:'خانات فورم الحجز',orders:'الطلبات',stats:'أرقام الموقع',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الصالون',gallery:'سابقة الأعمال',slides:'الشرائح اللي بتتقلب',banners:'الإعلانات في الصفحات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'كلام الموقع',texts2:'كلام الصفحات',warranty:'الضمان',seo:'ظهور الموقع في جوجل',users:'الناس اللي بتدخل البانل',settings:'أقسام الموقع',index:'فهرس الموقع',system:'إعدادات متقدمة',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'تليفونات ولينكات التواصل',chrome:'القائمة وروابط الفوتر',notlisted:'فورم «العربية مش موجودة»',popup:'بوب أب الخصم',shape:'شكل الموقع',shipping:'محافظات الشحن',install:'مناطق التركيب'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -3249,7 +3249,7 @@ function showArea(id){
 var ROOMS=[
   {id:'orders',name:'الطلبات',desc:'الطلبات والحجوزات والأرقام',areas:['orders','bookform','stats','stock']},
   {id:'cars',name:'العربيات والأسعار',desc:'الكتالوج والأسعار والماركات وقطع الكيت وصور الصالون، وفورم «العربية مش موجودة»',areas:['cars','prices','notlisted','brands','pieces','photos']},
-  {id:'site',name:'كلام الموقع وصفحاته',desc:'أقسام الموقع، وكلام كل صفحة، والقائمة اللي فوق، وروابط الفوتر، وتليفونات ولينكات التواصل',areas:['settings','texts','texts2','chrome','sitedata','home','index']},
+  {id:'site',name:'كلام الموقع وصفحاته',desc:'أقسام الموقع، وكلام كل صفحة، والقائمة اللي فوق، وروابط الفوتر، وتليفونات ولينكات التواصل، وبوب أب الخصم',areas:['settings','texts','texts2','chrome','sitedata','popup','home','index']},
   {id:'media',name:'الصور والشرائح',desc:'الشرائح اللي بتتقلب، والإعلانات، وسابقة الأعمال، والتقييمات',areas:['slides','banners','gallery','reviews','faq','featured']},
   {id:'look',name:'شكل الموقع',desc:'الألوان والخطوط والمسافات واستدارة الكروت وأحجام الخط',areas:['zina']},
   {id:'ship',name:'الشحن والتركيب',desc:'محافظات الشحن، ومناطق التركيب عند البيت',areas:['shipping','install']},
@@ -4402,6 +4402,24 @@ border-radius:12px;padding:10px;background:var(--panel)}
       </div>
       <p class="tstate" id="sdst">—</p>
       <div class="pub" id="sdpubout"></div>
+    </section>
+  </div>
+  <div class="area" data-area="popup">
+    <section class="card" data-perm="sections.edit,sections.publish">
+      <h2>بوب أب الخصم</h2>
+      <p class="muted" style="margin:0 0 12px">نافذة صغيرة بتظهر للزائر مرة واحدة بعد ثواني، فيها عرض وكود خصم. النشر بيشغّلها أو بيوقفها على الموقع — ما بيغيّرش أي حاجة تانية.</p>
+      <div style="margin-bottom:10px"><label style="display:flex;gap:8px;align-items:center"><input id="popon" type="checkbox" style="width:auto"> شغّل البوب أب على الموقع</label><span class="muted" style="display:block;font-size:12px;margin-top:4px">لو مقفول، محدش بيشوفه خالص — حتى لو النصوص مليانة.</span></div>
+      <div style="margin-bottom:10px"><label for="poptitle">العنوان</label><input id="poptitle" type="text" maxlength="60" style="width:100%"><span class="muted" style="display:block;font-size:12px;margin-top:4px">أول سطر في النافذة، بخط كبير.</span></div>
+      <div style="margin-bottom:10px"><label for="poptext">الكلام</label><textarea id="poptext" rows="3" maxlength="240" style="width:100%"></textarea><span class="muted" style="display:block;font-size:12px;margin-top:4px">سطر أو سطرين تحت العنوان: العرض على إيه ولو لحد امتى.</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <div style="flex:1 1 200px;margin-bottom:10px"><label for="popcode">كود الخصم</label><input id="popcode" type="text" maxlength="24" dir="ltr" style="width:100%"><span class="muted" style="display:block;font-size:12px;margin-top:4px">اللي الزائر ينسخه ويستخدمه. سيبه فاضي لو مفيش كود.</span></div>
+        <div style="flex:1 1 160px;margin-bottom:10px"><label for="popdelay">يظهر بعد كام ثانية</label><input id="popdelay" type="number" min="0" max="60" step="1" dir="ltr" style="width:100%"><span class="muted" style="display:block;font-size:12px;margin-top:4px">من ٠ لـ٦٠ ثانية. ٠ = أول ما الصفحة تفتح.</span></div>
+        <div style="flex:1 1 160px;margin-bottom:10px"><label for="poppages">يظهر فين</label><select id="poppages" style="width:100%"><option value="all">كل الصفحات</option><option value="home">الرئيسية بس</option><option value="models">صفحات الموديلات بس</option></select><span class="muted" style="display:block;font-size:12px;margin-top:4px">الزائر بيشوفه مرة واحدة بس، وبعد كده ما بيتكررش له.</span></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+        <button class="primary" type="button" id="popsave">احفظ في المسودة</button>
+      </div>
+      <p class="tstate" id="popst">—</p>
     </section>
   </div>
   <div class="area" data-area="notlisted">
@@ -5977,7 +5995,8 @@ export const PARTS_JS = String.raw`(function(){
     {id:'shipping',label:'محافظات الشحن',area:'shipping',path:'/book',pub:'shipping/publish'},
     {id:'install',label:'مناطق التركيب عند البيت',area:'install',path:'/book',pub:'install/publish'},
     {id:'chrome',label:'القائمة وروابط الفوتر',area:'chrome',path:'/',pub:'chrome/publish'},
-    {id:'notlisted',label:'فورم «العربية مش موجودة»',area:'notlisted',path:'/search',pub:'notlisted/publish'}
+    {id:'notlisted',label:'فورم «العربية مش موجودة»',area:'notlisted',path:'/search',pub:'notlisted/publish'},
+    {id:'popup',label:'بوب أب الخصم',area:'popup',path:'/',pub:'popup/publish'}
   ];
   var byId={};
   PARTS.forEach(function(x){byId[x.id]=x;});
@@ -6010,6 +6029,7 @@ export const PARTS_JS = String.raw`(function(){
     if(g==='install'&&window.fitInit)setTimeout(window.fitInit,80);
     if(g==='chrome'&&window.chromeInit)setTimeout(window.chromeInit,80);
     if(g==='notlisted'&&window.nlInit)setTimeout(window.nlInit,80);
+    if(g==='popup'&&window.popInit)setTimeout(window.popInit,80);
     setTimeout(simplify,150);
   };
   /* ---------- شريط المسودة في شاشة الجزء ---------- */
@@ -6017,7 +6037,7 @@ export const PARTS_JS = String.raw`(function(){
      قبل كده كان في ٣ شاشات بس، والزرار كان مدفون تحت الفورم في الباقي. */
   var BARS=[['slides','slides','/'],['faq','faq','/#faq'],['gallery','gallery','/work'],['brands','brands','/brands'],
     ['reviews','reviews','/#reviews'],['featured','featured','/electric'],
-    ['texts','texts','/'],['sitedata','sitedata','/'],['settings','sections','/'],['banners','banners','/'],['seo','seo','/'],['prices','prices','/models'],['shipping','shipping','/book'],['install','install','/book'],['chrome','chrome','/'],['notlisted','notlisted','/search']];
+    ['texts','texts','/'],['sitedata','sitedata','/'],['settings','sections','/'],['banners','banners','/'],['seo','seo','/'],['prices','prices','/models'],['shipping','shipping','/book'],['install','install','/book'],['chrome','chrome','/'],['notlisted','notlisted','/search'],['popup','popup','/']];
   BARS.forEach(function(b){
     var area=document.querySelector('.area[data-area="'+b[0]+'"]');
     if(!area)return;
@@ -6257,6 +6277,37 @@ export const PARTS_JS = String.raw`(function(){
       }).catch(function(){b.disabled=false;});
     });
   }
+  /* بوب أب الخصم. */
+  window.popInit=function(){
+    var form=document.getElementById('popsave');
+    if(!form||form.getAttribute('data-ready')==='1')return;
+    form.setAttribute('data-ready','1');
+    var st=document.getElementById('popst');
+    function paint(d){
+      d=d||{};
+      document.getElementById('popon').checked=!!d.on;
+      document.getElementById('poptitle').value=d.title||'';
+      document.getElementById('poptext').value=d.text||'';
+      document.getElementById('popcode').value=d.code||'';
+      document.getElementById('popdelay').value=(d.delay===undefined||d.delay===null)?6:d.delay;
+      document.getElementById('poppages').value=d.pages||'all';
+    }
+    document.getElementById('popsave').addEventListener('click',function(){
+      var b=this;b.disabled=true;
+      var body={on:document.getElementById('popon').checked,title:document.getElementById('poptitle').value,text:document.getElementById('poptext').value,code:document.getElementById('popcode').value,delay:document.getElementById('popdelay').value,pages:document.getElementById('poppages').value};
+      jpost('popup/save',body).then(function(r){
+        b.disabled=false;
+        if(!r||!r.ok){if(st){st.textContent=(r&&r.error)||'الحفظ مش عارف يتم';st.style.color='#b00';}return;}
+        paint(r.doc);
+        if(st){st.textContent='اتحفظ في المسودة — شوفه في المعاينة قبل النشر';st.style.color='#ffd479';}
+      }).catch(function(){b.disabled=false;if(st){st.textContent='الحفظ مش عارف يتم';st.style.color='#b00';}});
+    });
+    api('popup').then(function(r){
+      if(!r||!r.ok){if(st)st.textContent='مش قادر أقرا الإعدادات';return;}
+      paint((r.hasDraft&&r.draft)?r.draft:r.published);
+      if(st){st.textContent=r.hasDraft?'فيه مسودة لسه مش منشورة — الموقع على القديم':(r.published&&r.published.on?'شغّال على الموقع':'مقفول دلوقتي');st.style.color=r.hasDraft?'#ffd479':'#8fe3b0';}
+    }).catch(function(){if(st)st.textContent='مش قادر أقرا الإعدادات';});
+  };
   /* فورم «العربية مش موجودة»: عنوان وزرار وخانات. */
   window.nlInit=function(){
     var box=document.getElementById('nlrows');

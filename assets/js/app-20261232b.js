@@ -919,6 +919,59 @@
     return lines.join('\n');
   }
 
+  /* بوب أب الخصم: بيظهر مرة واحدة للزائر بعد ثواني، وبيتخزن إنه شافه في
+     المتصفح. الإعدادات من اللوحة (/assets/data/catalogue.json ← popup). */
+  function popupKey(code) { return 'inshield.popup.' + (code || 'seen'); }
+  function maybeShowPopup() {
+    var cfg = (CAT && CAT.popup) || null;
+    if (!cfg || !cfg.on) return;
+    var path = location.pathname;
+    if (cfg.pages === 'home' && path !== '/' && path !== '/index.html') return;
+    if (cfg.pages === 'models' && path.indexOf('/models') !== 0) return;
+    var key = popupKey(cfg.code);
+    try { if (localStorage.getItem(key)) return; } catch (e) {}
+    var secs = Math.max(0, Math.min(60, Number(cfg.delay) || 0));
+    setTimeout(function () { renderPopup(cfg, key); }, secs * 1000);
+  }
+  function renderPopup(cfg, key) {
+    if (document.getElementById('shPopup')) return;
+    var wrap = document.createElement('div');
+    wrap.id = 'shPopup';
+    wrap.setAttribute('style', 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(4,18,11,.55);padding:16px');
+    var box = document.createElement('div');
+    box.setAttribute('style', 'max-width:420px;width:100%;background:var(--panel,#fff);color:var(--text,#0b0f0c);border-radius:16px;padding:22px;text-align:right;box-shadow:0 18px 48px rgba(0,0,0,.28)');
+    var codeHtml = cfg.code
+      ? '<div style="margin:14px 0;padding:12px;border:1px dashed currentColor;border-radius:12px;text-align:center">'
+        + '<div style="font-size:12px;opacity:.8;margin-bottom:6px">كود الخصم</div>'
+        + '<b dir="ltr" style="font-size:20px;letter-spacing:2px">' + esc(cfg.code) + '</b>'
+        + '<div><button type="button" id="shPopCopy" style="margin-top:8px;background:none;border:1px solid currentColor;border-radius:8px;padding:6px 12px;color:inherit;font:inherit;font-size:13px;cursor:pointer">انسخ الكود</button></div>'
+        + '</div>'
+      : '';
+    box.innerHTML = '<b style="display:block;font-size:20px;margin-bottom:8px">' + esc(cfg.title || '') + '</b>'
+      + (cfg.text ? '<p style="margin:0;font-size:15px;line-height:1.7;opacity:.95">' + esc(cfg.text) + '</p>' : '')
+      + codeHtml
+      + '<div style="display:flex;gap:8px;justify-content:flex-start;margin-top:6px">'
+      + '<a data-wa href="#" rel="noopener" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:#8CC63E;color:#0b1a12;text-decoration:none;border-radius:10px;padding:10px 14px;font-weight:700;white-space:nowrap">'
+      + String(ICON.wa).replace('<svg', '<svg width="20" height="20" style="flex:0 0 20px"')
+      + '<span>اطلب على واتساب</span></a>'
+      + '<button type="button" id="shPopClose" style="background:none;border:0;color:inherit;opacity:.75;font:inherit;font-size:14px;cursor:pointer">بعدين</button>'
+      + '</div>';
+    wrap.appendChild(box);
+    document.body.appendChild(wrap);
+    function close() {
+      try { localStorage.setItem(key, '1'); } catch (e) {}
+      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+    }
+    var copy = document.getElementById('shPopCopy');
+    if (copy) copy.addEventListener('click', function () {
+      try { navigator.clipboard.writeText(cfg.code); copy.textContent = 'اتنسخ ✓'; } catch (e) { copy.textContent = cfg.code; }
+    });
+    document.getElementById('shPopClose').addEventListener('click', close);
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
+    var wa = box.querySelector('a[data-wa]');
+    if (wa) { var href = waHref('عايز أستفيد بعرض ' + (cfg.code || cfg.title || '')); if (href) wa.setAttribute('href', href); }
+  }
+
   /* فورم «العربية مش موجودة»: عنوانه وخاناته من اللوحة (/assets/data/catalogue.json
      ← notlisted). الخانات بتتبعت على واتساب بالنص، مفيش تخزين لبيانات الزوار. */
   function notListedHtml() {
@@ -6119,7 +6172,9 @@
         });
         if (CAT.yearWindow && CAT.yearWindow.length === 2) WINDOW = CAT.yearWindow;
         return loadPages(); })
-      .then(function () { BOOTED = true; init(); bindStage(); })
+      .then(function () { BOOTED = true; init(); bindStage();
+        /* بوب أب الخصم: بعد ما الكتالوج بقى جاهز (الإعدادات جواه). */
+        try { maybeShowPopup(); } catch (e) {} })
       .catch(function (err) {
         var el = document.getElementById('view-app');
         if (el) { el.hidden = false; el.innerHTML = '<div class="wrap" style="padding:48px 0"><p>' +
@@ -6209,4 +6264,5 @@ document.addEventListener('click', function (e) {
   window.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
   }, { passive: true });
+
 })();

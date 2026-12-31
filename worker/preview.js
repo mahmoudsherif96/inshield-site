@@ -50,6 +50,8 @@ export const PV_PARTS = {
   chrome: { swap: ['chrome:live', 'chrome:draft'] },
   /* فورم «العربية مش موجودة». */
   notlisted: { swap: ['notlisted:live', 'notlisted:draft'] },
+  /* بوب أب الخصم. */
+  popup: { swap: ['popup:live', 'popup:draft'] },
   fonts: { swap: ['fonts:live', 'fonts:draft'] },
   /* الأقسام والبانرات والسيو: المسودة مفتاح لوحده، والمنشور مفتاح تاني،
      فالمعاينة بتقرا مفتاح المسودة مكان المنشور وقت الطلب ده بس. */
