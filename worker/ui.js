@@ -3520,8 +3520,16 @@ document.getElementById('txsave').addEventListener('click',async function(){
   var j=await api('texts/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:TX.items})});
   b.disabled=false;
   if(!j||!j.ok){e.textContent=(j&&j.error)||'مش عارف أحفظ';return;}
-  toast('اتحفظ على الموقع · '+j.count+' نص');
+  toast('اتحفظ في المسودة · '+j.count+' نص — لسه مش على الموقع');
   loadTexts();
+});
+document.getElementById('txpreview').addEventListener('click',async function(){
+  var b=this,e=document.getElementById('txerr');e.textContent='';b.disabled=true;
+  var j=await api('texts/preview',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:TX.items})});
+  b.disabled=false;
+  if(!j||!j.ok){e.textContent=(j&&j.error)||'المعاينة فشلت';return;}
+  openPreview(j.url);
+  toast('دي المسودة — الزوار مش بيشوفوها');
 });
 document.getElementById('txpublish').addEventListener('click',async function(){
   var b=this,out=document.getElementById('txpubout'),e=document.getElementById('txerr');e.textContent='';b.disabled=true;
@@ -4787,14 +4795,15 @@ border-radius:12px;padding:10px;background:var(--panel)}
     <div id="txlist"></div>
     <p class="err" id="txerr"></p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px">
-      <button class="primary" id="txsave" type="button">احفظ على الموقع</button>
-      <button id="txpublish" data-need-perm="texts.publish" type="button">ثبّت في الريبو</button>
+      <button class="primary" id="txsave" type="button">احفظ في المسودة</button>
+      <button class="ghost" id="txpreview" type="button">معاينة قبل النشر</button>
+      <button id="txpublish" data-need-perm="texts.publish" type="button">انشر على الموقع</button>
       <button class="ghost" id="txreset" type="button">رجّع كل النصوص</button>
       <button class="ghost" id="txinline" type="button">عدّل على الموقع نفسه</button>
       <span class="tstate" id="txstate">—</span>
     </div>
     <div class="pub" id="txpubout"></div>
-    <p class="muted" style="margin-top:8px">الحفظ بيغيّر الموقع على طول. «ثبّت في الريبو» بيسجّل التعديل في جيت عشان يفضل بعد أي ديبلوي.</p>
+    <p class="muted" style="margin-top:8px">«احفظ في المسودة» مش بيغيّر الموقع. «معاينة قبل النشر» بتفتح الصفحة بالمسودة لوحدك. «انشر على الموقع» هو اللي الزباين بيشوفوه.</p>
   </section>
   </div>
 

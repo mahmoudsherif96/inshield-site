@@ -14,6 +14,12 @@ import { commitFiles } from './commit.js';
 import { applyPageBlocks, applyFooterOrder } from './pages.js';
 
 const TEXTS_KEY = 'texts:v1';
+/* المسودة: التعديل بيتحفظ هنا، والموقع مش بيشوفه. النشر بينقله على
+   TEXTS_KEY اللي الموقع بيقرا منه. من غير كده «حفظ» كان بيكتب على
+   الزباين في نفس الثانية. */
+const DRAFT_KEY = 'texts:draft';
+/* معاينة: توكن مؤقت بيعرض الصفحة بالمسودة، والزائر العادي مش بيشوفه. */
+const PV_PREFIX = 'texts:pv:';
 const INDEX_KEY = 'texts:index:v1';
 
 /* ذاكرة قصيرة للعقد: الصفحة الواحدة بتتخدم مرة واحدة، ومش عايزين قراية تخزين
@@ -44,6 +50,27 @@ export async function readTextsDoc(env) {
 }
 
 export function forgetTexts() { TX_MEM = { raw: null, at: 0, doc: null }; }
+
+/* مسودة النصوص. نفس شكل المنشور بالحرف، عشان التبديل بينهم ما يغيّرش أي حاجة. */
+export async function readTextDraft(env) {
+  if (!env.CATALOGUE_KV) return { items: {} };
+  try {
+    const got = await env.CATALOGUE_KV.get(DRAFT_KEY, { type: 'json' });
+    if (got && typeof got === 'object' && got.items && typeof got.items === 'object') return got;
+  } catch (e) {}
+  return null;
+}
+
+/* اللي بيتعرض في المعاينة: مسودة بلينك مؤقت. */
+export async function readTextPreview(env, token) {
+  const t = String(token || '');
+  if (!t || !env.CATALOGUE_KV) return null;
+  try {
+    const got = await env.CATALOGUE_KV.get(PV_PREFIX + t, { type: 'json' });
+    if (got && got.items && typeof got.items === 'object') return got;
+  } catch (e) {}
+  return null;
+}
 
 /* الاستبدال نفسه. بيشتغل على:
    - عقد النص:  >نص<
@@ -82,7 +109,10 @@ export async function withTexts(env, request, res) {
     if (res.status !== 200 && res.status !== 404) return res;
     const ct = res.headers.get('content-type') || '';
     if (ct.indexOf('text/html') === -1) return res;
-    const doc = await readTextsDoc(env);
+    let pv = '';
+    try { pv = new URL(request.url).searchParams.get('txpv') || ''; } catch (e) { pv = ''; }
+    const pvDoc = pv ? await readTextPreview(env, pv) : null;
+    const doc = pvDoc || await readTextsDoc(env);
     const items = (doc && doc.items) || {};
     let wantEdit = false;
     try { wantEdit = new URL(request.url).searchParams.get('edit') === '1'; } catch (e) {}
@@ -199,24 +229,54 @@ function cleanItems(input) {
 export async function textsApi(path, method, request, env, opts) {
   const canPublish = !!(opts && opts.canPublish);
   if (path === 'texts' && method === 'GET') {
-    const doc = await readTextsDoc(env);
+    const live = await readTextsDoc(env);
+    const draft = await readTextDraft(env);
     const index = await readIndex(env);
-    return { ok: true, items: doc.items || {}, index: index, canPublish: canPublish };
+    const liveItems = (live && live.items) || {};
+    const items = (draft && draft.items) || liveItems;
+    const hasDraft = !!draft;
+    let differs = false;
+    if (hasDraft) {
+      const a = Object.keys(items), b = Object.keys(liveItems);
+      differs = a.length !== b.length || a.some(function (k) { return items[k] !== liveItems[k]; });
+    }
+    return { ok: true, items: items, live: liveItems, hasDraft: hasDraft, differs: differs, draftUpdatedAt: (draft && draft.at) || null, index: index, canPublish: canPublish };
   }
   if (path === 'texts/scan' && method === 'POST') {
     const doc = await scanTexts(env, request);
     return { ok: true, at: doc.at, pages: doc.pages, count: doc.list.length, list: doc.list };
   }
+  /* الحفظ بقى في المسودة بس. الموقع مش بيتغيّر غير بالنشر. */
   if (path === 'texts/save' && method === 'POST') {
     let body = {};
     try { body = await request.json(); } catch (e) { return { ok: false, error: 'بيانات غير مقروءة' }; }
+    if (!env.CATALOGUE_KV) return { ok: false, error: 'مخزن الإعدادات مش مربوط' };
     const items = cleanItems(body && body.items);
-    await env.CATALOGUE_KV.put(TEXTS_KEY, JSON.stringify({ v: 1, items: items, updatedAt: new Date().toISOString() }));
-    forgetTexts();
-    return { ok: true, count: Object.keys(items).length };
+    await env.CATALOGUE_KV.put(DRAFT_KEY, JSON.stringify({ v: 1, items: items, at: new Date().toISOString() }));
+    return { ok: true, count: Object.keys(items).length, draft: true };
+  }
+
+  /* معاينة قبل النشر: المسودة بتتحفظ بلينك مؤقت، والزوار مش بيشوفوه. */
+  if (path === 'texts/preview' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return { ok: false, error: 'بيانات غير مقروءة' }; }
+    if (!env.CATALOGUE_KV) return { ok: false, error: 'مخزن الإعدادات مش مربوط' };
+    const items = cleanItems(body && body.items);
+    const token = 'tx' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    await env.CATALOGUE_KV.put(PV_PREFIX + token, JSON.stringify({ items: items, at: new Date().toISOString() }));
+    const u = new URL(request.url);
+    const to = String((body && body.path) || '/');
+    return { ok: true, url: u.origin + (to.charAt(0) === '/' ? to : '/' + to) + (to.indexOf('?') > -1 ? '&' : '?') + 'txpv=' + encodeURIComponent(token) };
+  }
+
+  /* ترميم المسودة (إلغاء التعديلات غير المنشورة) */
+  if (path === 'texts/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete(DRAFT_KEY);
+    return { ok: true };
   }
   if (path === 'texts/reset' && method === 'POST') {
     await env.CATALOGUE_KV.put(TEXTS_KEY, JSON.stringify({ v: 1, items: {}, updatedAt: new Date().toISOString() }));
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete(DRAFT_KEY);
     forgetTexts();
     return { ok: true, count: 0 };
   }
@@ -224,8 +284,16 @@ export async function textsApi(path, method, request, env, opts) {
     if (!canPublish) return { ok: false, error: 'النشر مش من صلاحياتك' };
     let body = {};
     try { body = await request.json(); } catch (e) { body = {}; }
-    const doc = await readTextsDoc(env);
-    const items = body && body.items ? cleanItems(body.items) : cleanItems(doc.items);
+    let items;
+    if (body && body.items) items = cleanItems(body.items);
+    else {
+      const draftDoc = await readTextDraft(env);
+      if (!draftDoc || !draftDoc.items) return { ok: false, error: 'مفيش مسودة نصوص تنشرها' };
+      items = cleanItems(draftDoc.items);
+    }
+    await env.CATALOGUE_KV.put(TEXTS_KEY, JSON.stringify({ v: 1, items: items, updatedAt: new Date().toISOString() }));
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete(DRAFT_KEY);
+    forgetTexts();
     let commit = null, commitError = '';
     try {
       commit = await commitFiles(env, 'InShield admin: نصوص الموقع من اللوحة', [

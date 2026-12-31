@@ -222,6 +222,8 @@ export const ROUTE_PERMS = {
   'POST texts/save': ['texts.edit'],
   'POST texts/reset': ['texts.edit'],
   'POST texts/publish': ['texts.publish'],
+  'POST texts/preview': ['texts.edit'],
+  'POST texts/discard': ['texts.edit'],
   /* بيانات الموقع: الأرقام والروابط واللوجو */
   'GET site-data': ['site.edit', 'site.publish'],
   'POST site-data/save': ['site.edit'],
