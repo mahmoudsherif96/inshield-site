@@ -45072,7 +45072,7 @@
       }
      ],
      "interior": "assets/img/interiors/jetour-t1-2025-2026.jpg",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "pieces": [
       {
        "n": "1",
@@ -45164,7 +45164,7 @@
       }
      ],
      "interior": "assets/img/interiors/jetour-t2-2023-2027.jpg",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "pieces": [
       {
        "n": "1",
