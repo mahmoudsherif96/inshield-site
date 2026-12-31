@@ -3973,7 +3973,17 @@ async function apiInner(request, env, url, ctx) {
     const live = await readShippingLive(env);
     const draftDoc = await kvJson(env, SHIP_KEY_DRAFT);
     const draft = draftDoc ? shipClean(draftDoc) : null;
-    return jsonResp({ ok: true, published: live || [], draft: draft, hasDraft: !!draft, max: SHIP_MAX, canPublish: hasPerm(session.user, ['cars.publish']) });
+    /* أول مرة: بنعرض المحافظات اللي على الموقع فعلاً (من ملف الكتالوج) عشان
+       الشاشة تفتح على القايمة الحقيقية مش على خانة فاضية. */
+    let published = live;
+    if (!published) {
+      try {
+        const cat = await assetJson(env, request, '/assets/data/catalogue.json');
+        const rows = (cat && cat.shipping && cat.shipping.governorates) || [];
+        published = rows.map(function (g) { return (g && (g.ar || g)) || ''; }).filter(Boolean);
+      } catch (e) { published = []; }
+    }
+    return jsonResp({ ok: true, published: published || [], isDefault: !live, draft: draft, hasDraft: !!draft, max: SHIP_MAX, canPublish: hasPerm(session.user, ['cars.publish']) });
   }
   if (path === 'shipping/save' && method === 'POST') {
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);

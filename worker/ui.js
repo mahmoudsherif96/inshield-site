@@ -3269,6 +3269,7 @@ function openScreen(id){
   document.getElementById('rooms').hidden=true;
   document.getElementById('homebar').hidden=false;
   showArea(id);
+  if(window.panelAfterShow)window.panelAfterShow(id);
   window.scrollTo(0,0);
 }
 function renderRooms(){
@@ -4406,7 +4407,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
   <div class="area" data-area="chrome">
     <section class="card" data-perm="sections.edit,sections.publish">
       <h2>القائمة وروابط الفوتر</h2>
-      <p class="muted" style="margin:0 0 12px">بنود القائمة اللي فوق، وروابط عمودين الفوتر. تكتب الكلام واللينك، وتشيل وترتب بالأسهم. اللي مش موجود في القايمة بيختفي من الموقع.</p>
+      <p class="muted" style="margin:0 0 12px">بنود القائمة اللي فوق، وروابط عمودين الفوتر. تكتب الكلام واللينك، وتشيل وترتب بالأسهم. اللي مش موجود في القايمة بيختفي من الموقع. النشر بيغيّر القائمة والفوتر في كل صفحات الموقع مرة واحدة.</p>
       <div id="chromeBox"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
         <button class="primary" type="button" id="chromeSave">احفظ في المسودة</button>
@@ -4417,7 +4418,8 @@ border-radius:12px;padding:10px;background:var(--panel)}
   <div class="area" data-area="install">
     <section class="card" data-perm="cars.edit,cars.publish">
       <h2>مناطق التركيب عند البيت</h2>
-      <p class="muted" style="margin:0 0 12px">المحافظات اللي بنركّب فيها عند العميل. اللي تشيله يختفي من اختيار «تركيب عند المنزل» في الحجز، ويفضل موجود في الشحن. القيمة اللي على الموقع دلوقتي: القاهرة والجيزة.</p>
+      <p class="muted" style="margin:0 0 12px">المحافظات اللي بنركّب فيها عند العميل. اللي تشيله يختفي من اختيار «تركيب عند المنزل» في الحجز، ويفضل موجود في الشحن. النشر بيغيّر الاختيار ده بس. القيمة اللي على الموقع دلوقتي: القاهرة والجيزة.</p>
+      <p class="muted" style="margin:0 0 10px;font-size:12px">كل سطر = محافظة واحدة بنركّب فيها عند البيت. المحافظة اللي مش هنا بيفضل الشحن متاح فيها عادي.</p>
       <div id="fitrows"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
         <button class="ghost" type="button" id="fitadd">+ محافظة</button>
@@ -4429,7 +4431,8 @@ border-radius:12px;padding:10px;background:var(--panel)}
   <div class="area" data-area="shipping">
     <section class="card" data-perm="cars.edit,cars.publish">
       <h2>محافظات الشحن</h2>
-      <p class="muted" style="margin:0 0 12px">القايمة اللي الزائر بيختار منها محافظته في الحجز. اللي تشيله يختفي من الاختيار على الموقع، والترتيب هنا هو ترتيب ظهوره.</p>
+      <p class="muted" style="margin:0 0 12px">القايمة اللي الزائر بيختار منها محافظته في الحجز. اللي تشيله يختفي من الاختيار على الموقع، والترتيب هنا هو ترتيب ظهوره. النشر بيغيّر القايمة اللي في صفحة الحجز بس — الأسعار والعربيات ما بتتغيرش.</p>
+      <p class="muted" style="margin:0 0 10px;font-size:12px">كل سطر = محافظة واحدة. اكتب اسم المحافظة زي ما تحب يظهر للزائر، والأسهم بتغيّر ترتيبه في القايمة.</p>
       <div id="shiprows"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
         <button class="ghost" type="button" id="shipadd">+ محافظة</button>
@@ -4444,12 +4447,12 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <p class="muted" style="margin:0 0 12px">المسافات بين الأقسام، واستدارة الكروت، وحجم الكارت، وظله. أي خانة تسيبها فاضية معناها «زي ما هو» — مفيش أي تغيير في الموقع منها.</p>
       <form id="shpform">
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <div style="flex:1 1 200px"><label for="shpgap">المسافة بين الأقسام (بكسل)</label><input id="shpgap" type="number" min="0" max="160" step="1" dir="ltr" placeholder="زي ما هو"></div>
-          <div style="flex:1 1 200px"><label for="shprad">استدارة الكروت (بكسل)</label><input id="shprad" type="number" min="0" max="40" step="1" dir="ltr" placeholder="زي ما هو"></div>
+          <div style="flex:1 1 200px"><label for="shpgap">المسافة بين الأقسام (بكسل)</label><input id="shpgap" type="number" min="0" max="160" step="1" dir="ltr" placeholder="زي ما هو"><span class="muted" style="display:block;font-size:12px;margin-top:4px">قد إيه مسافة فاضية بين قسم والتاني في كل صفحات الموقع. أكبر رقم = مسافة أوسع.</span></div>
+          <div style="flex:1 1 200px"><label for="shprad">استدارة الكروت (بكسل)</label><input id="shprad" type="number" min="0" max="40" step="1" dir="ltr" placeholder="زي ما هو"><span class="muted" style="display:block;font-size:12px;margin-top:4px">قد إيه الكروت (كروت العربيات والأقسام) تبقى مدوّرة من الأركان. صفر = مربعة.</span></div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
-          <div style="flex:1 1 200px"><label for="shppad">حشو الكارت (بكسل) — بيكبّر ويصغّر الكارت</label><input id="shppad" type="number" min="0" max="40" step="1" dir="ltr" placeholder="زي ما هو"></div>
-          <div style="flex:1 1 200px"><label for="shpshad">ظل الكروت</label><select id="shpshad"><option value="auto">زي ما هو</option><option value="none">مفيش ظل</option><option value="soft">خفيف</option><option value="strong">واضح</option></select></div>
+          <div style="flex:1 1 200px"><label for="shppad">حشو الكارت (بكسل) — بيكبّر ويصغّر الكارت</label><input id="shppad" type="number" min="0" max="40" step="1" dir="ltr" placeholder="زي ما هو"><span class="muted" style="display:block;font-size:12px;margin-top:4px">المسافة جوه الكارت بين الكلام وحوافه. أكبر رقم = كارت أوسع وأفخم، وأصغر = أضيق.</span></div>
+          <div style="flex:1 1 200px"><label for="shpshad">ظل الكروت</label><select id="shpshad"><option value="auto">زي ما هو</option><option value="none">مفيش ظل</option><option value="soft">خفيف</option><option value="strong">واضح</option></select><span class="muted" style="display:block;font-size:12px;margin-top:4px">الظل اللي تحت الكروت، اللي بيدي إحساس إنها مرفوعة عن الصفحة.</span></div>
         </div>
         <details style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
           <summary style="cursor:pointer;font-weight:700">أحجام الخط — ٩ مقاسات، كل واحد ليه مقاس للموبايل</summary>
@@ -5980,6 +5983,18 @@ export const PARTS_JS = String.raw`(function(){
     window.scrollTo(0,0);
   }
 
+  /* اللي بيحصل بعد ما شاشة تتفتح: تحميل بياناتها وتهيئة الكروت. بيتنادى من
+     كروت الرئيسية ومن أزرار الأقسام الاتنين. */
+  window.panelAfterShow=function(g){
+    if(g==='index')setTimeout(function(){hubCard();loadHub();},60);
+    if(g==='seo')setTimeout(function(){serpCard();paintSerp();},120);
+    if(g==='prices'&&window.loadPrices)setTimeout(window.loadPrices,80);
+    if(g==='zina')setTimeout(zina,80);
+    if(g==='shipping'&&window.shipInit)setTimeout(window.shipInit,80);
+    if(g==='install'&&window.fitInit)setTimeout(window.fitInit,80);
+    if(g==='chrome'&&window.chromeInit)setTimeout(window.chromeInit,80);
+    setTimeout(simplify,150);
+  };
   /* ---------- شريط المسودة في شاشة الجزء ---------- */
   /* شريط واحد في أول كل شاشة: الحالة، معاينة، انشر، امسح المسودة.
      قبل كده كان في ٣ شاشات بس، والزرار كان مدفون تحت الفورم في الباقي. */
@@ -6249,7 +6264,8 @@ export const PARTS_JS = String.raw`(function(){
         var wrap=document.createElement('div');
         wrap.setAttribute('data-list',L[0]);
         wrap.setAttribute('style','margin-bottom:14px');
-        wrap.innerHTML='<b style="display:block;margin-bottom:6px">'+esc(L[1])+'</b>';
+        wrap.innerHTML='<b style="display:block;margin-bottom:4px">'+esc(L[1])+'</b>'
+          +'<span class="muted" style="display:block;font-size:12px;margin-bottom:8px">الخانة الأولى الكلام اللي الزائر بيقراه، والتانية الصفحة اللي بتفتح لما يدوس عليه (تبدأ بـ / أو #).</span>';
         var rows=document.createElement('div');
         rows.setAttribute('data-rows',L[0]);
         (doc[L[0]]||[]).forEach(function(it){rows.appendChild(row(it.label,it.href));});
@@ -6482,15 +6498,7 @@ export const PARTS_JS = String.raw`(function(){
   document.addEventListener('click',function(e){
     var b=e.target.closest?e.target.closest('#anav [data-go]'):null;
     if(!b)return;
-    var g=b.getAttribute('data-go');
-    if(g==='index')setTimeout(function(){hubCard();loadHub();},60);
-    if(g==='seo')setTimeout(function(){serpCard();paintSerp();},120);
-    if(g==='prices'&&window.loadPrices)setTimeout(window.loadPrices,80);
-    if(g==='zina')setTimeout(zina,80);
-    if(g==='shipping'&&window.shipInit)setTimeout(window.shipInit,80);
-    if(g==='install'&&window.fitInit)setTimeout(window.fitInit,80);
-    if(g==='chrome'&&window.chromeInit)setTimeout(window.chromeInit,80);
-    setTimeout(simplify,150);
+    panelAfterShow(b.getAttribute('data-go'));
   },false);
   if(document.readyState!=='loading')setTimeout(boot,400);
   else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,400);});
