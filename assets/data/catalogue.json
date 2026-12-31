@@ -10436,8 +10436,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/chery-fulwin-t8-2025.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/chery-fulwin-t8-2025.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "chery-fulwin-t6-2024",
@@ -10863,8 +10863,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/chery-fulwin-a9l-2025.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/chery-fulwin-a9l-2025.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "chery-fulwin-a8l-2025",

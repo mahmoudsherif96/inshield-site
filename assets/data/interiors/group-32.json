@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 46,
+ "count": 48,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -587,6 +587,32 @@
    "license_class": "gallery",
    "source_url": "https://www.autohome.com.cn/cars/imgs-6547-69953-10-3684/10302864.html",
    "evidence": "Autohome gallery photograph of a Tiggo 8 Pro cabin (2025): whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "chery-fulwin-a9l-2025",
+   "file": "assets/img/interiors/chery-fulwin-a9l-2025.jpg",
+   "serve_as": "assets/img/interiors/chery-fulwin-a9l-2025.jpg?v=2",
+   "supersedes": true,
+   "title": "Chery Fulwin A9L interior (Autohome gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.autohome.com.cn/cars/imgs-7225-72247-10-x/12781936.html",
+   "evidence": "Autohome gallery photograph of a Fulwin A9L cabin: whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "chery-fulwin-t8-2025",
+   "file": "assets/img/interiors/chery-fulwin-t8-2025.jpg",
+   "serve_as": "assets/img/interiors/chery-fulwin-t8-2025.jpg?v=2",
+   "supersedes": true,
+   "title": "Chery Fulwin T8 interior (Autohome gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.autohome.com.cn/cars/imgs-7898-71404-10-x/11121137.html",
+   "evidence": "Autohome gallery photograph of a Fulwin T8 cabin (2025, 7-seat): dashboard, centre screen, console and driver's seat, no watermark. Replaces a manufacturer studio image that was on this row.",
    "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
   }
  ]
