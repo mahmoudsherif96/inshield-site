@@ -1342,3 +1342,27 @@ body.has-pagebg #view-app .screens-az .az.on{background:#2fb45a !important;borde
   #view-home .hs-slide.is-home::before{z-index:2 !important}
   #view-home .hs-slide.is-home .hs-photo{opacity:0 !important}
 }
+
+/* ============================================================
+   إصلاحات التباين في الوضع الإنجليزي (مراجعة ٣١ ديسمبر، آخر الليل)
+   ============================================================ */
+/* ١) جسم كارت الموديل أبيض في الإنجليزي، فاسم العربية والسنة لازم يبقوا غامقين */
+.model-card .mc-body{background:#fff !important}
+.model-card .mc-body .mc-nm,.model-card .mc-body .nm{color:#0b1a12 !important}
+.model-card .mc-body .mc-yr,.model-card .mc-body .yr,
+.model-card .mc-body .mc-years,.model-card .mc-body .fc-years{color:#3d4b45 !important}
+
+/* ٢) «فلتر وترتيب» واقف على بيل غامق فوق صورة الهيرو */
+#mFilter{color:#fff !important;background:rgba(9,19,13,.72) !important;
+  border-color:rgba(255,255,255,.24) !important}
+#mFilter *,#mFilter svg{color:#fff !important;stroke:currentColor !important;fill:none !important}
+
+/* ٣) زرار الجراج ولينكات التبويب في صفحة الموديل لازم يتقروا على أي خلفية */
+#garageSave{background:#0d5c2c !important;color:#fff !important;border-color:#0d5c2c !important}
+#garageSave *,#garageSave svg{color:#fff !important;stroke:currentColor !important}
+.ap-tabs a,.ap-tabs a span,.kit-tabs a,.kit-tabs a span{color:#8ef0b0 !important}
+
+/* ٤) شرائح فلتر السنة على صفحات الماركات كانت رمادي غامق على أسود */
+.chip[data-year],[data-year].chip,.yearchip,.yr-chip,.years-chips .chip,
+.yrchips .chip,.yrs .chip{color:#eaf3ee !important;background:rgba(255,255,255,.12) !important;
+  border-color:rgba(255,255,255,.24) !important}

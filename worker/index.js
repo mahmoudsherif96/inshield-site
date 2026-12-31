@@ -8543,6 +8543,17 @@ export default {
         return new Response(outRes.body, { status: outRes.status, headers: h });
       } catch (e) { return outRes; }
     }
+    /* اللغة: الصفحة بترسم عربي أو إنجليزي حسب كوكي الزائر، والكاش المشترك على
+       الـedge كان بيخلط النسختين (زائر إنجليزي بياخد نسخة عربي مخزنة، فالصفحة
+       ترجع lang=ar ونصها مخلوط). النسخة الإنجليزية بقت على المتصفح بس، فكل
+       زائر بياخد لغته، والعربي بيفضل متخزن على الـedge زي ما هو. */
+    try {
+      if (wantsEn(request) && /text\/html/i.test(outRes.headers.get('content-type') || '')) {
+        const h = new Headers(outRes.headers);
+        h.set('cache-control', 'private, max-age=0, no-store');
+        return new Response(outRes.body, { status: outRes.status, headers: h });
+      }
+    } catch (e) { /* لو الترويسات مش قابلة للتعديل نكمّل بالرد زي ما هو */ }
     return outRes;
   }
 };
