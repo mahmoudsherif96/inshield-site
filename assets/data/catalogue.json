@@ -6670,8 +6670,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-qin-l-ev-2025.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/byd-qin-l-ev-2025.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "byd-qin-l-dm-i-2026-2027",
@@ -6774,8 +6774,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-qin-l-dm-i-2026-2027.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/byd-qin-l-dm-i-2026-2027.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "byd-qin-l-dm-i-2024",
@@ -8531,8 +8531,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-song-plus-2020-2022.jpg",
-     "interiorKind": "studio",
+     "interior": "assets/img/interiors/byd-song-plus-interior-protection-kit-2020-2022.jpg?v=2",
+     "interiorKind": "photo",
      "nameAr": "سونج بلس"
     },
     {

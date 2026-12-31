@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 147,
+ "count": 145,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -666,10 +666,6 @@
    "file": "assets/img/interiors/byd-sea-lion-05-dm-i-2024-2025.jpg"
   },
   {
-   "model": "byd-song-plus-interior-protection-kit-2020-2022",
-   "file": "assets/img/interiors/byd-song-plus-2020-2022.jpg"
-  },
-  {
    "model": "chery-fulwin-t11-2026-2027",
    "file": "assets/img/interiors/chery-fulwin-t11-2026-2027.jpg"
   },
@@ -751,10 +747,6 @@
    "model": "baojun-yep-2023",
    "file": "assets/img/interiors/baojun-yep-2023.jpg",
    "serve_as": "assets/img/interiors/baojun-yep-2023.jpg"
-  },
-  {
-   "model": "byd-qin-l-ev-2025",
-   "file": "assets/img/interiors/byd-qin-l-ev-2025.jpg"
   },
   {
    "model": "byd-seal-2024-2025",
@@ -1214,6 +1206,14 @@
   {
    "model": "byd-sealion-7-i-2024-2025",
    "file": "assets/img/interiors/byd-sealion-7-i-2024-2025.jpg"
+  },
+  {
+   "model": "byd-song-plus-interior-protection-kit-2020-2022",
+   "file": "assets/img/interiors/byd-song-plus-2020-2022.jpg"
+  },
+  {
+   "model": "byd-qin-l-ev-2025",
+   "file": "assets/img/interiors/byd-qin-l-ev-2025.jpg"
   }
  ]
 }

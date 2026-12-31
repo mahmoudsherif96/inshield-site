@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 36,
+ "count": 39,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -457,6 +457,45 @@
    "license_class": "gallery",
    "source_url": "https://www.autohome.com.cn/cars/imgs-7977-71069-10-x/11632844.html",
    "evidence": "Autohome gallery photograph of a Sealion 07 DM-i cabin: whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "byd-qin-l-ev-2025",
+   "file": "assets/img/interiors/byd-qin-l-ev-2025.jpg",
+   "serve_as": "assets/img/interiors/byd-qin-l-ev-2025.jpg?v=2",
+   "supersedes": true,
+   "title": "BYD Qin L EV interior (Autohome gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.autohome.com.cn/cars/imgs-7578-70666-10-x/0.html",
+   "evidence": "Autohome gallery photograph of a Qin L EV cabin (2025, 545KM): whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "byd-qin-l-dm-i-2026-2027",
+   "file": "assets/img/interiors/byd-qin-l-dm-i-2026-2027.jpg",
+   "serve_as": "assets/img/interiors/byd-qin-l-dm-i-2026-2027.jpg?v=2",
+   "supersedes": true,
+   "title": "BYD Qin L DM-i interior (Autohome gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.autohome.com.cn/cars/imgs-7578-76108-10-x/12547544.html",
+   "evidence": "Autohome gallery photograph of a Qin L DM-i cabin (2026, 210KM): whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "byd-song-plus-interior-protection-kit-2020-2022",
+   "file": "assets/img/interiors/byd-song-plus-interior-protection-kit-2020-2022.jpg",
+   "serve_as": "assets/img/interiors/byd-song-plus-interior-protection-kit-2020-2022.jpg?v=2",
+   "supersedes": true,
+   "title": "BYD Song Plus interior (Autohome gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.autohome.com.cn/cars/imgs-5760-47362-10-x/6273194.html",
+   "evidence": "Autohome gallery photograph of a 2020 Song Plus cabin (1.5T automatic): whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
    "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
   }
  ]
