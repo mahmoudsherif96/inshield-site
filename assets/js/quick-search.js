@@ -218,11 +218,35 @@
      live check proves the path works without waiting for a stalled app) */
   window.__insDrawFastSearch = function () { try { drawSearchPage(); return true; } catch (e) { return String(e); } };
 
+  /* /search?q=... : the header box sends the words in the URL, and the page
+     used to land with the words thrown away. Put them in whichever field is
+     on the page (the app's #rQ or our own) once it exists. */
+  function applyQueryParam() {
+    if (location.pathname.replace(/\/+$/, '') !== '/search') return;
+    var q = '';
+    try { q = (new URLSearchParams(location.search).get('q') || '').trim(); } catch (e) {}
+    if (!q) return;
+    var tries = 0;
+    var iv = setInterval(function () {
+      tries++;
+      var f = document.getElementById('rQ') || document.getElementById('spInput');
+      if (f) {
+        clearInterval(iv);
+        if ((f.value || '').trim()) return;
+        f.value = q;
+        f.dispatchEvent(new Event('input', { bubbles: true }));
+        return;
+      }
+      if (tries > 20) clearInterval(iv);
+    }, 500);
+  }
+
   function boot() {
     try { bindField('headSearch', 'headSearchResults'); } catch (e) {}
     try { bindField('sheetSearch', 'sheetResults'); } catch (e) {}
     try { drawSearchPage(); } catch (e) {}
     try { loadIndex(); } catch (e) {}
+    try { applyQueryParam(); } catch (e) {}
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
