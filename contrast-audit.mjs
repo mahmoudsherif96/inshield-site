@@ -46,9 +46,13 @@ for (const w of WIDTHS) {
         const cs = getComputedStyle(el);
         if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) < 0.15) continue;
         // effective background: walk up
-        let bgEl = el, bg = null, depth = 0;
+        let bgEl = el, bg = null, depth = 0, unknown = false;
         while (bgEl && depth < 12) {
-          const c = getComputedStyle(bgEl).backgroundColor;
+          const csBg = getComputedStyle(bgEl);
+          /* خلفية متدرّجة أو صورة: مفيش لون واحد نقيس عليه، فبنسيبها ونقول
+             مش مقاسة بدل ما نطلع نتيجة غلط. */
+          if (/gradient|url\(/.test(csBg.backgroundImage || '')) { unknown = true; break; }
+          const c = csBg.backgroundColor;
           const parsed = /rgba?\(([^)]+)\)/.exec(c || '');
           if (parsed) {
             const parts = parsed[1].split(',').map(x => parseFloat(x.trim()));
@@ -57,6 +61,7 @@ for (const w of WIDTHS) {
           }
           bgEl = bgEl.parentElement; depth++;
         }
+        if (unknown) continue;
         if (!bg) bg = { r: 255, g: 255, b: 255, a: 1 };
         const fg = getComputedStyle(el).color;
         const m = /rgba?\(([^)]+)\)/.exec(fg || '');

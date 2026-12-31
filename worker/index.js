@@ -2783,8 +2783,10 @@ const CONTRAST_CSS = [
   '.cat-tile .cat-lat,.cat-tile .muted{color:#c9d8cf}',
   '/* السطر اللاتيني تحت أي كارت غامق */',
   '.feat-card .cat-lat,.isr-card .cat-lat,.model-card .cat-lat{color:#c9d8cf}',
-  '/* صفحة سابقة الأعمال: سطح فاتح تحت الكلام الغامق */',
-  '.page-work{background:var(--bg,#fafaf8);border-radius:18px;padding-top:18px}'
+  '/* صفحة سابقة الأعمال: سطح فاتح، وعنوانها غامق زي باقي الصفحات */',
+  '.page-work{background:var(--bg,#fafaf8);border-radius:18px;padding-top:18px}',
+  '.page-work .page-head h1,.page-work .page-head h2{color:var(--text,#0b0f0c)}',
+  '.page-work .page-head .sub,.page-work .page-head p{color:var(--muted,#5a635d)}'
 ].join('\n') + '\n';
 
 async function themeStyles(env, request) {
