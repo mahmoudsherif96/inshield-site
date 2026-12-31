@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 125,
+ "count": 124,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -618,11 +618,6 @@
    "file": "assets/img/interiors/chery-tiggo-7-pro-2027.jpg"
   },
   {
-   "model": "baojun-yep-plus-2024",
-   "file": "assets/img/interiors/baojun-yep-plus-2024.jpg",
-   "serve_as": "assets/img/interiors/baojun-yep-plus-2024.jpg"
-  },
-  {
    "model": "chery-tiggo-5x-2025",
    "file": "assets/img/interiors/chery-tiggo-5x-2025.jpg"
   },
@@ -1214,6 +1209,11 @@
    "name": "Mercedes-Benz EQS",
    "years": "2024-2026",
    "file": "assets/img/interiors/mercedes-benz-eqs-class-2024-2026.jpg"
+  },
+  {
+   "model": "baojun-yep-plus-2024",
+   "file": "assets/img/interiors/baojun-yep-plus-2024.jpg",
+   "serve_as": "assets/img/interiors/baojun-yep-plus-2024.jpg"
   }
  ]
 }
