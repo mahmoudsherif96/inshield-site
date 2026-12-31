@@ -3396,6 +3396,10 @@ function genTemp(){
 }
 function permList(){
   if(window.__PERMS&&window.__PERMS.length)return window.__PERMS;
+  try{
+    var el=document.getElementById('perms-json');
+    if(el){var arr=JSON.parse(el.textContent||'[]');if(arr&&arr.length){window.__PERMS=arr;return arr;}}
+  }catch(e){}
   if(S.state&&S.state.perms&&S.state.perms.length)return S.state.perms;
   if(U.perms&&U.perms.length)return U.perms;
   return [];
@@ -3975,7 +3979,9 @@ export function loginPage() {
 }
 
 function permsScript(perms) {
-  try { return '<script>window.__PERMS=' + JSON.stringify(perms || []) + ';</script>'; } catch (e) { return ''; }
+  try {
+    return '<script type="application/json" id="perms-json">' + JSON.stringify(perms || []).replace(/</g, '\\u003c') + '</script>';
+  } catch (e) { return ''; }
 }
 
 export function panelPage(perms) {

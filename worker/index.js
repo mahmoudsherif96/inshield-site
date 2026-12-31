@@ -3777,7 +3777,7 @@ async function apiInner(request, env, url, ctx) {
       liveCount: allRows.length,
       draftCount: draft.models.length,
       publishedAt: live.publishedAt || null,
-      publishCount: Number(await env.CATALOGUE_KV.get('admin:publish:count')) || 0,
+      publishCount: Number(await env.CATALOGUE_KV.get('admin:publish:count').catch(function () { return 0; })) || 0,
       publishLast: await kvJson(env, 'admin:publish:last').catch(function () { return null; }),
       staticCount,
       platedCount,
