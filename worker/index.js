@@ -7340,6 +7340,9 @@ const SEASON_CSS = '<style id="ny27-css">'
   + '#ny27-frame:before{content:"";position:absolute;inset:-2px -2px auto -2px;height:3px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,rgba(230,199,106,0),#e6c76a 18%,#fff6cf 50%,#e6c76a 82%,rgba(230,199,106,0));animation:ny27glow 5s ease-in-out infinite}'
   + '@keyframes ny27glow{0%,100%{opacity:.55}50%{opacity:1}}'
   + '@media (max-width:640px){#ny27-frame{inset:5px;border-width:1.5px;border-radius:10px}#ny27-frame:before{height:2px;border-radius:10px 10px 0 0}}'
+  + '.work-grid .work-tile{aspect-ratio:9/16;background:#0b0f0b;overflow:hidden}'
+  + '.work-grid .work-tile video.wt-video,.work-grid .work-tile img{width:100%;height:100%;object-fit:cover;display:block}'
+  + '.work-grid .work-tile.is-photo{background:#0b0f0b}'
   + '@media (prefers-reduced-motion:reduce){#ny27-frame:before{animation:none}}'
   + '</style>';
 const SEASON_MARK = '<div id="ny27-frame" aria-hidden="true"></div>';
