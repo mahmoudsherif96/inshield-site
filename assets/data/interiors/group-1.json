@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 150,
+ "count": 149,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -584,10 +584,6 @@
   {
    "model": "byd-sealion-05-ev-2025",
    "file": "assets/img/interiors/byd-sealion-05-ev-2025.jpg"
-  },
-  {
-   "model": "byd-atto-8-2025",
-   "file": "assets/img/interiors/byd-atto-8-2025.jpg"
   },
   {
    "model": "chery-tiggo-8-2022-2023",
@@ -1214,6 +1210,10 @@
   {
    "model": "byd-seal-06-gt-ev-2024",
    "file": "assets/img/interiors/byd-seal-06-gt-ev-2024.jpg"
+  },
+  {
+   "model": "byd-atto-8-2025",
+   "file": "assets/img/interiors/byd-atto-8-2025.jpg"
   }
  ]
 }

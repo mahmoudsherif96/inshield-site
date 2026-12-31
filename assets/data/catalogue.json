@@ -7572,8 +7572,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-atto-8-2025.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/byd-atto-8-2025.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "byd-atto-2-2026-2027",
