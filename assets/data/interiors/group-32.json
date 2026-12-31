@@ -1,7 +1,7 @@
 {
  "group": "group-32",
- "note": "Credit-free interiors only (public domain / CC0). Sourced 31 December 2026: licence read on each Commons file page, image inspected by eye. No attribution requirement on either, so nothing needs a credit line.",
- "count": 2,
+ "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
+ "count": 5,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -26,6 +26,41 @@
    "source_url": "https://commons.wikimedia.org/wiki/File:Mini_John_Cooper_Works_interior.jpg",
    "evidence": "Commons file of an F56 John Cooper Works cabin (JCW seats, red stitching), LHD, no watermark; replaces the car photo the row carried.",
    "note": "Licence read from the Commons file page (public domain). Credit-free."
+  },
+  {
+   "model": "alfa-romeo-stelvio-2017",
+   "file": "assets/img/interiors/alfa-romeo-stelvio-2017.jpg",
+   "title": "Alfa Romeo Stelvio Interior",
+   "artist": "Jjamieallen",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Alfa_Romeo_Stelvio_Interior.jpg",
+   "evidence": "Commons file of a pre-facelift Stelvio cabin (2017-2022 dash), shot from the rear seat, LHD, no watermark.",
+   "note": "Credit line required by the licence and shown under the photo and on the credits page."
+  },
+  {
+   "model": "aston-martin-vanquish-2025",
+   "file": "assets/img/interiors/aston-martin-vanquish-2025.jpg",
+   "title": "Interior of Aston Martin Vanquish (3rd gen) at Japan Mobility Show Kansai 2025",
+   "artist": "Aos.1905",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Interior_of_Aston_Martin_Vanquish_(3rd_gen)_at_Japan_Mobility_Show_Kansai_2025.jpg",
+   "evidence": "Commons file of the 2024-on Vanquish (3rd gen) cabin, LHD, no watermark.",
+   "note": "Credit line required by the licence; shown under the photo and on the credits page."
+  },
+  {
+   "model": "bentley-mulsanne-interior-protection-kit-2020-2022",
+   "file": "assets/img/interiors/bentley-mulsanne-interior-protection-kit-2020-2022.jpg",
+   "supersedes": true,
+   "serve_as": "assets/img/interiors/bentley-mulsanne-interior-protection-kit-2020-2022.jpg?v=2",
+   "title": "Bentley Mulsanne - Innenraum, 30. August 2011, Duesseldorf",
+   "artist": "M 93",
+   "license": "CC BY-SA 3.0 de",
+   "license_class": "licensed",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Bentley_Mulsanne_%E2%80%93_Innenraum,_30._August_2011,_D%C3%BCsseldorf.jpg",
+   "evidence": "Commons file of a Mulsanne (2009-generation) cabin; the 2020-2022 cars carry the same dashboard and console. Replaces the car photo the row carried.",
+   "note": "Credit line required by the licence; shown under the photo and on the credits page."
   }
  ]
 }

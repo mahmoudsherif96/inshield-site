@@ -42774,12 +42774,12 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/bentley-mulsanne-interior-protection-kit-2020-2022.jpg?v=3",
-     "interiorKind": "car",
+     "interior": "assets/img/interiors/bentley-mulsanne-interior-protection-kit-2020-2022.jpg?v=2",
+     "interiorKind": "photo",
      "photoCredit": {
-      "ar": "2020 Bentley Mulsanne Speed Glacier White front three quarter — Trans-nyan — 8 June 2024 — CC BY-SA 4.0",
-      "en": "2020 Bentley Mulsanne Speed Glacier White front three quarter — Trans-nyan — 8 June 2024 — CC BY-SA 4.0",
-      "url": "https://commons.wikimedia.org/wiki/File:2020_Bentley_Mulsanne_Speed_Glacier_White_front_three_quarter.jpg"
+      "ar": "Bentley Mulsanne interior — M 93 — CC BY-SA 3.0 de — Wikimedia Commons",
+      "en": "Bentley Mulsanne interior — M 93 — CC BY-SA 3.0 de — Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Bentley_Mulsanne_%E2%80%93_Innenraum,_30._August_2011,_D%C3%BCsseldorf.jpg"
      }
     },
     {
@@ -47056,10 +47056,15 @@
        "pieces": []
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/aston-martin-vanquish-2025.jpg",
      "pieces": [],
-     "interiorKind": "",
-     "interiorCaption": ""
+     "interiorKind": "photo",
+     "interiorCaption": "",
+     "photoCredit": {
+      "ar": "Aston Martin Vanquish (3rd gen) interior — Aos.1905 — CC BY-SA 4.0 — Wikimedia Commons",
+      "en": "Aston Martin Vanquish (3rd gen) interior — Aos.1905 — CC BY-SA 4.0 — Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Interior_of_Aston_Martin_Vanquish_(3rd_gen)_at_Japan_Mobility_Show_Kansai_2025.jpg"
+     }
     }
    ]
   },
@@ -63081,7 +63086,7 @@
      ],
      "interior": "assets/img/interiors/alfa-romeo-giulia-2025.jpg",
      "pieces": [],
-     "interiorKind": "",
+     "interiorKind": "photo",
      "interiorCaption": ""
     },
     {
@@ -63109,10 +63114,15 @@
        "pieces": []
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/alfa-romeo-stelvio-2017.jpg",
      "pieces": [],
-     "interiorKind": "",
-     "interiorCaption": ""
+     "interiorKind": "photo",
+     "interiorCaption": "",
+     "photoCredit": {
+      "ar": "Alfa Romeo Stelvio interior — Jjamieallen — CC BY-SA 4.0 — Wikimedia Commons",
+      "en": "Alfa Romeo Stelvio interior — Jjamieallen — CC BY-SA 4.0 — Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Alfa_Romeo_Stelvio_Interior.jpg"
+     }
     },
     {
      "id": "alfa-romeo-stelvio-2024",
@@ -66509,12 +66519,7 @@
      "exterior": "assets/img/exteriors/mini-cooper-works-2021-2024.jpg",
      "exteriorKind": "photo",
      "exteriorNote": "BMW Group newsroom press gallery for the 2021 MINI John Cooper Works - black JCW 3-door front three-quarter under way. Facelifted JCW hatch, the body this 2021-2024 row covers.",
-     "interiorKind": "car",
-     "photoCredit": {
-      "ar": "Mini John Cooper Works (F56, 2. Facelift) – f 30062024 — © M 93 — 30 June 2024 — CC BY-SA 3.0 de",
-      "en": "Mini John Cooper Works (F56, 2. Facelift) – f 30062024 — © M 93 — 30 June 2024 — CC BY-SA 3.0 de",
-      "url": "https://commons.wikimedia.org/wiki/File:Mini_John_Cooper_Works_(F56,_2._Facelift)_–_f_30062024.jpg"
-     }
+     "interiorKind": "photo"
     }
    ]
   },
