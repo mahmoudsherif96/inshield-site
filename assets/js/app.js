@@ -4034,6 +4034,17 @@
   function cabinCardHTML(b, m) {
     if (!modelPhoto(m)) return '';
     var pcs = photoCropOf(m);
+    /* الكابشن والحقوق بيتبنوا كنص الأول: لو أي قيمة فيهم فاضية أو صفر،
+       مايتحولوش لـ«0» في الصفحة. ده كان سبب الصفر اللي تحت «الداخلية». */
+    var capHTML = '';
+    if (m.interiorCaption && (m.interiorCaption.ar || m.interiorCaption.en)) {
+      capHTML = '<span class="km-cabin-cap">' + esc(LANG === 'en' ? (m.interiorCaption.en || m.interiorCaption.ar) : (m.interiorCaption.ar || m.interiorCaption.en)) + '</span>';
+    }
+    var credHTML = '';
+    if (m.photoCredit && (m.photoCredit.ar || m.photoCredit.en)) {
+      credHTML = '<a class="km-cabin-credit" href="' + esc(m.photoCredit.url || '') + '" target="_blank" rel="noopener nofollow">' +
+        esc(LANG === 'en' ? (m.photoCredit.en || m.photoCredit.ar) : (m.photoCredit.ar || m.photoCredit.en)) + '</a>';
+    }
     return '<figure class="km-cabin-card">' +
       /* شريط أخضر باسم العربية + واتر مارك صغير: الصورة بقت جوه كادر الموقع
          بدل الإطار الرمادي، والاسم ظاهر مع الصورة نفسها. */
@@ -4047,16 +4058,7 @@
         : bi('\u0627\u0644\u062f\u0627\u062e\u0644\u064a\u0629', 'The interior') +
           (m.interiorKind === 'studio' ? ' \u00b7 ' + bi('\u0635\u0648\u0631\u0629 \u0627\u0633\u062a\u0648\u062f\u064a\u0648', 'studio image') : '')) +
       ' <span class="km-cabin-m" dir="ltr">' + esc(latLine(b, m)) + '</span></figcaption>' +
-      (m.interiorCaption && (m.interiorCaption.ar || m.interiorCaption.en)
-        ? '<span class="km-cabin-cap">' + esc(LANG === 'en' ? (m.interiorCaption.en || m.interiorCaption.ar) : (m.interiorCaption.ar || m.interiorCaption.en)) + '</span>'
-        : '') +
-      /* سطر حقوق الصورة مع الصورة نفسها: رخصة CC BY-SA 4.0 بتطلب الإسناد
-         في مكان الصورة، مش في الفوتر. الصور اللي مالهاش مصدر مسجل مالهاش
-         سطر هنا خالص. */ +
-      (m.photoCredit && (m.photoCredit.ar || m.photoCredit.en)
-        ? '<a class="km-cabin-credit" href="' + esc(m.photoCredit.url || '') + '" target="_blank" rel="noopener nofollow">' +
-          esc(LANG === 'en' ? (m.photoCredit.en || m.photoCredit.ar) : (m.photoCredit.ar || m.photoCredit.en)) + '</a>'
-        : '') +
+      capHTML + credHTML +
       '</figure>';
   }
 
