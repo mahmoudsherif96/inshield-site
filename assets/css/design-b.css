@@ -716,3 +716,47 @@ body.has-pagebg #view-app #scrChips .scr-chip:hover{color:#0d1a12 !important;bac
 body.has-pagebg #view-app #scrRes .scr-hint,
 body.has-pagebg #view-app .scr-hint{color:rgba(242,247,244,.82) !important}
 body.has-pagebg #view-app .scr-lab{color:rgba(242,247,244,.72) !important}
+
+/* =====================================================================
+   pass 14 — /screens: the A–Z row reads at rest, every letter fits at 390
+   ===================================================================== */
+#scrAz .az{color:rgba(242,247,244,.88) !important;background:rgba(255,255,255,.10) !important;
+  border:1px solid rgba(255,255,255,.16) !important;border-radius:8px !important;
+  font-weight:700 !important;transition:none !important}
+#scrAz .az:hover{background:rgba(255,255,255,.18) !important;color:#fff !important}
+#scrAz .az.on{color:#fff !important;background:#1f7a3f !important;border-color:#1f7a3f !important}
+#scrAz .az[disabled],#scrAz .az.is-off{color:rgba(242,247,244,.52) !important;
+  background:transparent !important;border-color:rgba(255,255,255,.10) !important;cursor:default !important}
+@media (max-width:759px){
+  #scrAz{display:flex !important;flex-wrap:wrap !important;overflow:visible !important;
+    justify-content:center !important;align-items:center !important;gap:4px !important;
+    height:auto !important;max-height:none !important;padding:4px 0 8px !important}
+  #scrAz .az{flex:0 0 auto !important;min-width:30px !important;width:auto !important;
+    height:26px !important;line-height:24px !important;font-size:11px !important;padding:0 3px !important}
+}
+
+/* ============================================================
+   PASS 15 — the page background photo, actually painted
+   Fault: a flat grey-white band behind every section on desktop.
+   Cause: the site's own script writes style="display:none" onto
+   .page-bg > picture, and .page-bg only ever falls back to
+   background:var(--bg,#FAFAF8). The real car photo never renders
+   at >=760, so #FAFAF8 shows through instead of the car.
+   Fix: restore the photo above 760, and give .page-bg a dark
+   fallback colour so no gap can ever read as grey again.
+   ============================================================ */
+body.has-pagebg .page-bg{background-color:#04120b !important}
+@media (min-width:760px){
+  body.has-pagebg .page-bg picture{display:block !important;position:absolute !important;
+    inset:0 !important;width:100% !important;height:100% !important}
+  body.has-pagebg .page-bg-photo{display:block !important;width:100% !important;
+    height:100% !important;object-fit:cover !important;object-position:50% 50% !important}
+}
+/* Inner pages had no photo at all on phones: the site's mobile page-bg image is
+   scoped to body.is-home, and the picture is display:none, so /work, /models and
+   /screens fell back to a flat colour. Give them the same portrait photo. */
+@media (max-width:759px){
+  body.has-pagebg:not(.is-home) .page-bg{background-image:url("/assets/img/hero/page-bg-m2.jpg") !important;
+    background-size:cover !important;background-position:center top !important;
+    background-repeat:no-repeat !important}
+}

@@ -34,11 +34,44 @@
     }
   }
 
+
+  /* the /screens letter row: its no-wrap comes from a cascade layer, so it
+     has to be set inline or the row keeps scrolling sideways on a phone */
+  function fitAz() {
+    var az = document.getElementById('scrAz');
+    if (!az || az.dataset.insFit) return;
+    az.dataset.insFit = '1';
+    az.style.setProperty('display', 'flex', 'important');
+    az.style.setProperty('flex-wrap', 'wrap', 'important');
+    az.style.setProperty('overflow', 'visible', 'important');
+    az.style.setProperty('justify-content', 'center', 'important');
+    az.style.setProperty('gap', '4px', 'important');
+    az.style.setProperty('height', 'auto', 'important');
+    az.style.setProperty('max-height', 'none', 'important');
+    var wide = window.matchMedia('(max-width:759px)').matches;
+    [].slice.call(az.children).forEach(function (b) {
+      b.style.setProperty('flex', '0 0 auto', 'important');
+      if (wide) {
+        b.style.setProperty('min-width', '30px', 'important');
+        b.style.setProperty('width', 'auto', 'important');
+        b.style.setProperty('height', '26px', 'important');
+        b.style.setProperty('line-height', '24px', 'important');
+        b.style.setProperty('font-size', '11px', 'important');
+        b.style.setProperty('padding', '0 3px', 'important');
+      }
+    });
+  }
+
   function start() {
     unclip();
-    /* the chooser is rebuilt when the catalogue lands */
-    new MutationObserver(function () { unclip(); })
-      .observe(document.body, { childList: true, subtree: false });
+    fitAz();
+    /* the chooser and the screens letter row are rebuilt when data lands */
+    var t = null;
+    new MutationObserver(function () {
+      if (t) return;
+      t = setTimeout(function () { t = null; unclip(); fitAz(); }, 80);
+    }).observe(document.body, { childList: true, subtree: true });
+    setTimeout(fitAz, 600); setTimeout(fitAz, 1600); setTimeout(fitAz, 3200);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
