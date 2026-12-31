@@ -1716,7 +1716,12 @@ function garageBody(en) {
    وكارت لكل موديل بيفتح صفحة الكيت بتاعته. نفس قشرة الموقع زي الجراج والضمان. */
 const SCREENS_CSS = `
 .screens-page .screens-brand{margin:26px 0 10px;font-size:1.05rem}
-.screens-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.screens-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.screens-grid>.scr-page{display:contents}
+.screens-grid>.scr-hint,.screens-grid>.muted{grid-column:1/-1}
+.screens-grid>.scr-more{grid-column:1/-1;justify-self:center;margin:10px 0 4px}
+@media(min-width:1024px){.screens-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:1280px){.screens-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
 @media(min-width:760px){.screens-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .scr-hint{grid-column:1/-1;margin:0 0 4px;font-size:13.5px;color:#5d6b64}
 .scr-search{position:relative}
