@@ -1,8 +1,8 @@
 {
- "version": 18,
+ "version": 19,
  "updated": "2026-12-31",
  "note": "كروت الكيت الجديدة (ستايل ٣٠ ديسمبر). الـhandle هنا هو الوحيد اللي بيعرض كارت على صفحة الموديل. الملف: assets/img/cards2/<handle>.webp",
- "count": 615,
+ "count": 618,
  "handles": [
   "acura-adx-2025-2027-interior-protection-kit-pre-cut-film",
   "acura-integra-2023-2027-interior-protection-kit",
@@ -166,8 +166,11 @@
   "byd-song-plus-interior-protection-kit-2023-2025",
   "byd-song-pro-interior-protection-kit-2024",
   "byd-tang-ev-interior-protection-kit-2022",
+  "byd-tang-l-2025-interior-protection-kit",
+  "byd-ti7-2025-2027-interior-protection-kit",
   "byd-ultra-ev-2026-2027-interior-protection-kit-pre-cut-film",
   "byd-yuan-plus-2025-2024-interior-protection-kit-pre-cut-film",
+  "byd-yuan-pro-2026-2027-interior-protection-kit",
   "byd-yuan-up-2024-interior-protection-kit-pre-cut-film",
   "cadillac-ct4-interior-protection-kit-2020-2024",
   "cadillac-ct5-2020-2024-interior-protection-kit-pre-cut-film",
