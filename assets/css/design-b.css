@@ -1081,3 +1081,25 @@ body.is-home .row-list>* .muted,body.is-home .kit-grid>* .muted{color:rgba(255,2
    notch stronger patch on that slide only */
 #view-home .hslider .hs-slide.is-ev .hs-body{
   background:radial-gradient(ellipse 58% 80% at 50% 52%,rgba(4,8,6,.88) 0%,rgba(4,8,6,.70) 46%,rgba(4,8,6,.22) 74%,rgba(4,8,6,0) 88%) !important}
+
+/* ============================================================
+   PASS 26 — phones: the hero has to clear the fixed bottom bar
+   At 390 the slide ended at 893 in an 844-tall window, so the
+   heading and the green button sat behind .mobile-bar. The slide
+   is now only as tall as the space above that bar and starts a
+   little higher, so the text block lands on the photo's dark
+   bottom band. The picture is not scaled down - it keeps its
+   size and is cropped by the slide.
+   ============================================================ */
+@media (max-width:430px){
+  body.is-home #chooserBar.chooser{margin-top:84px !important;margin-bottom:10px !important}
+  #view-home .hslider.is-two{margin-top:0 !important;margin-bottom:10px !important}
+  #view-home .hslider.is-two .hs-slides,
+  #view-home .hslider.is-two .hs-slide{
+    height:clamp(280px,calc(100svh - 500px),400px) !important;min-height:0 !important}
+  #view-home .hslider.is-two .hs-slide .hs-body .hs-h{
+    margin:0 0 8px !important;font-size:18px !important;line-height:1.3 !important}
+  #view-home .hslider.is-two .hs-dots{bottom:142px !important}
+  #view-home .hslider.is-two .hs-slide .hs-cta{
+    height:46px !important;min-height:46px !important;padding:0 18px !important;font-size:13.5px !important}
+}
