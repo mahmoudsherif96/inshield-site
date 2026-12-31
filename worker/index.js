@@ -1642,20 +1642,13 @@ const SCREENS_CSS = `
 @media(min-width:760px){.screens-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .scr-hint{grid-column:1/-1;margin:0 0 4px;font-size:13.5px;color:#5d6b64}
 .scr-search{position:relative}
-.scr-q-main{width:100%;padding:12px 14px;border:1px solid #dbe7df;border-radius:12px;font:inherit;font-size:15px;background:#fff;color:inherit}
-.scr-qres{position:absolute;inset-inline:0;top:calc(100% + 6px);z-index:40;background:#fff;border:1px solid #dbe7df;border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.10);max-height:320px;overflow:auto;padding:6px}
+.scr-qres{margin:14px auto 0;max-width:720px}
 .scr-qres[hidden]{display:none}
-.screens-page .scr-qrow{display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:8px;text-decoration:none;color:inherit;border:0}
-.screens-page .scr-qrow:hover{background:#f3f8f5}
+.screens-page .sr-item{background:#fff}
 .scr-sub .scr-chips{scrollbar-width:none;-ms-overflow-style:none}
 .scr-sub .scr-chips::-webkit-scrollbar{display:none}
-.scr-qy{color:#8a998f;font-size:12px}
 @media(min-width:900px){.screens-page{max-width:1180px;margin-inline:auto}.screens-page .scr-pick{max-width:none}}
 @media(min-width:760px){.screens-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
-.scr-qrow:hover{background:#f3f8f5}
-.scr-qb{font-weight:700}
-.scr-qm{color:#5d6b64}
-.scr-qempty{margin:0;padding:10px;color:#5d6b64}
 .scr-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .scr-chip{padding:8px 14px;border:1px solid #dbe7df;border-radius:999px;background:#fff;font:inherit;font-size:13.5px;cursor:pointer;color:inherit}
 .scr-chip.on{background:#e8f7ee;border-color:#2f9e5f;color:#0b6b31;font-weight:700}
@@ -1848,14 +1841,18 @@ const SCREENS_JS = String.raw`(function(){
   function paintSuggest(){
     var t=q.trim().toLowerCase();
     if(!t){ QRes.hidden=true; QRes.innerHTML=''; return; }
+    var toks=t.split(/\s+/).filter(Boolean);
+    function hay(d){ return (String(d.bn||d.b)+' '+String(d.m)+' '+(yearsText(d)||'')).toLowerCase(); }
     var hits=D.filter(function(d){
-      return (String(d.bn||d.b).toLowerCase().indexOf(t)>=0) || (String(d.m).toLowerCase().indexOf(t)>=0);
+      var h=hay(d);
+      return toks.every(function(k){ return h.indexOf(k)>=0; });
     }).slice(0,12);
-    if(!hits.length){ QRes.innerHTML='<p class="scr-qempty">'+esc(T.noRes)+'</p>'; QRes.hidden=false; return; }
+    if(!hits.length){ QRes.innerHTML='<p class="sr-empty" role="status">'+esc(T.noRes)+'</p>'; QRes.hidden=false; return; }
     QRes.innerHTML=hits.map(function(d){
-      return '<a class="scr-qrow" href="/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(d.id)+'">'+
-        '<span class="scr-qb">'+esc(d.bn||d.b)+'</span>'+
-        '<span class="scr-qm" dir="ltr">'+esc(d.m)+(yearsText(d)?' <span class="scr-qy">\u00b7 '+esc(yearsText(d))+'</span>':'')+'</span></a>';
+      return '<a class="sr-item" href="/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(d.id)+'">'+
+        '<span><span class="sr-name" dir="ltr">'+esc(d.bn||d.b)+' '+esc(d.m)+'</span>'+
+        '<span class="sr-brand">'+esc(d.bn||d.b)+'</span></span>'+
+        '<span class="sr-years" dir="ltr">'+esc(yearsText(d)||'')+'</span></a>';
     }).join('');
     QRes.hidden=false;
   }
@@ -1880,6 +1877,12 @@ const SCREENS_JS = String.raw`(function(){
   });
   Q.addEventListener('input',function(){ q=String(Q.value||''); paintSuggest(); });
   Q.addEventListener('keydown',function(e){ if(e.key==='Escape'){ Q.value=''; q=''; paintSuggest(); } });
+  var QForm=document.getElementById('scrSearchForm');
+  if(QForm) QForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var first=QRes.querySelector('.sr-item');
+    if(first) location.href=first.getAttribute('href');
+  });
   document.addEventListener('click',function(e){
     if(!QRes.hidden && !QRes.contains(e.target) && e.target!==Q) { QRes.hidden=true; }
   });
@@ -1906,10 +1909,11 @@ function screensBody(doc, en) {
              img: c.image || '', p: c.photo ? (c.photo.charAt(0) === '/' ? c.photo : '/' + c.photo) : '', k: c.photoKind || 'none', n: c.piecesN || 1 };
   });
   out += '<div class="scr-pick">' +
-    '<div class="scr-search">' +
-    '<input id="scrQ" class="scr-q-main" type="search" autocomplete="off" placeholder="' + T.ph + '" aria-label="' + T.ph + '">' +
+    '<form class="hero-search" id="scrSearchForm" role="search">' +
+    '<input id="scrQ" type="search" dir="auto" autocomplete="off" placeholder="دور على ماركة أو موديل…" aria-label="بحث">' +
+    '<button type="submit" class="hs-go" aria-label="بحث"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg></button>' +
+    '</form>' +
     '<div class="scr-qres" id="scrQRes" hidden></div>' +
-    '</div>' +
     '<div class="scr-chips" id="scrChips" role="group" aria-label="' + T.letters + '"></div>' +
     '<div class="scr-sub" id="scrMwrap" hidden><span class="scr-sub-lab">' + T.model + '</span><div class="scr-chips" id="scrMchips"></div></div>' +
     '<div class="scr-sub" id="scrYwrap" hidden><span class="scr-sub-lab">' + T.year + '</span><div class="scr-chips" id="scrYchips"></div></div>' +
