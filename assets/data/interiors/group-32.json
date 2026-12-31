@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 53,
+ "count": 55,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -678,6 +678,32 @@
    "license_class": "gallery",
    "source_url": "https://www.arabwheels.ae/new-cars/chery/arrizo-6/",
    "evidence": "ArabWheels gallery photograph of an Arrizo 6 cabin (the export name of the Arrizo 5 Plus): whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "mg-pilot-2021",
+   "file": "assets/img/interiors/mg-pilot-2021.jpg",
+   "serve_as": "assets/img/interiors/mg-pilot-2021.jpg?v=2",
+   "supersedes": true,
+   "title": "MG Pilot interior (chinamobil gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.chinamobil.ru/eng/saic/mg/pilot/?view=photo",
+   "evidence": "chinamobil gallery photograph of an MG Pilot cabin: whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "mg-mulan-2023",
+   "file": "assets/img/interiors/mg-mulan-2023.jpg",
+   "serve_as": "assets/img/interiors/mg-mulan-2023.jpg?v=2",
+   "supersedes": true,
+   "title": "MG Mulan (MG4) interior (chinamobil gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.chinamobil.ru/eng/saic/mg/mulan/?view=photo",
+   "evidence": "chinamobil gallery photograph of an MG Mulan cabin: whole dashboard, twin screens, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
    "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
   }
  ]

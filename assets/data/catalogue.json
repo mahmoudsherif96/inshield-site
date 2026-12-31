@@ -20167,8 +20167,8 @@
        "canonical": "Center Console"
       }
      ],
-     "interior": "assets/img/interiors/mg-pilot-2021.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/mg-pilot-2021.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "mg-mulan-2023",
@@ -20270,8 +20270,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/mg-mulan-2023.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/mg-mulan-2023.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "mg-mgs5-ev-2025-2027",

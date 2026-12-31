@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 131,
+ "count": 129,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -650,10 +650,6 @@
    "serve_as": "assets/img/interiors/roewe-d5x-2024.jpg"
   },
   {
-   "model": "mg-pilot-2021",
-   "file": "assets/img/interiors/mg-pilot-2021.jpg"
-  },
-  {
    "model": "mg-rx5-2022-2027",
    "file": "assets/img/interiors/mg-rx5-2022-2027.jpg"
   },
@@ -705,10 +701,6 @@
   {
    "model": "mg-cloud-2023-2027",
    "file": "assets/img/interiors/mg-cloud-2023-2027.jpg"
-  },
-  {
-   "model": "mg-mulan-2023",
-   "file": "assets/img/interiors/mg-mulan-2023.jpg"
   },
   {
    "model": "chery-fulwin-t6-2024",
@@ -1214,6 +1206,14 @@
   {
    "model": "chery-arrizo-6-2022-2027",
    "file": "assets/img/interiors/chery-arrizo-6-2022-2027.jpg"
+  },
+  {
+   "model": "mg-pilot-2021",
+   "file": "assets/img/interiors/mg-pilot-2021.jpg"
+  },
+  {
+   "model": "mg-mulan-2023",
+   "file": "assets/img/interiors/mg-mulan-2023.jpg"
   }
  ]
 }
