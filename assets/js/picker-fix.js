@@ -80,10 +80,17 @@
         position: 'absolute', inset: '0', width: '100%', height: '100%',
         margin: '0', 'border-radius': '20px', overflow: 'hidden', background: '#0a1410'
       });
-      set(s.querySelector('img.hs-img'), {
-        position: 'absolute', inset: '0', width: '100%', height: '100%',
-        'object-fit': 'cover', 'object-position': '50% 50%'
-      });
+      /* a nearly square photo loses the most to the slide's crop, so its
+         top edge is kept: the man in the install slide keeps his head. */
+      var im = s.querySelector('img.hs-img');
+      if (im) {
+        var ar = im.naturalWidth ? (im.naturalHeight / im.naturalWidth) : 1;
+        var pos = (!mq && ar >= 0.9 && ar <= 1.15) ? '50% 0%' : '50% 50%';
+        set(im, {
+          position: 'absolute', inset: '0', width: '100%', height: '100%',
+          'object-fit': 'cover', 'object-position': pos
+        });
+      }
       var b = s.querySelector('.hs-body');
       if (!b) continue;
       set(b, {

@@ -1103,3 +1103,66 @@ body.is-home .row-list>* .muted,body.is-home .kit-grid>* .muted{color:rgba(255,2
   #view-home .hslider.is-two .hs-slide .hs-cta{
     height:46px !important;min-height:46px !important;padding:0 18px !important;font-size:13.5px !important}
 }
+
+/* ============================================================
+   PASS 27 — every search box, filter field and dropdown on the
+   site speaks the same language: smoked glass in the site's own
+   greens, white type, a hairline edge. The pages that still had
+   white fields were /models, /brands/<brand>, /screens, /search
+   and /book; the booking page was a white sheet with white
+   fields, so its shell goes dark too.
+   ============================================================ */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="submit"]):not([type="button"]),
+select,
+textarea{
+  background-color:rgba(9,19,13,.60) !important;
+  background-image:none !important;
+  color:#fff !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+  border-radius:14px !important;
+  box-shadow:none !important;
+  color-scheme:dark !important;
+}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.52) !important}
+input:focus,select:focus,textarea:focus{
+  border-color:rgba(47,180,90,.85) !important;outline:none !important;
+  box-shadow:none !important}
+select option{background:#0b1811 !important;color:#fff !important}
+
+/* the booking page was a flat white sheet: it joins the rest */
+section#view-app:has(#bkform){background:transparent !important}
+section#view-app:has(#bkform) h1,
+section#view-app:has(#bkform) h2,
+section#view-app:has(#bkform) p,
+section#view-app:has(#bkform) label{color:#fff !important}
+section#view-app:has(#bkform) p.muted,
+section#view-app:has(#bkform) .muted{color:rgba(255,255,255,.66) !important}
+#view-app .bookwrap{
+  background:rgba(9,19,13,.58) !important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.1) !important;
+  backdrop-filter:blur(16px) saturate(1.1) !important;
+  border:1px solid rgba(255,255,255,.10) !important;
+  border-radius:22px !important;padding:16px 14px 18px !important;
+  margin-top:10px !important}
+#bkform button,#bkform .btn{
+  background:#0d5c2c !important;color:#fff !important;
+  border:1px solid #0d5c2c !important;border-radius:999px !important;
+  font-weight:700 !important}
+#bkform button:hover,#bkform .btn:hover{background:#0f6a33 !important}
+
+/* ============================================================
+   PASS 28 — the chooser tiles: dark grey, hairline edge, no
+   green outline anywhere in the search panel.
+   ============================================================ */
+html body.is-home #chooserBar #selRow .sel-row .sel-f,
+html body.is-home #chooserBar #selRow .sel-row .sel-f .sel-inp,
+html body.is-home #chooserBar #selRow .sel-row .sel-inp,
+html body.is-home #chooserBar #selRow .sel-row .sel-inp:focus{
+  border-color:rgba(255,255,255,.13) !important;
+  background-color:rgba(255,255,255,.05) !important;
+  background-image:none !important;
+  color:#fff !important;
+  box-shadow:none !important;
+  outline:none !important;
+}
+html body.is-home #chooserBar #selRow .sel-row .sel-lbl{color:rgba(255,255,255,.62) !important}
