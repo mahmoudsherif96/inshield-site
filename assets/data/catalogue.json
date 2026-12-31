@@ -5192,8 +5192,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/byd-ti7-2025-2027.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/byd-ti7-2025-2027.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "byd-yuan-up-2024",

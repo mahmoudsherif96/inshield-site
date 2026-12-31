@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 145,
+ "count": 144,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -596,10 +596,6 @@
   {
    "model": "chery-arrizo-5-gt-2023",
    "file": "assets/img/interiors/chery-arrizo-5-gt-2023.jpg"
-  },
-  {
-   "model": "byd-ti7-2025-2027",
-   "file": "assets/img/interiors/byd-ti7-2025-2027.jpg"
   },
   {
    "model": "byd-yuan-pro-2026-2027",
@@ -1214,6 +1210,10 @@
   {
    "model": "byd-qin-l-ev-2025",
    "file": "assets/img/interiors/byd-qin-l-ev-2025.jpg"
+  },
+  {
+   "model": "byd-ti7-2025-2027",
+   "file": "assets/img/interiors/byd-ti7-2025-2027.jpg"
   }
  ]
 }
