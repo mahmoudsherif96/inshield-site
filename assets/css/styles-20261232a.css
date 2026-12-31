@@ -5025,3 +5025,10 @@ html:not(.is-app-ready) .ap-art { visibility: hidden; }
   #scrCard #scrRow .sel-f{overflow:visible!important}
   #scrCard #scrRow #scrGo{line-height:44px!important;padding:0 10px!important;display:flex!important;align-items:center!important;justify-content:center!important}
 }
+
+/* تكميل: مربع البحث لازم ياخد ارتفاعه كامل قبل صف الخانات، ونص الزرار في نصه */
+@media (max-width:759px){
+  #scrCard .scr-search.ss-bar{min-height:44px!important;height:44px!important;overflow:visible!important;margin:0 0 12px!important}
+  #scrCard #scrRow{margin-top:0!important;clear:both!important}
+  #scrCard #scrRow #scrGo{line-height:1.1!important;padding:0!important;height:44px!important;align-items:center!important;justify-content:center!important}
+}
