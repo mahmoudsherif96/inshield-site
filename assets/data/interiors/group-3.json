@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 196,
+ "count": 195,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2226,28 +2226,6 @@
    "bytes": 241534
   },
   {
-   "model": "jac-j8-2024-interior-protection-kit-pre-cut-film",
-   "file": "assets/img/interiors/jac-j8-2024-pre-cut-film.jpg",
-   "md5": "16fd94daf831be1ccb0106dd699305ec",
-   "title": "2022 JAC JS8 1.5 TGDi Luxury.jpg",
-   "artist": "RL GNZLZ",
-   "license": "CC BY-SA 2.0",
-   "license_class": "licensed",
-   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
-   "years_hit": [],
-   "kind": "real exterior photograph",
-   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 2.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
-   "placed_at": "2026-12-17",
-   "serve_as": "assets/img/interiors/jac-j8-2024-pre-cut-film.jpg?v=3",
-   "provenance_url": "https://commons.wikimedia.org/wiki/File:2022_JAC_JS8_1.5_TGDi_Luxury.jpg",
-   "view": "exterior",
-   "pixels": [
-    1200,
-    800
-   ],
-   "bytes": 212839
-  },
-  {
    "model": "chevrolet-tahoe-interior-protection-kit-2014",
    "file": "assets/img/interiors/chevrolet-tahoe-interior-protection-kit-2014.jpg",
    "md5": "c7f36b9c087928d74fa9575135aa680c",
@@ -3028,6 +3006,28 @@
     800
    ],
    "bytes": 142560
+  },
+  {
+   "model": "jac-j8-2024-interior-protection-kit-pre-cut-film",
+   "file": "assets/img/interiors/jac-j8-2024-pre-cut-film.jpg",
+   "md5": "16fd94daf831be1ccb0106dd699305ec",
+   "title": "2022 JAC JS8 1.5 TGDi Luxury.jpg",
+   "artist": "RL GNZLZ",
+   "license": "CC BY-SA 2.0",
+   "license_class": "licensed",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
+   "years_hit": [],
+   "kind": "real exterior photograph",
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 2.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
+   "placed_at": "2026-12-17",
+   "serve_as": "assets/img/interiors/jac-j8-2024-pre-cut-film.jpg?v=3",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:2022_JAC_JS8_1.5_TGDi_Luxury.jpg",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "bytes": 212839
   }
  ]
 }

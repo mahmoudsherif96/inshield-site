@@ -54602,13 +54602,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/jac-j8-2024-pre-cut-film.jpg?v=3",
-     "interiorKind": "car",
-     "photoCredit": {
-      "ar": "2022 JAC JS8 1.5 TGDi Luxury — RL GNZLZ — 12 Dec 2021 — CC BY-SA 2.0 — Wikimedia Commons — cropped and resized",
-      "en": "2022 JAC JS8 1.5 TGDi Luxury — RL GNZLZ — 12 Dec 2021 — CC BY-SA 2.0 — Wikimedia Commons — cropped and resized",
-      "url": "https://commons.wikimedia.org/wiki/File:2022_JAC_JS8_1.5_TGDi_Luxury.jpg"
-     }
+     "interior": "assets/img/interiors/jac-j8-2024-interior-protection-kit-pre-cut-film.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "jac-j7-2023-2024-interior-protection-kit-pre-cut-film",
