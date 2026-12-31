@@ -10309,8 +10309,8 @@
        "canonical": "Door Trim"
       }
      ],
-     "interior": "assets/img/interiors/chery-omoda-5-ev-2023.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/chery-omoda-5-ev-2023.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "chery-fulwin-t8-2025",
@@ -12456,7 +12456,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/chery-tiggo-7-pro-max-2024-2027.jpg",
+     "interior": "assets/img/interiors/chery-tiggo-7-pro-max-2024-2027.jpg?v=2",
      "pieces": [
       {
        "n": "1",
@@ -12507,7 +12507,7 @@
        "canonical": "Door Trim"
       }
      ],
-     "interiorKind": "studio"
+     "interiorKind": "photo"
     },
     {
      "id": "chery-tiggo-8-2024-2027",

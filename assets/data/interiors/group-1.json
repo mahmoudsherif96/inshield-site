@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 134,
+ "count": 132,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -242,16 +242,6 @@
    "license": "",
    "license_class": "unclear",
    "evidence": "page title \"Tiggo 7 Pro | Chery Egypt | GB Auto\"; current model page for the row's generation",
-   "years_hit": []
-  },
-  {
-   "model": "chery-tiggo-7-pro-max-2024-2027",
-   "file": "assets/img/interiors/chery-tiggo-7-pro-max-2024-2027.jpg",
-   "title": "Tiggo 7 Pro Max interior (Chery Egypt model page)",
-   "artist": "Chery Egypt / GB Auto",
-   "license": "",
-   "license_class": "unclear",
-   "evidence": "page title \"Tiggo 7 Pro Max | Chery Egypt | GB Auto\"; current model page for the row's generation",
    "years_hit": []
   },
   {
@@ -604,10 +594,6 @@
   {
    "model": "chery-tiggo-7-2024-2027",
    "file": "assets/img/interiors/chery-tiggo-7-2024-2027.jpg"
-  },
-  {
-   "model": "chery-omoda-5-ev-2023",
-   "file": "assets/img/interiors/chery-omoda-5-ev-2023.jpg"
   },
   {
    "model": "byd-shark-2025",
@@ -1214,6 +1200,20 @@
   {
    "model": "chery-tiggo-8-2022-2023",
    "file": "assets/img/interiors/chery-tiggo-8-2022-2023.jpg"
+  },
+  {
+   "model": "chery-tiggo-7-pro-max-2024-2027",
+   "file": "assets/img/interiors/chery-tiggo-7-pro-max-2024-2027.jpg",
+   "title": "Tiggo 7 Pro Max interior (Chery Egypt model page)",
+   "artist": "Chery Egypt / GB Auto",
+   "license": "",
+   "license_class": "unclear",
+   "evidence": "page title \"Tiggo 7 Pro Max | Chery Egypt | GB Auto\"; current model page for the row's generation",
+   "years_hit": []
+  },
+  {
+   "model": "chery-omoda-5-ev-2023",
+   "file": "assets/img/interiors/chery-omoda-5-ev-2023.jpg"
   }
  ]
 }

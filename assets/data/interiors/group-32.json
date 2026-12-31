@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 50,
+ "count": 52,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -639,6 +639,32 @@
    "license_class": "gallery",
    "source_url": "https://www.autohome.com.cn/cars/imgs-4693-59203-10-x/0.html",
    "evidence": "Autohome gallery photograph of a Tiggo 8 cabin (2023 Kunpeng edition): whole dashboard, twin screens, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "chery-omoda-5-ev-2023",
+   "file": "assets/img/interiors/chery-omoda-5-ev-2023.jpg",
+   "serve_as": "assets/img/interiors/chery-omoda-5-ev-2023.jpg?v=2",
+   "supersedes": true,
+   "title": "Omoda 5 EV interior (El Pais Motor)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://motor.elpais.com/coches-electricos/el-omoda-5-ev-ya-esta-disponible-en-espana/",
+   "evidence": "El Pais Motor photograph of an Omoda 5 EV cabin: whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "chery-tiggo-7-pro-max-2024-2027",
+   "file": "assets/img/interiors/chery-tiggo-7-pro-max-2024-2027.jpg",
+   "serve_as": "assets/img/interiors/chery-tiggo-7-pro-max-2024-2027.jpg?v=2",
+   "supersedes": true,
+   "title": "Chery Tiggo 7 Pro Max interior (The Citizen)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.citizen.co.za/motoring/chery-tiggo-7-pro-max-review/",
+   "evidence": "The Citizen road-test photograph of a Tiggo 7 Pro Max cabin: whole dashboard, twin screens, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
    "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
   }
  ]
