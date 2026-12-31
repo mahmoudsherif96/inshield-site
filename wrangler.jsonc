@@ -36,6 +36,9 @@
   "services": [
     { "binding": "CERTS", "service": "inshield-certs" }
   ],
+  // معرّف النسخة المنشورة: بيتغيّر مع كل نشر، فكاش الصفحات بيتبطّل
+  // تلقائيًا بعد أي نشر من غير ما حد يلمس حاجة.
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
   "kv_namespaces": [
     { "binding": "CATALOGUE_KV", "id": "d042972394a3456b89aec26254e12010" }
   ],

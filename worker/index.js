@@ -1201,7 +1201,14 @@ async function siteRev(env) {
   const now = Date.now();
   if (now - SITE_REV.at < 60000) return SITE_REV.v;
   let v = SITE_REV.v;
-  try { v = (env.CATALOGUE_KV ? await env.CATALOGUE_KV.get('site:rev') : null) || '0'; } catch (e) { v = SITE_REV.v; }
+  /* رقم النسخة المنشورة: بيتغيّر مع كل نشر، فكاش الصفحات بيتبطّل لوحده بعد
+     أي نشر — مش مستني حد يحفظ من اللوحة ولا الـ١٠ دقايق. */
+  let dep = '';
+  try { dep = (env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id) ? String(env.CF_VERSION_METADATA.id).slice(0, 8) : ''; } catch (e) { dep = ''; }
+  try {
+    const kv = (env.CATALOGUE_KV ? await env.CATALOGUE_KV.get('site:rev') : null) || '0';
+    v = dep ? (dep + '.' + kv) : kv;
+  } catch (e) { v = SITE_REV.v; }
   SITE_REV = { v: String(v), at: now };
   return SITE_REV.v;
 }
