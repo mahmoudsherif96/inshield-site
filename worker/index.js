@@ -1642,7 +1642,7 @@ const SCREENS_CSS = `
 @media(min-width:760px){.screens-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .scr-hint{grid-column:1/-1;margin:0 0 4px;font-size:13.5px;color:#5d6b64}
 .scr-search{position:relative}
-.scr-qres{margin:14px auto 0;max-width:720px}
+.screens-page .scr-qres{margin:6px -12px 0;padding:8px 12px 4px;max-height:420px;overflow:auto}
 .scr-qres[hidden]{display:none}
 .screens-page .sr-item{background:#fff}
 .scr-sub .scr-chips{scrollbar-width:none;-ms-overflow-style:none}
@@ -1840,6 +1840,7 @@ const SCREENS_JS = String.raw`(function(){
   }
   function paintSuggest(){
     var t=q.trim().toLowerCase();
+    var qx=document.getElementById('scrQx'); if(qx) qx.hidden=!t;
     if(!t){ QRes.hidden=true; QRes.innerHTML=''; return; }
     var toks=t.split(/\s+/).filter(Boolean);
     function hay(d){ return (String(d.bn||d.b)+' '+String(d.m)+' '+(yearsText(d)||'')).toLowerCase(); }
@@ -1877,12 +1878,8 @@ const SCREENS_JS = String.raw`(function(){
   });
   Q.addEventListener('input',function(){ q=String(Q.value||''); paintSuggest(); });
   Q.addEventListener('keydown',function(e){ if(e.key==='Escape'){ Q.value=''; q=''; paintSuggest(); } });
-  var QForm=document.getElementById('scrSearchForm');
-  if(QForm) QForm.addEventListener('submit',function(e){
-    e.preventDefault();
-    var first=QRes.querySelector('.sr-item');
-    if(first) location.href=first.getAttribute('href');
-  });
+  var Qx=document.getElementById('scrQx');
+  if(Qx) Qx.addEventListener('click',function(){ Q.value=''; q=''; paintSuggest(); Q.focus(); });
   document.addEventListener('click',function(e){
     if(!QRes.hidden && !QRes.contains(e.target) && e.target!==Q) { QRes.hidden=true; }
   });
@@ -1909,11 +1906,12 @@ function screensBody(doc, en) {
              img: c.image || '', p: c.photo ? (c.photo.charAt(0) === '/' ? c.photo : '/' + c.photo) : '', k: c.photoKind || 'none', n: c.piecesN || 1 };
   });
   out += '<div class="scr-pick">' +
-    '<form class="hero-search" id="scrSearchForm" role="search">' +
+    '<div class="scr-search ss-bar">' +
+    '<svg class="hs-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg>' +
     '<input id="scrQ" type="search" dir="auto" autocomplete="off" placeholder="دور على ماركة أو موديل…" aria-label="بحث">' +
-    '<button type="submit" class="hs-go" aria-label="بحث"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg></button>' +
-    '</form>' +
-    '<div class="scr-qres" id="scrQRes" hidden></div>' +
+    '<button type="button" class="ss-x" id="scrQx" hidden>إلغاء</button>' +
+    '</div>' +
+    '<div class="ss-results scr-qres" id="scrQRes" hidden></div>' +
     '<div class="scr-chips" id="scrChips" role="group" aria-label="' + T.letters + '"></div>' +
     '<div class="scr-sub" id="scrMwrap" hidden><span class="scr-sub-lab">' + T.model + '</span><div class="scr-chips" id="scrMchips"></div></div>' +
     '<div class="scr-sub" id="scrYwrap" hidden><span class="scr-sub-lab">' + T.year + '</span><div class="scr-chips" id="scrYchips"></div></div>' +
