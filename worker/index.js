@@ -1043,11 +1043,17 @@ function kvMemBust(key) {
 export function resetKvMemo() { KV_MEM.clear(); }
 
 async function kvJson(env, key, ttl) {
-  const hit = kvMemGet(key);
-  if (hit) return hit.v;
+  /* في وضع المعاينة ممنوع نقرا أو نكتب كاش الذاكرة: القيمة هناك هي المنشور
+     بعد ما المسودة اتحطت عليه، ولو دخلت الكاش بتظهر للزوار. */
+  const pv = !!(env && env.CATALOGUE_KV && env.CATALOGUE_KV.__pv);
+  if (!pv) {
+    const hit = kvMemGet(key);
+    if (hit) return hit.v;
+  }
   try {
     if (!env.CATALOGUE_KV) return null;
-    return kvMemSet(key, await env.CATALOGUE_KV.get(key, ttl ? { type: 'json', cacheTtl: ttl } : 'json'));
+    const v = await env.CATALOGUE_KV.get(key, ttl ? { type: 'json', cacheTtl: ttl } : 'json');
+    return pv ? v : kvMemSet(key, v);
   } catch (e) { return null; }
 }
 
@@ -6034,13 +6040,16 @@ async function routeCatalogue(env, request, memo) {
      فالبصمة دي مش بتكلّف قراية زيادة. */
   let version = 'none';
   try { const pubNow = await readPublished(env, memo); version = (pubNow && pubNow.updatedAt) || 'none'; } catch (e) {}
-  if (ROUTE_CACHE.cat && ROUTE_CACHE.version === version && now - ROUTE_CACHE.at < 5000) return ROUTE_CACHE.cat;
+  /* المعاينة ممنوعة تشارك كاش الـisolate: الكتالوج اللي بيتحسب في طلب معاينة
+     فيه المسودة، ولو اتحفظ هنا بيظهر للزوار في الطلبات اللي بعده. */
+  const pv = !!(env && env.CATALOGUE_KV && env.CATALOGUE_KV.__pv);
+  if (!pv && ROUTE_CACHE.cat && ROUTE_CACHE.version === version && now - ROUTE_CACHE.at < 5000) return ROUTE_CACHE.cat;
   let data = {};
   try {
     const res = await mergedCatalogue(env, request, memo);
     data = await res.json();
   } catch (e) { data = {}; }
-  ROUTE_CACHE = { at: now, cat: data, version: version };
+  if (!pv) ROUTE_CACHE = { at: now, cat: data, version: version };
   return data;
 }
 

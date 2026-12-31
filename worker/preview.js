@@ -47,6 +47,17 @@ export const PV_PARTS = {
   banners: { swap: ['banners:v1', 'banners:draft'] },
   seo: { swap: ['seo:v1', 'seo:draft'] },
   prices: { swap: ['prices:v1', 'prices:draft'] },
+  /* الكتالوج: المسودة قايمة موديلات جديدة بس، مش نسخة كاملة من المنشور،
+     فالمعاينة بتضيفها على المنشور بدل ما تبدّل المفتاح. */
+  cars: { draft: 'draft:v1', pick: function (d, pub) {
+    const models = ((pub && pub.models) || []).slice();
+    const add = (d && d.models) || [];
+    for (const r of add) {
+      if (!r || !r.handle) continue;
+      if (!models.some(function (x) { return x.handle === r.handle; })) models.push(r);
+    }
+    return { models: models };
+  } },
   /* نصوص الموقع وبياناته: مفتاح المنشور ومفتاح المسودة، زي الأقسام. */
   texts: { swap: ['texts:v1', 'texts:draft'] },
   sitedata: { swap: ['site:live', 'site:draft'] },
@@ -134,6 +145,10 @@ export async function previewEnv(env, token) {
     delete: function (k) { return kv.delete(k); },
     list: function (o) { return kv.list(o); }
   };
+  /* علامة على الغلاف: كاش الذاكرة في العامل بيمسك القيمة اللي رجعت من
+     المعاينة (المنشور بعد ما المسودة اتحطت عليه) وبيخدمها للزوار بعد كده.
+     الأعلامة دي بتخلي القراءة في وضع المعاينة تعدّي الكاش خالص. */
+  proxied.__pv = true;
   /* نسخة سطحية مش Object.create: handleRequest بيعمل Object.assign({}, env)
      على الـenv، والـassign بينسخ الحقول اللي على الكائن نفسه بس — فلو الـenv
      اتبنى بالبروتوتايب، كل الروابط (ASSETS وغيره) بتضيع والصفحة بتقع. */
