@@ -1,16 +1,16 @@
 {
   "version": 1,
   "note": "شرائح السلايدر اللي فوق في الرئيسية، بالترتيب. الملف ده هو المصدر، و index.html بيتولد منه.",
-  "updated": "2026-12-31T13:24:11.499Z",
+  "updated": "2026-12-31T13:31:39.185Z",
   "slides": [
     {
       "id": "s1",
       "kind": "photo",
-      "img": "assets/img/hero/admin-mybj1nug-ep0sy.webp",
-      "imgD": "assets/img/hero/admin-mybj1r42-21ikz.webp",
+      "img": "assets/img/hero/hero-interior-m-2027.webp",
+      "imgD": "assets/img/hero/hero-interior-2027.webp",
       "alt": "إن شيلد",
-      "w": 1800,
-      "h": 1013,
+      "w": 1920,
+      "h": 1080,
       "href": "/search?delivery=none",
       "clearDelivery": true,
       "arH": "حماية مش بتبان. ولمعان بيفضل.",
