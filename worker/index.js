@@ -184,8 +184,6 @@ export const ROUTE_PERMS = {
   'POST brands/delete': ['cars.remove'],
   'POST brands/add': ['cars.add'],
   'POST models/delete': ['cars.remove'],
-  'GET inline-texts': ['texts.edit'],
-  'GET banner-pages': ['banners.edit', 'banners.publish'],
   'POST models': ['cars.add'],
   'POST upload': ['cars.add', 'cars.media', 'cars.pieces', 'slider.edit', 'gallery.edit', 'brands.edit'],
   'POST delete': ['cars.add', 'cars.remove'],
