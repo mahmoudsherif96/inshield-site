@@ -5526,6 +5526,7 @@ async function apiInner(request, env, url, ctx) {
   /* ---- سجل الطلبات والحجوزات ---- */
   if (path === 'orders' && method === 'GET') {
     const items = await ordersList(env);
+    if (STORAGE_DOWN) return jsonResp({ ok: false, error: '' }, 503);
     items.sort(function (a, b) { return String(b.at || '').localeCompare(String(a.at || '')); });
     const counts = {};
     ORDER_STATUSES.forEach(function (st) { counts[st.id] = 0; });
@@ -5572,6 +5573,9 @@ async function apiInner(request, env, url, ctx) {
      الشيت اللي بينزّله من هنا. */
   if (path === 'warranty' && method === 'GET') {
     const items = await warrantyList(env);
+    /* قايمة فاضية معناها «مفيش سجلات» بس لو القراءة نجحت. لو التخزين مقفول،
+       الرقم صفر بيكدب: العميل مسجّل ومش شايفينه. */
+    if (STORAGE_DOWN) return jsonResp({ ok: false, error: '' }, 503);
     /* نفس بيانات الشهادة بتتحسب هنا مرة واحدة، عشان زرار الـPDF في اللوحة
        يبقى عنده كل حاجة جاهزة وقت الضغط - مفيش انتظار جوه الضغطة. */
     /* تثبيت أرقام السجلات القديمة مرة واحدة، على أول قراءة من اللوحة. */
