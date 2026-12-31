@@ -95,7 +95,7 @@ async function commitOnce(env, repo, branch, message, files) {
 export async function commitFiles(env, message, files, opts) {
   /* opts.repo بيسمح بالكتابة في ريبو تاني (خاص مثلًا) بنفس التوكن، زي سجل
      الضمان اللي مش مكانه الريبو العام. */
-  const repo = (opts && opts.repo) || env.GITHUB_REPO || 'mahmoudsherif96/inshield-catalogue';
+  const repo = (opts && opts.repo) || env.GITHUB_REPO || 'mahmoudsherif96/inshield-site';
   const branch = (opts && opts.branch) || 'main';
   const attempts = (opts && opts.attempts) || 3;
   const wait = [400, 900];

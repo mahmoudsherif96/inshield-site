@@ -567,7 +567,7 @@ function b64(bytes) {
    غير توكن بدل ما اللوحة تقول «مش عارف اقرا الكتالوج». الكتابة لسه محتاجة
    توكن شغال؛ ده بيفصل القراءة عن الكتابة عشان عطل في التوكن ما يوقفش الاتنين. */
 async function readRepoFile(env, file) {
-  const repo = env.GITHUB_REPO || 'mahmoudsherif96/inshield-catalogue';
+  const repo = env.GITHUB_REPO || 'mahmoudsherif96/inshield-site';
   const rawUrl = 'https://raw.githubusercontent.com/' + repo + '/main/' + file;
   const readRaw = async function () {
     const pub = await fetch(rawUrl, { headers: { 'user-agent': 'inshield-admin-panel' } });
@@ -1082,7 +1082,7 @@ async function readRepoModels(env, request) {
      unseeded KV can never hide a row the panel published */
   try {
     if (env.GITHUB_TOKEN) {
-      const repo = env.GITHUB_REPO || 'mahmoudsherif96/inshield-catalogue';
+      const repo = env.GITHUB_REPO || 'mahmoudsherif96/inshield-site';
       const r = await fetch('https://api.github.com/repos/' + repo + '/contents/assets/data/admin-models.json', {
         headers: { authorization: 'Bearer ' + env.GITHUB_TOKEN, accept: 'application/vnd.github.raw', 'user-agent': 'inshield-admin-panel' }
       });
@@ -4185,7 +4185,7 @@ async function apiInner(request, env, url, ctx) {
     let restore = null;
     if (body && body.restore) {
       const key = String(body.restore);
-      const repo = env.GITHUB_REPO || 'mahmoudsherif96/inshield-catalogue';
+      const repo = env.GITHUB_REPO || 'mahmoudsherif96/inshield-site';
       const safe = key.replace(/[/:]/g, '_');
       try {
         const raw = await fetch('https://raw.githubusercontent.com/' + repo + '/refs/heads/' + BACKUP_BRANCH + '/backups/' + safe + '.json', { headers: { 'cache-control': 'no-cache' } });
@@ -4282,8 +4282,10 @@ async function apiInner(request, env, url, ctx) {
       const file = mv.marks[id];
       if (file && file !== origMarks[id]) marks[id] = file;
     }
-    await writePublished(env, { brands: { names: v.names, order: v.order }, brandMarks: marks });
-    await env.CATALOGUE_KV.delete('brands:draft');
+    /* مش بنكتب على الموقع غير بعد ما الكوميت ينجح: تعديل شغّال على الموقع
+       ومش محفوظ في الريبو كان بيضيع مع أول ديبلوي. لو الكوميت فشل، مفيش
+       حاجة بتتغيّر، واللوحة بتقول للمستخدم إن الحفظ فشل. */
+
     /* النشر بيكتب الـoverlay، وبيكوميت ملف الأسماء بس — ومش بيلمس الكتالوج خالص.
        قبل كده كان بياخد نسخة الموقع من mergedCatalogue — يعني بعد stripSourceFields —
        ويكتبها فوق assets/data/catalogue.json في الريبو. كل نشرة كانت بتمسح:
@@ -4312,6 +4314,11 @@ async function apiInner(request, env, url, ctx) {
     } else {
       commitError = 'توكن GitHub مش متظبط، فالنسخة في الريبو ما اتكتبتش';
     }
+    if (commitError) {
+      return jsonResp({ ok: false, error: 'مش قادر أحفظ التعديل في الريبو: ' + commitError + ' — التعديل ما اتنشرش.' }, 502);
+    }
+    await writePublished(env, { brands: { names: v.names, order: v.order }, brandMarks: marks });
+    await env.CATALOGUE_KV.delete('brands:draft');
     const pubNow = await readPublished(env);
     return jsonResp({
       ok: true,
@@ -6827,7 +6834,7 @@ async function ensureBranch(env, repo, branch) {
 }
 
 async function runKvBackup(env) {
-  const repo = env.GITHUB_REPO || 'mahmoudsherif96/inshield-catalogue';
+  const repo = env.GITHUB_REPO || 'mahmoudsherif96/inshield-site';
   const status = { at: new Date().toISOString(), keys: {}, images: 0, ok: false, error: null };
   const files = [];
   try {
