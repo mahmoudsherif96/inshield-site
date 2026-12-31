@@ -88,3 +88,7 @@
   .work-tile.is-vid.is-vert video.wt-video{max-height:none!important}
   .work-grid .work-tile.is-vid.is-vert,.work-grid.is-two .work-tile.is-vid.is-vert{width:100%!important;max-width:100%!important;margin-inline:0!important}
 }
+
+/* سطر الإفصاح جنب الرسمة — مقروء ولونه لون نص الصفحة */
+.kit-ai-note{margin:10px 2px 0;font-size:15px;line-height:1.75;color:rgba(255,255,255,.88);text-align:start}
+@media (max-width:759px){.kit-ai-note{font-size:14px;margin-top:8px}}
