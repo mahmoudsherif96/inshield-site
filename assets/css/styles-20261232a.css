@@ -5040,3 +5040,14 @@ html:not(.is-app-ready) .ask-panel .ap-name { color: #0b0f0c !important; }
 @media (max-width:759px){
   #scrCard #scrRow .sel-lbl,#chooserBar #selRow .sel-lbl{overflow:visible!important;height:auto!important;max-height:none!important;line-height:1.6!important;padding:1px 0 2px!important;font-size:10px!important;text-overflow:clip!important}
 }
+
+/* خيارات الطلب في صفحة الموديل (kit-order.js) */
+.ko { margin: 14px 0; color: #0b0f0c; }
+.ko h2 { font-size: 15px; margin: 12px 0 8px; color: #0b0f0c; }
+.ko-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.ko label.ko-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid #cfe0d5; border-radius: 999px; background: #fff; color: #0b0f0c; font-size: 14px; cursor: pointer; }
+.ko label.ko-chip input { width: 18px; height: 18px; accent-color: #0b7a33; margin: 0; }
+.ko-sub { display: block; margin-top: 8px; font-size: 13px; }
+.ko-sub[hidden] { display: none; }
+.ko-sub select, .ko-sub input { display: block; width: 100%; min-height: 46px; margin-top: 4px; border: 1px solid rgba(140,198,62,.55); border-radius: 12px; background: #0b2418; color: #fff; color-scheme: dark; padding: 8px 12px; font: inherit; }
+.ko a.ko-send { display: block; text-align: center; margin-top: 14px; padding: 14px; border-radius: 999px; background: #0b7a33; color: #fff; font-weight: 700; text-decoration: none; }

@@ -171,7 +171,7 @@ export function piecesPhrase(n) {
   return k + ' قطعة مقصوصة';
 }
 
-function modelBlock(brand, model, cards, wa, price, trim) {
+function modelBlock(brand, model, cards, wa, price, trim, shipGovs) {
   const yrs = yearsText(model);
   /* المدى «2022-2027» كان بيتكسر بعد الشرطة على 390، فالعنوان كان بيقرا
      «T5 2022-» وسطر تاني «2027». الشرطة غير القابلة للكسر بتخلي المدى وحدة
@@ -258,6 +258,23 @@ function modelBlock(brand, model, cards, wa, price, trim) {
     + (trim ? '\nكيت فئة ' + trim : '')
     + '\nالطقم الكامل';
 
+  /* خيارات الطلب (طلب محمود): الطقم كامل أو قطعة قطعة، شحن، تركيب عند البيت
+     (القاهرة والجيزة بس)، حجز معاد. كلها بتتكتب في رسالة الواتساب. */
+  const partNames = (modelPieces && modelPieces.length ? modelPieces : KIT_PARTS).map((p3) => p3.ar)
+    .filter((v, i3, a3) => v && a3.indexOf(v) === i3);
+  const govs = (shipGovs && shipGovs.length ? shipGovs : ['القاهرة', 'الجيزة']);
+  const opt = (list) => '<option value="">اختار المحافظة</option>' + list.map((g) => '<option>' + esc(g) + '</option>').join('');
+  const chip = (attr, label, value) => '<label class="ko-chip"><input type="checkbox" ' + attr + (value ? ' value="' + esc(value) + '"' : '') + '><span>' + esc(label) + '</span></label>';
+  const kitOrder = '<div class="ko" id="kitOrder" data-wa="' + esc(wa || '201147020100') + '" data-msg="' + esc('السلام عليكم، عايز كيت حماية داخلية\n' + ar + (yrs ? ' · ' + yrs : '') + (trim ? '\nكيت فئة ' + trim : '')) + '">' +
+    '<h2>اختار القطع</h2><div class="ko-row">' + chip('data-full checked', 'الطقم كامل') +
+      partNames.map((pn) => chip('data-part checked', pn, pn)).join('') + '</div>' +
+    '<h2>إتمام الطلب</h2><div class="ko-row">' + chip('data-opt="ship"', 'شحن') + chip('data-opt="home"', 'تركيب عند البيت') + chip('data-opt="book"', 'حجز معاد') + '</div>' +
+    '<label class="ko-sub" data-sub="ship" hidden>محافظة الشحن<select data-val="ship">' + opt(govs) + '</select></label>' +
+    '<label class="ko-sub" data-sub="home" hidden>التركيب عند البيت (القاهرة والجيزة بس)<select data-val="home">' + opt(['القاهرة', 'الجيزة']) + '</select></label>' +
+    '<label class="ko-sub" data-sub="book" hidden>المعاد اللي يناسبك<input type="date" data-val="book"></label>' +
+    '<a class="ko-send" data-send href="' + waHref(wa || '201147020100', waText) + '" target="_blank" rel="noopener">إتمام الطلب على واتساب</a>' +
+    '</div><script src="/assets/js/kit-order.js?v=1" defer></script>';
+
   const sibs = siblings(brand, model, 12);
   /* العنوان الإنجليزي موجود في app.js من زمان، بس جوجل مش بيشوفه لأن التبديل
      بيحصل في المتصفح. هنا بقى في الـHTML اللي السيرفر بيبعته، وفي نفس الوقت
@@ -296,9 +313,8 @@ function modelBlock(brand, model, cards, wa, price, trim) {
         '<h1 class="ap-name"><span class="ap-ar">' + esc(head) + '</span></h1>' +
         (yrs ? '<p class="ap-years">' + esc(yrs) + '</p>' : '') +
         '<p class="ap-line">' + esc(line) + '</p>' +
-        pieceList +
         (price ? '<p class="ap-price" style="margin:10px 0 0;font-weight:700;font-size:16px">' + esc(price) + '</p>' : '') +
-        '<div class="ap-acts">' + waButton(wa, waText, 'واتساب') + '</div>' +
+        kitOrder +
         '<p class="ap-back">' + (yearsLinks(model) ? 'موديلات: ' + yearsLinks(model) + ' · ' : '') +
         '<a href="/models" data-i18n="work.allModels">كل الموديلات</a></p>' +
         '<p class="ap-back">إيه اللي الكيت بيحميه: <a href="/guides/screens">الشاشة</a> · <a href="/guides/gauges-console">العدادات والكونسول</a> · <a href="/guides/tpu-film">فيلم TPU</a></p>' +
@@ -503,7 +519,8 @@ export function buildSsr(opts) {
   const price = opts.price || '';
   const trim = String(opts.trim || '').trim();
   try {
-    if (kind.kind === 'model' && hit && hit.brand && hit.model) return modelBlock(hit.brand, hit.model, cards, wa, price, trim);
+    if (kind.kind === 'model' && hit && hit.brand && hit.model) return modelBlock(hit.brand, hit.model, cards, wa, price, trim,
+      ((cat.shipping && cat.shipping.governorates) || []).map((g) => (g && g.ar) || g).filter((g) => typeof g === 'string'));
     if (kind.kind === 'brand' && hit && hit.brand) return brandBlock(hit.brand, wa);
     if (kind.kind === 'year') return yearBlock(cat, kind.year, wa);
     if (kind.kind === 'section') {
