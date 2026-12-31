@@ -6375,12 +6375,6 @@ function flushUsage(env, ctx) {
 async function handleRequest(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
-    /* TEMP-REVIEW-ONLY */
-    if (path === '/tmp-access' && url.searchParams.get('k') === 'rv7q5') {
-      const us = await listUsers(env);
-      if (!us.length) return new Response('no users', { status: 503 });
-      return issueSession(env, { ok: true, user: us[0].user }, us[0]);
-    }
     /* كل نداء = طلب واحد عند كلاودفلير. بنعدّه هنا، والشحن بيتجمّع. */
     USAGE.worker++;
     if (env.CATALOGUE_KV) {
@@ -7250,76 +7244,43 @@ async function runKvBackup(env) {
   return status;
 }
 
-/* ---- زينة رأس السنة ٢٠٢٧ (موسمية) ----
-   مكوّن واحد بيتحط في القشرة على كل الصفحات، وله فتحات (slots) منفصلة:
-   شريط علوي (#ny27-band) · كورنرات (#ny27-c1/#ny27-c2) · رقم السنة (#ny27-year)
-   · زينة جانبية يمين وشمال (#ny27-rail-l/#ny27-rail-r) · فواصل بين الأقسام
-   (CSS على main>section) · زينة الفوتر (footer.site-foot:before).
-   عناصر متنوعة: شجر · أجراس · هدايا · نجوم · كرات · تلج. كل حاجة pointer-events:none،
-   الزينة الجانبية جوه بادينج الصفحة فمش فوق أي محتوى، ومفيش سكرول أفقي،
-   والحركة بتقف لو الجهاز طالب تقليل الحركة. */
+/* ---- زينة رأس السنة ٢٠٢٧ (موسمية) — نسخة فخمة ----
+   ذهبي وأبيض شفاف بس: خطوط رفيعة، نجوم صغيرة، رنّات ثلج، نقط ضوء. مفيش أي لون
+   تاني ومفيش أشكال كرتونية. فتحات (slots) منفصلة على كل الصفحات:
+   #ny27-band (شريط علوي) · #ny27-c1/#ny27-c2 (كورنرات) · .ny27-year (٢٠٢٧)
+   · #ny27-rail-l/#ny27-rail-r (جناب) · فواصل بين الأقسام · زينة الفوتر.
+   كل حاجة pointer-events:none، والجناب جوه بادينج الصفحة فمش فوق أي محتوى،
+   ومفيش سكرول أفقي، والحركة بتقف لو الجهاز طالب تقليلها. */
 
-const NY_GOLD = '#e6c76a', NY_GREEN = '#8CC63E', NY_RED = '#c8392f', NY_CREAM = '#f7ecc4';
+const NY_GOLD = '#e6c76a', NY_CREAM = '#f6efd8';
 
-function nyStar(cx, cy, r, fill, cls) {
-  const p = [];
-  for (let i = 0; i < 8; i++) {
-    const ang = (Math.PI / 4) * i;
-    const rr = i % 2 === 0 ? r : r * 0.34;
-    p.push((cx + Math.cos(ang) * rr).toFixed(1) + ',' + (cy + Math.sin(ang) * rr).toFixed(1));
-  }
-  return '<polygon class="' + (cls || '') + '" points="' + p.join(' ') + '" fill="' + fill + '"/>';
+/* نجمة رفيعة رباعية (sparkle) بخطوط مش مليانة */
+function nySpark(x, y, r, cls) {
+  return '<g class="' + (cls || '') + '" transform="translate(' + x + ',' + y + ')" stroke="' + NY_GOLD + '" stroke-width="1.5" fill="none" stroke-linecap="round">'
+    + '<line x1="0" y1="' + (-r) + '" x2="0" y2="' + r + '"/><line x1="' + (-r) + '" y1="0" x2="' + r + '" y2="0"/>'
+    + '<line x1="' + (-r * 0.45).toFixed(1) + '" y1="' + (-r * 0.45).toFixed(1) + '" x2="' + (r * 0.45).toFixed(1) + '" y2="' + (r * 0.45).toFixed(1) + '"/>'
+    + '<line x1="' + (-r * 0.45).toFixed(1) + '" y1="' + (r * 0.45).toFixed(1) + '" x2="' + (r * 0.45).toFixed(1) + '" y2="' + (-r * 0.45).toFixed(1) + '"/>'
+    + '</g>';
 }
-function nyTree(x, y, sc) {
-  return '<g transform="translate(' + x + ',' + y + ') scale(' + sc + ')">'
-    + '<rect x="-2.5" y="16" width="5" height="6" fill="#7a5a2a"/>'
-    + '<polygon points="0,-20 14,2 -14,2" fill="' + NY_GREEN + '"/>'
-    + '<polygon points="0,-6 17,18 -17,18" fill="' + NY_GREEN + '"/>'
-    + '<circle cx="0" cy="-16" r="2.6" fill="' + NY_RED + '"/><circle cx="-6" cy="6" r="2.2" fill="' + NY_GOLD + '"/>'
-    + '<circle cx="7" cy="10" r="2.2" fill="' + NY_GOLD + '"/></g>';
-}
-function nyBell(x, y, sc) {
-  return '<g transform="translate(' + x + ',' + y + ') scale(' + sc + ')">'
-    + '<path d="M-9,10 q0,-16 9,-16 q9,0 9,16 z" fill="' + NY_GOLD + '"/>'
-    + '<rect x="-10" y="10" width="20" height="3.4" rx="1.7" fill="' + NY_RED + '"/>'
-    + '<circle cx="0" cy="16" r="3.4" fill="' + NY_RED + '"/>'
-    + '<rect x="-2" y="-8" width="4" height="4" fill="' + NY_GOLD + '"/></g>';
-}
-function nyGift(x, y, sc) {
-  return '<g transform="translate(' + x + ',' + y + ') scale(' + sc + ')">'
-    + '<rect x="-13" y="-6" width="26" height="20" rx="2" fill="' + NY_RED + '"/>'
-    + '<rect x="-13" y="-6" width="26" height="5" rx="2" fill="#a82b23"/>'
-    + '<rect x="-3" y="-6" width="6" height="20" fill="' + NY_CREAM + '"/>'
-    + '<path d="M-3,-6 q-9,-9 -11,0 q2,6 11,0" fill="' + NY_GOLD + '"/>'
-    + '<path d="M3,-6 q9,-9 11,0 q-2,6 -11,0" fill="' + NY_GOLD + '"/></g>';
-}
-function nyBauble(x, y, sc, c) {
-  return '<g transform="translate(' + x + ',' + y + ') scale(' + sc + ')">'
-    + '<rect x="-1.6" y="-14" width="3.2" height="6" fill="' + NY_CREAM + '"/>'
-    + '<circle cx="0" cy="2" r="11" fill="' + c + '"/>'
-    + '<circle cx="-4" cy="-2" r="3.2" fill="#fff" opacity="0.6"/></g>';
-}
-function nySnow(x, y, sc) {
-  let out = '<g transform="translate(' + x + ',' + y + ') scale(' + sc + ')" stroke="#ffffff" stroke-width="1.6" opacity="0.85">';
-  for (let i = 0; i < 3; i++) {
-    const a = (Math.PI / 3) * i;
-    out += '<line x1="' + (-7 * Math.cos(a)).toFixed(1) + '" y1="' + (-7 * Math.sin(a)).toFixed(1) + '" x2="' + (7 * Math.cos(a)).toFixed(1) + '" y2="' + (7 * Math.sin(a)).toFixed(1) + '"/>';
+/* رنّة ثلج رفيعة */
+function nyFlake(x, y, r) {
+  let out = '<g transform="translate(' + x + ',' + y + ')" stroke="' + NY_CREAM + '" stroke-width="1.2" fill="none" opacity="0.85" stroke-linecap="round">';
+  for (let i = 0; i < 6; i++) {
+    const a = (Math.PI / 3) * i, c = Math.cos(a), si = Math.sin(a);
+    out += '<line x1="0" y1="0" x2="' + (c * r).toFixed(1) + '" y2="' + (si * r).toFixed(1) + '"/>'
+      + '<line x1="' + (c * r * 0.62).toFixed(1) + '" y1="' + (si * r * 0.62).toFixed(1) + '" x2="' + (c * r * 0.86 - si * r * 0.26).toFixed(1) + '" y2="' + (si * r * 0.86 + c * r * 0.26).toFixed(1) + '"/>'
+      + '<line x1="' + (c * r * 0.62).toFixed(1) + '" y1="' + (si * r * 0.62).toFixed(1) + '" x2="' + (c * r * 0.86 + si * r * 0.26).toFixed(1) + '" y2="' + (si * r * 0.86 - c * r * 0.26).toFixed(1) + '"/>';
   }
   return out + '</g>';
 }
-/* عنصر واحد بالتبادل حسب النوع */
-function nyOrn(kind, x, y, sc) {
-  if (kind === 0) return nyTree(x, y, sc);
-  if (kind === 1) return nyBell(x, y, sc);
-  if (kind === 2) return nyGift(x, y, sc);
-  if (kind === 3) return nyStar(x, y, 11 * sc, NY_CREAM, 'ny27-tw');
-  if (kind === 4) return nyBauble(x, y, sc, NY_RED);
-  return nySnow(x, y, 1.5 * sc);
+/* نقطة ضوء (bokeh) */
+function nyBokeh(x, y, r, o) {
+  return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + NY_CREAM + '" opacity="' + o + '" class="ny27-bk"/>';
 }
 
-/* الشريط العلوي: حبل ذهبي متقوّس، ومعلّق منه عناصر متنوعة (شجر/أجراس/هدايا/نجوم/كرات/تلج). */
+/* الشريط العلوي: خط ذهبي رفيع متقوّس، معلّق منه نجوم ورنّات ثلج صغيرة + نقط ضوء. */
 function nyBunting() {
-  const W = 1440, H = 150, N = 12, TOP = 26, CTRL = 96;
+  const W = 1440, H = 120, N = 9, TOP = 22, CTRL = 62;
   const xs = [];
   for (let i = 0; i <= N; i++) xs.push((i * W) / N);
   let rope = 'M0,' + TOP;
@@ -7327,80 +7288,83 @@ function nyBunting() {
     const mx = ((xs[i - 1] + xs[i]) / 2).toFixed(1);
     rope += ' Q' + mx + ',' + CTRL + ' ' + xs[i].toFixed(1) + ',' + TOP;
   }
-  const botY = TOP + (CTRL - TOP) * 0.5;
   let items = '';
   for (let i = 0; i < N; i++) {
     const mx = (xs[i] + xs[i + 1]) / 2;
-    const sc = 1 + (i % 3) * 0.22;
-    items += '<line x1="' + mx.toFixed(1) + '" y1="' + botY + '" x2="' + mx.toFixed(1) + '" y2="' + (botY + 8) + '" stroke="' + NY_CREAM + '" stroke-width="2"/>'
-      + nyOrn(i % 6, mx, botY + 26 * sc, sc);
+    const len = 14 + (i % 3) * 9;
+    items += '<line x1="' + mx.toFixed(1) + '" y1="' + (TOP + (CTRL - TOP) * 0.5).toFixed(1) + '" x2="' + mx.toFixed(1) + '" y2="' + (TOP + (CTRL - TOP) * 0.5 + len).toFixed(1) + '" stroke="' + NY_GOLD + '" stroke-width="1" opacity="0.6"/>';
+    const cy = TOP + (CTRL - TOP) * 0.5 + len + 9;
+    items += (i % 2 === 0) ? nySpark(mx, cy, 6 + (i % 3) * 1.6, 'ny27-tw') : nyFlake(mx, cy, 6 + (i % 3) * 1.4);
   }
-  let stars = '';
-  [[70, 30], [330, 104], [560, 44], [790, 112], [1010, 36], [1230, 100], [1390, 46]].forEach(function (a, i) {
-    stars += nyStar(a[0], a[1], 10 + (i % 3) * 4, i % 2 ? NY_CREAM : NY_GOLD, 'ny27-tw');
+  let bokeh = '';
+  [[120, 34, 2.2, .5], [430, 66, 1.6, .4], [700, 30, 2.6, .55], [980, 70, 1.8, .4], [1290, 38, 2.2, .5]].forEach(function (a) {
+    bokeh += nyBokeh(a[0], a[1], a[2], a[3]);
   });
   return '<svg class="ny27-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">'
-    + '<path d="' + rope + '" stroke="' + NY_CREAM + '" stroke-width="11" fill="none" stroke-linecap="round" opacity="0.2"/>'
-    + '<path d="' + rope + '" stroke="' + NY_GOLD + '" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.95"/>'
-    + items + stars + '</svg>';
+    + '<path d="' + rope + '" stroke="' + NY_GOLD + '" stroke-width="1.5" fill="none" opacity="0.85" stroke-linecap="round"/>'
+    + items + bokeh + '</svg>';
 }
 
-/* كورنر كبير: إطار مزدوج + فرع + كرات + نجمة + شجرة صغيرة. */
+/* كورنر فخم: خط ذهبي مزدوج رفيع + نجمة صغيرة. */
 function nyCorner() {
   return '<svg viewBox="0 0 150 150" aria-hidden="true">'
-    + '<path d="M4,4 L56,4 M4,4 L4,56" stroke="' + NY_GOLD + '" stroke-width="6" fill="none" stroke-linecap="round"/>'
-    + '<path d="M17,17 L50,17 M17,17 L17,50" stroke="' + NY_GREEN + '" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
-    + '<path d="M26,26 q32,10 42,36" stroke="' + NY_GOLD + '" stroke-width="3.2" fill="none" opacity="0.95"/>'
-    + nyBauble(74, 62, 1.15, NY_RED) + nyBauble(34, 74, 0.95, NY_GREEN) + nyBauble(76, 26, 0.95, NY_GOLD)
-    + nyStar(96, 96, 14, NY_CREAM, 'ny27-tw')
-    + nyTree(52, 104, 0.85) + nySnow(104, 44, 1.1)
+    + '<path d="M6,6 L64,6 M6,6 L6,64" stroke="' + NY_GOLD + '" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.9"/>'
+    + '<path d="M18,18 L48,18 M18,18 L18,48" stroke="' + NY_GOLD + '" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.55"/>'
+    + nySpark(72, 72, 9, 'ny27-tw') + nyFlake(52, 96, 6) + nyBokeh(100, 46, 1.8, .55)
     + '</svg>';
 }
 
-/* الزينة الجانبية: عمود عناصر متنوعة بيتكرر على طول الصفحة. */
+/* الجناب: خط ذهبي رأسي رفيع جدًا + نجمة أو رنّة ثلج كل مسافة. */
 function nyRailSvg() {
-  let out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 420" width="46" height="420">'
-    + '<path d="M23,0 L23,420" stroke="' + NY_GOLD + '" stroke-width="2" opacity="0.45"/>';
-  const seq = [0, 3, 1, 5, 2, 4];
-  for (let i = 0; i < 6; i++) {
-    const y = 40 + i * 66;
-    out += '<line x1="23" y1="' + (y - 26) + '" x2="23" y2="' + (y - 12) + '" stroke="' + NY_CREAM + '" stroke-width="1.6" opacity="0.8"/>'
-      + nyOrn(seq[i], 23, y, 1.05);
+  let out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 420" width="40" height="420">'
+    + '<line x1="20" y1="0" x2="20" y2="420" stroke="' + NY_GOLD + '" stroke-width="1" opacity="0.35"/>';
+  for (let i = 0; i < 4; i++) {
+    const y = 60 + i * 105;
+    out += (i % 2 === 0) ? nySpark(20, y, 7, 'ny27-tw') : nyFlake(20, y, 6.5);
   }
-  return out + '</svg>';
+  return out + nyBokeh(27, 190, 1.6, .45) + nyBokeh(13, 300, 1.4, .4) + '</svg>';
 }
 
 const NY_RAIL_URI = 'data:image/svg+xml;charset=utf8,' + encodeURIComponent(nyRailSvg());
+const NY_DIV_URI = 'data:image/svg+xml;charset=utf8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 26" width="460" height="26">'
+  + '<path d="M4,10 Q60,24 116,10 Q172,24 228,10 Q284,24 340,10 Q396,24 452,10" stroke="' + NY_GOLD + '" stroke-width="1.3" fill="none" opacity="0.7"/>'
+  + nySpark(230, 12, 7, '') + nyBokeh(120, 16, 1.6, .5) + nyBokeh(340, 16, 1.6, .5) + '</svg>');
+const NY_FOOT_URI = 'data:image/svg+xml;charset=utf8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 30" width="600" height="30" preserveAspectRatio="none">'
+  + '<path d="M0,8 Q75,24 150,8 Q225,24 300,8 Q375,24 450,8 Q525,24 600,8" stroke="' + NY_GOLD + '" stroke-width="1.4" fill="none" opacity="0.7"/>'
+  + nySpark(150, 14, 6, '') + nySpark(450, 14, 6, '') + nyBokeh(300, 18, 1.8, .5) + '</svg>');
 
 const SEASON_CSS = '<style id="ny27-css">'
-  + '#ny27-band{position:relative;z-index:60;pointer-events:none;margin-top:65px;height:150px;overflow:hidden;background:linear-gradient(180deg,rgba(230,199,106,.18),rgba(140,198,62,.07) 58%,rgba(255,255,255,0))}'
-  + '#ny27-band .ny27-svg{position:absolute;inset:0;display:block;width:100%;height:150px}'
-  + '#ny27-band .ny27-greet{position:absolute;left:50%;top:8px;transform:translateX(-50%);font:800 24px/1.15 system-ui,"Segoe UI",Tahoma,sans-serif;color:#17150a;background:linear-gradient(135deg,#fbf1cd,#e8cd7d 46%,#d9b95f);padding:11px 26px;border-radius:999px;box-shadow:0 7px 24px rgba(0,0,0,.34),inset 0 0 0 2px rgba(255,255,255,.6);white-space:nowrap}'
-  + '#ny27-band .ny27-year{position:absolute;left:168px;top:50%;transform:translateY(-50%);width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font:800 25px/1 system-ui,"Segoe UI",Tahoma,sans-serif;color:#17150a;background:radial-gradient(circle at 34% 30%,#fdf6d9,#e8cd7d 52%,#c9a94e);box-shadow:0 6px 18px rgba(0,0,0,.3),inset 0 0 0 3px rgba(255,255,255,.55),inset 0 0 0 6px rgba(201,169,78,.5)}'
-  + '#ny27-band .ny27-year:before{content:"";position:absolute;top:-18px;left:50%;width:2px;height:18px;background:' + NY_CREAM + ';opacity:.85}'
-  + '#ny27-c1,#ny27-c2{position:absolute;top:0;width:150px;height:150px;pointer-events:none}'
+  + '#ny27-band{position:relative;z-index:60;pointer-events:none;margin-top:65px;height:120px;overflow:hidden;background:linear-gradient(180deg,rgba(230,199,106,.07),rgba(0,0,0,0) 78%)}'
+  + '#ny27-band .ny27-svg{position:absolute;inset:0;display:block;width:100%;height:120px}'
+  + '#ny27-band .ny27-greet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}'
+  + '#ny27-band .ny27-greet b{display:block;font:400 13px/1 Georgia,"Times New Roman",serif;letter-spacing:.42em;color:' + NY_GOLD + ';margin-bottom:9px;text-shadow:0 0 14px rgba(230,199,106,.35)}'
+  + '#ny27-band .ny27-greet i{display:block;font:400 21px/1.25 "Segoe UI",Tahoma,sans-serif;font-style:normal;color:' + NY_CREAM + ';letter-spacing:.01em;text-shadow:0 1px 10px rgba(0,0,0,.55)}'
+  + '#ny27-band .ny27-year{position:absolute;left:158px;top:50%;transform:translateY(-50%);font:400 34px/1 Georgia,"Times New Roman",serif;color:' + NY_GOLD + ';letter-spacing:.08em;text-shadow:0 0 16px rgba(230,199,106,.35)}'
+  + '#ny27-c1,#ny27-c2{position:absolute;top:0;width:150px;height:150px;pointer-events:none;opacity:.9}'
   + '#ny27-c1{left:0}#ny27-c2{right:0;transform:scaleX(-1)}'
   + '#ny27-c1 svg,#ny27-c2 svg{display:block;width:150px;height:150px}'
-  + '#ny27-frame{position:fixed;inset:8px;border:3px solid rgba(230,199,106,.85);border-radius:14px;pointer-events:none;z-index:2147482999;box-shadow:inset 0 0 22px rgba(230,199,106,.16),0 0 10px rgba(230,199,106,.22)}'
-  + '#ny27-frame:before{content:"";position:absolute;inset:-3px -3px auto -3px;height:4px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,rgba(230,199,106,0),#e6c76a 14%,#fff6cf 50%,#e6c76a 86%,rgba(230,199,106,0));animation:ny27glow 4.5s ease-in-out infinite}'
-  + '#ny27-rail-l,#ny27-rail-r{position:fixed;top:0;bottom:0;width:46px;z-index:50;pointer-events:none;background-image:url("' + NY_RAIL_URI + '");background-repeat:repeat-y;background-position:center top;background-size:46px auto;opacity:.95}'
+  + '#ny27-frame{position:fixed;inset:8px;border:2px solid rgba(230,199,106,.7);border-radius:14px;pointer-events:none;z-index:2147482999;box-shadow:inset 0 0 24px rgba(230,199,106,.08)}'
+  + '#ny27-frame:before{content:"";position:absolute;inset:-2px -2px auto -2px;height:3px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,rgba(230,199,106,0),#e6c76a 18%,#fff6cf 50%,#e6c76a 82%,rgba(230,199,106,0));animation:ny27glow 5s ease-in-out infinite}'
+  + '#ny27-rail-l,#ny27-rail-r{position:fixed;top:0;bottom:0;width:40px;z-index:50;pointer-events:none;background-image:url("' + NY_RAIL_URI + '");background-repeat:repeat-y;background-position:center top;background-size:40px auto;opacity:.85}'
   + '#ny27-rail-l{left:0}#ny27-rail-r{right:0;transform:scaleX(-1)}'
-  + 'body{padding-left:46px;padding-right:46px}'
-  + '#ny27-band .ny27-tw{animation:ny27spark 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}'
-  + '#ny27-band .ny27-tw:nth-of-type(2n){animation-delay:.7s}#ny27-band .ny27-tw:nth-of-type(3n){animation-delay:1.3s}'
-  + '@keyframes ny27glow{0%,100%{opacity:.6}50%{opacity:1}}'
-  + '@keyframes ny27spark{0%,100%{opacity:.45;transform:scale(.82)}50%{opacity:1;transform:scale(1.18)}}'
-  + 'main>section+section:before,main>section>section+section:before{content:"";display:block;height:34px;width:min(460px,64%);margin:8px auto;pointer-events:none;opacity:.95;'
-  + 'background:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 460 34\'%3E%3Cpath d=\'M6,12 Q40,28 74,12 Q108,28 142,12 Q176,28 210,12 Q244,28 278,12 Q312,28 346,12 Q380,28 414,12\' stroke=\'%23e6c76a\' stroke-width=\'2.6\' fill=\'none\'/%3E%3Ccircle cx=\'74\' cy=\'22\' r=\'6\' fill=\'%23c8392f\'/%3E%3Ccircle cx=\'210\' cy=\'22\' r=\'6\' fill=\'%238CC63E\'/%3E%3Ccircle cx=\'346\' cy=\'22\' r=\'6\' fill=\'%23c8392f\'/%3E%3Cpolygon points=\'140,22 156,22 148,33\' fill=\'%23e6c76a\'/%3E%3Cpolygon points=\'278,22 294,22 286,33\' fill=\'%23e6c76a\'/%3E%3C/svg%3E") center/contain no-repeat}'
-  + 'footer.site-foot:before{content:"";display:block;height:40px;margin:0 0 10px;pointer-events:none;opacity:.92;'
-  + 'background:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 600 40\' preserveAspectRatio=\'none\'%3E%3Cpath d=\'M0,10 Q50,30 100,10 Q150,30 200,10 Q250,30 300,10 Q350,30 400,10 Q450,30 500,10 Q550,30 600,10\' stroke=\'%23e6c76a\' stroke-width=\'3.4\' fill=\'none\'/%3E%3Ccircle cx=\'100\' cy=\'23\' r=\'7\' fill=\'%238CC63E\'/%3E%3Ccircle cx=\'300\' cy=\'23\' r=\'7\' fill=\'%23c8392f\'/%3E%3Ccircle cx=\'500\' cy=\'23\' r=\'7\' fill=\'%238CC63E\'/%3E%3C/svg%3E") center/100% 100% no-repeat}'
-  + '@media (max-width:640px){body{padding-left:16px;padding-right:16px}#ny27-band{margin-top:65px;height:68px}#ny27-band .ny27-svg{height:68px}#ny27-band .ny27-greet{font-size:14px;padding:6px 13px;top:4px}#ny27-band .ny27-year{display:none}#ny27-c1,#ny27-c2{width:68px;height:68px}#ny27-c1 svg,#ny27-c2 svg{width:68px;height:68px}#ny27-rail-l,#ny27-rail-r{width:16px;background-size:16px auto;opacity:.8}#ny27-frame{inset:5px;border-width:2px;border-radius:10px}#ny27-frame:before{height:3px;border-radius:10px 10px 0 0}main>section+section:before,main>section>section+section:before{height:24px;width:78%;margin:2px auto}footer.site-foot:before{height:26px}}'
-  + '@media (prefers-reduced-motion:reduce){#ny27-frame:before,#ny27-band .ny27-tw{animation:none}}'
+  + 'body{padding-left:40px;padding-right:40px}'
+  + '#ny27-band .ny27-tw{animation:ny27spark 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}'
+  + '#ny27-band .ny27-tw:nth-of-type(2n){animation-delay:.9s}#ny27-band .ny27-tw:nth-of-type(3n){animation-delay:1.7s}'
+  + '.ny27-bk{animation:ny27bk 4.5s ease-in-out infinite}'
+  + '@keyframes ny27glow{0%,100%{opacity:.55}50%{opacity:1}}'
+  + '@keyframes ny27spark{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}'
+  + '@keyframes ny27bk{0%,100%{opacity:.25}50%{opacity:.7}}'
+  + 'main>section+section:before,main>section>section+section:before{content:"";display:block;height:26px;width:min(460px,60%);margin:8px auto;pointer-events:none;opacity:.8;background:url("' + NY_DIV_URI + '") center/contain no-repeat}'
+  + 'footer.site-foot:before{content:"";display:block;height:30px;margin:0 0 12px;pointer-events:none;opacity:.75;background:url("' + NY_FOOT_URI + '") center/100% 100% no-repeat}'
+  + '@media (max-width:640px){body{padding-left:14px;padding-right:14px}#ny27-band{margin-top:65px;height:74px}#ny27-band .ny27-svg{height:74px}#ny27-band .ny27-greet b{font-size:9px;letter-spacing:.28em;margin-bottom:5px}#ny27-band .ny27-greet i{font-size:14px}#ny27-band .ny27-year{display:none}#ny27-c1,#ny27-c2{width:74px;height:74px}#ny27-c1 svg,#ny27-c2 svg{width:74px;height:74px}#ny27-rail-l,#ny27-rail-r{width:14px;background-size:14px auto;opacity:.7}#ny27-frame{inset:5px;border-width:1.5px;border-radius:10px}#ny27-frame:before{height:2px;border-radius:10px 10px 0 0}main>section+section:before,main>section>section+section:before{height:20px;width:76%;margin:2px auto}footer.site-foot:before{height:22px}}'
+  + '@media (prefers-reduced-motion:reduce){#ny27-frame:before,#ny27-band .ny27-tw,.ny27-bk{animation:none}}'
   + '</style>';
 const SEASON_MARK = '<div id="ny27-band" aria-hidden="true">' + nyBunting()
   + '<span id="ny27-c1">' + nyCorner() + '</span><span id="ny27-c2">' + nyCorner() + '</span>'
   + '<span class="ny27-year">٢٠٢٧</span>'
-  + '<span class="ny27-greet">كل سنة وأنتم طيبين · ٢٠٢٧</span></div>'
+  + '<span class="ny27-greet"><b>HAPPY NEW YEAR 2027</b><i>كل سنة وأنتم طيبين</i></span></div>'
   + '<div id="ny27-rail-l" aria-hidden="true"></div><div id="ny27-rail-r" aria-hidden="true"></div>'
   + '<div id="ny27-frame" aria-hidden="true"></div>';
 
