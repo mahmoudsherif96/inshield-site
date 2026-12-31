@@ -1156,6 +1156,47 @@ async function kvJson(env, key, ttl) {
 }
 
 
+/* كاش الحافة لملفات البيانات المولّدة من التخزين (الكتالوج، الصفحات، الجاليري،
+   الريفيوهات). الهدف: الزيارة العادية متعملش ولا قراءة من الـKV — الطلب الأول
+   بيبني الملف ويحطه في كاش الحافة ١٠ دقايق، والباقي بيتخدم منه. مفتاح الكاش
+   فيه رقم إصدار (site:rev) بيتقرا مرة كل دقيقة لكل نسخة من الوركر، فأي حفظ
+   بيزوّد الرقم بيبطّل الكاش فورًا. */
+let SITE_REV = { v: '0', at: 0 };
+async function siteRev(env) {
+  const now = Date.now();
+  if (now - SITE_REV.at < 60000) return SITE_REV.v;
+  let v = SITE_REV.v;
+  try { v = (env.CATALOGUE_KV ? await env.CATALOGUE_KV.get('site:rev') : null) || '0'; } catch (e) { v = SITE_REV.v; }
+  SITE_REV = { v: String(v), at: now };
+  return SITE_REV.v;
+}
+async function bumpSiteRev(env) {
+  if (!env.CATALOGUE_KV) return;
+  const next = String(Date.now());
+  await env.CATALOGUE_KV.put('site:rev', next);
+  SITE_REV = { v: next, at: Date.now() };
+}
+const EDGE_DATA_TTL = 600;
+async function edgeDataCache(env, request, path, build) {
+  let cache = null;
+  try { cache = caches.default; } catch (e) { cache = null; }
+  if (!cache) return await build();
+  const rev = await siteRev(env);
+  const u = new URL(request.url);
+  const key = new Request(u.origin + path + '?edge=' + encodeURIComponent(rev), { method: 'GET' });
+  try { const hit = await cache.match(key); if (hit) return hit; } catch (e) {}
+  const res = await build();
+  if (!res) return null;
+  if (res.status !== 200) return res;
+  try {
+    const h = new Headers(res.headers);
+    h.set('cache-control', 'public, s-maxage=' + EDGE_DATA_TTL);
+    const out = new Response(res.body, { status: res.status, headers: h });
+    await cache.put(key, out.clone());
+    return out;
+  } catch (e) { return res; }
+}
+
 /* القيم اللي في الريبو. دي الأصل، ولو الملف مش موجود الموقع بيرجع لقيم الـCSS. */
 async function readShippedTheme(env, request) {
   try {
@@ -3510,6 +3551,9 @@ async function api(request, env, url, ctx) {
         let who = '';
         try { const ses = await sessionFrom(request, env); who = ses && ses.user ? String(ses.user) : ''; } catch (e) {}
         await auditAdd(env, { user: who, action: p, detail: '' });
+        /* أي تعديل ناجح من اللوحة بيزوّد رقم إصدار الموقع، فكاش الحافة
+           بتاع ملفات البيانات بيتبطّل فورًا بدل ما يستنى الـ١٠ دقايق. */
+        try { await bumpSiteRev(env); } catch (e) {}
       }
     }
   } catch (e) {}
@@ -7919,6 +7963,22 @@ async function handleRequest(request, env, ctx) {
       /* فيديوهات اللوحة (mp4/mov/webm) في R2 ببادئة v- — بتتخدم بنفس الدالة
          عشان الـRange يشتغل على الموبايل، من أي مسار اتحفظ عليه. */
       if (path.startsWith('/assets/media/v-') || path.startsWith('/assets/img/banners/v-') || path.startsWith('/assets/img/hero/v-')) return await serveKit(env, request, path);
+      /* كاش الحافة لملفات البيانات المولّدة: الزيارة العادية بتتخدم من الكاش
+         من غير أي قراءة من التخزين. الكاش بيتبني بالطلب الأول وبيفضل ١٠ دقايق،
+         وأي حفظ من اللوحة بيظهر بعد ما ينتهي على الأكثر. طلب المعاينة (pv)
+         عمره ما بيتخزن. */
+      if (path.indexOf('/assets/data/') === 0 && request.method === 'GET' && !url.searchParams.get('pv')) {
+        const hitOrBuild = await edgeDataCache(env, request, path, function () {
+          if (path === '/assets/data/catalogue.json') return mergedCatalogue(env, request, memo);
+          if (path === '/assets/data/brand-logos.json') return mergedBrandLogos(env, request, memo);
+          if (path === '/assets/data/gallery.json') return mergedPublished(env, request, 'gallery', memo);
+          if (path === '/assets/data/reviews.json') return mergedPublished(env, request, 'reviews', memo);
+          if (path === '/assets/data/google-reviews.json') return mergedPublished(env, request, 'googleReviews', memo);
+          if (path === '/assets/data/pages-manifest.json') return mergedPages(env, request, memo);
+          return null;
+        });
+        if (hitOrBuild) return hitOrBuild;
+      }
       if (path === '/assets/data/catalogue.json') return await mergedCatalogue(env, request, memo);
       if (path === '/assets/data/brand-logos.json') return await mergedBrandLogos(env, request, memo);
       if (path === '/assets/data/gallery.json') return await mergedPublished(env, request, 'gallery', memo);
