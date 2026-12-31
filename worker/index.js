@@ -1649,6 +1649,9 @@ const SCREENS_CSS = `
 .screens-page .scr-qrow:hover{background:#f3f8f5}
 .scr-sub .scr-chips{scrollbar-width:none;-ms-overflow-style:none}
 .scr-sub .scr-chips::-webkit-scrollbar{display:none}
+.scr-qy{color:#8a998f;font-size:12px}
+@media(min-width:900px){.screens-page{max-width:1180px;margin-inline:auto}.screens-page .scr-pick{max-width:none}}
+@media(min-width:760px){.screens-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
 .scr-qrow:hover{background:#f3f8f5}
 .scr-qb{font-weight:700}
 .scr-qm{color:#5d6b64}
@@ -1770,7 +1773,7 @@ const SCREENS_JS = String.raw`(function(){
     var label=(d.n===2)?T.both:T.scr;
     var box='position:relative;display:block;border-radius:10px;overflow:hidden;background:#0b0b0b;aspect-ratio:16/10';
     var ph='width:100%;height:100%;object-fit:cover;display:block;border-radius:0';
-    var dg='position:absolute;right:6px;bottom:6px;width:34%;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#0b0b0b;display:block';
+    var dg='position:absolute;right:6px;bottom:6px;width:56%;height:auto;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#0b0b0b;display:block;box-shadow:0 4px 14px rgba(0,0,0,.45)';
     var bd='position:absolute;left:6px;top:6px;background:rgba(6,33,15,.82);color:#8ef0b0;font-size:11px;padding:3px 8px;border-radius:999px';
     return '<a class="screens-card has-photo" href="/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(d.id)+'">'+
       '<span class="sc-img" style="'+box+'">'+
@@ -1851,7 +1854,8 @@ const SCREENS_JS = String.raw`(function(){
     if(!hits.length){ QRes.innerHTML='<p class="scr-qempty">'+esc(T.noRes)+'</p>'; QRes.hidden=false; return; }
     QRes.innerHTML=hits.map(function(d){
       return '<a class="scr-qrow" href="/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(d.id)+'">'+
-        '<span class="scr-qb">'+esc(d.bn||d.b)+'</span><span class="scr-qm">'+esc(d.m)+'</span></a>';
+        '<span class="scr-qb">'+esc(d.bn||d.b)+'</span>'+
+        '<span class="scr-qm">'+esc(d.m)+(yearsText(d)?' <span class="scr-qy">'+esc(yearsText(d))+'</span>':'')+'</span></a>';
     }).join('');
     QRes.hidden=false;
   }
