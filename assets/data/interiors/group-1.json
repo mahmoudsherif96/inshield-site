@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 153,
+ "count": 152,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -618,10 +618,6 @@
    "file": "assets/img/interiors/byd-yangwang-u8-2023.jpg"
   },
   {
-   "model": "byd-m9-2025",
-   "file": "assets/img/interiors/byd-m9-2025.jpg"
-  },
-  {
    "model": "byd-han-l-interior-protection-kit-2025",
    "file": "assets/img/interiors/byd-han-l-2025.jpg"
   },
@@ -1214,6 +1210,10 @@
   {
    "model": "byd-seal-06-dm-i-2024",
    "file": "assets/img/interiors/byd-seal-06-dm-i-2024.jpg"
+  },
+  {
+   "model": "byd-m9-2025",
+   "file": "assets/img/interiors/byd-m9-2025.jpg"
   }
  ]
 }

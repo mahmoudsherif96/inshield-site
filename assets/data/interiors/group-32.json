@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 30,
+ "count": 31,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -379,6 +379,19 @@
    "license_class": "gallery",
    "source_url": "https://www.autohome.com.cn/cars/imgs-7588-76201-10-x/12771563.html",
    "evidence": "Autohome gallery photograph of a Seal 06 DM-i cabin (2026 model, 210KM flagship): whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "byd-m9-2025",
+   "file": "assets/img/interiors/byd-m9-2025.jpg",
+   "serve_as": "assets/img/interiors/byd-m9-2025.jpg?v=2",
+   "supersedes": true,
+   "title": "BYD M9 interior (Dongchedi gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://www.dongchedi.com/auto/series/25579/images-ns?carId=251290&saleType=zs",
+   "evidence": "Dongchedi gallery photograph of a BYD M9 cabin: whole dashboard, centre screen, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
    "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
   }
  ]

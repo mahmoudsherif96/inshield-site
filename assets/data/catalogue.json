@@ -6921,8 +6921,8 @@
        "ar": "الشاشة"
       }
      ],
-     "interior": "assets/img/interiors/byd-m9-2025.jpg",
-     "interiorKind": "studio"
+     "interior": "assets/img/interiors/byd-m9-2025.jpg?v=2",
+     "interiorKind": "photo"
     },
     {
      "id": "byd-han-l-interior-protection-kit-2025",
