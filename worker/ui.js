@@ -4656,6 +4656,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
     <section class="card" data-perm="cars.edit">
       <h2>الأسعار</h2>
       <p class="muted" style="margin:0 0 12px">سعر كل عربية بيتكتب في شاشة «الكتالوج» جنب اسم الموديل. هنا المفتاح الواحد اللي بيخفي كل الأسعار من الموقع أو يرجّعها، ومسودة ونشر زي أي جزء تاني.</p>
+      <p class="muted" style="margin:0 0 12px">كلمة «اسألنا» اللي بتظهر مكان السعر مش إعداد لوحده: دي معناها إن مفيش سعر متسجل للعربية دي. تكتب السعر، تختفي «اسألنا» ويظهر السعر. تمسحه، ترجع «اسألنا».</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px;align-items:center">
         <button class="ghost" id="spricesOff" type="button">اقفل كل الأسعار</button>
         <button class="ghost" id="spricesOn" type="button">افتح كل الأسعار</button>
