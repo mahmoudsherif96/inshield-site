@@ -91,13 +91,19 @@ function setDropText(host, text){
   return inp;
 }
 function toast(m){var t=document.getElementById('toast');t.innerHTML='<div>'+h(m)+'</div>';setTimeout(function(){t.innerHTML='';},3200);}
+/* بعد أي حفظ ناجح، البانل بيقرا طازج لمدة دقيقتين: صاحب الموقع لازم يشوف
+   اللي حفظه في نفس اللحظة، مش بعد ما الكاش يخلص. */
+var FRESH_UNTIL=0;
 async function api(p,o){o=o||{};o.headers=Object.assign({'x-inshield':'1'},o.headers||{});
+  var isWrite=o&&o.method&&String(o.method).toUpperCase()!=='GET';
+  if(!isWrite&&Date.now()<FRESH_UNTIL)o.headers['x-fresh']='1';
   var r=await fetch('/api/admin/'+p,o);var j={};try{j=await r.json();}catch(e){}
   if(r.status===401){location.replace('/admin');throw new Error('401');}
   if(r.status===403&&j.code==='no_perm'){showNoPerm();throw new Error('403');}
   if(r.status===403&&j.code==='must_change'){showForceChange();throw new Error('403');}
   /* شبكة أمان: أي رد فيه فشل كوميت لازم يبان في وشه، حتى لو الشاشة اللي
      استدعته ما بترسمش النتيجة بنفسها. */
+  if(isWrite&&j&&j.ok)FRESH_UNTIL=Date.now()+120000;
   if(j&&j.commitError&&!j.__savewarned){j.__savewarned=1;
     saveWarn('التغيير نزل على الموقع بس مش محفوظ. أول ديبلوي جديد هيرجّعه زي ما كان — احفظه من هنا تاني أو قول لنا.');}
   return j;}

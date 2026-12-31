@@ -1156,7 +1156,7 @@ async function kvGet(env, key, type, ttl) {
   if (!env || !env.CATALOGUE_KV) return null;
   try {
     KVGETS++;
-    const t = ttl === 0 ? 0 : (ttl || KV_CACHE_TTL);
+    const t = (ttl === 0 || NO_CACHE) ? 0 : (ttl || KV_CACHE_TTL);
     if (type === 'json') return t ? await env.CATALOGUE_KV.get(key, { type: 'json', cacheTtl: t }) : await env.CATALOGUE_KV.get(key, 'json');
     if (type === 'arrayBuffer') return t ? await env.CATALOGUE_KV.get(key, { type: 'arrayBuffer', cacheTtl: t }) : await env.CATALOGUE_KV.get(key, 'arrayBuffer');
     return t ? await env.CATALOGUE_KV.get(key, { cacheTtl: t }) : await env.CATALOGUE_KV.get(key);
@@ -1168,19 +1168,22 @@ async function kvGet(env, key, type, ttl) {
 
 const STORAGE_MSG = 'مش قادر أقرا البيانات دلوقتي، جرّب بعد شوية.';
 let STORAGE_DOWN = false;
+/* البانل بعد أي حفظ بيطلب قراءة طازجة: الكاش بيتخطى للطلب ده بس، عشان
+   صاحب الموقع يشوف اللي حفظه في نفس اللحظة. الزوار بيفضلوا على الكاش. */
+let NO_CACHE = false;
 let KVGETS = 0;
 
 async function kvJson(env, key, ttl) {
   /* في وضع المعاينة ممنوع نقرا أو نكتب كاش الذاكرة: القيمة هناك هي المنشور
      بعد ما المسودة اتحطت عليه، ولو دخلت الكاش بتظهر للزوار. */
   const pv = !!(env && env.CATALOGUE_KV && env.CATALOGUE_KV.__pv);
-  if (!pv) {
+  if (!pv && !NO_CACHE) {
     const hit = kvMemGet(key);
     if (hit) return hit.v;
   }
   try {
     if (!env.CATALOGUE_KV) return null;
-    const useTtl = pv ? 0 : (ttl || KV_CACHE_TTL);
+    const useTtl = (pv || NO_CACHE) ? 0 : (ttl || KV_CACHE_TTL);
     KVGETS++;
     const v = useTtl ? await env.CATALOGUE_KV.get(key, { type: 'json', cacheTtl: useTtl }) : await env.CATALOGUE_KV.get(key, 'json');
     return pv ? v : kvMemSet(key, v);
@@ -8726,6 +8729,9 @@ export default {
   async fetch(request, env, ctx) {
     KVGETS = 0;
     STORAGE_DOWN = false;
+    try {
+      NO_CACHE = request.headers.get('x-fresh') === '1' || new URL(request.url).searchParams.get('fresh') === '1';
+    } catch (e) { NO_CACHE = false; }
     /* الدومين الجديد هو العنوان الرسمي للموقع. أي طلب جاي على لينك workers.dev
        بيحوّل 301 على inshieldprotection.com بنفس المسار والاستعلام، عشان جوجل
        ما يشوفش نسختين من نفس الصفحة. الدومين الجديد ما بيتحوّلش على نفسه. */
