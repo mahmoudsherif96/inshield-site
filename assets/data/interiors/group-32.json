@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 12,
+ "count": 15,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -145,6 +145,45 @@
    "license_class": "public-domain",
    "source_url": "https://commons.wikimedia.org/wiki/File:SAIC_Z7_003.jpg",
    "evidence": "Commons file of the Z7 cabin shot from the passenger door (green body visible in the frame, matching the green Z7 in the same uploader's set), no watermark.",
+   "note": "CC0, credit-free."
+  },
+  {
+   "model": "bmw-x3-2020-2024",
+   "file": "assets/img/interiors/bmw-x3-2020-2024.jpg",
+   "serve_as": "assets/img/interiors/bmw-x3-2020-2024.jpg?v=2",
+   "supersedes": true,
+   "title": "2019 BMW X3 xDrive 30i Luxury (17).jpg",
+   "artist": "Bindydad123",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_url": "https://commons.wikimedia.org/wiki/File:2019_BMW_X3_xDrive_30i_Luxury_(17).jpg",
+   "evidence": "Commons file of a G01 X3 xDrive 30i Luxury cabin, LHD, whole dashboard and console in frame, no watermark. Different photograph from the one the 2018-2019 row carries, so the two rows no longer share an image.",
+   "note": "Credit line required by the licence and shown under the photo and on the credits page."
+  },
+  {
+   "model": "avatr-11-2023-2025",
+   "file": "assets/img/interiors/avatr-11-2023-2025.jpg",
+   "serve_as": "assets/img/interiors/avatr-11-2023-2025.jpg?v=2",
+   "supersedes": true,
+   "title": "2022 Avatr 11 interior.jpg",
+   "artist": "User3204",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_url": "https://commons.wikimedia.org/wiki/File:2022_Avatr_11_interior.jpg",
+   "evidence": "Commons photograph of an Avatr 11 cabin on a stand, LHD, full dashboard, no watermark. Replaces a manufacturer CGI render that was on this row.",
+   "note": "Credit line required by the licence and shown under the photo and on the credits page."
+  },
+  {
+   "model": "haval-f7x-interior-protection-kit-2022",
+   "file": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg",
+   "serve_as": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg?v=2",
+   "supersedes": true,
+   "title": "2025 Haval F7x Premium 4WD interior.jpg",
+   "artist": "Throwawayacc222",
+   "license": "CC0 (public domain dedication)",
+   "license_class": "public-domain",
+   "source_url": "https://commons.wikimedia.org/wiki/File:2025_Haval_F7x_Premium_4WD_interior.jpg",
+   "evidence": "Commons photograph of an F7x Premium cabin, LHD, full dashboard, no watermark. Replaces a manufacturer studio image with a painted backdrop that was on this row.",
    "note": "CC0, credit-free."
   }
  ]

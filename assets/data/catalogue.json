@@ -4543,7 +4543,13 @@
        "en": "Door Trim",
        "ar": "البيانو بلاك في الأبواب"
       }
-     ]
+     ],
+     "interiorKind": "photo",
+     "photoCredit": {
+      "ar": "2019 BMW X3 xDrive 30i Luxury (17) — Bindydad123 — CC BY-SA 4.0 — Wikimedia Commons",
+      "en": "2019 BMW X3 xDrive 30i Luxury (17) — Bindydad123 — CC BY-SA 4.0 — Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:2019_BMW_X3_xDrive_30i_Luxury_(17).jpg"
+     }
     },
     {
      "id": "bmw-x2-2018-2023",
@@ -26210,7 +26216,8 @@
        "en": "Center Console",
        "ar": "الكونسول"
       }
-     ]
+     ],
+     "interiorKind": "photo"
     },
     {
      "id": "haval-h3-2024",
@@ -57904,7 +57911,7 @@
       }
      ],
      "interior": "assets/img/interiors/avatr-11-2023-2025.jpg",
-     "interiorKind": "",
+     "interiorKind": "photo",
      "pieces": [
       {
        "n": "1",
@@ -57928,8 +57935,8 @@
       }
      ],
      "photoCredit": {
-      "ar": "صورة: User3204 / ويكيميديا كومنز / CC BY-SA 4.0",
-      "en": "Photo: User3204 / Wikimedia Commons / CC BY-SA 4.0",
+      "ar": "2022 Avatr 11 interior — User3204 — CC BY-SA 4.0 — Wikimedia Commons",
+      "en": "2022 Avatr 11 interior — User3204 — CC BY-SA 4.0 — Wikimedia Commons",
       "url": "https://commons.wikimedia.org/wiki/File:2022_Avatr_11_interior.jpg"
      }
     }
