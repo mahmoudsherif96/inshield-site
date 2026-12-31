@@ -64,6 +64,7 @@ function jsonResp(obj, status = 200, headers = {}) {
       }
     }
   } catch (e) {}
+  try { if (obj && typeof obj === 'object' && !Array.isArray(obj)) obj.kvGets = KVGETS; } catch (e) {}
   return new Response(JSON.stringify(obj), {
     status,
     headers: Object.assign({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }, headers)
@@ -409,7 +410,7 @@ function publicUser(u) {
 async function readUsersDoc(env) {
   if (!env.CATALOGUE_KV) return null;
   try {
-    const raw = await env.CATALOGUE_KV.get(USERS_KEY);
+    const raw = await kvGet(env, USERS_KEY, 'text');
     if (!raw) return null;
     const d = JSON.parse(raw);
     if (d && Array.isArray(d.users) && d.users.length) return d;
@@ -1148,6 +1149,23 @@ export function resetKvMemo() { KV_MEM.clear(); }
    المتخزنة على الحافة (cacheTtl) مش بتتحسب، فكل مفتاح بياخد ٦٠ ثانية كاش
    افتراضي، وأي كتابة على المفتاح بتفضّي الكاش لوحده. المعاينة مستثناة. */
 const KV_CACHE_TTL = 60;
+/* كل قراءة من التخزين بتعدّي من هنا: عدّاد واحد، وكاش حافة واحد،
+   وعلامة واحدة لما التخزين يقفل. القراءة المتخزنة على الحافة مش بتتحسب على
+   الحصة اليومية، فالمفتاح اللي بيتقرا كتير بيكلف قراية واحدة كل ٦٠ ثانية. */
+async function kvGet(env, key, type, ttl) {
+  if (!env || !env.CATALOGUE_KV) return null;
+  try {
+    KVGETS++;
+    const t = ttl === 0 ? 0 : (ttl || KV_CACHE_TTL);
+    if (type === 'json') return t ? await env.CATALOGUE_KV.get(key, { type: 'json', cacheTtl: t }) : await env.CATALOGUE_KV.get(key, 'json');
+    if (type === 'arrayBuffer') return t ? await env.CATALOGUE_KV.get(key, { type: 'arrayBuffer', cacheTtl: t }) : await env.CATALOGUE_KV.get(key, 'arrayBuffer');
+    return t ? await env.CATALOGUE_KV.get(key, { cacheTtl: t }) : await env.CATALOGUE_KV.get(key);
+  } catch (e) {
+    STORAGE_DOWN = true;
+    throw e;
+  }
+}
+
 const STORAGE_MSG = 'مش قادر أقرا البيانات دلوقتي، جرّب بعد شوية.';
 let STORAGE_DOWN = false;
 let KVGETS = 0;
