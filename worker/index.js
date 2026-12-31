@@ -2447,6 +2447,10 @@ async function mergedPages(env, request, memo) {
 const SHAPE_KEY_LIVE = 'shape:live';
 const SHAPE_KEY_DRAFT = 'shape:draft';
 const SHAPE_RANGES = { secGap: [0, 160], cardRadius: [0, 40], cardPad: [0, 40] };
+/* أحجام الخط التسعة: t = على الكمبيوتر، m = على الموبايل. نفس أسماء التوكنز
+   اللي التصميم بيستخدمها (--t1..--t9). */
+for (let _i = 1; _i <= 9; _i++) { SHAPE_RANGES['t' + _i] = [8, 48]; SHAPE_RANGES['m' + _i] = [8, 48]; }
+const SHAPE_SIZE_LABELS = ['أصغر نص', 'نص صغير', 'النص العادي', 'نص أكبر', 'عنوان صغير', 'عنوان', 'عنوان كبير', 'عنوان أكبر', 'أكبر عنوان'];
 const SHAPE_SHADOWS = {
   none: 'none',
   soft: '0 1px 2px rgba(11,15,12,.06)',
@@ -2476,6 +2480,15 @@ function shapeCss(shape) {
   if (s.cardRadius !== null) rules.push(cards + '{border-radius:' + s.cardRadius + 'px}');
   if (s.cardPad !== null) rules.push(cards + '{padding:' + s.cardPad + 'px}');
   if (s.shadow !== 'auto') rules.push(cards + '{box-shadow:' + (SHAPE_SHADOWS[s.shadow] || 'none') + '}');
+  /* أحجام الخط: الكمبيوتر في :root، والموبايل في ميديا كويري، وكل مقاس بيتحط
+     لوحده — اللي ما اتغيّرش ما بيتكتبش أصلاً. */
+  const desk = [], mob = [];
+  for (let i = 1; i <= 9; i++) {
+    if (s['t' + i] !== null && s['t' + i] !== undefined) desk.push('--t' + i + ':' + s['t' + i] + 'px');
+    if (s['m' + i] !== null && s['m' + i] !== undefined) mob.push('--t' + i + ':' + s['m' + i] + 'px');
+  }
+  if (desk.length) rules.unshift(':root{' + desk.join(';') + '}');
+  if (mob.length) rules.push('@media (max-width:760px){:root{' + mob.join(';') + '}}');
   return rules.length ? '/* شكل الموقع — من اللوحة */\n' + rules.join('\n') + '\n' : '';
 }
 
@@ -3671,6 +3684,7 @@ async function apiInner(request, env, url, ctx) {
       draft: draftDoc ? shapeClean(draftDoc) : null,
       hasDraft: !!draftDoc,
       ranges: SHAPE_RANGES,
+      sizeLabels: SHAPE_SIZE_LABELS,
       shadows: SHAPE_CHOICES,
       canPublish: hasPerm(session.user, ['theme.publish'])
     });

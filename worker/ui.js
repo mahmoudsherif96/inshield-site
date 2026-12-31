@@ -4339,6 +4339,11 @@ border-radius:12px;padding:10px;background:var(--panel)}
           <div style="flex:1 1 200px"><label for="shppad">حشو الكارت (بكسل) — بيكبّر ويصغّر الكارت</label><input id="shppad" type="number" min="0" max="40" step="1" dir="ltr" placeholder="زي ما هو"></div>
           <div style="flex:1 1 200px"><label for="shpshad">ظل الكروت</label><select id="shpshad"><option value="auto">زي ما هو</option><option value="none">مفيش ظل</option><option value="soft">خفيف</option><option value="strong">واضح</option></select></div>
         </div>
+        <details style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
+          <summary style="cursor:pointer;font-weight:700">أحجام الخط — ٩ مقاسات، كل واحد ليه مقاس للموبايل</summary>
+          <p class="muted" style="margin:8px 0 0">سيبه فاضي وخليه زي ما هو. القيمة بالبكسل.</p>
+          <div id="shpsizes" style="margin-top:10px"></div>
+        </details>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
           <button class="primary" type="button" id="shpsave">احفظ في المسودة</button>
           <button class="ghost" type="button" id="shpreset">رجّع زي ما هو</button>
@@ -6050,12 +6055,34 @@ export const PARTS_JS = String.raw`(function(){
     form.setAttribute('data-ready','1');
     var st=document.getElementById('shpst');
     function val(id){var v=document.getElementById(id).value.trim();return v===''?null:Number(v);}
+    /* تسع صفوف أحجام: كل صف ليه خانة للكمبيوتر وخانة للموبايل. */
+    var SIZES=['أصغر نص','نص صغير','النص العادي','نص أكبر','عنوان صغير','عنوان','عنوان كبير','عنوان أكبر','أكبر عنوان'];
+    var sizesBox=document.getElementById('shpsizes');
+    if(sizesBox&&!sizesBox.getAttribute('data-done')){
+      sizesBox.setAttribute('data-done','1');
+      var html='';
+      SIZES.forEach(function(name,idx){
+        var i=idx+1;
+        html+='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px">'
+          +'<span style="flex:1 1 130px;font-size:13px">'+esc(name)+'</span>'
+          +'<input id="shpt'+i+'" type="number" min="8" max="48" step="1" dir="ltr" placeholder="كمبيوتر" style="flex:0 1 110px" aria-label="'+esc(name)+' — كمبيوتر">'
+          +'<input id="shpm'+i+'" type="number" min="8" max="48" step="1" dir="ltr" placeholder="موبايل" style="flex:0 1 110px" aria-label="'+esc(name)+' — موبايل">'
+          +'</div>';
+      });
+      sizesBox.innerHTML=html;
+    }
+    function sizeVal(id){var v=document.getElementById(id).value.trim();return v===''?null:Number(v);}
     function paint(x){
       x=x||{};
       document.getElementById('shpgap').value=(x.secGap===null||x.secGap===undefined)?'':x.secGap;
       document.getElementById('shprad').value=(x.cardRadius===null||x.cardRadius===undefined)?'':x.cardRadius;
       document.getElementById('shppad').value=(x.cardPad===null||x.cardPad===undefined)?'':x.cardPad;
       document.getElementById('shpshad').value=x.shadow||'auto';
+      for(var i=1;i<=9;i++){
+        var d=document.getElementById('shpt'+i), m=document.getElementById('shpm'+i);
+        if(d)d.value=(x['t'+i]===null||x['t'+i]===undefined)?'':x['t'+i];
+        if(m)m.value=(x['m'+i]===null||x['m'+i]===undefined)?'':x['m'+i];
+      }
     }
     api('shape').then(function(r){
       if(!r||!r.ok){if(st)st.textContent='مش قادر أقرا شكل الموقع';return;}
@@ -6064,7 +6091,9 @@ export const PARTS_JS = String.raw`(function(){
     }).catch(function(){if(st)st.textContent='مش قادر أقرا شكل الموقع';});
     document.getElementById('shpsave').addEventListener('click',function(){
       var b=this;b.disabled=true;
-      jpost('shape/save',{secGap:val('shpgap'),cardRadius:val('shprad'),cardPad:val('shppad'),shadow:document.getElementById('shpshad').value}).then(function(r){
+      var body={secGap:val('shpgap'),cardRadius:val('shprad'),cardPad:val('shppad'),shadow:document.getElementById('shpshad').value};
+      for(var i=1;i<=9;i++){body['t'+i]=sizeVal('shpt'+i);body['m'+i]=sizeVal('shpm'+i);}
+      jpost('shape/save',body).then(function(r){
         b.disabled=false;
         if(!r||!r.ok){if(st){st.textContent=(r&&r.error)||'الحفظ مش عارف يتم';st.style.color='#b00';}return;}
         paint(r.shape);
