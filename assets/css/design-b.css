@@ -1192,6 +1192,28 @@ html body.is-home #chooserBar #selRow .sel-row .sel-lbl{color:rgba(255,255,255,.
 .escape::before{background:none !important}
 .escape{background:rgba(9,19,13,.72) !important;border:1px dashed rgba(255,255,255,.22) !important}
 
+/* ============================================================
+   PASS 30 — /screens كان لسه صفحة بيضا (rgb(250,250,248)) فوق صورة
+   العربية، فأول الصفحة كان شريط أبيض مختلف عن كل باقي الموقع.
+   الصفحة بقت شفافة زي غيرها، والعنوان والسطر اللي تحته حبر أبيض.
+   ============================================================ */
+body.has-pagebg section.guide-page:has(.scr-search){background:transparent !important}
+body.has-pagebg section.guide-page:has(.scr-search) h1,
+body.has-pagebg section.guide-page:has(.scr-search) h1 *,
+body.has-pagebg section.guide-page:has(.scr-search) p,
+body.has-pagebg section.guide-page:has(.scr-search) p *,
+body.has-pagebg section.guide-page:has(.scr-search) .sub,
+body.has-pagebg section.guide-page:has(.scr-search) .sub *{color:#f2f7f4 !important}
+
+/* صفحة /work: العنصر اللي بيلوّن العناوين أبيض كان بيسيب العنوان أبيض
+   على ورقة بيضا. العنوان والسطر تحته رجعوا حبر غامق زي الأصل. */
+body.has-pagebg .wrap.page-work h1,
+body.has-pagebg .wrap.page-work h1 *,
+body.has-pagebg .wrap.page-work > p,
+body.has-pagebg .wrap.page-work > p *,
+body.has-pagebg .wrap.page-work .sub,
+body.has-pagebg .wrap.page-work .sub *{color:#0b0f0c !important}
+
 /* شريحة الشحن v4 على الموبايل: الصورة الطولية 1080×1920 والشريحة 380px،
    فالاقتصاص المركزي كان بيقصّ اللوجو من فوق. الشريحة بقت تبدأ من ٣٥٪ من
    فوق، فاللوجو والخريطة بيظهروا كاملين من ٣٦٠ لـ٤٣٠. */
