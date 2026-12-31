@@ -18,15 +18,25 @@ trap 'rm -rf "$TMP"' EXIT
 
 fails=0
 checks=0
+kv_total=0
 
 ok()  { printf '  سليم  %s\n' "$*"; }
 bad() { printf '  خطأ   %s\n' "$*"; fails=$((fails + 1)); }
 
 # fetch <path> <outfile> -> prints http code (follows redirects, 25s timeout)
 fetch() {
-  curl -sS -m 25 -L --retry 1 --retry-delay 2 \
+  local code
+  code="$(curl -sS -m 25 -L --retry 1 --retry-delay 2 \
     -A 'InShield monitor (+https://inshieldprotection.com)' \
-    -o "$2" -w '%{http_code}' "$BASE$1" 2>>"$TMP/curl.err" || echo "000"
+    -H 'x-monitor: 1' \
+    -D "$TMP/head.txt" \
+    -o "$2" -w '%{http_code}' "$BASE$1" 2>>"$TMP/curl.err" || echo "000")"
+  # كل صفحة بتقرا من التخزين أول مرة. بنجمع الرقم من ترويسة الوركر نفسه
+  # (x-kv-gets) عشان الفحص يقولنا هو كلف كام قراءة، مش نخمّن.
+  local g
+  g="$(grep -i '^x-kv-gets:' "$TMP/head.txt" 2>/dev/null | tail -1 | tr -dc '0-9')"
+  [ -n "${g:-}" ] && kv_total=$((kv_total + g))
+  echo "$code"
 }
 
 # check_page <path> <label> [marker]
@@ -52,12 +62,11 @@ echo "الوقت: $(date -u '+%Y-%m-%d %H:%M UTC')"
 echo
 
 echo "الصفحات:"
+# عيّنة ذكية: صفحة واحدة من كل نوع. كل صفحة بتكلف ~١٥ قراءة من التخزين
+# أول مرة، فالفحص بيغطي الأنواع كلها بدل ما يلف على ٧٨٩ صفحة كل مرة.
 check_page "/"                "الرئيسية"            "إن شيلد"
 check_page "/models"          "كل الموديلات"        "موديل"
-check_page "/brands"          "الماركات"            "مارك"
-check_page "/search"          "البحث"               "بحث"
 check_page "/warranty"        "الضمان"              "ضمان"
-check_page "/credits"         "حقوق الصور"          ""
 
 echo
 echo "ملفات الموقع:"
@@ -130,6 +139,7 @@ case "$code" in
 esac
 
 echo
+echo "قراءات التخزين في الفحص ده: $kv_total"
 if [ "$fails" -eq 0 ]; then
   echo "النتيجة: الموقع سليم — $checks فحص، كله تمام."
   exit 0

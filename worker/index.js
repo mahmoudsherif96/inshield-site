@@ -8792,7 +8792,9 @@ export default {
       }
     } catch (e) { /* لو الترويسات مش قابلة للتعديل نكمّل بالرد زي ما هو */ }
     try {
-      if (new URL(request.url).searchParams.get('kvstats') === '1') {
+      /* عدّاد القراءات: لطلب التشخيص (?kvstats=1) وللفحص الدوري اللي بيبعت
+         x-monitor، عشان تقرير الفحص يقول كلف كام قراءة بدل التخمين. */
+      if (new URL(request.url).searchParams.get('kvstats') === '1' || request.headers.get('x-monitor')) {
         const h = new Headers(outRes.headers);
         h.set('x-kv-gets', String(KVGETS));
         h.set('cache-control', 'no-store');
