@@ -1,0 +1,35 @@
+/* InShield - glass chooser slab (mobile) */
+@media (max-width:759px){
+  body.is-home #chooserBar.chooser{
+    background:rgba(6,11,8,.72)!important;
+    background-image:none!important;
+    border:1px solid rgba(255,255,255,.18)!important;
+    border-radius:22px!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.13)!important;
+    position:relative!important;
+    overflow:hidden!important;
+    padding:18px!important;
+    -webkit-backdrop-filter:blur(18px) saturate(112%)!important;
+    backdrop-filter:blur(18px) saturate(112%)!important;
+  }
+  body.is-home #chooserBar.chooser::before{
+    content:""!important;display:block!important;position:absolute!important;
+    left:-34px!important;top:50%!important;transform:translateY(-50%)!important;
+    width:230px!important;height:230px!important;pointer-events:none!important;
+    background:url(/assets/img/logo.webp) no-repeat left center/300% auto!important;
+    filter:grayscale(1) brightness(2.6)!important;opacity:.17!important;
+  }
+  body.is-home #chooserBar.chooser::after{display:none!important}
+  body.is-home #chooserBar .chooser .wrap{position:relative!important;z-index:1!important}
+  body.is-home #chooserBar .sel-row,body.is-home #chooserBar .sel-f{background:transparent!important;border:0!important;box-shadow:none!important}
+  body.is-home #chooserBar .sel-lbl{color:rgba(255,255,255,.82)!important}
+  body.is-home #chooserBar .sel-inp{
+    background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.17)!important;
+    color:#fff!important;box-shadow:none!important;
+  }
+  body.is-home #chooserBar .sel-inp::placeholder{color:rgba(255,255,255,.62)!important}
+  body.is-home #chooserBar .btn-primary{
+    background:#8CC63E!important;background-image:none!important;color:#04120a!important;
+    border:0!important;box-shadow:none!important;
+  }
+}
