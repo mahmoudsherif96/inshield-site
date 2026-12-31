@@ -183,13 +183,12 @@
         '<div class="sp-grid" id="spGrid"></div>' +
         '<p class="sp-none" id="spNone" hidden>' + esc(isEn() ? 'Nothing matches. Ask us.' : 'مفيش نتيجة. اسألنا.') + '</p>' +
         '</div>';
-      drewFast = true;
     }
     var inp = document.getElementById('spInput');
     var grid = document.getElementById('spGrid');
     if (!inp || !grid) return;
-    var mine = function () { paint(); };
-    PAINTERS.push(mine);
+    if (!drewFast) { PAINTERS.push(function () { paint(); }); }
+    drewFast = true;
     var cnt = document.getElementById('spCount');
     var none = document.getElementById('spNone');
     if (!inp || !grid) return;
@@ -215,6 +214,10 @@
     paint();
   }
 
+  /* small hook so the fast page can be drawn on demand (also how the
+     live check proves the path works without waiting for a stalled app) */
+  window.__insDrawFastSearch = function () { try { drawSearchPage(); return true; } catch (e) { return String(e); } };
+
   function boot() {
     try { bindField('headSearch', 'headSearchResults'); } catch (e) {}
     try { bindField('sheetSearch', 'sheetResults'); } catch (e) {}
@@ -227,10 +230,18 @@
 
   /* the app replaces #view-app when it finally boots; if it boots after us
      and its own page somehow did not land, put the fast page back */
-  setTimeout(function () {
-    if (location.pathname.replace(/\/+$/, '') !== '/search') return;
+  /* Watch for the app not showing up. On a normal load it draws /search
+     in under a second and we stay out; if the catalogue stalls or fails,
+     this puts a working search page there instead of a bare heading. */
+  var tries = 0;
+  var iv = setInterval(function () {
+    tries++;
+    if (tries > 20) { clearInterval(iv); return; }
+    if (location.pathname.replace(/\/+$/, '') !== '/search') { clearInterval(iv); return; }
     var host = document.getElementById('view-app');
-    if (!host || host.querySelector('.search-page')) return;
+    if (!host) return;
+    if (host.querySelector('.search-page')) { clearInterval(iv); return; }
     try { drawSearchPage(); } catch (e) {}
-  }, 6000);
+    if (document.getElementById('spInput')) clearInterval(iv);
+  }, 1500);
 })();
