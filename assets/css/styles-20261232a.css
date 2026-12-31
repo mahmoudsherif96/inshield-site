@@ -5011,3 +5011,8 @@ html:not(.is-app-ready) .ap-art { visibility: hidden; }
 
 /* صفحة الشاشات: نص الخانات في النص زي كارت الرئيسية */
 #scrCard #scrRow .sel-inp{text-align:center!important;text-align-last:center!important}
+
+/* الخانات في صفحة الشاشات select حقيقي: line-height الكبير كان بيطلّع النص بره الصندوق */
+@media (max-width:759px){
+  #scrCard #scrRow .sel-inp{line-height:normal!important;padding-top:0!important;padding-bottom:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+}
