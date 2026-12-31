@@ -2,7 +2,7 @@
  "version": 7,
  "updated": "2026-12-31",
  "note": "كروت الكيت الجديدة (ستايل ٣٠ ديسمبر). الـhandle هنا هو الوحيد اللي بيعرض كارت على صفحة الموديل. الملف: assets/img/cards2/<handle>.webp",
- "count": 585,
+ "count": 588,
  "handles": [
   "acura-integra-2023-2027-interior-protection-kit",
   "acura-mdx-2022-2027-interior-protection-kit",
@@ -588,6 +588,9 @@
   "xpeng-g6-2025-interior-protection-kit",
   "audi-sq7-2020-2024-interior-protection-kit-pre-cut-film",
   "honda-e-np1-interior-protection-kit-2023-2024",
-  "volkswagen-taos-interior-protection-kit-2020-2023"
+  "volkswagen-taos-interior-protection-kit-2020-2023",
+  "byd-m9-2025-interior-protection-kit-pre-cut-film",
+  "byd-shark-2025-interior-protection-kit-pre-cut-film",
+  "mercedes-benz-marco-polo-interior-protection-kit-2024-2025"
  ]
 }

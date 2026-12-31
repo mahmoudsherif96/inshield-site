@@ -1667,6 +1667,13 @@
     vids.forEach(function (v) {
       if (v.getAttribute('data-wired')) return;
       v.setAttribute('data-wired', '1');
+      /* طولي ولا عرضي؟ بنقراه من الفيديو نفسه. الكارت الطولي بياخد نسبة 9:16
+         عشان ما يتقصش ٦٨٪ من طوله زي ما كان بيحصل. */
+      var markVert = function () {
+        var tile = v.closest ? v.closest('.work-tile') : null;
+        if (tile && v.videoWidth) tile.classList.toggle('is-vert', v.videoHeight > v.videoWidth);
+      };
+      if (v.readyState >= 1) markVert(); else v.addEventListener('loadedmetadata', markVert);
       v.addEventListener('play', function () {
         vids.forEach(function (o) {
           if (o === v || o.paused) return;
@@ -1723,10 +1730,10 @@
        (preload=none). مفيش تشغيل تلقائي ومفيش صوت لحد ما حد يدوس. */
     if (isVid && /\.mp4($|\?)/i.test(it.src || '')) {
       var capV = bi(it.capAr || it.capEn || '', it.capEn || it.capAr || '');
-      return '<figure class="work-tile is-vid is-vert">' +
+      return '<figure class="work-tile is-vid">' +
         /* من غير controls بتاعة المتصفح: شريط التشغيل فيه قائمة تنزيل بتسلّم
            ملفاته لأي حد. بدالها غلاف وصورة، ودوسة واحدة تشغّل بالصوت. */
-        '<video class="wt-video" src="' + esc(it.src) + '" poster="' + esc(it.poster || '') + '"' +
+        '<video class="wt-video" src="' + esc(it.src) + (it.poster ? '' : '#t=0.5') + '" poster="' + esc(it.poster || '') + '"' +
         (it.poster ? ' preload="none"' : ' preload="metadata"') + ' playsinline' + (capV ? ' aria-label="' + esc(it.capAr || it.capEn || '') + '"' : '') + '></video>' +
         '<span class="wt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>' +
         (capV ? '<figcaption class="wt-cap">' + capV + '</figcaption>' : '') +

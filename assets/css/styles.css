@@ -4911,3 +4911,12 @@ html:not(.is-app-ready) .ap-art { visibility: hidden; }
    ٤ سطور ويغطي الهيدر. */
 .hs-results { width: min(340px, 92vw); overflow-x: visible; }
 .hs-results .sr-item { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* الفيديو الطولي في سابقة الأعمال: نسبة 9:16 بدل 16:9. القواعد القديمة كانت
+   بتقص ٦٨٪ من طول الفيديو؛ دي بنفس الأخصوية أو أعلى فبتكسب. */
+.work-tile.is-vid.is-vert,
+.work-strip .work-tile.is-vid.is-vert,
+.work-grid .work-tile.is-vid.is-vert { aspect-ratio: 9 / 16; }
+.work-tile.is-vid.is-vert video.wt-video,
+.work-strip .work-tile.is-vid.is-vert video.wt-video,
+.work-grid .work-tile.is-vid.is-vert video.wt-video { object-fit: cover; }
