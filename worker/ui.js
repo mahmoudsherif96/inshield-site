@@ -2801,7 +2801,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={zina:'شكل الموقع',prices:'الأسعار',stock:'المخزون',bookform:'خانات فورم الحجز',orders:'الطلبات',stats:'أرقام الموقع',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الصالون',gallery:'سابقة الأعمال',slides:'الشرائح اللي بتتقلب',banners:'الإعلانات في الصفحات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'كلام الموقع',texts2:'كلام الصفحات',warranty:'الضمان',seo:'ظهور الموقع في جوجل',users:'الناس اللي بتدخل البانل',settings:'أقسام الموقع',index:'فهرس الموقع',system:'إعدادات متقدمة',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'تليفونات ولينكات التواصل',chrome:'القائمة وروابط الفوتر',notlisted:'فورم «العربية مش موجودة»',popup:'بوب أب الخصم',shape:'شكل الموقع',shipping:'محافظات الشحن',install:'مناطق التركيب'};
+var AREA_LABEL={zina:'شكل الموقع',prices:'الأسعار',stock:'المخزون',bookform:'خانات فورم الحجز',orders:'الطلبات',stats:'أرقام الموقع',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الصالون',gallery:'سابقة الأعمال',slides:'الشرائح اللي بتتقلب',banners:'الإعلانات في الصفحات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'كلام الموقع',texts2:'كلام الصفحات',warranty:'الضمان',seo:'ظهور الموقع في جوجل',users:'الناس اللي بتدخل البانل',settings:'أقسام الموقع',index:'فهرس الموقع',system:'إعدادات متقدمة',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'تليفونات ولينكات التواصل',chrome:'القائمة وروابط الفوتر',notlisted:'فورم «العربية مش موجودة»',popup:'بوب أب الخصم',occasions:'الزينة — المناسبات',shape:'شكل الموقع',shipping:'محافظات الشحن',install:'مناطق التركيب'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -3249,9 +3249,10 @@ function showArea(id){
 var ROOMS=[
   {id:'orders',name:'الطلبات',desc:'الطلبات والحجوزات والأرقام',areas:['orders','bookform','stats','stock']},
   {id:'cars',name:'العربيات والأسعار',desc:'الكتالوج والأسعار والماركات وقطع الكيت وصور الصالون، وفورم «العربية مش موجودة»',areas:['cars','prices','notlisted','brands','pieces','photos']},
-  {id:'site',name:'كلام الموقع وصفحاته',desc:'أقسام الموقع، وكلام كل صفحة، والقائمة اللي فوق، وروابط الفوتر، وتليفونات ولينكات التواصل، وبوب أب الخصم',areas:['settings','texts','texts2','chrome','sitedata','popup','home','index']},
+  {id:'site',name:'كلام الموقع وصفحاته',desc:'أقسام الموقع، وكلام كل صفحة، والقائمة اللي فوق، وروابط الفوتر، وتليفونات ولينكات التواصل، وبوب أب الخصم',areas:['settings','texts','texts2','chrome','sitedata','home','index']},
   {id:'media',name:'الصور والشرائح',desc:'الشرائح اللي بتتقلب، والإعلانات، وسابقة الأعمال، والتقييمات',areas:['slides','banners','gallery','reviews','faq','featured']},
   {id:'look',name:'شكل الموقع',desc:'الألوان والخطوط والمسافات واستدارة الكروت وأحجام الخط',areas:['zina']},
+  {id:'occ',name:'الزينة والمناسبات',desc:'تزين الموقع لمناسبة بتاريخها، وبوب أب الخصم',areas:['occasions','popup']},
   {id:'ship',name:'الشحن والتركيب',desc:'محافظات الشحن، ومناطق التركيب عند البيت',areas:['shipping','install']},
   {id:'warranty',name:'الضمان',desc:'سجل الضمان والشهادات',areas:['warranty']},
   {id:'google',name:'ظهور الموقع في جوجل',desc:'عناوين الصفحات ووصفها',areas:['seo']},
@@ -4402,6 +4403,19 @@ border-radius:12px;padding:10px;background:var(--panel)}
       </div>
       <p class="tstate" id="sdst">—</p>
       <div class="pub" id="sdpubout"></div>
+    </section>
+  </div>
+  <div class="area" data-area="occasions">
+    <section class="card" data-perm="theme.edit,theme.publish">
+      <h2>الزينة — المناسبات</h2>
+      <p class="muted" style="margin:0 0 12px">تزين الموقع لمناسبة: رمضان، العيد، عيد ميلاد المحل… تضيف المناسبة بتاريخها، والموقع بيتزين بيها لوحده في الفترة دي وبعدها بيرجع عادي. النشر بيشغّل المناسبات اللي ضفتها على الموقع كله.</p>
+      <p class="muted" style="margin:0 0 10px;font-size:12px">كل مناسبة: اسمها، ومن أول يوم لآخر يوم (بتوقيت القاهرة)، وشكل الزينة. لو أكتر من مناسبة في نفس اليوم، اللي فوق بتكسب. الزينة خفيفة وشفافيتها محدودة عشان الكلام يفضل مقروء.</p>
+      <div id="occrows"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="ghost" type="button" id="occadd">+ مناسبة</button>
+        <button class="primary" type="button" id="occsave">احفظ في المسودة</button>
+      </div>
+      <p class="tstate" id="occst">—</p>
     </section>
   </div>
   <div class="area" data-area="popup">
@@ -5996,7 +6010,8 @@ export const PARTS_JS = String.raw`(function(){
     {id:'install',label:'مناطق التركيب عند البيت',area:'install',path:'/book',pub:'install/publish'},
     {id:'chrome',label:'القائمة وروابط الفوتر',area:'chrome',path:'/',pub:'chrome/publish'},
     {id:'notlisted',label:'فورم «العربية مش موجودة»',area:'notlisted',path:'/search',pub:'notlisted/publish'},
-    {id:'popup',label:'بوب أب الخصم',area:'popup',path:'/',pub:'popup/publish'}
+    {id:'popup',label:'بوب أب الخصم',area:'popup',path:'/',pub:'popup/publish'},
+    {id:'occasions',label:'الزينة — المناسبات',area:'occasions',path:'/',pub:'occasions/publish'}
   ];
   var byId={};
   PARTS.forEach(function(x){byId[x.id]=x;});
@@ -6030,6 +6045,7 @@ export const PARTS_JS = String.raw`(function(){
     if(g==='chrome'&&window.chromeInit)setTimeout(window.chromeInit,80);
     if(g==='notlisted'&&window.nlInit)setTimeout(window.nlInit,80);
     if(g==='popup'&&window.popInit)setTimeout(window.popInit,80);
+    if(g==='occasions'&&window.occInit)setTimeout(window.occInit,80);
     setTimeout(simplify,150);
   };
   /* ---------- شريط المسودة في شاشة الجزء ---------- */
@@ -6037,7 +6053,7 @@ export const PARTS_JS = String.raw`(function(){
      قبل كده كان في ٣ شاشات بس، والزرار كان مدفون تحت الفورم في الباقي. */
   var BARS=[['slides','slides','/'],['faq','faq','/#faq'],['gallery','gallery','/work'],['brands','brands','/brands'],
     ['reviews','reviews','/#reviews'],['featured','featured','/electric'],
-    ['texts','texts','/'],['sitedata','sitedata','/'],['settings','sections','/'],['banners','banners','/'],['seo','seo','/'],['prices','prices','/models'],['shipping','shipping','/book'],['install','install','/book'],['chrome','chrome','/'],['notlisted','notlisted','/search'],['popup','popup','/']];
+    ['texts','texts','/'],['sitedata','sitedata','/'],['settings','sections','/'],['banners','banners','/'],['seo','seo','/'],['prices','prices','/models'],['shipping','shipping','/book'],['install','install','/book'],['chrome','chrome','/'],['notlisted','notlisted','/search'],['popup','popup','/'],['occasions','occasions','/']];
   BARS.forEach(function(b){
     var area=document.querySelector('.area[data-area="'+b[0]+'"]');
     if(!area)return;
@@ -6277,6 +6293,75 @@ export const PARTS_JS = String.raw`(function(){
       }).catch(function(){b.disabled=false;});
     });
   }
+  /* الزينة: مناسبات — اسم وتواريخ وشكل زينة. */
+  window.occInit=function(){
+    var box=document.getElementById('occrows');
+    if(!box||box.getAttribute('data-done')==='1')return;
+    box.setAttribute('data-done','1');
+    var st=document.getElementById('occst');
+    var OVER=[['none','مفيش نقش'],['light','نقش خفيف'],['medium','نقش متوسط'],['strong','نقش واضح']];
+    var FRAME=[['none','مفيش إطار'],['corners','أركان مزينة'],['border','إطار حوالين الشاشة']];
+    function opts(list,val){return list.map(function(x){return '<option value="'+x[0]+'"'+(val===x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('');}
+    function row(it){
+      it=it||{};
+      var d=document.createElement('div');
+      d.setAttribute('style','border:1px solid #2c4636;border-radius:12px;padding:12px;margin-bottom:10px');
+      d.innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">'
+        +'<input type="text" value="'+esc(it.name||'')+'" maxlength="40" placeholder="اسم المناسبة" style="flex:1 1 180px;min-width:0;box-sizing:border-box" aria-label="اسم المناسبة">'
+        +'<label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" class="occ-on" style="width:auto"'+(it.on!==false?' checked':'')+'> شغالة</label>'
+        +'<button class="ghost" type="button" data-omv="del" style="min-height:36px">حذف</button>'
+        +'</div>'
+        +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
+        +'<div style="flex:1 1 130px;min-width:0"><label style="font-size:12px">من يوم</label><input type="date" class="occ-from" value="'+esc(it.from||'')+'" style="width:100%;min-width:0;box-sizing:border-box"></div>'
+        +'<div style="flex:1 1 130px;min-width:0"><label style="font-size:12px">لآخر يوم</label><input type="date" class="occ-to" value="'+esc(it.to||'')+'" style="width:100%;min-width:0;box-sizing:border-box"></div>'
+        +'<div style="flex:1 1 130px;min-width:0"><label style="font-size:12px">النقش</label><select class="occ-over" style="width:100%;min-width:0;box-sizing:border-box">'+opts(OVER,it.deco&&it.deco.overlay)+'</select></div>'
+        +'<div style="flex:1 1 130px;min-width:0"><label style="font-size:12px">الإطار</label><select class="occ-frame" style="width:100%;min-width:0;box-sizing:border-box">'+opts(FRAME,it.deco&&it.deco.frame)+'</select></div>'
+        +'<div style="flex:0 1 110px;min-width:0"><label style="font-size:12px">لون المناسبة</label><input type="color" class="occ-color" value="'+esc((it.deco&&it.deco.color)||'#2fb45a')+'" style="width:100%;min-width:0;height:38px;box-sizing:border-box"></div>'
+        +'</div>'
+        +'<p class="muted" style="margin:8px 0 0;font-size:12px">النقش والإطار بيغطوا الصفحة من غير ما يمنعوا أي كليك، وشفافيتهم محدودة عشان الكلام يفضل مقروء.</p>';
+      d.setAttribute('data-id', it.id||'');
+      return d;
+    }
+    function fill(doc){
+      box.innerHTML='';
+      ((doc&&doc.items)||[]).forEach(function(it){box.appendChild(row(it));});
+    }
+    function collect(){
+      return {items:[].slice.call(box.children).map(function(r){
+        return {
+          id:r.getAttribute('data-id')||'',
+          name:r.querySelector('input[type="text"]').value.trim(),
+          on:r.querySelector('.occ-on').checked,
+          from:r.querySelector('.occ-from').value,
+          to:r.querySelector('.occ-to').value,
+          deco:{overlay:r.querySelector('.occ-over').value,frame:r.querySelector('.occ-frame').value,color:r.querySelector('.occ-color').value}
+        };
+      }).filter(function(x){return x.name&&x.from;})};
+    }
+    box.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('[data-omv]'):null;if(!b)return;
+      var r=b.closest('div[data-id], div');var card=b.closest('div[style*="border"]');
+      if(card&&card.parentNode)card.parentNode.removeChild(card);
+    });
+    document.getElementById('occadd').addEventListener('click',function(){box.appendChild(row({}));});
+    document.getElementById('occsave').addEventListener('click',function(){
+      var b=this;b.disabled=true;
+      jpost('occasions/save',collect()).then(function(r){
+        b.disabled=false;
+        if(!r||!r.ok){if(st){st.textContent=(r&&r.error)||'الحفظ مش عارف يتم';st.style.color='#b00';}return;}
+        fill(r.doc);
+        if(st){st.textContent='اتحفظ في المسودة — شوفه في المعاينة قبل النشر';st.style.color='#ffd479';}
+      }).catch(function(){b.disabled=false;if(st){st.textContent='الحفظ مش عارف يتم';st.style.color='#b00';}});
+    });
+    api('occasions').then(function(r){
+      if(!r||!r.ok){if(st)st.textContent='مش قادر أقرا المناسبات';return;}
+      fill((r.hasDraft&&r.draft)?r.draft:r.published);
+      if(st){
+        var msg=r.hasDraft?'فيه مسودة لسه مش منشورة':(r.active?'فيه مناسبة شغالة النهاردة على الموقع':'مفيش مناسبة شغالة النهاردة');
+        st.textContent=msg;st.style.color=r.hasDraft?'#ffd479':'#8fe3b0';
+      }
+    }).catch(function(){if(st)st.textContent='مش قادر أقرا المناسبات';});
+  };
   /* بوب أب الخصم. */
   window.popInit=function(){
     var form=document.getElementById('popsave');

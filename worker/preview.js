@@ -52,6 +52,8 @@ export const PV_PARTS = {
   notlisted: { swap: ['notlisted:live', 'notlisted:draft'] },
   /* بوب أب الخصم. */
   popup: { swap: ['popup:live', 'popup:draft'] },
+  /* الزينة (المناسبات). */
+  occasions: { swap: ['occasions:live', 'occasions:draft'] },
   fonts: { swap: ['fonts:live', 'fonts:draft'] },
   /* الأقسام والبانرات والسيو: المسودة مفتاح لوحده، والمنشور مفتاح تاني،
      فالمعاينة بتقرا مفتاح المسودة مكان المنشور وقت الطلب ده بس. */

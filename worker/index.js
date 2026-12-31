@@ -226,6 +226,10 @@ export const ROUTE_PERMS = {
   'POST popup/save': ['sections.edit'],
   'POST popup/discard': ['sections.edit'],
   'POST popup/publish': ['sections.publish'],
+  'GET occasions': ['theme.edit', 'theme.publish'],
+  'POST occasions/save': ['theme.edit'],
+  'POST occasions/discard': ['theme.edit'],
+  'POST occasions/publish': ['theme.publish'],
   'POST shape/save': ['theme.edit'],
   'POST shape/discard': ['theme.edit'],
   'POST shape/publish': ['theme.publish'],
@@ -2591,6 +2595,100 @@ function shipClean(doc) {
 }
 async function readShippingLive(env) { return shipClean(await kvJson(env, SHIP_KEY_LIVE)); }
 
+/* ---- الزينة: مناسبات -----------------------------------------------------
+   صاحب الموقع بيضيف مناسبة باسمها وتواريخها، والموقع بيتزين بيها في الفترة دي
+   وبعدها بيرجع عادي لوحده. الزينة كلها CSS: مفيش صور ولا جافاسكريبت، ومفيش
+   حاجة بتتقفل على الكلام — الغطاء pointer-events:none وشفافيته محدودة. */
+const OCC_KEY_LIVE = 'occasions:live';
+const OCC_KEY_DRAFT = 'occasions:draft';
+const OCC_OVERLAYS = ['none', 'light', 'medium', 'strong'];
+const OCC_FRAMES = ['none', 'corners', 'border'];
+const OCC_MAX = 12;
+const OCC_HEX = /^#[0-9a-f]{6}$/;
+function occCleanItem(it) {
+  if (!it || typeof it !== 'object') return null;
+  const name = String(it.name || '').trim().slice(0, 40);
+  if (!name) return null;
+  const dateOk = function (v) { return /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')); };
+  let from = dateOk(it.from) ? String(it.from) : '';
+  let to = dateOk(it.to) ? String(it.to) : from;
+  if (!from) return null;
+  if (to < from) to = from;
+  const deco = (it.deco && typeof it.deco === 'object') ? it.deco : {};
+  return {
+    id: String(it.id || '').replace(/[^a-z0-9-]/gi, '').slice(0, 24) || ('o' + Math.random().toString(36).slice(2, 8)),
+    name: name,
+    from: from,
+    to: to,
+    on: it.on !== false,
+    deco: {
+      overlay: OCC_OVERLAYS.indexOf(String(deco.overlay || 'light')) > -1 ? String(deco.overlay || 'light') : 'light',
+      frame: OCC_FRAMES.indexOf(String(deco.frame || 'corners')) > -1 ? String(deco.frame || 'corners') : 'corners',
+      color: OCC_HEX.test(String(deco.color || '').toLowerCase()) ? String(deco.color).toLowerCase() : '#2fb45a'
+    }
+  };
+}
+function occClean(doc) {
+  const src = (doc && typeof doc === 'object' && Array.isArray(doc.items)) ? doc.items : (Array.isArray(doc) ? doc : null);
+  if (!src) return null;
+  const out = [];
+  for (const it of src) {
+    const row = occCleanItem(it);
+    if (!row) continue;
+    out.push(row);
+    if (out.length >= OCC_MAX) break;
+  }
+  return { items: out };
+}
+async function readOccLive(env) {
+  const doc = await kvJson(env, OCC_KEY_LIVE);
+  if (!doc) return null;
+  return occClean(doc);
+}
+/* المناسبة الشغالة النهاردة (بتوقيت القاهرة). أول واحدة مطابقة بتكسب. */
+function activeOccasion(doc, today) {
+  if (!doc || !Array.isArray(doc.items)) return null;
+  for (const it of doc.items) {
+    if (!it || !it.on) continue;
+    if (today >= it.from && today <= it.to) return it;
+  }
+  return null;
+}
+/* الزينة نفسها: طبقة نقش خفيفة + إطار، كلها فوق الصفحة وما بتمنعش أي كليك. */
+function occasionCss(it) {
+  if (!it) return '';
+  const op = { light: 0.06, medium: 0.1, strong: 0.16 }[it.deco.overlay] || 0;
+  const c = it.deco.color;
+  const rgb = (function (hex) { const n = parseInt(hex.slice(1), 16); return ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255); })(c);
+  const out = ['/* زينة المناسبة: ' + it.name.replace(/\*\//g, '') + ' */'];
+  out.push(':root{--occ-color:' + c + ';--occ-rgb:' + rgb + '}');
+  if (op > 0) {
+    out.push('body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opacity:' + op +
+      ';background-image:radial-gradient(circle at 12px 12px,var(--occ-color) 2px,transparent 2.5px),radial-gradient(circle at 42px 42px,var(--occ-color) 1.5px,transparent 2px);background-size:60px 60px,60px 60px}');
+  }
+  if (it.deco.frame === 'border') {
+    out.push('body::before{content:"";position:fixed;inset:8px;pointer-events:none;z-index:3;border:2px solid var(--occ-color);border-radius:16px;opacity:.55}');
+  } else if (it.deco.frame === 'corners') {
+    out.push('body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;background:' +
+      'linear-gradient(var(--occ-color),var(--occ-color)) left 10px top 10px/46px 3px no-repeat,' +
+      'linear-gradient(var(--occ-color),var(--occ-color)) left 10px top 10px/3px 46px no-repeat,' +
+      'linear-gradient(var(--occ-color),var(--occ-color)) right 10px top 10px/46px 3px no-repeat,' +
+      'linear-gradient(var(--occ-color),var(--occ-color)) right 10px top 10px/3px 46px no-repeat,' +
+      'linear-gradient(var(--occ-color),var(--occ-color)) left 10px bottom 10px/46px 3px no-repeat,' +
+      'linear-gradient(var(--occ-color),var(--occ-color)) left 10px bottom 10px/3px 46px no-repeat,' +
+      'linear-gradient(var(--occ-color),var(--occ-color)) right 10px bottom 10px/46px 3px no-repeat,' +
+      'linear-gradient(var(--occ-color),var(--occ-color)) right 10px bottom 10px/3px 46px no-repeat;opacity:.7}');
+  }
+  return out.join('\n') + '\n';
+}
+async function occasionCssLive(env) {
+  try {
+    const doc = await readOccLive(env);
+    const act = activeOccasion(doc, cairoToday());
+    return act ? occasionCss(act) : '';
+  } catch (e) { return ''; }
+}
+
 /* ---- بوب أب الخصم --------------------------------------------------------
    بيظهر للزائر مرة واحدة بعد ثواني، ومعه كود الخصم. بيتخزن في المتصفح إنه
    شافه، فمش بيطلعله في كل صفحة. */
@@ -2840,7 +2938,9 @@ async function themeStyles(env, request) {
   const { theme } = await effectiveTheme(env, request);
   let extra = '';
   try { extra = shapeCss(await readShapeLive(env)); } catch (e) { extra = ''; }
-  return new Response(themeCss(theme) + extra + CONTRAST_CSS, {
+  let occ = '';
+  try { occ = await occasionCssLive(env); } catch (e) { occ = ''; }
+  return new Response(themeCss(theme) + extra + CONTRAST_CSS + occ, {
     headers: {
       'content-type': 'text/css; charset=utf-8',
       'cache-control': 'public, max-age=60',
@@ -4017,6 +4117,39 @@ async function apiInner(request, env, url, ctx) {
     return jsonResp({ ok: true, commit: commit, commitError: commitError, fonts: fonts, publishedAt: doc.updated });
   }
 
+  /* الزينة (المناسبات). */
+  if (path === 'occasions' && method === 'GET') {
+    const live = await readOccLive(env);
+    const draftDoc = await kvJson(env, OCC_KEY_DRAFT);
+    const draft = draftDoc ? occClean(draftDoc) : null;
+    const today = cairoToday();
+    const act = activeOccasion(live, today);
+    return jsonResp({ ok: true, published: live || { items: [] }, isDefault: !live, draft: draft, hasDraft: !!draft, active: act ? act.id : null, today: today, overlays: OCC_OVERLAYS, frames: OCC_FRAMES, max: OCC_MAX, canPublish: hasPerm(session.user, ['theme.publish']) });
+  }
+  if (path === 'occasions/save' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات مش مقروءة' }, 400); }
+    const doc = occClean(body);
+    if (!doc) return jsonResp({ ok: false, error: 'مفيش مناسبات تحفظها' }, 400);
+    await env.CATALOGUE_KV.put(OCC_KEY_DRAFT, JSON.stringify(Object.assign({}, doc, { updatedAt: new Date().toISOString() })));
+    return jsonResp({ ok: true, doc: doc, draft: true });
+  }
+  if (path === 'occasions/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete(OCC_KEY_DRAFT);
+    return jsonResp({ ok: true });
+  }
+  if (path === 'occasions/publish' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const draftDoc = await kvJson(env, OCC_KEY_DRAFT);
+    const doc = draftDoc ? occClean(draftDoc) : null;
+    if (!doc) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة تنشرها' }, 400);
+    const publishedAt = new Date().toISOString();
+    await env.CATALOGUE_KV.put(OCC_KEY_LIVE, JSON.stringify(Object.assign({}, doc, { publishedAt: publishedAt })));
+    await env.CATALOGUE_KV.delete(OCC_KEY_DRAFT);
+    return jsonResp({ ok: true, doc: doc, publishedAt: publishedAt, publishCount: await bumpPublish(env, 'occasions') });
+  }
+
   /* بوب أب الخصم. */
   if (path === 'popup' && method === 'GET') {
     const live = await readPopupLive(env);
@@ -5090,14 +5223,15 @@ async function apiInner(request, env, url, ctx) {
       { id: 'brands', label: 'الماركات', area: 'brands', path: '/brands', pub: 'brands/publish', draft: 'brands:draft' },
       { id: 'reviews', label: 'آراء العملاء', area: 'reviews', path: '/#reviews', pub: 'reviews/publish', draft: 'reviews:draft' },
       { id: 'featured', label: 'الأكثر مبيعاً والكهربا', area: 'featured', path: '/electric', pub: 'featured/publish', draft: 'featured:draft' },
-      { id: 'theme', label: 'الزينة — الألوان', area: 'zina', path: '/', pub: 'theme/publish', draft: 'theme:draft' },
-      { id: 'fonts', label: 'الزينة — الخطوط', area: 'zina', path: '/', pub: 'fonts/publish', draft: 'fonts:draft' },
-      { id: 'shape', label: 'الزينة — الشكل', area: 'zina', path: '/', pub: 'shape/publish', draft: 'shape:draft' },
+      { id: 'theme', label: 'الألوان', area: 'zina', path: '/', pub: 'theme/publish', draft: 'theme:draft' },
+      { id: 'fonts', label: 'الخطوط', area: 'zina', path: '/', pub: 'fonts/publish', draft: 'fonts:draft' },
+      { id: 'shape', label: 'شكل الموقع', area: 'zina', path: '/', pub: 'shape/publish', draft: 'shape:draft' },
       { id: 'shipping', label: 'محافظات الشحن', area: 'shipping', path: '/book', pub: 'shipping/publish', draft: 'shipping:draft' },
       { id: 'install', label: 'مناطق التركيب عند البيت', area: 'install', path: '/book', pub: 'install/publish', draft: 'install:draft' },
       { id: 'chrome', label: 'القائمة وروابط الفوتر', area: 'chrome', path: '/', pub: 'chrome/publish', draft: 'chrome:draft' },
       { id: 'notlisted', label: 'فورم «العربية مش موجودة»', area: 'notlisted', path: '/search', pub: 'notlisted/publish', draft: 'notlisted:draft' },
       { id: 'popup', label: 'بوب أب الخصم', area: 'popup', path: '/', pub: 'popup/publish', draft: 'popup:draft' },
+      { id: 'occasions', label: 'الزينة — المناسبات', area: 'occasions', path: '/', pub: 'occasions/publish', draft: 'occasions:draft' },
       { id: 'texts', label: 'نصوص الموقع', area: 'texts', path: '/', pub: 'texts/publish', draft: 'texts:draft' },
       { id: 'sitedata', label: 'بيانات الموقع', area: 'sitedata', path: '/', pub: 'site-data/publish', draft: 'site:draft' },
       { id: 'sections', label: 'الأقسام', area: 'settings', path: '/', pub: 'sections/publish', draft: 'sections:draft' },
