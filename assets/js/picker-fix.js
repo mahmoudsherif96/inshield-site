@@ -62,6 +62,74 @@
     });
   }
 
+
+
+  /* hero slider: the photo must cover the whole slide and the words sit on a
+     glass card over it. The site's own rules win over a plain stylesheet
+     !important here, so these go on inline with important. */
+  function heroFix() {
+    var mq = window.matchMedia('(min-width:760px)').matches;
+    var set = function (el, props) {
+      if (!el) return;
+      for (var k in props) el.style.setProperty(k, props[k], 'important');
+    };
+    var slides = document.querySelectorAll('#hsSlides .hs-slide');
+    for (var i = 0; i < slides.length; i++) {
+      var s = slides[i];
+      set(s.querySelector('picture.hs-photo'), {
+        position: 'absolute', inset: '0', width: '100%', height: '100%',
+        margin: '0', 'border-radius': '20px', overflow: 'hidden', background: '#0a1410'
+      });
+      set(s.querySelector('img.hs-img'), {
+        position: 'absolute', inset: '0', width: '100%', height: '100%',
+        'object-fit': 'cover', 'object-position': '50% 50%'
+      });
+      var b = s.querySelector('.hs-body');
+      if (!b) continue;
+      set(b, {
+        position: 'absolute', 'z-index': '3', display: 'flex', 'flex-direction': 'column',
+        'align-items': 'flex-start', 'justify-content': 'center', 'text-align': 'start',
+        background: 'rgba(9,19,13,.42)', 'backdrop-filter': 'blur(20px) saturate(1.15)',
+        '-webkit-backdrop-filter': 'blur(20px) saturate(1.15)',
+        border: '1px solid rgba(255,255,255,.20)', 'box-shadow': 'none', color: '#fff'
+      });
+      if (mq) {
+        set(b, {
+          top: '0', bottom: '0', right: '26px', left: 'auto',
+          'margin-top': 'auto', 'margin-bottom': 'auto', height: 'max-content',
+          width: 'min(44%,560px)', 'max-width': '560px', transform: 'none',
+          padding: '26px 30px', 'border-radius': '22px'
+        });
+      } else {
+        set(b, {
+          top: 'auto', bottom: '12px', left: '12px', right: '12px', inset: 'auto 12px 12px 12px',
+          'margin-top': '0', 'margin-bottom': '0', height: 'auto', width: 'auto',
+          'max-width': 'none', transform: 'none', padding: '16px 18px', 'border-radius': '18px'
+        });
+      }
+    }
+  }
+
+  /* header search: the round icon opens into the field on tap */
+  function headSearch() {
+    var w = document.getElementById('headSearchWrap');
+    if (!w || w.dataset.hsFix) return;
+    w.dataset.hsFix = '1';
+    var inp = w.querySelector('#headSearch');
+    w.addEventListener('click', function (e) {
+      if (w.classList.contains('is-open')) return;
+      e.preventDefault();
+      w.classList.add('is-open');
+      setTimeout(function () { if (inp) inp.focus(); }, 30);
+    });
+    document.addEventListener('click', function (e) {
+      if (!w.contains(e.target)) w.classList.remove('is-open');
+    }, true);
+    if (inp) inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { w.classList.remove('is-open'); inp.blur(); }
+    });
+  }
+
   function start() {
     unclip();
     fitAz();
@@ -69,8 +137,15 @@
     var t = null;
     new MutationObserver(function () {
       if (t) return;
-      t = setTimeout(function () { t = null; unclip(); fitAz(); }, 80);
+      t = setTimeout(function () { t = null; unclip(); fitAz(); heroFix(); }, 80);
     }).observe(document.body, { childList: true, subtree: true });
+    headSearch();
+    heroFix();
+    setTimeout(heroFix, 400); setTimeout(heroFix, 1200); setTimeout(heroFix, 2600);
+    /* the slider is built by the site's script after load and rebuilt on
+       resize, so keep the hero honest for the first half minute */
+    window.__inshieldHero = heroFix;
+    var hn = 0, hiv = setInterval(function () { heroFix(); if (++hn > 40) clearInterval(hiv); }, 700);
     setTimeout(fitAz, 600); setTimeout(fitAz, 1600); setTimeout(fitAz, 3200);
   }
 
