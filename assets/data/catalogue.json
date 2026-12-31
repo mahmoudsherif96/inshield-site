@@ -7609,8 +7609,8 @@
        "piecesFrom": "legends-index.json"
       }
      ],
-     "interior": "assets/img/interiors/byd-atto-2-2026-2027.jpg",
-     "interiorKind": "studio",
+     "interior": "assets/img/interiors/byd-atto-2-2026-2027.jpg?v=2",
+     "interiorKind": "photo",
      "pieces": [
       {
        "n": "1",

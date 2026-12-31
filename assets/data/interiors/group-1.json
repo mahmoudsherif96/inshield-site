@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 144,
+ "count": 143,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -626,10 +626,6 @@
    "file": "assets/img/interiors/byd-frigate-07-2023.jpg"
   },
   {
-   "model": "byd-atto-2-2026-2027",
-   "file": "assets/img/interiors/byd-atto-2-2026-2027.jpg"
-  },
-  {
    "model": "chery-fulwin-t8-2025",
    "file": "assets/img/interiors/chery-fulwin-t8-2025.jpg"
   },
@@ -1214,6 +1210,10 @@
   {
    "model": "byd-ti7-2025-2027",
    "file": "assets/img/interiors/byd-ti7-2025-2027.jpg"
+  },
+  {
+   "model": "byd-atto-2-2026-2027",
+   "file": "assets/img/interiors/byd-atto-2-2026-2027.jpg"
   }
  ]
 }
