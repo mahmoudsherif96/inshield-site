@@ -28475,7 +28475,7 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/changan-cs75-2018.jpg",
      "pieces": [
       {
        "n": "1",
@@ -28503,7 +28503,7 @@
        "ar": "البيانو بلاك في الأبواب"
       }
      ],
-     "interiorKind": "",
+     "interiorKind": "car",
      "interiorCaption": ""
     },
     {
@@ -45634,7 +45634,7 @@
       }
      ],
      "interior": "assets/img/interiors/lynk-co-03-2023-2027.jpg",
-     "interiorKind": "photo",
+     "interiorKind": "car",
      "pieces": [
       {
        "n": "1",
@@ -47025,9 +47025,9 @@
        "pieces": []
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/aston-martin-dbx-2021.jpg",
      "pieces": [],
-     "interiorKind": "",
+     "interiorKind": "car",
      "interiorCaption": "",
      "exterior": "assets/img/exteriors/aston-martin-dbx-2021.jpg"
     },
@@ -63149,10 +63149,15 @@
        "pieces": []
       }
      ],
-     "interior": "",
+     "interior": "assets/img/interiors/alfa-romeo-stelvio-2024.jpg?v=2",
      "pieces": [],
-     "interiorKind": "",
-     "interiorCaption": ""
+     "interiorKind": "photo",
+     "interiorCaption": "",
+     "photoCredit": {
+      "ar": "Alfa Romeo Stelvio (2023+) interior — Tokumeigakarinoaoshima — CC BY-SA 4.0 — Wikimedia Commons",
+      "en": "Alfa Romeo Stelvio (2023+) interior — Tokumeigakarinoaoshima — CC BY-SA 4.0 — Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Alfa_Romeo_STELVIO_2.0_TURBO_Q4_VELOCE_(3BA-94920_0011)_interior.jpg"
+     }
     }
    ]
   },

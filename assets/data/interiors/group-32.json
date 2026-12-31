@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 7,
+ "count": 10,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -87,6 +87,43 @@
    "source_url": "https://commons.wikimedia.org/wiki/File:Jetour_X70_Lightning_i-DM_interior.jpg",
    "evidence": "Commons file (shot 20 Jun 2026) filed under Jetour X70 Plus: full X70 Plus cabin, LHD, no watermark; replaces the car photo the row carried.",
    "note": "Credit line required by the licence and shown under the photo and on the credits page."
+  },
+  {
+   "model": "alfa-romeo-stelvio-2024",
+   "file": "assets/img/interiors/alfa-romeo-stelvio-2024.jpg",
+   "serve_as": "assets/img/interiors/alfa-romeo-stelvio-2024.jpg?v=2",
+   "supersedes": true,
+   "title": "Alfa Romeo STELVIO 2.0 TURBO Q4 VELOCE (3BA-94920 0011) interior",
+   "artist": "Tokumeigakarinoaoshima",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Alfa_Romeo_STELVIO_2.0_TURBO_Q4_VELOCE_(3BA-94920_0011)_interior.jpg",
+   "evidence": "Commons file of the 2023 facelift Stelvio Veloce cabin (shot 20 Aug 2023), LHD, no watermark. Cropped below the windscreen on the owner's instruction so a Mercedes star visible in the showroom behind is out of frame.",
+   "note": "Credit line required by the licence and shown under the photo and on the credits page."
+  },
+  {
+   "model": "changan-cs75-2018",
+   "file": "assets/img/interiors/changan-cs75-2018.jpg",
+   "supersedes": true,
+   "title": "Changan CS75 exterior (own photo already on the page)",
+   "artist": "",
+   "license": "",
+   "license_class": "own-photo",
+   "source_url": "",
+   "evidence": "No free-licensed interior of this model exists; the model's own exterior photograph is placed in the interior slot as the owner instructed (a real photo of the car, never a look-alike).",
+   "note": "Car photo, not a cabin. interiorKind set to car."
+  },
+  {
+   "model": "aston-martin-dbx-2021",
+   "file": "assets/img/interiors/aston-martin-dbx-2021.jpg",
+   "supersedes": true,
+   "title": "Aston Martin DBX exterior (own photo already on the page)",
+   "artist": "",
+   "license": "",
+   "license_class": "own-photo",
+   "source_url": "",
+   "evidence": "No free-licensed interior of this model exists; the model's own exterior photograph is placed in the interior slot as the owner instructed (a real photo of the car, never a look-alike).",
+   "note": "Car photo, not a cabin. interiorKind set to car."
   }
  ]
 }
