@@ -1770,7 +1770,7 @@ const SCREENS_JS = String.raw`(function(){
     var label=(d.n===2)?T.both:T.scr;
     var box='position:relative;display:block;border-radius:10px;overflow:hidden;background:#0b0b0b;aspect-ratio:16/10';
     var ph='width:100%;height:100%;object-fit:cover;display:block;border-radius:0';
-    var dg='position:absolute;right:6px;bottom:6px;width:56%;height:auto;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#0b0b0b;display:block;box-shadow:0 4px 14px rgba(0,0,0,.45)';
+    var dg='position:absolute;right:6px;bottom:6px;width:59%;height:auto;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#0b0b0b;display:block;box-shadow:0 4px 14px rgba(0,0,0,.45)';
     var bd='position:absolute;left:6px;top:6px;background:rgba(6,33,15,.82);color:#8ef0b0;font-size:11px;padding:3px 8px;border-radius:999px';
     return '<a class="screens-card has-photo" href="/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(d.id)+'">'+
       '<span class="sc-img" style="'+box+'">'+
