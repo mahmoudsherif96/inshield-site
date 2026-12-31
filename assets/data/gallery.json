@@ -1,77 +1,63 @@
 {
- "version": 2,
- "note": "سابقة الأعمال. الملف ده هو المصدر الوحيد: اللوحة (/admin) بتكتبه، والموقع بيرسم الشبكة منه. الشيت اتشال، مفيش كاتب تاني.",
- "updated": "2026-12-30T15:17:00.291Z",
- "items": [
-  {
-   "type": "video",
-   "src": "assets/media/admin-myaa2nnw-5gypf.mp4",
-   "poster": "assets/img/gallery/admin-myaa2nnw-5gypf.jpg",
-   "capAr": "",
-   "capEn": "",
-   "title": "تركيب كيت حماية داخلية — إن شيلد",
-   "titleEn": "Interior protection kit fitting — InShield"
-  },
-  {
-   "type": "video",
-   "src": "assets/media/admin-myaa0knl-kz8v0.mp4",
-   "poster": "assets/img/gallery/admin-myaa0knl-kz8v0.jpg",
-   "capAr": "",
-   "capEn": "",
-   "title": "تركيب كيت حماية داخلية — إن شيلد",
-   "titleEn": "Interior protection kit fitting — InShield"
-  },
-  {
-   "type": "video",
-   "src": "assets/video/work-3.mp4",
-   "poster": "assets/video/work-3.jpg",
-   "capAr": "",
-   "capEn": "",
-   "title": "تركيب كيت حماية داخلية — إن شيلد",
-   "titleEn": "Interior protection kit fitting — InShield"
-  },
-  {
-   "type": "video",
-   "src": "assets/video/work-2.mp4",
-   "poster": "assets/video/work-2.jpg",
-   "capAr": "",
-   "capEn": "",
-   "title": "تركيب كيت حماية داخلية — إن شيلد",
-   "titleEn": "Interior protection kit fitting — InShield"
-  },
-  {
-   "type": "video",
-   "src": "assets/video/work-5.mp4",
-   "poster": "assets/video/work-5.jpg",
-   "capAr": "",
-   "capEn": "",
-   "title": "تركيب كيت حماية داخلية — إن شيلد",
-   "titleEn": "Interior protection kit fitting — InShield"
-  },
-  {
-   "type": "video",
-   "src": "assets/video/work-1.mp4",
-   "poster": "assets/video/work-1.jpg",
-   "capAr": "",
-   "capEn": "",
-   "title": "تركيب كيت حماية داخلية — إن شيلد",
-   "titleEn": "Interior protection kit fitting — InShield"
-  },
-  {
-   "type": "video",
-   "src": "assets/media/inshield-film.mp4",
-   "poster": "assets/media/inshield-film-poster.jpg",
-   "capAr": "فيلم إن شيلد",
-   "capEn": "The InShield film",
-   "title": "تركيب كيت حماية داخلية — إن شيلد",
-   "titleEn": "Interior protection kit fitting — InShield"
-  },
-  {
-   "type": "photo",
-   "src": "assets/media/inshield-logo.jpg",
-   "fit": "contain",
-   "capAr": "شعار إن شيلد",
-   "capEn": "The InShield logo"
-  }
- ]
+  "version": 1,
+  "note": "سابقة الأعمال. الملف ده هو المصدر الوحيد: اللوحة (/admin) بتكتبه، والموقع بيرسم الشبكة منه. الشيت اتشال، مفيش كاتب تاني.",
+  "updated": "2026-12-31T00:51:13.133Z",
+  "items": [
+    {
+      "type": "video",
+      "src": "assets/media/admin-myaa2nnw-5gypf.mp4",
+      "poster": "",
+      "capAr": "",
+      "capEn": ""
+    },
+    {
+      "type": "video",
+      "src": "assets/media/admin-myaa0knl-kz8v0.mp4",
+      "poster": "",
+      "capAr": "",
+      "capEn": ""
+    },
+    {
+      "type": "video",
+      "src": "assets/video/work-3.mp4",
+      "poster": "assets/video/work-3.jpg",
+      "capAr": "",
+      "capEn": ""
+    },
+    {
+      "type": "video",
+      "src": "assets/video/work-2.mp4",
+      "poster": "assets/video/work-2.jpg",
+      "capAr": "",
+      "capEn": ""
+    },
+    {
+      "type": "video",
+      "src": "assets/video/work-5.mp4",
+      "poster": "assets/video/work-5.jpg",
+      "capAr": "",
+      "capEn": ""
+    },
+    {
+      "type": "video",
+      "src": "assets/video/work-1.mp4",
+      "poster": "assets/video/work-1.jpg",
+      "capAr": "",
+      "capEn": ""
+    },
+    {
+      "type": "video",
+      "src": "assets/media/inshield-film.mp4",
+      "poster": "assets/media/inshield-film-poster.jpg",
+      "capAr": "فيلم إن شيلد",
+      "capEn": "The InShield film"
+    },
+    {
+      "type": "photo",
+      "src": "assets/media/inshield-logo.jpg",
+      "fit": "contain",
+      "capAr": "شعار إن شيلد",
+      "capEn": "The InShield logo"
+    }
+  ]
 }
