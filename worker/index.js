@@ -1640,6 +1640,7 @@ const SCREENS_CSS = `
 .screens-page .screens-brand{margin:26px 0 10px;font-size:1.05rem}
 .screens-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(min-width:760px){.screens-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.scr-hint{grid-column:1/-1;margin:0 0 4px;font-size:13.5px;color:#5d6b64}
 .screens-card{display:flex;flex-direction:column;gap:6px;border:1px solid #dbe7df;border-radius:14px;padding:8px;text-decoration:none;background:#fff;color:inherit}
 .screens-card img{width:100%;height:auto;border-radius:10px;display:block;background:#0b0b0b}
 .screens-name{font-weight:600;font-size:.95rem}
@@ -1724,6 +1725,7 @@ const SCREENS_JS = String.raw`(function(){
     allModels:en?'All models':'كل الموديلات',
     anyYear:en?'Any year':'كل السنوات',
     none:en?'No screens for that choice yet.':'مفيش شاشة للاختيار ده لسه.',
+    hint:en?'Pick a make above, or start with the most-requested ones.':'اختار ماركة من فوق، أو ابدأ من الأكثر طلبًا.',
     noBrand:en?'No make with that name':'مفيش ماركة بالاسم ده',
     pick:en?'Choose the make':'اختار الماركة'
   };
@@ -1770,8 +1772,38 @@ const SCREENS_JS = String.raw`(function(){
     return (d.y||[]).map(function(r){return r[0]===r[1]?String(r[0]):r[0]+'-'+r[1];}).join(' · ');
   }
   function covers(d,yr){ return (d.y||[]).some(function(r){return yr>=r[0]&&yr<=r[1];}); }
+  function cardHTML(d){
+    return '<a class="screens-card" href="/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(d.id)+'">'+
+      (d.img?'<img src="'+esc(d.img)+'" alt="" loading="lazy" decoding="async">':'')+
+      '<span class="screens-name">'+esc(d.m)+'</span>'+
+      (yearsText(d)?'<span class="screens-years">'+esc(yearsText(d))+'</span>':'')+'</a>';
+  }
+  /* الصفحة مش بتفتح فاضية: قبل ما الزائر يختار ماركة بنعرض كروت الأكثر طلبًا
+     (أشهر ماركة عندها شاشات، وأحدث موديل ليها). أول ما يختار ماركة أو حرف،
+     الشبكة تتغيّر لنتايج البحث. */
+  var POPULAR=['chery','toyota','kia','mg','hyundai','nissan','chevrolet','byd','bmw','mercedes-benz','audi','volkswagen','skoda','peugeot','changan','haval'];
+  var POPCACHE=null;
+  function popular(){
+    var out=[];
+    for(var i=0;i<POPULAR.length;i++){
+      var best=null,by=-1;
+      for(var j=0;j<D.length;j++){
+        var d=D[j];
+        if(d.b!==POPULAR[i]||!d.img) continue;
+        var yr=(d.y&&d.y.length)?d.y[d.y.length-1][1]:0;
+        if(!best||yr>by){ best=d; by=yr; }
+      }
+      if(best) out.push(best);
+    }
+    return out;
+  }
   function paintRes(){
-    if(!st.b){ R.innerHTML=''; return; }
+    if(!st.b){
+      var pop=POPCACHE||(POPCACHE=popular());
+      if(!pop.length){ R.innerHTML=''; return; }
+      R.innerHTML='<p class="scr-hint">'+esc(T.hint)+'</p>'+pop.map(cardHTML).join('');
+      return;
+    }
     var list=D.filter(function(d){
       if(d.b!==st.b) return false;
       if(st.m && d.id!==st.m) return false;
@@ -1779,12 +1811,7 @@ const SCREENS_JS = String.raw`(function(){
       return true;
     });
     if(!list.length){ R.innerHTML='<p class="muted">'+T.none+'</p>'; return; }
-    R.innerHTML=list.map(function(d){
-      return '<a class="screens-card" href="/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(d.id)+'">'+
-        (d.img?'<img src="'+esc(d.img)+'" alt="" loading="lazy" decoding="async">':'')+
-        '<span class="screens-name">'+esc(d.m)+'</span>'+
-        (yearsText(d)?'<span class="screens-years">'+esc(yearsText(d))+'</span>':'')+'</a>';
-    }).join('');
+    R.innerHTML=list.map(cardHTML).join('');
   }
   function fillModels(){
     var list=D.filter(function(d){return d.b===st.b;});
@@ -1836,6 +1863,7 @@ const SCREENS_JS = String.raw`(function(){
     if(!Bpop.hidden) paintBrands();
   }).catch(function(){});
   paintBrands();
+  paintRes();
 })();`;
 
 function screensBody(doc, en) {
@@ -7179,39 +7207,6 @@ async function runKvBackup(env) {
   return status;
 }
 
-/* ---- زينة رأس السنة ٢٠٢٧ (موسمية) ----
-   زينة CSS بس: إطار ذهبي رفيع على أطراف الصفحة وخط ذهبي فوق، من غير أي صورة
-   أو جافاسكريبت، فمفيش وزن على الموبايل ومفيش حاجة بتغطي نص أو زر (كل العناصر
-   pointer-events:none وبره منطقة المحتوى). لو الجهاز طالب تقليل الحركة، الوهج
-   بيتوقف. بتتحقن لكل صفحة HTML من مكان واحد. */
-const SEASON_CSS = '<style id="ny27-css">'
-  + '#ny27-frame{position:fixed;inset:10px;border:1px solid rgba(212,180,90,.34);border-radius:16px;pointer-events:none;z-index:2147483000}'
-  + '#ny27-frame:before{content:"";position:absolute;inset:-1px -1px auto -1px;height:3px;border-radius:16px 16px 0 0;background:linear-gradient(90deg,rgba(212,180,90,0),#d4b45a 16%,#efe1b0 50%,#d4b45a 84%,rgba(212,180,90,0));animation:ny27glow 7s ease-in-out infinite}'
-  + '#ny27-frame:after{content:"";position:absolute;inset:auto -1px -1px -1px;height:1px;background:linear-gradient(90deg,transparent,rgba(140,198,62,.45),transparent)}'
-  + '@keyframes ny27glow{0%,100%{opacity:.72}50%{opacity:1}}'
-  + '@media (max-width:640px){#ny27-frame{inset:5px;border-radius:10px}#ny27-frame:before{height:2px;border-radius:10px 10px 0 0}}'
-  + '@media (prefers-reduced-motion:reduce){#ny27-frame:before{animation:none}}'
-  + '</style>';
-/* مفيش أي عنصر بيتحط فوق المحتوى: إطار وخط ذهبي على أطراف الشاشة بس. */
-const SEASON_MARK = '<div id="ny27-frame" aria-hidden="true"></div>';
-
-async function withSeason(request, res) {
-  try {
-    const u = new URL(request.url);
-    if (/^\/(admin|api)\b/.test(u.pathname)) return res;
-    if (res.headers.get('content-type', '').indexOf('text/html') < 0) return res;
-    if (res.status === 204 || res.status === 206) return res;
-    const html = await res.text();
-    if (html.indexOf('id="ny27-frame"') > -1) return new Response(html, res);
-    let out = html.replace('</head>', SEASON_CSS + '</head>');
-    out = out.replace(/<body([^>]*)>/i, '<body$1>' + SEASON_MARK);
-    const h = new Headers(res.headers);
-    h.delete('content-length');
-    h.delete('content-encoding');
-    return new Response(out, { status: res.status, headers: h });
-  } catch (e) { return res; }
-}
-
 export default {
   /* كرون كلاودفلير: نسخة احتياطية من حالة البانل. مش بتلمس الموقع. */
   async scheduled(event, env, ctx) {
@@ -7232,6 +7227,6 @@ export default {
     if (reqUrl.hostname === 'inshield-catalogue.inshield-eg.workers.dev') {
       return Response.redirect('https://inshieldprotection.com' + reqUrl.pathname + reqUrl.search, 301);
     }
-    return withTexts(env, request, withSeason(request, withSecurityHeaders(await handleRequest(request, env, ctx))));
+    return withTexts(env, request, withSecurityHeaders(await handleRequest(request, env, ctx)));
   }
 };
