@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 18,
+ "count": 20,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -223,6 +223,32 @@
    "license_class": "gallery",
    "source_url": "https://mywheels.my/20240517/baic正式进军大马-x55预售价12-15万令吉/",
    "evidence": "Press photograph of a Beijing X55 (BAIC X55) cabin at its Malaysian launch, dashboard, console and front seats in frame, no watermark. Replaces a brochure studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "kaiyi-x3-pro-2023-2027",
+   "file": "assets/img/interiors/kaiyi-x3-pro-2023-2027.jpg",
+   "serve_as": "assets/img/interiors/kaiyi-x3-pro-2023-2027.jpg?v=2",
+   "supersedes": true,
+   "title": "凯翼X3 2021款 1.5T CVT智臻版 中控内饰 (pcauto gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://price.pcauto.com.cn/cars/image/6962665-1-sg13560-o1.html",
+   "evidence": "Pcauto gallery photograph of the Kaiyi X3 cabin (the X3 Pro is that car's later/export version): steering wheel, cluster and centre screen in frame, no watermark. Replaces a manufacturer studio image that was on this row.",
+   "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
+  },
+  {
+   "model": "kaiyi-x7-2025-2027",
+   "file": "assets/img/interiors/kaiyi-x7-2025-2027.jpg",
+   "serve_as": "assets/img/interiors/kaiyi-x7-2025-2027.jpg?v=2",
+   "supersedes": true,
+   "title": "凯翼昆仑 昆仑300 山峰版 内饰全景正拍 (yiche gallery)",
+   "artist": "",
+   "license": "",
+   "license_class": "gallery",
+   "source_url": "https://photo.yiche.com/photo/show_9691_10500631/",
+   "evidence": "Yiche gallery photograph of the Kaiyi Kunlun cabin. The Kaiyi X7 is the export name of the Kunlun (Wikipedia: Kaiyi Kunlun 'also called Kaiyi X7'), so this is the car's own interior. Whole dashboard, console and front seats, no watermark. Replaces a manufacturer studio image that was on this row.",
    "note": "Gallery photograph used the way the rest of the site's interiors are; source page recorded here."
   }
  ]

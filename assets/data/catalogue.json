@@ -61103,8 +61103,8 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/kaiyi-x7-2025-2027.jpg",
-     "interiorKind": "studio",
+     "interior": "assets/img/interiors/kaiyi-x7-2025-2027.jpg?v=2",
+     "interiorKind": "photo",
      "pieces": [
       {
        "n": "1",
@@ -61188,8 +61188,8 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/kaiyi-x3-pro-2023-2027.jpg",
-     "interiorKind": "studio",
+     "interior": "assets/img/interiors/kaiyi-x3-pro-2023-2027.jpg?v=2",
+     "interiorKind": "photo",
      "pieces": [
       {
        "n": "1",

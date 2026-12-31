@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 199,
+ "count": 197,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2182,37 +2182,6 @@
    "kind": "studio render"
   },
   {
-   "model": "kaiyi-x7-2025-2027",
-   "file": "assets/img/interiors/kaiyi-x7-2025-2027.jpg",
-   "md5": "57f53831f291a88e8b9dc7d5e6d99c44",
-   "title": "Kaiyi X7 2025-2027 - interior (PHEV brochure)",
-   "artist": "Kaiyi Motor Egypt importer brochure",
-   "license": "Manufacturer brochure image",
-   "license_class": "official-press",
-   "evidence": "manufacturer-brochure",
-   "years_hit": [],
-   "note": "manufacturer studio image, empty sky backdrop. Not a photograph of a customer car; manufacturer art of the real cabin.",
-   "placed_at": "2026-12-17",
-   "serve_as": "assets/img/interiors/kaiyi-x7-2025-2027.jpg",
-   "kind": "manufacturer studio image, empty sky backdrop"
-  },
-  {
-   "model": "kaiyi-x3-pro-2023-2027",
-   "file": "assets/img/interiors/kaiyi-x3-pro-2023-2027.jpg",
-   "md5": "f592290926c7c29d26908ac6999a35ed",
-   "title": "Kaiyi X3 Pro brochure, page 3, object i-001",
-   "artist": "Kaiyi Motor Egypt importer brochure",
-   "license": "Manufacturer brochure image",
-   "license_class": "official-press",
-   "evidence": "manufacturer-brochure",
-   "years_hit": [],
-   "kind": "manufacturer studio image, composited skyline",
-   "note": "manufacturer studio image with a composited skyline, not a photograph of a customer car. 2996x1686 source, cropped 2529x1686 at x233 y0, scaled to 1200x800. Shot from the driver's seat so it sits slightly left of centre. The dead-centre frame in the Kaiyi Libya distributor's brochure (1990x1120) was recorded as the cross-check that proves the cabin, not used as an asset: lower resolution and a different market.",
-   "cross_check": "Kaiyi Libya distributor brochure, dead-centre frame 1990x1120, same cabin, not used as an asset",
-   "placed_at": "2026-12-17",
-   "serve_as": "assets/img/interiors/kaiyi-x3-pro-2023-2027.jpg"
-  },
-  {
    "model": "jaecoo-5-2026-2027",
    "file": "assets/img/interiors/jaecoo-5-2026-2027.jpg",
    "md5": "131edf989051a3d7a60886a45f0fe17e",
@@ -3028,6 +2997,37 @@
    "placed_at": "2026-12-17",
    "resolution_note": "2907x1938 crop, house card window 984x656 at (108,72)",
    "serve_as": "assets/img/interiors/mg-whales-2022.jpg"
+  },
+  {
+   "model": "kaiyi-x7-2025-2027",
+   "file": "assets/img/interiors/kaiyi-x7-2025-2027.jpg",
+   "md5": "57f53831f291a88e8b9dc7d5e6d99c44",
+   "title": "Kaiyi X7 2025-2027 - interior (PHEV brochure)",
+   "artist": "Kaiyi Motor Egypt importer brochure",
+   "license": "Manufacturer brochure image",
+   "license_class": "official-press",
+   "evidence": "manufacturer-brochure",
+   "years_hit": [],
+   "note": "manufacturer studio image, empty sky backdrop. Not a photograph of a customer car; manufacturer art of the real cabin.",
+   "placed_at": "2026-12-17",
+   "serve_as": "assets/img/interiors/kaiyi-x7-2025-2027.jpg",
+   "kind": "manufacturer studio image, empty sky backdrop"
+  },
+  {
+   "model": "kaiyi-x3-pro-2023-2027",
+   "file": "assets/img/interiors/kaiyi-x3-pro-2023-2027.jpg",
+   "md5": "f592290926c7c29d26908ac6999a35ed",
+   "title": "Kaiyi X3 Pro brochure, page 3, object i-001",
+   "artist": "Kaiyi Motor Egypt importer brochure",
+   "license": "Manufacturer brochure image",
+   "license_class": "official-press",
+   "evidence": "manufacturer-brochure",
+   "years_hit": [],
+   "kind": "manufacturer studio image, composited skyline",
+   "note": "manufacturer studio image with a composited skyline, not a photograph of a customer car. 2996x1686 source, cropped 2529x1686 at x233 y0, scaled to 1200x800. Shot from the driver's seat so it sits slightly left of centre. The dead-centre frame in the Kaiyi Libya distributor's brochure (1990x1120) was recorded as the cross-check that proves the cabin, not used as an asset: lower resolution and a different market.",
+   "cross_check": "Kaiyi Libya distributor brochure, dead-centre frame 1990x1120, same cabin, not used as an asset",
+   "placed_at": "2026-12-17",
+   "serve_as": "assets/img/interiors/kaiyi-x3-pro-2023-2027.jpg"
   }
  ]
 }
