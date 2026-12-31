@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 164,
+ "count": 163,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -524,16 +524,6 @@
    "license": "CC BY-SA 4.0",
    "license_class": "licensed",
    "evidence": "G20 pre-LCI (2019-2022) cabin, matches the row",
-   "years_hit": []
-  },
-  {
-   "model": "bmw-x3-2020-2024",
-   "file": "assets/img/interiors/bmw-x3-2020-2024.jpg",
-   "title": "2018 BMW X3 xDrive 20d M Sport (Cockpit).jpg",
-   "artist": "Chanokchon",
-   "license": "CC BY-SA 4.0",
-   "license_class": "licensed",
-   "evidence": "G01 pre-LCI cabin; the row starts at 2020, before the LCI dash",
    "years_hit": []
   },
   {
@@ -1212,6 +1202,18 @@
    "evidence": "title-year",
    "superseded_by": "assets/img/interiors/audi-a4-2019-2024.jpg",
    "superseded_note": "cropped re-add of the same licensed frame landed in bundle ab1e1ca; the pull record stays as history"
+  }
+ ],
+ "superseded_entries": [
+  {
+   "model": "bmw-x3-2020-2024",
+   "file": "assets/img/interiors/bmw-x3-2020-2024.jpg",
+   "title": "2018 BMW X3 xDrive 20d M Sport (Cockpit).jpg",
+   "artist": "Chanokchon",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "G01 pre-LCI cabin; the row starts at 2020, before the LCI dash",
+   "years_hit": []
   }
  ]
 }

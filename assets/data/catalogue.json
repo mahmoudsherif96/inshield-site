@@ -4501,7 +4501,7 @@
        ]
       }
      ],
-     "interior": "assets/img/interiors/bmw-x3-2020-2024.jpg",
+     "interior": "assets/img/interiors/bmw-x3-2020-2024.jpg?v=2",
      "pieces": [
       {
        "n": "1",
@@ -57910,7 +57910,7 @@
        "piecesFrom": "lane-acura-to-bestune.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/avatr-11-2023-2025.jpg",
+     "interior": "assets/img/interiors/avatr-11-2023-2025.jpg?v=2",
      "interiorKind": "photo",
      "pieces": [
       {
