@@ -2149,7 +2149,7 @@ function screensBody(doc, en) {
     '</div>' +
     '<div class="screens-az" id="scrAz" role="group" aria-label="' + T.letters + '"></div>' +
     '<div class="scr-chips scr-cats" id="scrCats" role="group" aria-label="' + (en ? 'Type' : 'النوع') + '">' +
-      [['', (en ? 'All types' : 'كل الأنواع')], ['s', (en ? 'Screen' : 'شاشة')], ['g', (en ? 'Gauges' : 'عدادات')], ['s+g', (en ? 'Screen + gauges' : 'شاشة + عدادات')], ['p', (en ? 'Piano Black' : 'بيانو بلاك')]]
+      [['', (en ? 'All types' : 'كل الأنواع')], ['s', (en ? 'Screen' : 'شاشة')], ['g', (en ? 'Gauges' : 'عدادات')], ['s+g', (en ? 'Screen + gauges' : 'شاشة + عدادات')]]
         .map(function (c) { return '<button type="button" class="scr-chip" data-cat="' + c[0] + '" aria-pressed="false">' + esc(c[1]) + '</button>'; }).join('') +
     '</div>' +
     '<div class="scr-chips" id="scrChips" role="group" aria-label="' + T.letters + '"></div>' +
