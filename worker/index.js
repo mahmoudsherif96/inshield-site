@@ -1811,10 +1811,13 @@ const SCREENS_JS = String.raw`(function(){
     anyY:en?'All years':'كل السنوات',
     none:en?'No screens for that choice yet.':'مفيش شاشة للاختيار ده لسه.',
     noRes:en?'Nothing by that name':'مفيش نتيجة بالاسم ده',
-    hint:en?'Pick a make above, or start with the most-requested ones.':'اختار ماركة من فوق، أو ابدأ من الأكثر طلبًا.',
+    hint:en?'Every model we cover, screens and gauges. Pick a make above to narrow it.':'كل الموديلات اللي بنغطيها، شاشات وعدادات. اختار ماركة من فوق لو عايز تضيّق.',
     clear:en?'Clear':'مسح',
     scr:en?'Screen':'شاشة',
+    gau:en?'Gauges':'عدادات',
     both:en?'Screen + gauges':'شاشة + عدادات',
+    pb:en?'Piano Black':'بيانو بلاك',
+    ask:en?'Ask us':'اسألنا',
     needPhoto:en?'Needs a photo':'محتاجة صورة',
     models:en?'Models':'الموديلات',
     year:en?'Year':'السنة'
@@ -1846,17 +1849,26 @@ const SCREENS_JS = String.raw`(function(){
       })(im[i]);
     }
   }
+  function catLabel(d){
+    var c=d.cats||[];
+    if(c.indexOf('s+g')>=0) return T.both;
+    if(c.indexOf('g')>=0) return T.gau;
+    return T.scr;
+  }
   function cardHTML(d){
-    var label=(d.n===2)?T.both:T.scr;
+    var label=catLabel(d);
     var box='position:relative;display:block;border-radius:10px;overflow:hidden;background:#0b0b0b;aspect-ratio:16/10';
     var ph='width:100%;height:100%;object-fit:cover;display:block;border-radius:0';
-    var dg='position:absolute;right:6px;bottom:6px;width:59%;height:auto;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#0b0b0b;display:block;box-shadow:0 4px 14px rgba(0,0,0,.45)';
+    var full='width:100%;height:100%;object-fit:contain;display:block;background:#0b0b0b';
     var bd='position:absolute;left:6px;top:6px;background:rgba(6,33,15,.82);color:#8ef0b0;font-size:11px;padding:3px 8px;border-radius:999px';
+    var ask='position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#8CC63E;color:#06140a;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap';
     return '<a class="screens-card has-photo" href="/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(d.id)+'">'+
       '<span class="sc-img" style="'+box+'">'+
-        (d.p?'<img class="sc-photo" style="'+ph+'" src="'+esc(webpOf(d.p))+'" data-fb="'+esc(d.p)+'" alt="" loading="lazy" decoding="async">':'<span class="sc-nophoto" style="display:grid;place-items:center;height:100%;color:#8fa39a;font-size:12px">'+esc(T.needPhoto)+'</span>')+
-        (d.img?'<img class="sc-diag" style="'+dg+'" src="'+esc(d.img)+'" alt="" loading="lazy" decoding="async">':'')+
+        (d.img
+          ? '<img class="sc-diag-full" style="'+full+'" src="'+esc(d.img)+'" alt="" loading="lazy" decoding="async">'
+          : (d.p?'<img class="sc-photo" style="'+ph+'" src="'+esc(webpOf(d.p))+'" data-fb="'+esc(d.p)+'" alt="" loading="lazy" decoding="async">':'<span class="sc-nophoto" style="display:grid;place-items:center;height:100%;color:#8fa39a;font-size:12px">'+esc(T.needPhoto)+'</span>'))+
         '<span class="sc-badge" style="'+bd+'">'+esc(label)+'</span>'+
+        (d.img?'':'<span class="sc-ask" style="'+ask+'">'+esc(T.ask)+'</span>')+
       '</span>'+
       '<span class="screens-name">'+esc(d.m)+'</span>'+
       (yearsText(d)?'<span class="screens-years">'+esc(yearsText(d))+'</span>':'')+'</a>';
@@ -1877,24 +1889,36 @@ const SCREENS_JS = String.raw`(function(){
     POPCACHE=out; return out;
   }
   function paintRes(){
-    if(!st.b){
-      var pop=popular();
-      if(!pop.length){ R.innerHTML=''; return; }
-      R.innerHTML='<p class="scr-hint">'+esc(T.hint)+'</p>'+pop.map(cardHTML).join('');
-      fixImgs(R);
-      return;
-    }
     var list=D.filter(function(d){
-      if(d.b!==st.b) return false;
+      if(st.b && d.b!==st.b) return false;
       if(st.m && d.id!==st.m) return false;
-      if(st.c && String(d.n)!==String(st.c)) return false;
+      if(st.c && (d.cats||[]).indexOf(st.c)<0) return false;
       if(st.y && !covers(d,+st.y)) return false;
       return true;
     });
     if(!list.length){ R.innerHTML='<p class="muted">'+T.none+'</p>'; return; }
-    R.innerHTML=list.map(cardHTML).join('');
-    fixImgs(R);
+    CUR=list; SHOWN=0;
+    R.innerHTML=(st.b?'':'<p class="scr-hint">'+esc(T.hint)+'</p>')+'<div class="scr-page" id="scrPage"></div><button type="button" class="btn ghost scr-more" id="scrMore" hidden></button>';
+    more();
   }
+  var PAGE=48, CUR=[], SHOWN=0;
+  function more(){
+    var host=document.getElementById('scrPage'), btn=document.getElementById('scrMore');
+    if(!host) return;
+    var next=CUR.slice(SHOWN,SHOWN+PAGE);
+    SHOWN+=next.length;
+    host.insertAdjacentHTML('beforeend', next.map(cardHTML).join(''));
+    fixImgs(host);
+    if(btn){
+      var left=CUR.length-SHOWN;
+      btn.hidden=left<=0;
+      btn.textContent=(en?'Show more':'شوف المزيد')+(left>0?' ('+left+')':'');
+    }
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('#scrMore'):null;
+    if(b) more();
+  });
   function chip(attr,val,label,on){
     return '<button type="button" class="scr-chip'+(on?' on':'')+'" '+attr+'="'+esc(val)+'" aria-pressed="'+(on?'true':'false')+'">'+esc(label)+'</button>';
   }
@@ -2000,7 +2024,7 @@ const SCREENS_JS = String.raw`(function(){
   function repaintAll(){ syncPickers(); paintBrandChips(); paintModelChips(); paintYearChips(); paintRes(); }
   if(SB) SB.addEventListener('change',function(){ st.b=SB.value||''; st.m=''; st.y=''; azL=''; repaintAll(); paintAz(); });
   if(SM) SM.addEventListener('change',function(){ st.m=SM.value||''; st.y=''; syncPickers(); paintModelChips(); paintYearChips(); paintRes(); });
-  if(SC) SC.addEventListener('change',function(){ st.c=SC.value||''; paintRes(); });
+  if(SC) SC.addEventListener('change',function(){ st.c=SC.value||''; paintCats(); paintRes(); });
   if(SY) SY.addEventListener('change',function(){ st.y=SY.value||''; paintYearChips(); paintRes(); });
   if(SG) SG.addEventListener('click',function(){ paintRes(); var t=document.getElementById('scrRes'); if(t&&t.scrollIntoView) t.scrollIntoView({behavior:'smooth',block:'start'}); });
   function paintAz(){
@@ -2016,7 +2040,25 @@ const SCREENS_JS = String.raw`(function(){
     azL=b.getAttribute('data-az')||'';
     st.b=''; st.m=''; st.y=''; repaintAll(); paintAz();
   });
-  syncPickers(); paintAz();
+  function paintCats(){
+    var C=document.getElementById('scrCats'); if(!C) return;
+    var bs=C.querySelectorAll('[data-cat]');
+    for(var i=0;i<bs.length;i++){
+      var v=bs[i].getAttribute('data-cat')||'';
+      var on=(v===st.c);
+      bs[i].className='scr-chip'+(on?' on':'');
+      bs[i].setAttribute('aria-pressed',on?'true':'false');
+    }
+  }
+  var Cats=document.getElementById('scrCats');
+  if(Cats) Cats.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-cat]'):null; if(!b) return;
+    var v=b.getAttribute('data-cat')||'';
+    st.c=(v===st.c)?'':v;
+    if(SC) SC.value=st.c;
+    paintCats(); paintRes();
+  });
+  syncPickers(); paintAz(); paintCats();
   paintBrandChips(); paintModelChips(); paintYearChips(); paintRes();
 })();
 `;
@@ -2037,7 +2079,8 @@ function screensBody(doc, en) {
   const data = cards.map(function (c) {
     const ys = (c.years || []).map(function (r) { return Array.isArray(r) ? r : [r, r]; });
     return { b: c.brand, bn: c.brandName || c.brand, m: c.model, id: c.modelId, y: ys,
-             img: c.image || '', p: c.photo ? (c.photo.charAt(0) === '/' ? c.photo : '/' + c.photo) : '', k: c.photoKind || 'none', n: c.piecesN || 1 };
+             img: c.image || '', p: c.photo ? (c.photo.charAt(0) === '/' ? c.photo : '/' + c.photo) : '', k: c.photoKind || 'none', n: c.piecesN || 1,
+             cats: Array.isArray(c.cats) ? c.cats : [] };
   });
   /* نفس كارت الرئيسية بالحرف: مربع بحث فوق، وتحته صف واحد ماركة/موديل/فئة/سنة/زر. */
   const seenB = {}, brandOpts = [];
@@ -2056,13 +2099,19 @@ function screensBody(doc, en) {
       '<label class="sel-f"><span class="sel-lbl">' + (en ? 'Model' : 'الموديل') + '</span><select class="sel-inp" id="scrModel"><option value="">' + (en ? 'Choose' : 'اختار') + '</option></select></label>' +
       '<label class="sel-f"><span class="sel-lbl">' + (en ? 'Category' : 'الفئة') + '</span><select class="sel-inp" id="scrCat">' +
         '<option value="">' + (en ? 'Choose' : 'اختار') + '</option>' +
-        '<option value="1">' + (en ? 'Screen' : 'شاشة') + '</option>' +
-        '<option value="2">' + (en ? 'Screen + gauges' : 'شاشة + عدادات') + '</option>' +
+        '<option value="s">' + (en ? 'Screen' : 'شاشة') + '</option>' +
+        '<option value="g">' + (en ? 'Gauges' : 'عدادات') + '</option>' +
+        '<option value="s+g">' + (en ? 'Screen + gauges' : 'شاشة + عدادات') + '</option>' +
+        '<option value="p">' + (en ? 'Piano Black' : 'بيانو بلاك') + '</option>' +
       '</select></label>' +
       '<label class="sel-f"><span class="sel-lbl">' + (en ? 'Year' : 'السنة') + '</span><select class="sel-inp" id="scrYear"><option value="">' + (en ? 'All years' : 'كل السنين') + '</option></select></label>' +
       '<button class="btn btn-primary" id="scrGo" type="button">' + (en ? 'See the kit' : 'شوف الكيت') + '</button>' +
     '</div>' +
     '<div class="screens-az" id="scrAz" role="group" aria-label="' + T.letters + '"></div>' +
+    '<div class="scr-chips scr-cats" id="scrCats" role="group" aria-label="' + (en ? 'Type' : 'النوع') + '">' +
+      [['', (en ? 'All types' : 'كل الأنواع')], ['s', (en ? 'Screen' : 'شاشة')], ['g', (en ? 'Gauges' : 'عدادات')], ['s+g', (en ? 'Screen + gauges' : 'شاشة + عدادات')], ['p', (en ? 'Piano Black' : 'بيانو بلاك')]]
+        .map(function (c) { return '<button type="button" class="scr-chip" data-cat="' + c[0] + '" aria-pressed="false">' + esc(c[1]) + '</button>'; }).join('') +
+    '</div>' +
     '<div class="scr-chips" id="scrChips" role="group" aria-label="' + T.letters + '"></div>' +
     '<div class="scr-sub" id="scrMwrap" hidden><span class="scr-sub-lab">' + T.model + '</span><div class="scr-chips" id="scrMchips"></div></div>' +
     '<div class="scr-sub" id="scrYwrap" hidden><span class="scr-sub-lab">' + T.year + '</span><div class="scr-chips" id="scrYchips"></div></div>' +
@@ -2086,7 +2135,16 @@ function screenItemBody(card, en) {
   h += '<p><a class="screens-back" href="/screens">&larr; ' + t.back + '</a></p>';
   h += '<h1>' + esc(brand + ' ' + card.model) + (yrs ? ' <span class="screens-years">' + esc(yrs) + '</span>' : '') + '</h1>';
   h += '<p class="muted">' + esc(t.title) + '</p>';
-  h += '<div class="screens-hero"><img src="' + (card.image || card.photo || '') + '" alt="' + esc(brand + ' ' + card.model + ' ' + (en ? 'screen protector' : 'حماية الشاشة')) + '" loading="eager" decoding="async"></div>';
+  const heroAlt = esc(brand + ' ' + card.model + ' ' + (en ? 'screen protector' : 'حماية الشاشة'));
+  if (card.image) {
+    h += '<div class="screens-hero"><img src="' + card.image + '" alt="' + heroAlt + '" loading="eager" decoding="async"></div>';
+  } else {
+    const ph = card.photo ? (card.photo.charAt(0) === '/' ? card.photo : '/' + card.photo) : '';
+    h += '<div class="screens-hero" style="position:relative">' +
+      (ph ? '<img src="' + ph + '" alt="' + heroAlt + '" loading="eager" decoding="async">' : '') +
+      '<span style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#8CC63E;color:#06140a;font-weight:700;padding:8px 22px;border-radius:999px">' + (en ? 'Ask us' : 'اسألنا') + '</span>' +
+      '</div>';
+  }
   h += '<dl class="screens-specs">' +
     '<div><dt>' + t.material + '</dt><dd>' + t.materialV + '</dd></div>' +
     '<div><dt>' + t.pieces + '</dt><dd>' + t.piecesV + '</dd></div>' +
@@ -7097,7 +7155,7 @@ async function handleRequest(request, env, ctx) {
         return new Response(injectHead(html, {
           title: itemTitle,
           desc: itemDesc,
-          image: one ? (url.origin + one.image) : (url.origin + '/assets/img/og/inshield-share-1200x630.jpg')
+          image: one && one.image ? (url.origin + one.image) : (url.origin + '/assets/img/og/inshield-share-1200x630.jpg')
         }, url.origin + (one ? ('/screens/' + one.brand + '/' + one.modelId) : '/screens'), false), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400' } });
         }
       }
