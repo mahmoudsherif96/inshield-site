@@ -3740,6 +3740,21 @@ async function apiInner(request, env, url, ctx) {
     return issueSession(env, { ok: true, changed: true }, me);
   }
 
+  if (path === '_staterr' && method === 'GET') {
+    const out = {};
+    const step = async function (name, fn) {
+      try { const v = await fn(); out[name] = 'ok:' + (v && typeof v === 'object' ? Object.keys(v).slice(0, 4).join(',') : String(v).slice(0, 60)); }
+      catch (e) { out[name] = 'ERR:' + String((e && e.message) || e).slice(0, 160); }
+    };
+    await step('readLive', function () { return readLive(env); });
+    await step('readDraft', function () { return readDraft(env); });
+    await step('assetJson', function () { return assetJson(env, request, '/assets/data/catalogue.json'); });
+    await step('readRepoModels', function () { return readRepoModels(env, request); });
+    await step('kvRaw', function () { return env.CATALOGUE_KV.get('admin:publish:count'); });
+    await step('overrides', function () { return overridesReport(env, request); });
+    return jsonResp(out, 200);
+  }
+
   if (path === 'state' && method === 'GET') {
     const [live, draft, cat] = await Promise.all([readLive(env), readDraft(env), assetJson(env, request, '/assets/data/catalogue.json')]);
     const overrides = await overridesReport(env, request).catch(function () { return { total: 0, unpushed: 0, conflicts: [] }; });
