@@ -4206,18 +4206,23 @@
 
     var yearsText = (kit.years && kit.years.length) ? rangesBi([kit.years])
       : (modelYearsOf(m).length ? rangesBi(modelYearsOf(m)) : null);
-    var trimAr = (rowPick && rowPick.v) ? rowPick.v
-      : ((m.trims && m.trims.length) ? m.trims.join('\u060c ') : '\u0643\u0644 \u0627\u0644\u0641\u0626\u0627\u062a');
-    var trimEn = (rowPick && rowPick.v) ? rowPick.v
-      : ((m.trims && m.trims.length) ? m.trims.join(' \u00b7 ') : 'All trims');
+    /* الفئات اللي جاية من الكتالوج بالإنجليزي (4M Coupe Avantgarde، 4M Exclusive)
+       بيانات خام ومش بتتكتب للعميل: بنعرض «كل الفئات» بدلها. */
+    function latinTrim(x) { return /[A-Za-z]/.test(String(x || '')); }
+    var trimsShown = (m.trims || []).filter(function (t2) { return !latinTrim(t2); });
+    var rowV = (rowPick && rowPick.v && !latinTrim(rowPick.v)) ? rowPick.v : '';
+    var trimAr = rowV ? rowV
+      : (trimsShown.length ? trimsShown.join('\u060c ') : '\u0643\u0644 \u0627\u0644\u0641\u0626\u0627\u062a');
+    var trimEn = rowV ? rowV
+      : (trimsShown.length ? trimsShown.join(' \u00b7 ') : 'All trims');
     /* الفئات لاتينية ومفصولة بفاصلة عربية (محايدة)، فالترتيب كان بيتقلب والسنين
        بتقع في نص القائمة. bdi بيخليها كتلة واحدة شمال-يمين، والسنين تفضل بعدها. */
     /* كل فئة في صندوق منع الكسر، عشان الفئة ما تتقسمش على سطرين والسنين ما تدخلش وسطها. */
-    var trimSpansAr = (m.trims && m.trims.length && !(rowPick && rowPick.v))
-      ? m.trims.map(function (t2) { return '<span class="trm">' + esc(t2) + '</span>'; }).join('\u060c ')
+    var trimSpansAr = (trimsShown.length && !rowV)
+      ? trimsShown.map(function (t2) { return '<span class="trm">' + esc(t2) + '</span>'; }).join('\u060c ')
       : esc(trimAr);
-    var trimSpansEn = (m.trims && m.trims.length && !(rowPick && rowPick.v))
-      ? m.trims.map(function (t2) { return '<span class="trm">' + esc(t2) + '</span>'; }).join(' \u00b7 ')
+    var trimSpansEn = (trimsShown.length && !rowV)
+      ? trimsShown.map(function (t2) { return '<span class="trm">' + esc(t2) + '</span>'; }).join(' \u00b7 ')
       : esc(trimEn);
     var nameAr = (b.ar + ' ' + (m.nameAr || m.name)).replace(/\s+/g, ' ').trim();
     var fullSet = groupById['full-set'] || { ar: '\u0627\u0644\u0637\u0642\u0645 \u0627\u0644\u0643\u0627\u0645\u0644', en: 'Full set' };
@@ -4325,10 +4330,8 @@
       '<p class="kp-count" id="kpCount"></p>' +
       '';
     /* القطع للعِلم بس: نص عادي تحت الصورة، من غير اختيار. */
-    var piecesText = (m.pieces && m.pieces.length)
-      ? '<p class="kp-pieces-note">' + bi('القطع: ', 'Pieces: ') +
-        esc(m.pieces.map(function (p) { return LANG === 'en' ? (p.en || p.ar) : (p.ar || p.en); }).join(LANG === 'en' ? ', ' : '\u060c ')) + '</p>'
-      : '';
+    /* مفيش سطر بيعدّد أنواع القطع: الكلام بيسمّي الشاشات والعدادات والبيانو بلاك بس. */
+    var piecesText = '';
 
 
     host.innerHTML =
@@ -4336,10 +4339,10 @@
       '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>\u203a</span>' +
       '<span>' + esc((LANG === 'en' ? b.name : b.ar) + ' ' + m.name) + '</span><span>\u203a</span>' +
       '<span>' + bi('\u0627\u0644\u0643\u064a\u062a', 'The kit') + '</span></nav>' +
-      (kitRows ? '<div class="kp-trims"><label class="kpt-lab" for="kpTrim">' + bi('\u0627\u0644\u0641\u0626\u0629', 'Trim') + '</label>' +
+      ((kitRows && kitRows.filter(function (r) { return !latinTrim(r.v); }).length) ? '<div class="kp-trims"><label class="kpt-lab" for="kpTrim">' + bi('\u0627\u0644\u0641\u0626\u0629', 'Trim') + '</label>' +
         '<span class="kp-trim-pick"><select id="kpTrim">' +
         '<option value="">' + '\u0643\u0644 \u0627\u0644\u0641\u0626\u0627\u062a \u00b7 All trims' + '</option>' +
-        kitRows.map(function (r) {
+        kitRows.filter(function (r) { return !latinTrim(r.v); }).map(function (r) {
           var on = rowPick && rowPick.v === r.v;
           return '<option value="' + esc(r.v) + '"' + (on ? ' selected' : '') + '>' + esc(r.v) + '</option>';
         }).join('') + '</select><span class="kpt-chev" aria-hidden="true">\u25be</span></span></div>' : '') +
