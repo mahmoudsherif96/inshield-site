@@ -1191,3 +1191,11 @@ html body.is-home #chooserBar #selRow .sel-row .sel-lbl{color:rgba(255,255,255,.
    على الموبايل. اتشالت، والمربع بقى زجاج غامق زي باقي الصفحة. */
 .escape::before{background:none !important}
 .escape{background:rgba(9,19,13,.72) !important;border:1px dashed rgba(255,255,255,.22) !important}
+
+/* شريحة الشحن v4 على الموبايل: الصورة الطولية 1080×1920 والشريحة 380px،
+   فالاقتصاص المركزي كان بيقصّ اللوجو من فوق. الشريحة بقت تبدأ من ٣٥٪ من
+   فوق، فاللوجو والخريطة بيظهروا كاملين من ٣٦٠ لـ٤٣٠. */
+@media (max-width:899px){
+  #view-home .hs-img,#view-home .hs-photo img,#view-home .hs-photo .hs-img{
+    object-position:50% 35% !important}
+}

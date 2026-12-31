@@ -1932,11 +1932,21 @@ const SCREENS_JS = String.raw`(function(){
     });
     POPCACHE=out; return out;
   }
+  /* الفلتر على النوع: الكارت اللي فيه شاشة وعدادات لازم يطلع تحت «شاشة»
+     وتحت «عدادات» كمان. المطابقة الحرفية القديمة كانت بتخلي «عدادات» فاضي
+     لأن مفيش كارت نوعه «عدادات» لوحده. */
+  function hasCat(cats,c){
+    if(!c) return true;
+    var a=cats||[];
+    if(c==='s') return a.indexOf('s')>=0 || a.indexOf('s+g')>=0;
+    if(c==='g') return a.indexOf('g')>=0 || a.indexOf('s+g')>=0;
+    return a.indexOf(c)>=0;
+  }
   function paintRes(){
     var list=D.filter(function(d){
       if(st.b && d.b!==st.b) return false;
       if(st.m && d.id!==st.m) return false;
-      if(st.c && (d.cats||[]).indexOf(st.c)<0) return false;
+      if(!hasCat(d.cats,st.c)) return false;
       if(st.y && !covers(d,+st.y)) return false;
       return true;
     });
@@ -2146,7 +2156,6 @@ function screensBody(doc, en) {
         '<option value="s">' + (en ? 'Screen' : 'شاشة') + '</option>' +
         '<option value="g">' + (en ? 'Gauges' : 'عدادات') + '</option>' +
         '<option value="s+g">' + (en ? 'Screen + gauges' : 'شاشة + عدادات') + '</option>' +
-        '<option value="p">' + (en ? 'Piano Black' : 'بيانو بلاك') + '</option>' +
       '</select></label>' +
       '<label class="sel-f"><span class="sel-lbl">' + (en ? 'Year' : 'السنة') + '</span><select class="sel-inp" id="scrYear"><option value="">' + (en ? 'All years' : 'كل السنين') + '</option></select></label>' +
       '<button class="btn btn-primary" id="scrGo" type="button">' + (en ? 'See the kit' : 'شوف الكيت') + '</button>' +
