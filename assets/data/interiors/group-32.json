@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 5,
+ "count": 6,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -61,6 +61,19 @@
    "source_url": "https://commons.wikimedia.org/wiki/File:Bentley_Mulsanne_%E2%80%93_Innenraum,_30._August_2011,_D%C3%BCsseldorf.jpg",
    "evidence": "Commons file of a Mulsanne (2009-generation) cabin; the 2020-2022 cars carry the same dashboard and console. Replaces the car photo the row carried.",
    "note": "Credit line required by the licence; shown under the photo and on the credits page."
+  },
+  {
+   "model": "jetour-dashing-2023-2027",
+   "file": "assets/img/interiors/jetour-dashing-2023-2027.jpg",
+   "serve_as": "assets/img/interiors/jetour-dashing-2023-2027.jpg?v=2",
+   "supersedes": true,
+   "title": "2025 Jetour Dashing interior (Malaysia) 02",
+   "artist": "automachi",
+   "license": "CC BY 3.0",
+   "license_class": "licensed",
+   "source_url": "https://commons.wikimedia.org/wiki/File:2025_Jetour_Dashing_interior_(Malaysia)_02.png",
+   "evidence": "Commons file of a 2025 Dashing cabin (LHD, full dashboard and console), no watermark; replaces the car photo the row carried.",
+   "note": "Credit line required by the licence and shown under the photo and on the credits page."
   }
  ]
 }

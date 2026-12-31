@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 206,
+ "count": 205,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -296,26 +296,6 @@
     2021
    ],
    "note": "WL-generation Grand Cherokee L cabin; the 2022-2024 Grand Cherokee 4xe uses the same dashboard and console."
-  },
-  {
-   "model": "jetour-dashing-2023-2027",
-   "file": "assets/img/interiors/jetour-dashing-2023-2027.jpg",
-   "title": "Jetour Dashing 1.5T Limited 2024 (54587140781).jpg",
-   "artist": "RL GNZLZ",
-   "license": "CC BY-SA 2.0",
-   "license_class": "licensed",
-   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
-   "years_hit": [],
-   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 2.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
-   "provenance_url": "https://commons.wikimedia.org/wiki/File:Jetour_Dashing_1.5T_Limited_2024_(54587140781).jpg",
-   "kind": "real exterior photograph",
-   "view": "exterior",
-   "pixels": [
-    1200,
-    800
-   ],
-   "md5": "8f9cd12c1f1423c50e863669baa584e0",
-   "bytes": 309592
   },
   {
    "model": "jetour-t1-2025-2026",
@@ -3028,6 +3008,26 @@
    "duplicate_of_group": "group-32",
    "duplicate_of_file": "assets/img/interiors/group-32.json",
    "duplicate_note": "Superseded 31 Dec 2026: the row now carries a public-domain interior photo from group-32; this exterior stand-in is kept as history only."
+  },
+  {
+   "model": "jetour-dashing-2023-2027",
+   "file": "assets/img/interiors/jetour-dashing-2023-2027.jpg",
+   "title": "Jetour Dashing 1.5T Limited 2024 (54587140781).jpg",
+   "artist": "RL GNZLZ",
+   "license": "CC BY-SA 2.0",
+   "license_class": "licensed",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
+   "years_hit": [],
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 2.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:Jetour_Dashing_1.5T_Limited_2024_(54587140781).jpg",
+   "kind": "real exterior photograph",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "md5": "8f9cd12c1f1423c50e863669baa584e0",
+   "bytes": 309592
   }
  ]
 }

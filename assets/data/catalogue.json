@@ -45249,8 +45249,8 @@
        "piecesFrom": "drawing.legends.json"
       }
      ],
-     "interior": "assets/img/interiors/jetour-dashing-2023-2027.jpg",
-     "interiorKind": "car",
+     "interior": "assets/img/interiors/jetour-dashing-2023-2027.jpg?v=2",
+     "interiorKind": "photo",
      "pieces": [
       {
        "n": "1",
@@ -45290,9 +45290,9 @@
      ],
      "nameAr": "داشينج",
      "photoCredit": {
-      "ar": "Jetour Dashing 1.5T Limited 2024 — RL GNZLZ — 30 Mar 2025 — CC BY-SA 2.0 — Wikimedia Commons — cropped and resized",
-      "en": "Jetour Dashing 1.5T Limited 2024 — RL GNZLZ — 30 Mar 2025 — CC BY-SA 2.0 — Wikimedia Commons — cropped and resized",
-      "url": "https://commons.wikimedia.org/wiki/File:Jetour_Dashing_1.5T_Limited_2024_(54587140781).jpg"
+      "ar": "Jetour Dashing interior (Malaysia) — automachi — CC BY 3.0 — Wikimedia Commons",
+      "en": "Jetour Dashing interior (Malaysia) — automachi — CC BY 3.0 — Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:2025_Jetour_Dashing_interior_(Malaysia)_02.png"
      }
     },
     {
