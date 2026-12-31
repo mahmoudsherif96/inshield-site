@@ -7,11 +7,13 @@
    Secrets used: ADMIN_USER, ADMIN_PASS_HASH, SESSION_SECRET.
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
-import { loginPage, panelPage, LOGIN_JS, PANEL_JS, WARRANTY_JS, GARAGE_JS, INLINE_JS } from './ui.js';
+import { loginPage, panelPage, LOGIN_JS, PANEL_JS, ORDERS_JS, WARRANTY_JS, GARAGE_JS, INLINE_JS } from './ui.js';
 import { certViewHtml, CERT_VIEW_CSS } from './certview.js';
 import { buildPdfFromJpeg } from './certpdf.js';
 import { certPdfData } from './certdata.js';
 import { warrantyWindow, cairoToday } from './certdates.js';
+import { ordersList, ordersSave, ordersDelete, ordersCsv, publicOrder, ORDER_STATUSES, ORDER_SERVICES } from './orders.js';
+import { bookBody, BOOK_JS } from './book.js';
 import { piecesPhrase, homeBlocks, fillHome } from './ssr.js';
 import { validateSlides, replaceSlider, KINDS as SLIDE_KINDS, MAX_SLIDES } from './slides.js';
 import { validateFaq, replaceFaq, MAX_FAQ } from './faq.js';
@@ -146,6 +148,8 @@ export const PERMS = [
   { id: 'home.publish', ar: 'نشر أقسام الرئيسية', desc: 'ينشر تعديل الأقسام على الموقع.', ownerOnly: true },
   { id: 'texts.edit', ar: 'نصوص الموقع', desc: 'يعدّل أي كلام ظاهر على الموقع من مكان واحد: عناوين، أزرار، فوتر، صفحات، أسئلة، ورسايل الواتساب. التعديل بيبان على الموقع فورًا.' },
   { id: 'texts.publish', ar: 'تثبيت نصوص الموقع', desc: 'يسجّل تعديلات النصوص في الريبو عشان تفضل بعد أي ديبلوي.', ownerOnly: true },
+  { id: 'orders.read', ar: 'الطلبات والحجوزات', desc: 'يشوف الطلبات اللي جاية من الموقع، والحالة بتاعة كل طلب، وينزّل الشيت. قراءة وتعديل الحالة.' },
+  { id: 'orders.manage', ar: 'إضافة طلب أو حذفه', desc: 'يضيف طلب بالإيد (طلب جاي على التليفون أو واتساب) أو يشيل طلب.' },
   { id: 'team.manage', ar: 'المستخدمين والصلاحيات', desc: 'يضيف حد ويحدد هو يشوف إيه، ويغيّر صلاحياته، ويشيله.' }
 ];
 export const PERM_IDS = PERMS.map(function (p) { return p.id; });
@@ -219,6 +223,10 @@ export const ROUTE_PERMS = {
   'POST backup/run': ['brands.publish'],
   /* سجل الضمان: بيانات عملا - بتتخزن في التخزين بس، ومش بتتكتب في الريبو
      العام ولا في نسخة الاحتياط اللي على فرع عام. */
+  'GET orders': ['orders.read'],
+  'POST orders/save': ['orders.read'],
+  'POST orders/delete': ['orders.manage'],
+  'GET orders/export': ['orders.read'],
   'GET warranty': ['cars.edit'],
   'POST warranty/save': ['cars.edit'],
   'POST warranty/delete': ['cars.edit'],
@@ -1712,7 +1720,7 @@ function screenItemBody(card, en) {
   h += '<div class="screens-cta">' +
     '<a class="btn" id="scrwa" data-base="' + esc(wa) + '" data-model="' + esc(brand + ' ' + card.model + (yrs ? ' ' + yrs : '')) + '" href="' + wa + '" target="_blank" rel="noopener">' + t.wa + '</a>' +
     '<a class="btn ghost" href="/#shipping">' + t.ship + '</a>' +
-    '<a class="btn ghost" href="/#contact">' + t.fit2 + '</a>' +
+    '<a class="btn ghost" href="/book?model=' + encodeURIComponent(brand + ' ' + card.model) + '">' + t.fit2 + '</a>' +
     '</div>';
   return h + '</article>';
 }
@@ -3899,6 +3907,47 @@ async function api(request, env, url, ctx) {
 
   /* تشغيل النسخة الاحتياطية بالإيد. نفس اللي الكرون بيعمله، والزرار ده موجود
      عشان تتأكد إنها شغالة من غير ما تستنى ٦ ساعات. */
+  /* ---- سجل الطلبات والحجوزات ---- */
+  if (path === 'orders' && method === 'GET') {
+    const items = await ordersList(env);
+    items.sort(function (a, b) { return String(b.at || '').localeCompare(String(a.at || '')); });
+    const counts = {};
+    ORDER_STATUSES.forEach(function (st) { counts[st.id] = 0; });
+    items.forEach(function (r) { const k = String(r.status || 'new'); counts[k] = (counts[k] || 0) + 1; });
+    return jsonResp({ ok: true, items: items, count: items.length, counts: counts, statuses: ORDER_STATUSES, services: ORDER_SERVICES });
+  }
+  if (path === 'orders/save' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const item = (body && body.item) || {};
+    if (!String(item.id || '').trim()) {
+      const miss = ['name', 'phone'].filter(function (k) { return !String(item[k] || '').trim(); });
+      if (miss.length) return jsonResp({ ok: false, error: 'الاسم والتليفون مطلوبين' }, 400);
+    }
+    const rec = await ordersSave(env, item, (body && body.id) || item.id);
+    return jsonResp({ ok: true, item: rec });
+  }
+  if (path === 'orders/delete' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    const gone = await ordersDelete(env, (body && body.id) || url.searchParams.get('id'));
+    if (!gone) return jsonResp({ ok: false, error: 'الطلب مش موجود' }, 404);
+    return jsonResp({ ok: true });
+  }
+  if (path === 'orders/export' && method === 'GET') {
+    const items = await ordersList(env);
+    items.sort(function (a, b) { return String(b.at || '').localeCompare(String(a.at || '')); });
+    const csv = ordersCsv(items);
+    const name = 'inshield-orders-' + cairoToday() + '.csv';
+    return new Response(csv, { status: 200, headers: {
+      'content-type': 'text/csv; charset=utf-8',
+      'content-disposition': 'attachment; filename="' + name + '"',
+      'cache-control': 'no-store'
+    } });
+  }
+
   /* ---- سجل الضمان ---- */
   /* بيانات عملا: بتتخزن في التخزين بس (warranty:v1). مفيش كوميت في الريبو
      العام ومفيش نسخة على فرع backup - الاتنين عامّين. النسخة اللي عنده هي
@@ -5100,7 +5149,7 @@ function xmlEscape(s) {
 
 /* كل صفحة في الموقع، من الكتالوج المدمج (الريبو + اللوحة). */
 function sitemapRoutes(data, base, sections, guidePaths, screenCards) {
-  const routes = ['/', '/brands', '/models', '/screens', '/electric', '/material', '/work', '/about', '/privacy', '/terms', '/credits', '/garage', '/warranty'];
+  const routes = ['/', '/brands', '/models', '/screens', '/electric', '/material', '/work', '/about', '/privacy', '/terms', '/credits', '/garage', '/warranty', '/book'];
   for (const gp of (Array.isArray(guidePaths) ? guidePaths : GUIDE_PATHS)) if (routes.indexOf(gp) < 0) routes.push(gp);
   const years = {};
   for (const b of (data.brands || [])) {
@@ -5893,6 +5942,7 @@ async function handleRequest(request, env, ctx) {
         return new Response(JSON.stringify({ handles: pd.handles || {}, allOff: !!pd.allOff }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache' } });
       }
       if (path.startsWith('/api/admin/')) return await api(request, env, url, ctx);
+      if (path === '/api/order' && request.method === 'POST') return await publicOrder(request, env, clientIp(request));
       if (path === '/api/view' && request.method === 'POST') return await recordView(request, env, ctx);
       /* نقرة على واتساب. مفيش أي بيانات عن الشخص: ماركة وموديل الصفحة وبس،
          زي عدّاد الفتح بالظبط. وأي فشل هنا بيترجع 204 برضه — النقرة بتكمل. */
@@ -5927,8 +5977,8 @@ async function handleRequest(request, env, ctx) {
       if (path === '/admin-inline.js') {
         return new Response(INLINE_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=600' } });
       }
-      if (path === '/admin-login.js' || path === '/admin-panel.js') {
-        return new Response(path === '/admin-login.js' ? LOGIN_JS : PANEL_JS, {
+      if (path === '/admin-login.js' || path === '/admin-panel.js' || path === '/admin-orders.js') {
+        return new Response(path === '/admin-login.js' ? LOGIN_JS : (path === '/admin-orders.js' ? ORDERS_JS : PANEL_JS), {
           headers: {
             'content-type': 'application/javascript; charset=utf-8',
             'cache-control': 'no-store',
@@ -5991,6 +6041,23 @@ async function handleRequest(request, env, ctx) {
       if (path === '/' || path === '/index.html') return await homePage(env, request, path, memo);
       /* صفحة فحص الضمان: صفحة عامة، بنفس الهيدر والفوتر. السكربت بتاعها ملف
          منفصل عشان سياسة المحتوى ما بتسمحش بسكربت جوّه الصفحة. */
+      if (path === '/book') {
+        const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString(), { headers: request.headers }));
+        let html = await assetRes.text();
+        const before = html;
+        html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
+        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + bookBody(wantsEn(request)) + '</section>');
+        html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
+        if (html === before) return new Response('book shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
+        html = html.replace('<html', '<html data-static-page="1"');
+        html = shellLang(html, wantsEn(request));
+        if (html.indexOf('/book.js') < 0) html = html.replace('</body>', '<script src="/book.js" defer></script></body>');
+        return new Response(injectHead(html, {
+          title: wantsEn(request) ? 'Book a fitting - InShield' : 'احجز تركيب - InShield',
+          desc: wantsEn(request) ? 'Send the car and your number and we call you back to confirm.' : 'اكتب عربيتك ورقمك وإحنا بنكلمك نأكد اليوم والسعر.',
+          image: url.origin + '/assets/img/og/inshield-share-1200x630.jpg'
+        }, url.origin + '/book', false), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400' } });
+      }
       if (path === '/warranty') {
         const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString(), { headers: request.headers }));
         let html = await assetRes.text();
@@ -6080,6 +6147,9 @@ async function handleRequest(request, env, ctx) {
       }
       if (path === '/garage.js') {
         return new Response(GARAGE_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' } });
+      }
+      if (path === '/book.js') {
+        return new Response(BOOK_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=600' } });
       }
       if (path === '/warranty-check.js') {
         return new Response(WARRANTY_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' } });
