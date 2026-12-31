@@ -1373,3 +1373,10 @@ html body #mFilter .bi-en,
 html body .models-bar #mFilter,
 html body .models-bar #mFilter span{color:#fff !important}
 html body #mFilter svg{stroke:#fff !important;fill:none !important}
+/* اللون كان متثبت بـ-webkit-text-fill-color، فالـcolor لوحده مش كفاية */
+html body #mFilter,
+html body #mFilter span,
+html body #mFilter .bi,
+html body #mFilter .bi-en,
+html body .models-bar #mFilter,
+html body .models-bar #mFilter span{color:#fff !important;-webkit-text-fill-color:#fff !important}
