@@ -6,8 +6,8 @@
     {
       "id": "s1",
       "kind": "photo",
-      "img": "assets/img/hero/slide-interior-m.jpg",
-      "imgD": "assets/img/hero/slide-interior-d.jpg",
+      "img": "assets/img/hero/slide-car-v2-m.jpg",
+      "imgD": "assets/img/hero/slide-car-v2-d.jpg",
       "alt": "InShield",
       "w": 1080,
       "h": 1350,
@@ -36,8 +36,8 @@
     {
       "id": "s2",
       "kind": "service-ship",
-      "img": "assets/img/hero/slide-ship-m.jpg",
-      "imgD": "assets/img/hero/slide-ship-d.jpg",
+      "img": "assets/img/hero/slide-ship-v2-m.jpg",
+      "imgD": "assets/img/hero/slide-ship-v2-d.jpg",
       "alt": "",
       "w": 1080,
       "h": 1350,
