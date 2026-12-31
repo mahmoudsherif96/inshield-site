@@ -3325,7 +3325,19 @@
       if (!card) return;
       img.__fbTried = 1;
       var h = card.getAttribute('data-h') || '';
-      if (h && CARD_SET[h]) { img.src = '/assets/img/cards2/' + h + '.webp'; return; }
+      /* المعالج التاني (اللي بيقرا data-full) بيخفي الصورة ويضيف is-nocard
+         لما الصورة تفشل، فالكارت كان بيبقى مربع أبيض فاضي. بنشيل data-full
+         قبل ما نبدّل الصورة عشان يعدّي، والرسم يفضل ظاهر على أرض غامقة. */
+      if (h && CARD_SET[h]) {
+        img.removeAttribute('data-full');
+        img.removeAttribute('data-retried');
+        img.classList.add('mc-fb');
+        img.style.visibility = '';
+        img.src = '/assets/img/cards2/' + h + '.webp';
+        return;
+      }
+      img.removeAttribute('data-full');
+      img.removeAttribute('data-retried');
       img.style.display = 'none';
       if (!card.querySelector('.mc-noimg')) {
         var s2 = document.createElement('span');
