@@ -6030,6 +6030,11 @@ export const PARTS_JS = String.raw`(function(){
     if(window.showArea)showArea(area);
     var b=document.querySelector('#anav [data-go="'+area+'"]');
     if(b){b.classList.add('on');}
+    /* الشاشة اللي بتتفتح من صف في الفهرس لازم يبقى معاها زرار «الرئيسية»،
+       وإلا الزائر بيفضل واقف في شاشة ما يعرفش يرجع منها. */
+    var rb=document.getElementById('rooms'); if(rb)rb.hidden=true;
+    var hb=document.getElementById('homebar'); if(hb)hb.hidden=false;
+    if(window.panelAfterShow)window.panelAfterShow(area);
     window.scrollTo(0,0);
   }
 
