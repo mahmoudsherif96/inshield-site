@@ -473,9 +473,14 @@ function creditsBlock(cat) {
     for (const m of (b.models || [])) {
       const c = m.photoCredit;
       if (!c || !(c.ar || c.en)) continue;
-      const label = ((b.ar || b.name || '') + ' ' + (m.ar || m.name || '')).trim();
-      const txt = c.ar || c.en;
-      cabinItems.push('<li><b>' + esc(label) + '</b> — ' + esc(txt) +
+      /* السطر بيتكتب بالعربي والإنجليزي مع بعض، والـCSS بيوري لغة الصفحة
+         بس. الصور اللي مالهاش مصدر مسجل مالهاش سطر هنا. */
+      const labelAr = ((b.ar || b.name || '') + ' ' + (m.ar || m.name || '')).trim();
+      const labelEn = ((b.name || b.ar || '') + ' ' + (m.name || m.ar || '')).trim() + ' interior protection kit';
+      const txtAr = c.ar || c.en;
+      const txtEn = c.en || c.ar;
+      cabinItems.push('<li><b><span class="c-ar">' + esc(labelAr) + '</span><span class="c-en">' + esc(labelEn) + '</span></b>' +
+        ' — <span class="c-ar">' + esc(txtAr) + '</span><span class="c-en">' + esc(txtEn) + '</span>' +
         (c.url ? ' — <a href="' + esc(c.url) + '" target="_blank" rel="noopener nofollow">Wikimedia Commons</a>' : '') + '</li>');
     }
   }
@@ -491,6 +496,8 @@ function creditsBlock(cat) {
   }).join('');
   return pageOpen(
     crumb([['/', 'الرئيسية', 'crumb.home'], [null, 'حقوق الصور', 'cred.h1']]) +
+    '<style>.cred-list .c-en{display:none}html[lang="en"] .cred-list .c-en{display:inline}' +
+      'html[lang="en"] .cred-list .c-ar{display:none}</style>' +
     '<div class="m-head"><h1 data-i18n="cred.h1">حقوق الصور</h1></div>' +
 
     body +
