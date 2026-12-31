@@ -1,8 +1,8 @@
 {
- "version": 12,
+ "version": 13,
  "updated": "2026-12-31",
  "note": "كروت الكيت الجديدة (ستايل ٣٠ ديسمبر). الـhandle هنا هو الوحيد اللي بيعرض كارت على صفحة الموديل. الملف: assets/img/cards2/<handle>.webp",
- "count": 599,
+ "count": 600,
  "handles": [
   "acura-adx-2025-2027-interior-protection-kit-pre-cut-film",
   "acura-integra-2023-2027-interior-protection-kit",
@@ -109,6 +109,7 @@
   "bmw-i5-2024-2027-interior-protection-kit",
   "bmw-i7-interior-protection-kit-2023-2024",
   "bmw-ix-interior-protection-kit-2022-2025",
+  "bmw-ix1-interior-protection-kit-2023-2027",
   "bmw-ix2-2024-interior-protection-kit",
   "bmw-m2-2023-2025-interior-protection-kit",
   "bmw-m3-cs-2023-2024-interior-protection-kit",
