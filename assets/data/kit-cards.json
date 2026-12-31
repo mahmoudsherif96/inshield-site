@@ -1,8 +1,8 @@
 {
- "version": 21,
+ "version": 22,
  "updated": "2026-12-31",
  "note": "كروت الكيت الجديدة (ستايل ٣٠ ديسمبر). الـhandle هنا هو الوحيد اللي بيعرض كارت على صفحة الموديل. الملف: assets/img/cards2/<handle>.webp",
- "count": 621,
+ "count": 624,
  "handles": [
   "acura-adx-2025-2027-interior-protection-kit-pre-cut-film",
   "acura-integra-2023-2027-interior-protection-kit",
@@ -554,6 +554,9 @@
   "seal-06-gt-ev-2024-interior-protection-kit-pre-cut-film",
   "seal-ev-2025-interior-protection-kit-pre-cut-film",
   "sealion-05-ev-2025-interior-protection-kit-pre-cut-film",
+  "seat-ibiza-2026-2027-interior-protection-kit",
+  "seat-leon-2021-2027-interior-protection-kit",
+  "seat-tarraco-2021-2023-interior-protection-kit",
   "skoda-enyaq-iv-interior-protection-kit-2021-2024",
   "skoda-karoq-protection-kit-2018-2026",
   "skoda-kodiaq-interior-protection-kit-2025-2027",
