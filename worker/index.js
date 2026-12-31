@@ -7245,20 +7245,57 @@ async function runKvBackup(env) {
 }
 
 /* ---- زينة رأس السنة ٢٠٢٧ (موسمية) ----
-   زينة CSS بس: إطار ذهبي رفيع على أطراف الصفحة وخط ذهبي فوق، من غير أي صورة
-   أو جافاسكريبت، فمفيش وزن على الموبايل ومفيش حاجة بتغطي نص أو زر (كل العناصر
-   pointer-events:none وبره منطقة المحتوى). لو الجهاز طالب تقليل الحركة، الوهج
-   بيتوقف. بتتحقن لكل صفحة HTML من مكان واحد. */
+   زينة باينة: شريط زينة (bunting) فوق كل صفحة، كورنرات مزخرفة في الأركان
+   العليا، لمعة خفيفة، وسطر تهنئة جوه الشريط نفسه. كل العناصر pointer-events:none
+   والشريط في مساحة الصفحة مش فوقها (مش fixed)، فمفيش حاجة بتغطي زر أو نص،
+   ومفيش سكرول أفقي. الحركة بتقف لو الجهاز طالب تقليل الحركة. */
+
+/* الشريط: خيط بيتقوّس شوية وعليه مثلثات بالتبادل ذهبي/أخضر وكرات صغيرة. */
+function nyBunting() {
+  const W = 1200, H = 56, N = 16;
+  let tri = '';
+  for (let i = 0; i < N; i++) {
+    const x = 20 + i * ((W - 40) / (N - 1));
+    const dip = Math.sin((i / (N - 1)) * Math.PI) * 14;
+    const y = 8 + dip;
+    const gold = i % 2 === 0;
+    const fill = gold ? '#d4b45a' : '#8CC63E';
+    tri += '<polygon points="' + (x - 13) + ',' + y + ' ' + (x + 13) + ',' + y + ' ' + x + ',' + (y + 26) + '" fill="' + fill + '" opacity="' + (gold ? '0.95' : '0.85') + '"/>'
+      + '<circle cx="' + x + '" cy="' + (y - 3) + '" r="2.6" fill="#efe1b0" opacity="0.9"/>';
+  }
+  return '<svg class="ny27-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">'
+    + '<path d="M0,10 Q' + (W / 4) + ',26 ' + (W / 2) + ',18 T' + W + ',10" stroke="#d4b45a" stroke-width="2" fill="none" opacity="0.75"/>'
+    + tri + '</svg>';
+}
+
+/* كورنر مزخرف: فرع صغير بكرات ولمعة، بيتحط في الركن العلوي يمين وشمال. */
+function nyCorner() {
+  return '<svg viewBox="0 0 64 64" aria-hidden="true">'
+    + '<path d="M2,2 L26,2 M2,2 L2,26" stroke="#d4b45a" stroke-width="2.5" fill="none" opacity="0.9"/>'
+    + '<path d="M10,10 q14,4 20,14" stroke="#8CC63E" stroke-width="2" fill="none" opacity="0.85"/>'
+    + '<circle cx="26" cy="8" r="3.4" fill="#d4b45a"/><circle cx="8" cy="26" r="3.4" fill="#8CC63E"/>'
+    + '<circle cx="33" cy="24" r="2.4" fill="#efe1b0"/><circle cx="24" cy="33" r="2.4" fill="#efe1b0"/>'
+    + '</svg>';
+}
+
 const SEASON_CSS = '<style id="ny27-css">'
-  + '#ny27-frame{position:fixed;inset:10px;border:1px solid rgba(212,180,90,.34);border-radius:16px;pointer-events:none;z-index:2147483000}'
-  + '#ny27-frame:before{content:"";position:absolute;inset:-1px -1px auto -1px;height:3px;border-radius:16px 16px 0 0;background:linear-gradient(90deg,rgba(212,180,90,0),#d4b45a 16%,#efe1b0 50%,#d4b45a 84%,rgba(212,180,90,0));animation:ny27glow 7s ease-in-out infinite}'
-  + '#ny27-frame:after{content:"";position:absolute;inset:auto -1px -1px -1px;height:1px;background:linear-gradient(90deg,transparent,rgba(140,198,62,.45),transparent)}'
-  + '@keyframes ny27glow{0%,100%{opacity:.72}50%{opacity:1}}'
-  + '@media (max-width:640px){#ny27-frame{inset:5px;border-radius:10px}#ny27-frame:before{height:2px;border-radius:10px 10px 0 0}}'
-  + '@media (prefers-reduced-motion:reduce){#ny27-frame:before{animation:none}}'
+  + '#ny27-band{position:relative;z-index:60;pointer-events:none;height:56px;background:linear-gradient(180deg,rgba(212,180,90,.10),rgba(212,180,90,0));overflow:hidden}'
+  + '#ny27-band .ny27-svg{display:block;width:100%;height:56px}'
+  + '#ny27-band .ny27-greet{position:absolute;inset-inline-start:18px;top:50%;transform:translateY(-50%);font:700 13px/1 system-ui,sans-serif;letter-spacing:.02em;color:#0d0d0d;background:linear-gradient(135deg,#efe1b0,#d4b45a);padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.28);white-space:nowrap}'
+  + '#ny27-c1,#ny27-c2{position:fixed;top:0;width:64px;height:64px;pointer-events:none;z-index:2147483000;opacity:.95}'
+  + '#ny27-c1{inset-inline-start:6px}#ny27-c2{inset-inline-end:6px;transform:scaleX(-1)}'
+  + '#ny27-frame{position:fixed;inset:10px;border:2px solid rgba(212,180,90,.55);border-radius:16px;pointer-events:none;z-index:2147482999;box-shadow:inset 0 0 18px rgba(212,180,90,.10)}'
+  + '#ny27-frame:before{content:"";position:absolute;inset:-2px -2px auto -2px;height:3px;border-radius:16px 16px 0 0;background:linear-gradient(90deg,rgba(212,180,90,0),#d4b45a 16%,#efe1b0 50%,#d4b45a 84%,rgba(212,180,90,0));animation:ny27glow 6s ease-in-out infinite}'
+  + '#ny27-band .ny27-svg polygon,#ny27-band .ny27-svg circle{animation:ny27spark 5.5s ease-in-out infinite}'
+  + '#ny27-band .ny27-svg polygon:nth-child(3n){animation-delay:.9s}#ny27-band .ny27-svg polygon:nth-child(4n){animation-delay:1.8s}'
+  + '@keyframes ny27glow{0%,100%{opacity:.65}50%{opacity:1}}'
+  + '@keyframes ny27spark{0%,100%{opacity:.72}50%{opacity:1}}'
+  + '@media (max-width:640px){#ny27-band{height:40px}#ny27-band .ny27-svg{height:40px}#ny27-band .ny27-greet{font-size:11px;padding:5px 9px;inset-inline-start:8px}#ny27-c1,#ny27-c2{width:40px;height:40px}#ny27-frame{inset:5px;border-width:2px;border-radius:10px}#ny27-frame:before{height:2px;border-radius:10px 10px 0 0}}'
+  + '@media (prefers-reduced-motion:reduce){#ny27-frame:before,#ny27-band .ny27-svg polygon,#ny27-band .ny27-svg circle{animation:none}}'
   + '</style>';
-/* مفيش أي عنصر بيتحط فوق المحتوى: إطار وخط ذهبي على أطراف الشاشة بس. */
-const SEASON_MARK = '<div id="ny27-frame" aria-hidden="true"></div>';
+const SEASON_MARK = '<div id="ny27-band" aria-hidden="true">' + nyBunting() + '<span class="ny27-greet">كل سنة وأنتم طيبين · ٢٠٢٧</span></div>'
+  + '<span id="ny27-c1" aria-hidden="true">' + nyCorner() + '</span><span id="ny27-c2" aria-hidden="true">' + nyCorner() + '</span>'
+  + '<div id="ny27-frame" aria-hidden="true"></div>';
 
 async function withSeason(request, res) {
   try {
