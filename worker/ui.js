@@ -352,6 +352,10 @@ document.getElementById('pwf').addEventListener('submit',async function(ev){
     e.textContent='';
     toast('اتغيرت. أي جهاز تاني اتعمله خروج.');
     document.getElementById('pwf').reset();
+    /* لو ده كان تغيير الباسورد المؤقتة، الشاشة كانت مقفولة: نعيد التحميل
+       عشان كل الأقسام ترجع تظهر من غير ما يحتاج يعمل حاجة تانية. */
+    var mc=document.getElementById('mcbanner');
+    if(mc&&!mc.hidden){ location.reload(); return; }
   } else { e.textContent=j.error||'مش عارف أغيّرها'; }
   b.disabled=false;
 });
@@ -3399,10 +3403,20 @@ function showForceChange(){
   [].forEach.call(document.querySelectorAll('.area'),function(a){a.classList.remove('on');});
   var nv=document.getElementById('anav');
   if(nv)nv.hidden=true;
+  /* كارت «بيانات الدخول» جوه قسم «الناس والإعدادات»، مش جوه «الإعدادات».
+     قبل كده كنا بنفتح القسم الغلط، فالفورم يفضل مخفي والشريط يقول «الفورم تحت»
+     وهو مش موجود — البانل بيقفل على نفسه. دلوقتي بنفتح القسم اللي فيه الكارت
+     نفسه، وبنخفي باقي كروته. */
   var c=document.getElementById('credcard');
-  var ac=document.querySelector('.area[data-area="settings"]');
-  if(ac)ac.classList.add('on');
-  if(c){c.hidden=false;c.scrollIntoView({block:'start'});}
+  if(c){
+    var area=c.closest('.area');
+    if(area){
+      area.classList.add('on');
+      [].forEach.call(area.querySelectorAll('section.card'),function(sec){ if(sec!==c) sec.hidden=true; });
+    }
+    c.hidden=false;
+    c.scrollIntoView({block:'start'});
+  }
 }
 
 /* ---- المستخدمين والصلاحيات ---- */
