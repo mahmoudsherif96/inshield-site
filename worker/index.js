@@ -204,7 +204,10 @@ export const ROUTE_PERMS = {
   'POST brands/add': ['cars.add'],
   'POST models/delete': ['cars.remove'],
   'POST models': ['cars.add'],
-  'POST upload': ['cars.add', 'cars.media', 'cars.pieces', 'slider.edit', 'gallery.edit', 'brands.edit'],
+  'POST upload': ['cars.add', 'cars.media', 'cars.pieces', 'slider.edit', 'gallery.edit', 'brands.edit', 'theme.edit'],
+  'GET logo': ['theme.edit', 'theme.publish'],
+  'POST logo': ['theme.edit'],
+  'POST logo/reset': ['theme.edit'],
   'POST delete': ['cars.add', 'cars.remove'],
   'POST publish': ['cars.publish'],
   'POST unpublish': ['cars.publish'],
@@ -3613,6 +3616,23 @@ async function homePage(env, request, path, memo) {
   });
 }
 
+/* لوجو الموقع: صاحب الموقع يرفع لوجو من اللوحة، والملف بيتخدم مكان اللوجو
+   الأصلي على نفس مساره — فالهيدر والفوتر وصفحة العربية والمعاينات كلهم
+   بياخدوا اللوجو الجديد من غير أي لمس للـHTML أو للرندر. */
+const LOGO_PATHS = ['/assets/img/logo.webp', '/assets/img/logo-head.png', '/assets/img/logo-lock.png', '/assets/img/logo-lockup.png'];
+async function logoOverride(env) {
+  try {
+    const doc = await kvJson(env, 'branding:v1');
+    const f = doc && doc.logo;
+    if (!f) return null;
+    const buf = await env.CATALOGUE_KV.get('img:' + f, 'arrayBuffer');
+    if (!buf || !buf.byteLength) return null;
+    const ext = String(f).split('.').pop().toLowerCase();
+    const type = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : ext === 'svg' ? 'image/svg+xml' : 'image/jpeg';
+    return new Response(buf, { headers: { 'content-type': type, 'cache-control': 'public, max-age=300', 'x-logo': 'custom' } });
+  } catch (e) { return null; }
+}
+
 async function serveKit(env, request, path) {
   /* المفتاح في التخزين هو اسم الملف بس، والمسار ممكن يكون صفحات أو صور صالون. */
   const file = decodeURIComponent(String(path).split('/').pop() || '');
@@ -4152,8 +4172,34 @@ async function apiInner(request, env, url, ctx) {
     });
   }
 
-  if (path === 'unpublish' && method === 'POST') {
+  /* لوجو الموقع: رفع/قراءة/رجوع للأصلي. الملف نفسه بيتخزن بمفتاح img:<file>
+     زي أي صورة بترتفع من اللوحة، وهنا بنحفظ بس اسم الملف. */
+  if (path === 'logo' && method === 'GET') {
+    const doc = await kvJson(env, 'branding:v1').catch(function () { return null; });
+    return jsonResp({ ok: true, logo: (doc && doc.logo) || '', url: doc && doc.logo ? '/assets/img/banners/' + doc.logo : '' });
+  }
+  if (path === 'logo' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
     let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const file = String((body && body.file) || '').trim();
+    if (!file || !/^admin-[a-z0-9-]+\.(png|jpe?g|webp|svg)$/i.test(file)) return jsonResp({ ok: false, error: 'ارفع صورة اللوجو الأول' }, 400);
+    try { await env.CATALOGUE_KV.put('branding:v1', JSON.stringify({ logo: file, at: new Date().toISOString() })); }
+    catch (e) { return jsonResp({ ok: false, error: 'مش قادر أحفظ اللوجو دلوقتي' }, 503); }
+    kvMemBust('branding:v1');
+    try { await bumpContentRev(env); } catch (e) {}
+    return jsonResp({ ok: true, logo: file, url: '/assets/img/banners/' + file });
+  }
+  if (path === 'logo/reset' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    try { await env.CATALOGUE_KV.delete('branding:v1'); }
+    catch (e) { return jsonResp({ ok: false, error: 'مش قادر أرجّع اللوجو الأصلي دلوقتي' }, 503); }
+    kvMemBust('branding:v1');
+    try { await bumpContentRev(env); } catch (e) {}
+    return jsonResp({ ok: true, logo: '' });
+  }
+
+  if (path === 'unpublish' && method === 'POST') {    let body = {};
     try { body = await request.json(); } catch (e) {}
     const handle = String(body.handle || '');
     const repoDoc = await readRepoModels(env, request);
@@ -8223,6 +8269,8 @@ async function handleRequest(request, env, ctx) {
       if (path.startsWith('/assets/img/brands/admin-')) return await serveKit(env, request, path);
       /* بانرات رفعها من اللوحة: نفس التخزين، بادئة لوحدها. */
       if (path.startsWith('/assets/img/banners/admin-')) return await serveKit(env, request, path);
+      /* لوجو مرفوع من اللوحة: بيتخدم مكان اللوجو الأصلي على نفس مساره. */
+      if (LOGO_PATHS.indexOf(path) > -1) { const lo = await logoOverride(env); if (lo) return lo; }
       /* فيديوهات اللوحة (mp4/mov/webm) في R2 ببادئة v- — بتتخدم بنفس الدالة
          عشان الـRange يشتغل على الموبايل، من أي مسار اتحفظ عليه. */
       if (path.startsWith('/assets/media/v-') || path.startsWith('/assets/img/banners/v-') || path.startsWith('/assets/img/hero/v-')) return await serveKit(env, request, path);

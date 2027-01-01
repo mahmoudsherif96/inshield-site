@@ -147,6 +147,53 @@ function clearStorageBanner(){var old=document.getElementById('storedown');if(ol
     });
   };
 })();
+
+/* لوجو الموقع: رفع صورة، معاينة، ورجوع للأصلي. الملف بيتخدم مكان اللوجو
+   الأصلي على نفس مساره، فالهيدر والفوتر وصفحة العربية بياخدوه على طول. */
+(function(){
+  function el(id){return document.getElementById(id);}
+  function say(m){var s=el('logostate');if(s)s.textContent=m||'';}
+  function bad(m){var e=el('logoerr');if(e)e.textContent=m||'';}
+  function paint(url){
+    var p=el('logoprev');if(!p)return;
+    p.innerHTML=url?'<img src="'+url+'" alt="" style="max-width:220px;max-height:110px;background:#fff;border-radius:10px;padding:8px">':'<span class="muted">مفيش لوجو مرفوع — الموقع شغال باللوجو الأصلي.</span>';
+  }
+  async function loadLogo(){
+    if(!el('logodrop'))return;
+    bad('');say('بقرا…');
+    try{
+      var r=await fetch('/api/admin/logo',{headers:{'x-inshield':'1'}});var j=await r.json();
+      if(!j||!j.ok){say('');bad('مش قادر أقرا اللوجو دلوقتي');return;}
+      paint(j.url||'');say(j.logo?'اللوجو المرفوع شغال على الموقع':'');
+    }catch(e){say('');bad('مش قادر أقرا اللوجو دلوقتي');}
+  }
+  document.addEventListener('panel-area',function(e){if(e&&e.detail==='zina')setTimeout(loadLogo,60);},false);
+  document.addEventListener('change',async function(ev){
+    var inp=ev.target;
+    if(!inp||inp.id!=='logofile'||!inp.files||!inp.files[0])return;
+    var f=inp.files[0];bad('');say('برفع…');
+    try{
+      var up=await fetch('/api/admin/upload?dest=brand',{method:'POST',headers:{'content-type':f.type||'application/octet-stream','x-inshield':'1'},body:f});
+      var uj=await up.json();
+      if(!uj||!uj.ok){say('');bad((uj&&uj.error)||'الرفع فشل');return;}
+      var sv=await fetch('/api/admin/logo',{method:'POST',headers:{'content-type':'application/json','x-inshield':'1'},body:JSON.stringify({file:uj.file})});
+      var sj=await sv.json();
+      if(!sj||!sj.ok){say('');bad((sj&&sj.error)||'مش قادر أحفظ اللوجو');return;}
+      paint(sj.url);say('اللوجو اتغير على الموقع ✓');
+    }catch(e2){say('');bad('الرفع وقف في النص، جرّب تاني');}
+  },false);
+  document.addEventListener('click',async function(ev){
+    var b=ev.target&&ev.target.closest?ev.target.closest('#logoreset'):null;
+    if(!b)return;
+    bad('');say('برجع الأصلي…');
+    try{
+      var r=await fetch('/api/admin/logo/reset',{method:'POST',headers:{'content-type':'application/json','x-inshield':'1'},body:'{}'});
+      var j=await r.json();
+      if(!j||!j.ok){say('');bad((j&&j.error)||'مش قادر أرجّع اللوجو');return;}
+      paint('');say('رجعنا اللوجو الأصلي ✓');
+    }catch(e){say('');bad('مش قادر أرجّع اللوجو دلوقتي');}
+  },false);
+})();
 async function load(){
   var s=await api('state');
   if(!s||!s.ok){return null;}
@@ -4653,6 +4700,17 @@ border-radius:12px;padding:10px;background:var(--panel)}
     </section>
   </div>
   <div class="area" data-area="zina">
+    <section class="card" data-perm="theme.edit">
+      <h2>لوجو الموقع</h2>
+      <p class="muted" style="margin:0 0 12px">ارفع صورة اللوجو وهيظهر في الهيدر والفوتر وصفحة العربية على طول، من غير أي كود. الأفضل صورة بخلفية شفافة (PNG أو WebP).</p>
+      <div class="drop2" id="logodrop">دوس هنا واختار صورة اللوجو<input id="logofile" type="file" accept="image/png,image/webp,image/jpeg,image/svg+xml" hidden></div>
+      <div id="logoprev" style="margin-top:10px"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
+        <button class="ghost" id="logoreset" type="button">رجّع اللوجو الأصلي</button>
+        <span class="muted" id="logostate"></span>
+      </div>
+      <p class="err" id="logoerr"></p>
+    </section>
     <section class="card" data-perm="theme.edit,theme.publish,fonts.edit,fonts.publish">
       <h2>شكل الموقع</h2>
       <p class="muted" style="margin:0 0 12px">الألوان والخطوط والمسافات واستدارة الكروت وأحجام الخط، في مكان واحد. عدّل، دوس «شوفها الأول» تعاين قبل النشر، وبعدين «انشر على الموقع».</p>
