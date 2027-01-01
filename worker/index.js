@@ -2084,7 +2084,10 @@ body.has-pagebg #view-app .scr-pick #scrChips .scr-chip[aria-pressed="true"],
 body.has-pagebg #view-app .scr-pick .scr-cats .scr-chip.on,
 body.has-pagebg #view-app .scr-pick .scr-cats .scr-chip[aria-pressed="true"]{color:#0b6b31 !important;background:#e8f7ee !important;border-color:#2f9e5f !important}
 body.has-pagebg #view-app .scr-pick .scr-hint,
-body.has-pagebg #view-app .scr-pick .scr-lab{color:#5d6b64 !important}
+body.has-pagebg #view-app .scr-pick .scr-lab,
+body.has-pagebg #view-app .scr-pick #scrQRes .scr-hint,
+body.has-pagebg #view-app .scr-pick #scrRes .scr-hint,
+body.has-pagebg #view-app .scr-pick #scrQRes .scr-lab{color:#5d6b64 !important}
 /* الشريط الثابت تحت كان بيغطي آخر صف في البطاقة */
 @media(max-width:979px){.screens-page{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
 .scr-f-brand{position:static}
