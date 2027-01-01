@@ -10,7 +10,8 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/acura-adx-2025-2027-screen.webp"
  },
  "acura-integra-2023-2027": {
   "file": "acura-integra-2023-2027.png",
@@ -18,54 +19,62 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/acura-integra-2023-2027-screen.webp"
  },
  "acura-mdx-2022-2027": {
   "file": "acura-mdx-2022-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/acura-mdx-2022-2027-screen.webp"
  },
  "acura-rdx-2019-2024": {
   "file": "acura-rdx-2019-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/acura-rdx-2019-2024-screen.webp"
  },
  "acura-tlx-2021-2024": {
   "file": "acura-tlx-2021-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/acura-tlx-2021-2024-screen.webp"
  },
  "aion-i60-2026-2027": {
   "file": "aion-i60-2026-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/aion-i60-2026-2027-screen.webp"
  },
  "aion-s-max-2024": {
   "file": "aion-s-max-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/aion-s-max-2024-screen.webp"
  },
  "aion-ut-2025": {
   "file": "aion-ut-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/aion-ut-2025-screen.webp"
  },
  "aion-v-2024": {
   "file": "aion-v-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/aion-v-2024-screen.webp"
  },
  "aito-m5-2022": {
   "file": "aito-m5-2022.png",
@@ -73,26 +82,30 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/aito-m5-2022-screen.webp"
  },
  "aito-m7-2024": {
   "file": "aito-m7-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/aito-m7-2024-screen.webp"
  },
  "aito-m8-2025": {
   "file": "aito-m8-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/aito-m8-2025-screen.webp"
  },
  "aito-m9-2024": {
   "file": "aito-m9-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/aito-m9-2024-screen.webp"
  },
  "alfa-romeo-giulia-2016-2024": {
   "file": "alfa-romeo-giulia-2016-2024.png",
@@ -104,32 +117,37 @@
   "file": "alfa-romeo-giulia-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/alfa-romeo-giulia-2025-screen.webp"
  },
  "alfa-romeo-stelvio-2017": {
   "file": "alfa-romeo-stelvio-2017.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/alfa-romeo-stelvio-2017-screen.webp"
  },
  "alfa-romeo-stelvio-2024": {
   "file": "alfa-romeo-stelvio-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/alfa-romeo-stelvio-2024-screen.webp"
  },
  "alfa-romeo-tonale-2023-2024": {
   "file": "alfa-romeo-tonale-2023-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/alfa-romeo-tonale-2023-2024-screen.webp"
  },
  "alpine-a110-2018-2024": {
   "file": "alpine-a110-2018-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/alpine-a110-2018-2024-screen.webp"
  },
  "arcfox-alfa-s-2021-2027": {
   "file": "arcfox-alfa-s-2021-2027.png",
@@ -141,26 +159,30 @@
   "file": "arcfox-alfa-s5-2024-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/arcfox-alfa-s5-2024-2027-screen.webp"
  },
  "arcfox-alfa-t-2024": {
   "file": "arcfox-alfa-t-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/arcfox-alfa-t-2024-screen.webp"
  },
  "arcfox-alfa-t1-2025-2027": {
   "file": "arcfox-alfa-t1-2025-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/arcfox-alfa-t1-2025-2027-screen.webp"
  },
  "arcfox-alfa-t5-2023-2027": {
   "file": "arcfox-alfa-t5-2023-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/arcfox-alfa-t5-2023-2027-screen.webp"
  },
  "arcfox-kaola-2023": {
   "file": "arcfox-kaola-2023.png",
@@ -168,7 +190,8 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/arcfox-kaola-2023-screen.webp"
  },
  "aston-martin-db11-2018-2023": {
   "file": "aston-martin-db11-2018-2023.png",
@@ -214,7 +237,8 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/aston-martin-vanquish-2025-screen.webp"
  },
  "aston-martin-vantage-2019-2023": {
   "file": "aston-martin-vantage-2019-2023.png",
@@ -227,27 +251,31 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/aston-martin-vantage-2025-2027-screen.webp"
  },
  "audi-a3-2021-2027": {
   "file": "audi-a3-2021-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-a3-2021-2027-screen.webp"
  },
  "audi-a4-2019-2024": {
   "file": "audi-a4-2019-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-a4-2019-2024-screen.webp"
  },
  "audi-a5-2025-2027": {
   "file": "audi-a5-2025-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-a5-2025-2027-screen.webp"
  },
  "audi-a6-2019-2024": {
   "file": "audi-a6-2019-2024.png",
@@ -262,7 +290,8 @@
   "file": "audi-a6-2025-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-a6-2025-2027-screen.webp"
  },
  "audi-a8-2019-2027": {
   "file": "audi-a8-2019-2027.png",
@@ -270,7 +299,8 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-a8-2019-2027-screen.webp"
  },
  "audi-e5-2026-2027": {
   "file": "audi-e5-2026-2027.png",
@@ -278,7 +308,8 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-e5-2026-2027-screen.webp"
  },
  "audi-q2-2017-2026": {
   "file": "audi-q2-2017-2026.png",
@@ -291,42 +322,48 @@
   "file": "audi-q3-2026-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-q3-2026-2027-screen.webp"
  },
  "audi-q4-e-tron-2023-2027": {
   "file": "audi-q4-e-tron-2023-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-q4-e-tron-2023-2027-screen.webp"
  },
  "audi-q4-interior-protection-kit-2023-2025": {
   "file": "audi-q4-interior-protection-kit-2023-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-q4-interior-protection-kit-2023-2025-screen.webp"
  },
  "audi-q5-2025-2027": {
   "file": "audi-q5-2025-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-q5-2025-2027-screen.webp"
  },
  "audi-q6-e-tron-2025-2025-2027": {
   "file": "audi-q6-e-tron-2025-2025-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-q6-e-tron-2025-2025-2027-screen.webp"
  },
  "audi-q7-2020-2026": {
   "file": "audi-q7-2020-2026.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-q7-2020-2026-screen.webp"
  },
  "audi-q8-2019-2027": {
   "file": "audi-q8-2019-2027.png",
@@ -343,33 +380,38 @@
    "gauges",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-q8-e-tron-interior-protection-kit-2023-2024-screen.webp"
  },
  "audi-rs-q8-2020-2027": {
   "file": "audi-rs-q8-2020-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-rs-q8-2020-2027-screen.webp"
  },
  "audi-rs3-interior-protection-kit-2022-2024": {
   "file": "audi-rs3-interior-protection-kit-2022-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-rs3-interior-protection-kit-2022-2024-screen.webp"
  },
  "audi-rs5-interior-protection-kit-2021-2024": {
   "file": "audi-rs5-interior-protection-kit-2021-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-rs5-interior-protection-kit-2021-2024-screen.webp"
  },
  "audi-rs5-sportback-2025": {
   "file": "audi-rs5-sportback-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-rs5-sportback-2025-screen.webp"
  },
  "audi-rs6-interior-protection-kit-2020-2025": {
   "file": "audi-rs6-interior-protection-kit-2020-2025.png",
@@ -377,7 +419,8 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-rs6-interior-protection-kit-2020-2025-screen.webp"
  },
  "audi-rs7-interior-protection-kit-2021-2024": {
   "file": "audi-rs7-interior-protection-kit-2021-2024.png",
@@ -385,14 +428,16 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-rs7-interior-protection-kit-2021-2024-screen.webp"
  },
  "audi-s3-2022-2025": {
   "file": "audi-s3-2022-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-s3-2022-2025-screen.webp"
  },
  "audi-s4-2020-2024": {
   "file": "audi-s4-2020-2024.png",
@@ -400,35 +445,40 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-s4-2020-2024-screen.webp"
  },
  "audi-s5-2025-2027": {
   "file": "audi-s5-2025-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-s5-2025-2027-screen.webp"
  },
  "audi-s6-2025": {
   "file": "audi-s6-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-s6-2025-screen.webp"
  },
  "audi-s6-e-tron-2025-2027": {
   "file": "audi-s6-e-tron-2025-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-s6-e-tron-2025-2027-screen.webp"
  },
  "audi-s7-2025": {
   "file": "audi-s7-2025.png",
   "parts": [
    "screen",
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-s7-2025-screen.webp"
  },
  "audi-s8-2020-2027": {
   "file": "audi-s8-2020-2027.png",
@@ -442,14 +492,16 @@
   "file": "audi-sq5-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-sq5-2025-screen.webp"
  },
  "audi-sq5-interior-protection-kit-2021-2024": {
   "file": "audi-sq5-interior-protection-kit-2021-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-sq5-interior-protection-kit-2021-2024-screen.webp"
  },
  "audi-sq6-e-tron-2025-2027": {
   "file": "audi-sq6-e-tron-2025-2027.png",
@@ -471,7 +523,8 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-sq8-2020-2027-screen.webp"
  },
  "audi-sq8-e-tron-2023-2024": {
   "file": "audi-sq8-e-tron-2023-2024.png",
@@ -479,14 +532,16 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/audi-sq8-e-tron-2023-2024-screen.webp"
  },
  "avatr-06-2025": {
   "file": "avatr-06-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/avatr-06-2025-screen.webp"
  },
  "avatr-07-2025-2027": {
   "file": "avatr-07-2025-2027.png",
@@ -494,13 +549,15 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/avatr-07-2025-2027-screen.webp"
  },
  "avatr-11-2023-2025": {
   "file": "avatr-11-2023-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/avatr-11-2023-2025-screen.webp"
  },
  "avatr-12-2024-2025": {
   "file": "avatr-12-2024-2025.png",
@@ -549,14 +606,16 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/baic-bj30-2024-2027-screen.webp"
  },
  "baic-bj40-2024": {
   "file": "baic-bj40-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/baic-bj40-2024-screen.webp"
  },
  "baic-bj40c-2023-2025": {
   "file": "baic-bj40c-2023-2025.png",
@@ -569,40 +628,46 @@
   "file": "baic-u5-plus-2023-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/baic-u5-plus-2023-2027-screen.webp"
  },
  "baic-x55-2023-2027": {
   "file": "baic-x55-2023-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/baic-x55-2023-2027-screen.webp"
  },
  "baic-x7-2023-2027": {
   "file": "baic-x7-2023-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/baic-x7-2023-2027-screen.webp"
  },
  "baojun-xiangjing-2025": {
   "file": "baojun-xiangjing-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/baojun-xiangjing-2025-screen.webp"
  },
  "baojun-yep-2023": {
   "file": "baojun-yep-2023.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/baojun-yep-2023-screen.webp"
  },
  "baojun-yep-plus-2024": {
   "file": "baojun-yep-plus-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/baojun-yep-plus-2024-screen.webp"
  },
  "baojun-yunhai-2024": {
   "file": "baojun-yunhai-2024.png",
@@ -615,13 +680,15 @@
   "file": "bentley-bentayga-2021-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bentley-bentayga-2021-2024-screen.webp"
  },
  "bentley-bentayga-ewb-2023-2027": {
   "file": "bentley-bentayga-ewb-2023-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bentley-bentayga-ewb-2023-2027-screen.webp"
  },
  "bentley-continental-gt-type1-interior-protection-kit-2020-2024": {
   "file": "bentley-continental-gt-type1-interior-protection-kit-2020-2024.png",
@@ -674,33 +741,38 @@
   "file": "bestune-t99-2022-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bestune-t99-2022-2025-screen.webp"
  },
  "bmw-1-series-2020-2024": {
   "file": "bmw-1-series-2020-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-1-series-2020-2024-screen.webp"
  },
  "bmw-2-series-2019-2023": {
   "file": "bmw-2-series-2019-2023.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-2-series-2019-2023-screen.webp"
  },
  "bmw-2-series-2024-2027": {
   "file": "bmw-2-series-2024-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-2-series-2024-2027-screen.webp"
  },
  "bmw-3-series-2017-2018": {
   "file": "bmw-3-series-2017-2018.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-3-series-2017-2018-screen.webp"
  },
  "bmw-3-series-2019-2022": {
   "file": "bmw-3-series-2019-2022.png",
@@ -708,26 +780,30 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-3-series-2019-2022-screen.webp"
  },
  "bmw-3-series-2023-2027": {
   "file": "bmw-3-series-2023-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-3-series-2023-2027-screen.webp"
  },
  "bmw-4-series-2024-2027": {
   "file": "bmw-4-series-2024-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-4-series-2024-2027-screen.webp"
  },
  "bmw-4-series-m4-cs-2024-2025": {
   "file": "bmw-4-series-m4-cs-2024-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-4-series-m4-cs-2024-2025-screen.webp"
  },
  "bmw-5-series-2024-2027": {
   "file": "bmw-5-series-2024-2027.png",
@@ -741,20 +817,23 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-7-series-2023-2025-screen.webp"
  },
  "bmw-i3-2023-2025": {
   "file": "bmw-i3-2023-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-i3-2023-2025-screen.webp"
  },
  "bmw-i4-2022-2025": {
   "file": "bmw-i4-2022-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-i4-2022-2025-screen.webp"
  },
  "bmw-i5-2024-2027": {
   "file": "bmw-i5-2024-2027.png",
@@ -767,13 +846,15 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-i7-2023-2025-screen.webp"
  },
  "bmw-ix-2022-2025": {
   "file": "bmw-ix-2022-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-ix-2022-2025-screen.webp"
  },
  "bmw-ix1-2023-2027": {
   "file": "bmw-ix1-2023-2027.png",
@@ -785,7 +866,8 @@
   "file": "bmw-ix2-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-ix2-2024-screen.webp"
  },
  "bmw-ix3-2022-2024": {
   "file": "bmw-ix3-2022-2024.png",
@@ -794,37 +876,43 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-ix3-2022-2024-screen.webp"
  },
  "bmw-m2-2023-2025": {
   "file": "bmw-m2-2023-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-m2-2023-2025-screen.webp"
  },
  "bmw-m3-2023-2024": {
   "file": "bmw-m3-2023-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-m3-2023-2024-screen.webp"
  },
  "bmw-m3-cs-2023-2024": {
   "file": "bmw-m3-cs-2023-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-m3-cs-2023-2024-screen.webp"
  },
  "bmw-m4-2021-2024": {
   "file": "bmw-m4-2021-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-m4-2021-2024-screen.webp"
  },
  "bmw-m4-2025": {
   "file": "bmw-m4-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-m4-2025-screen.webp"
  },
  "bmw-m4-cs-2025": {
   "file": "bmw-m4-cs-2025.png",
@@ -836,7 +924,8 @@
   "file": "bmw-m5-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-m5-2025-screen.webp"
  },
  "bmw-m8-2020-2025": {
   "file": "bmw-m8-2020-2025.png",
@@ -849,13 +938,15 @@
   "file": "bmw-x1-2019-2022.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-x1-2019-2022-screen.webp"
  },
  "bmw-x1-2023-2027": {
   "file": "bmw-x1-2023-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-x1-2023-2027-screen.webp"
  },
  "bmw-x2-2018-2023": {
   "file": "bmw-x2-2018-2023.png",
@@ -868,7 +959,8 @@
   "file": "bmw-x2-2024-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-x2-2024-2027-screen.webp"
  },
  "bmw-x3-2018-2019": {
   "file": "bmw-x3-2018-2019.png",
@@ -876,20 +968,23 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-x3-2018-2019-screen.webp"
  },
  "bmw-x3-2020-2024": {
   "file": "bmw-x3-2020-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-x3-2020-2024-screen.webp"
  },
  "bmw-x3-2025": {
   "file": "bmw-x3-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-x3-2025-screen.webp"
  },
  "bmw-x3-2026-2027": {
   "file": "bmw-x3-2026-2027.png",
@@ -902,7 +997,8 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-x4-2022-2025-screen.webp"
  },
  "bmw-x5-2020-2023": {
   "file": "bmw-x5-2020-2023.png",
@@ -915,7 +1011,8 @@
   "file": "bmw-x5-2024-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-x5-2024-2025-screen.webp"
  },
  "bmw-x6-2020-2023": {
   "file": "bmw-x6-2020-2023.png",
@@ -928,7 +1025,8 @@
   "file": "bmw-x6-2024-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-x6-2024-2027-screen.webp"
  },
  "bmw-x7-2019-2022": {
   "file": "bmw-x7-2019-2022.png",
@@ -936,7 +1034,8 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-x7-2019-2022-screen.webp"
  },
  "bmw-x7-2023-2027": {
   "file": "bmw-x7-2023-2027.png",
@@ -944,13 +1043,15 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-x7-2023-2027-screen.webp"
  },
  "bmw-xm-2023-2027": {
   "file": "bmw-xm-2023-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/bmw-xm-2023-2027-screen.webp"
  },
  "bmw-z4-2020-2025": {
   "file": "bmw-z4-2020-2025.png",
@@ -965,14 +1066,16 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/buick-envision-2021-2023-screen.webp"
  },
  "byd-atto-2-2026-2027": {
   "file": "byd-atto-2-2026-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-atto-2-2026-2027-screen.webp"
  },
  "byd-atto-3-2023-2025": {
   "file": "byd-atto-3-2023-2025.png",
@@ -980,7 +1083,8 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-atto-3-2023-2025-screen.webp"
  },
  "byd-atto-8-2025": {
   "file": "byd-atto-8-2025.png",
@@ -990,20 +1094,23 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-atto-8-2025-screen.webp"
  },
  "byd-destroyer-05-2022": {
   "file": "byd-destroyer-05-2022.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-destroyer-05-2022-screen.webp"
  },
  "byd-dolphin-2025": {
   "file": "byd-dolphin-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-dolphin-2025-screen.webp"
  },
  "byd-dolphin-surf-2025-2027": {
   "file": "byd-dolphin-surf-2025-2027.png",
@@ -1017,28 +1124,32 @@
   "file": "byd-e2-2023.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-e2-2023-screen.webp"
  },
  "byd-e9-2023": {
   "file": "byd-e9-2023.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-e9-2023-screen.webp"
  },
  "byd-frigate-07-2023": {
   "file": "byd-frigate-07-2023.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-frigate-07-2023-screen.webp"
  },
  "byd-han-l-interior-protection-kit-2025": {
   "file": "byd-han-l-interior-protection-kit-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-han-l-interior-protection-kit-2025-screen.webp"
  },
  "byd-leopard-8-interior-protection-kit-2024-2025": {
   "file": "byd-leopard-8-interior-protection-kit-2024-2025.png",
@@ -1061,7 +1172,8 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-qin-l-dm-i-2024-screen.webp"
  },
  "byd-qin-l-dm-i-2026-2027": {
   "file": "byd-qin-l-dm-i-2026-2027.png",
@@ -1071,20 +1183,23 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-qin-l-dm-i-2026-2027-screen.webp"
  },
  "byd-qin-l-ev-2025": {
   "file": "byd-qin-l-ev-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-qin-l-ev-2025-screen.webp"
  },
  "byd-qin-plus-2023-2025": {
   "file": "byd-qin-plus-2023-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-qin-plus-2023-2025-screen.webp"
  },
  "byd-sea-lion-05-dm-i-2024-2025": {
   "file": "byd-sea-lion-05-dm-i-2024-2025.png",
@@ -1105,20 +1220,23 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-seal-05-2025-screen.webp"
  },
  "byd-seal-06-dm-i-2024": {
   "file": "byd-seal-06-dm-i-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-seal-06-dm-i-2024-screen.webp"
  },
  "byd-seal-06-gt-ev-2024": {
   "file": "byd-seal-06-gt-ev-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-seal-06-gt-ev-2024-screen.webp"
  },
  "byd-seal-07-2026-2027": {
   "file": "byd-seal-07-2026-2027.png",
@@ -1127,7 +1245,8 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-seal-07-2026-2027-screen.webp"
  },
  "byd-seal-2024-2025": {
   "file": "byd-seal-2024-2025.png",
@@ -1143,13 +1262,15 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-seal-ev-2025-screen.webp"
  },
  "byd-seal-u-dm-i-2024-2025": {
   "file": "byd-seal-u-dm-i-2024-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-seal-u-dm-i-2024-2025-screen.webp"
  },
  "byd-sealion-05-ev-2025": {
   "file": "byd-sealion-05-ev-2025.png",
@@ -1157,7 +1278,8 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-sealion-05-ev-2025-screen.webp"
  },
  "byd-sealion-06-ev-2025-2027": {
   "file": "byd-sealion-06-ev-2025-2027.png",
@@ -1165,28 +1287,32 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-sealion-06-ev-2025-2027-screen.webp"
  },
  "byd-sealion-7-i-2024-2025": {
   "file": "byd-sealion-7-i-2024-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-sealion-7-i-2024-2025-screen.webp"
  },
  "byd-shark-2025": {
   "file": "byd-shark-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-shark-2025-screen.webp"
  },
  "byd-song-ev-plus-interior-protection-kit-2023-2025": {
   "file": "byd-song-ev-plus-interior-protection-kit-2023-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-song-ev-plus-interior-protection-kit-2023-2025-screen.webp"
  },
  "byd-song-l-2024-2025": {
   "file": "byd-song-l-2024-2025.png",
@@ -1195,7 +1321,8 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-song-l-2024-2025-screen.webp"
  },
  "byd-song-plus-interior-protection-kit-2020-2022": {
   "file": "byd-song-plus-interior-protection-kit-2020-2022.png",
@@ -1203,7 +1330,8 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-song-plus-interior-protection-kit-2020-2022-screen.webp"
  },
  "byd-song-pro-interior-protection-kit-2024": {
   "file": "byd-song-pro-interior-protection-kit-2024.png",
@@ -1218,7 +1346,8 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-tang-ev-interior-protection-kit-2022-2025-screen.webp"
  },
  "byd-tang-l-interior-protection-kit-2025": {
   "file": "byd-tang-l-interior-protection-kit-2025.png",
@@ -1239,7 +1368,8 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-ultra-ev-2026-2027-screen.webp"
  },
  "byd-yangwang-u8-2023": {
   "file": "byd-yangwang-u8-2023.png",
@@ -1253,45 +1383,52 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-yuan-plus-2024-2025-screen.webp"
  },
  "byd-yuan-pro-2026-2027": {
   "file": "byd-yuan-pro-2026-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-yuan-pro-2026-2027-screen.webp"
  },
  "byd-yuan-up-2024": {
   "file": "byd-yuan-up-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/byd-yuan-up-2024-screen.webp"
  },
  "cadillac-ct4-2020-2024": {
   "file": "cadillac-ct4-2020-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/cadillac-ct4-2020-2024-screen.webp"
  },
  "cadillac-ct5-2020-2024": {
   "file": "cadillac-ct5-2020-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/cadillac-ct5-2020-2024-screen.webp"
  },
  "cadillac-ct5-2025-2027": {
   "file": "cadillac-ct5-2025-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/cadillac-ct5-2025-2027-screen.webp"
  },
  "cadillac-ct6-2023": {
   "file": "cadillac-ct6-2023.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/cadillac-ct6-2023-screen.webp"
  },
  "cadillac-escalade-2021-2024": {
   "file": "cadillac-escalade-2021-2024.png",
@@ -1306,7 +1443,8 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/cadillac-escalade-2025-screen.webp"
  },
  "cadillac-escalade-esv-2025": {
   "file": "cadillac-escalade-esv-2025.png",
@@ -1320,27 +1458,31 @@
   "file": "cadillac-escalade-iq-2025-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/cadillac-escalade-iq-2025-2027-screen.webp"
  },
  "cadillac-escalade-iql-2025-2027": {
   "file": "cadillac-escalade-iql-2025-2027.png",
   "parts": [
    "screen",
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/cadillac-escalade-iql-2025-2027-screen.webp"
  },
  "cadillac-escalade-v-2023": {
   "file": "cadillac-escalade-v-2023.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/cadillac-escalade-v-2023-screen.webp"
  },
  "cadillac-lyriq-2023-2027": {
   "file": "cadillac-lyriq-2023-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/cadillac-lyriq-2023-2027-screen.webp"
  },
  "cadillac-lyriq-v-2026-2027": {
   "file": "cadillac-lyriq-v-2026-2027.png",
@@ -1353,50 +1495,58 @@
   "file": "cadillac-optiq-2025-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/cadillac-optiq-2025-2027-screen.webp"
  },
  "cadillac-vistiq-2026-2027": {
   "file": "cadillac-vistiq-2026-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/cadillac-vistiq-2026-2027-screen.webp"
  },
  "cadillac-xt4-2019-2023": {
   "file": "cadillac-xt4-2019-2023.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/cadillac-xt4-2019-2023-screen.webp"
  },
  "cadillac-xt4-2024-2025": {
   "file": "cadillac-xt4-2024-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/cadillac-xt4-2024-2025-screen.webp"
  },
  "cadillac-xt5-2017-2026": {
   "file": "cadillac-xt5-2017-2026.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/cadillac-xt5-2017-2026-screen.webp"
  },
  "cadillac-xt6-2020-2025": {
   "file": "cadillac-xt6-2020-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/cadillac-xt6-2020-2025-screen.webp"
  },
  "changan-cs35-plus-interior-protection-kit-2019-2021": {
   "file": "changan-cs35-plus-interior-protection-kit-2019-2021.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/changan-cs35-plus-interior-protection-kit-2019-2021-screen.webp"
  },
  "changan-cs55-plus-2023-2027": {
   "file": "changan-cs55-plus-2023-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/changan-cs55-plus-2023-2027-screen.webp"
  },
  "changan-cs75-2018": {
   "file": "changan-cs75-2018.png",
@@ -1418,14 +1568,16 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/changan-cs75-plus-2024-2027-screen.webp"
  },
  "changan-cs85-interior-protection-kit-2022": {
   "file": "changan-cs85-interior-protection-kit-2022.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/changan-cs85-interior-protection-kit-2022-screen.webp"
  },
  "changan-eado-2024-2027": {
   "file": "changan-eado-2024-2027.png",
@@ -1445,20 +1597,23 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/changan-qiyuan-a06-2026-2027-screen.webp"
  },
  "changan-qiyuan-a07-2023": {
   "file": "changan-qiyuan-a07-2023.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/changan-qiyuan-a07-2023-screen.webp"
  },
  "changan-qiyuan-e07-2024": {
   "file": "changan-qiyuan-e07-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/changan-qiyuan-e07-2024-screen.webp"
  },
  "changan-qiyuan-q05-2024": {
   "file": "changan-qiyuan-q05-2024.png",
@@ -1470,80 +1625,92 @@
   "file": "changan-qiyuan-q07-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/changan-qiyuan-q07-2025-screen.webp"
  },
  "changan-uni-k-interior-protection-kit-2022": {
   "file": "changan-uni-k-interior-protection-kit-2022.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/changan-uni-k-interior-protection-kit-2022-screen.webp"
  },
  "changan-uni-t-interior-protection-kit-2023-2025": {
   "file": "changan-uni-t-interior-protection-kit-2023-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/changan-uni-t-interior-protection-kit-2023-2025-screen.webp"
  },
  "changan-uni-v-2022-2026-pre-cut-film": {
   "file": "changan-uni-v-2022-2026-pre-cut-film.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/changan-uni-v-2022-2026-pre-cut-film-screen.webp"
  },
  "changan-uni-v-2027": {
   "file": "changan-uni-v-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/changan-uni-v-2027-screen.webp"
  },
  "chery-ant-2025": {
   "file": "chery-ant-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-ant-2025-screen.webp"
  },
  "chery-arrizo-5-2023-2027": {
   "file": "chery-arrizo-5-2023-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-arrizo-5-2023-2027-screen.webp"
  },
  "chery-arrizo-5-gt-2023": {
   "file": "chery-arrizo-5-gt-2023.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-arrizo-5-gt-2023-screen.webp"
  },
  "chery-arrizo-6-2022-2027": {
   "file": "chery-arrizo-6-2022-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-arrizo-6-2022-2027-screen.webp"
  },
  "chery-arrizo-6-gt-2023-2027": {
   "file": "chery-arrizo-6-gt-2023-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-arrizo-6-gt-2023-2027-screen.webp"
  },
  "chery-arrizo-8-2022-2027": {
   "file": "chery-arrizo-8-2022-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-arrizo-8-2022-2027-screen.webp"
  },
  "chery-arrizo-8-pro-2025": {
   "file": "chery-arrizo-8-pro-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-arrizo-8-pro-2025-screen.webp"
  },
  "chery-exeed-tx-2020": {
   "file": "chery-exeed-tx-2020.png",
@@ -1557,7 +1724,8 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-fulwin-3x-2025-screen.webp"
  },
  "chery-fulwin-a8-2024": {
   "file": "chery-fulwin-a8-2024.png",
@@ -1566,47 +1734,54 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-fulwin-a8-2024-screen.webp"
  },
  "chery-fulwin-a8l-2025": {
   "file": "chery-fulwin-a8l-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-fulwin-a8l-2025-screen.webp"
  },
  "chery-fulwin-a9l-2025": {
   "file": "chery-fulwin-a9l-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-fulwin-a9l-2025-screen.webp"
  },
  "chery-fulwin-t10-2024": {
   "file": "chery-fulwin-t10-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-fulwin-t10-2024-screen.webp"
  },
  "chery-fulwin-t11-2026-2027": {
   "file": "chery-fulwin-t11-2026-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-fulwin-t11-2026-2027-screen.webp"
  },
  "chery-fulwin-t6-2024": {
   "file": "chery-fulwin-t6-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-fulwin-t6-2024-screen.webp"
  },
  "chery-fulwin-t8-2025": {
   "file": "chery-fulwin-t8-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-fulwin-t8-2025-screen.webp"
  },
  "chery-omoda-5-ev-2023": {
   "file": "chery-omoda-5-ev-2023.png",
@@ -1619,38 +1794,44 @@
   "file": "chery-omoda-c5-2022-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-omoda-c5-2022-2024-screen.webp"
  },
  "chery-omoda-s5-2023": {
   "file": "chery-omoda-s5-2023.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-omoda-s5-2023-screen.webp"
  },
  "chery-omoda-s5-gt-2023": {
   "file": "chery-omoda-s5-gt-2023.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-omoda-s5-gt-2023-screen.webp"
  },
  "chery-tiggo-3-2020-2023": {
   "file": "chery-tiggo-3-2020-2023.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-tiggo-3-2020-2023-screen.webp"
  },
  "chery-tiggo-4-2019-2023": {
   "file": "chery-tiggo-4-2019-2023.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-tiggo-4-2019-2023-screen.webp"
  },
  "chery-tiggo-4-pro-2022-2027": {
   "file": "chery-tiggo-4-pro-2022-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-tiggo-4-pro-2022-2027-screen.webp"
  },
  "chery-tiggo-5x-2020": {
   "file": "chery-tiggo-5x-2020.png",
@@ -1658,119 +1839,137 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-tiggo-5x-2020-screen.webp"
  },
  "chery-tiggo-5x-2025": {
   "file": "chery-tiggo-5x-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-tiggo-5x-2025-screen.webp"
  },
  "chery-tiggo-7-2024-2027": {
   "file": "chery-tiggo-7-2024-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-tiggo-7-2024-2027-screen.webp"
  },
  "chery-tiggo-7-pro-2022-2026": {
   "file": "chery-tiggo-7-pro-2022-2026.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-tiggo-7-pro-2022-2026-screen.webp"
  },
  "chery-tiggo-7-pro-2027": {
   "file": "chery-tiggo-7-pro-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-tiggo-7-pro-2027-screen.webp"
  },
  "chery-tiggo-7-pro-max-2024-2027": {
   "file": "chery-tiggo-7-pro-max-2024-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-tiggo-7-pro-max-2024-2027-screen.webp"
  },
  "chery-tiggo-8-2022-2023": {
   "file": "chery-tiggo-8-2022-2023.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-tiggo-8-2022-2023-screen.webp"
  },
  "chery-tiggo-8-2024-2027": {
   "file": "chery-tiggo-8-2024-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-tiggo-8-2024-2027-screen.webp"
  },
  "chery-tiggo-8-pro-2021-2024": {
   "file": "chery-tiggo-8-pro-2021-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-tiggo-8-pro-2021-2024-screen.webp"
  },
  "chery-tiggo-8-pro-2025-2027": {
   "file": "chery-tiggo-8-pro-2025-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-tiggo-8-pro-2025-2027-screen.webp"
  },
  "chery-tiggo-8-pro-max-2022-2024": {
   "file": "chery-tiggo-8-pro-max-2022-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-tiggo-8-pro-max-2022-2024-screen.webp"
  },
  "chery-tiggo-8-pro-max-2025-2027": {
   "file": "chery-tiggo-8-pro-max-2025-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-tiggo-8-pro-max-2025-2027-screen.webp"
  },
  "chery-tiggo-8l-2024": {
   "file": "chery-tiggo-8l-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-tiggo-8l-2024-screen.webp"
  },
  "chery-tiggo-9-2024-2027": {
   "file": "chery-tiggo-9-2024-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-tiggo-9-2024-2027-screen.webp"
  },
  "chery-tiggo-9-pro-2025": {
   "file": "chery-tiggo-9-pro-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-tiggo-9-pro-2025-screen.webp"
  },
  "chery-tiggo-9x-2026-2027": {
   "file": "chery-tiggo-9x-2026-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chery-tiggo-9x-2026-2027-screen.webp"
  },
  "chevrolet-blazer-ev-2024": {
   "file": "chevrolet-blazer-ev-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chevrolet-blazer-ev-2024-screen.webp"
  },
  "chevrolet-blazer-interior-protection-kit-2023-2024": {
   "file": "chevrolet-blazer-interior-protection-kit-2023-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chevrolet-blazer-interior-protection-kit-2023-2024-screen.webp"
  },
  "chevrolet-captiva-2019-2022": {
   "file": "chevrolet-captiva-2019-2022.png",
@@ -1783,7 +1982,8 @@
   "file": "chevrolet-colorado-interior-protection-kit-2023-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/chevrolet-colorado-interior-protection-kit-2023-2024-screen.webp"
  },
  "chevrolet-corvette-interior-protection-kit-2023-2024": {
   "file": "chevrolet-corvette-interior-protection-kit-2023-2024.png",
@@ -1802,20 +2002,23 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chevrolet-equinox-ev-interior-protection-kit-2024-2025-screen.webp"
  },
  "chevrolet-equinox-plus-interior-protection-kit-2024": {
   "file": "chevrolet-equinox-plus-interior-protection-kit-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/chevrolet-equinox-plus-interior-protection-kit-2024-screen.webp"
  },
  "chevrolet-tahoe-interior-protection-kit-2014": {
   "file": "chevrolet-tahoe-interior-protection-kit-2014.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/chevrolet-tahoe-interior-protection-kit-2014-screen.webp"
  },
  "chevrolet-volt-interior-protection-kit-2015": {
   "file": "chevrolet-volt-interior-protection-kit-2015.png",
@@ -1835,7 +2038,8 @@
   "file": "citroen-c3-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/citroen-c3-2027-screen.webp"
  },
  "citroen-c5-2020-2022": {
   "file": "citroen-c5-2020-2022.png",
@@ -1854,7 +2058,8 @@
   "file": "citroen-c5-aircross-2027-interior-protection-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/citroen-c5-aircross-2027-interior-protection-2027-screen.webp"
  },
  "citroen-grand-c4-2022-2027": {
   "file": "citroen-grand-c4-2022-2027.png",
@@ -1864,13 +2069,15 @@
   "file": "cupra-formentor-2021-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/cupra-formentor-2021-2027-screen.webp"
  },
  "cupra-leon-protection-kit-2021-2027": {
   "file": "cupra-leon-protection-kit-2021-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/cupra-leon-protection-kit-2021-2027-screen.webp"
  },
  "cupra-terramar-protection-kit-2025-2027": {
   "file": "cupra-terramar-protection-kit-2025-2027.png",
@@ -1956,7 +2163,8 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/dongfeng-008-e008-2024-2027-screen.webp"
  },
  "dongfeng-700-e007-2024-2027": {
   "file": "dongfeng-700-e007-2024-2027.png",
@@ -1967,14 +2175,16 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/dongfeng-mage-2025-2027-screen.webp"
  },
  "dongfeng-nammi-2024-2027": {
   "file": "dongfeng-nammi-2024-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/dongfeng-nammi-2024-2027-screen.webp"
  },
  "dongfeng-shine-2025-2027": {
   "file": "dongfeng-shine-2025-2027.png",
@@ -1990,37 +2200,43 @@
   "file": "exeed-et-2026-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/exeed-et-2026-2027-screen.webp"
  },
  "exeed-lx-2022-2023": {
   "file": "exeed-lx-2022-2023.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/exeed-lx-2022-2023-screen.webp"
  },
  "exeed-lx-2024-2027": {
   "file": "exeed-lx-2024-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/exeed-lx-2024-2027-screen.webp"
  },
  "exeed-vx-2020-2023": {
   "file": "exeed-vx-2020-2023.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/exeed-vx-2020-2023-screen.webp"
  },
  "exeed-vx-2024-2027": {
   "file": "exeed-vx-2024-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/exeed-vx-2024-2027-screen.webp"
  },
  "ferrari-roma-interior-protection-kit-2021-2024": {
   "file": "ferrari-roma-interior-protection-kit-2021-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/ferrari-roma-interior-protection-kit-2021-2024-screen.webp"
  },
  "fiat-500x-2024-2026": {
   "file": "fiat-500x-2024-2026.png",
@@ -2032,7 +2248,8 @@
   "file": "ford-expedition-2022-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/ford-expedition-2022-2024-screen.webp"
  },
  "forthing-friday-2023-2025": {
   "file": "forthing-friday-2023-2025.png",
@@ -2059,13 +2276,15 @@
   "file": "forthing-t5-2022-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/forthing-t5-2022-2027-screen.webp"
  },
  "gac-empow-2024-2027": {
   "file": "gac-empow-2024-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/gac-empow-2024-2027-screen.webp"
  },
  "gac-emzoom-gs3-2023-2027": {
   "file": "gac-emzoom-gs3-2023-2027.png",
@@ -2079,7 +2298,8 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/gac-es9-2024-2025-screen.webp"
  },
  "gac-gn8-interior-protection-kit-2022": {
   "file": "gac-gn8-interior-protection-kit-2022.png",
@@ -2090,40 +2310,46 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/gac-gs4-max-2024-2027-screen.webp"
  },
  "gac-gs5-2018": {
   "file": "gac-gs5-2018.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/gac-gs5-2018-screen.webp"
  },
  "gac-gs8-2023": {
   "file": "gac-gs8-2023.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/gac-gs8-2023-screen.webp"
  },
  "gac-m8-2024": {
   "file": "gac-m8-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/gac-m8-2024-screen.webp"
  },
  "gac-s9-2026-2027": {
   "file": "gac-s9-2026-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/gac-s9-2026-2027-screen.webp"
  },
  "geely-atlas-pro-2021-2023": {
   "file": "geely-atlas-pro-2021-2023.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/geely-atlas-pro-2021-2023-screen.webp"
  },
  "geely-cityray-interior-protection-kit-2025-2027": {
   "file": "geely-cityray-interior-protection-kit-2025-2027.png",
@@ -2138,21 +2364,24 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/geely-coolray-2023-2026-screen.webp"
  },
  "geely-coolray-2027": {
   "file": "geely-coolray-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/geely-coolray-2027-screen.webp"
  },
  "geely-coolray-interior-protection-kit-2020-2022": {
   "file": "geely-coolray-interior-protection-kit-2020-2022.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/geely-coolray-interior-protection-kit-2020-2022-screen.webp"
  },
  "geely-emgrand-interior-protection-kit-2021-2027": {
   "file": "geely-emgrand-interior-protection-kit-2021-2027.png",
@@ -2173,7 +2402,8 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/geely-ex5-2024-2027-screen.webp"
  },
  "geely-ex5-em-i-interior-protection-kit-2025-2027": {
   "file": "geely-ex5-em-i-interior-protection-kit-2025-2027.png",
@@ -2181,34 +2411,39 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/geely-ex5-em-i-interior-protection-kit-2025-2027-screen.webp"
  },
  "geely-monjaro-2022-2027": {
   "file": "geely-monjaro-2022-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/geely-monjaro-2022-2027-screen.webp"
  },
  "geely-okavango-interior-protection-kit-2020-2023": {
   "file": "geely-okavango-interior-protection-kit-2020-2023.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/geely-okavango-interior-protection-kit-2020-2023-screen.webp"
  },
  "geely-okavango-interior-protection-kit-2024-2025": {
   "file": "geely-okavango-interior-protection-kit-2024-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/geely-okavango-interior-protection-kit-2024-2025-screen.webp"
  },
  "geely-starray-interior-protection-kit-2023-2025": {
   "file": "geely-starray-interior-protection-kit-2023-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/geely-starray-interior-protection-kit-2023-2025-screen.webp"
  },
  "great-wall-poer-2022": {
   "file": "great-wall-poer-2022.png",
@@ -2229,14 +2464,16 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/haval-chitu-interior-protection-kit-2021-screen.webp"
  },
  "haval-cool-dog-2023": {
   "file": "haval-cool-dog-2023.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/haval-cool-dog-2023-screen.webp"
  },
  "haval-dargo-2022": {
   "file": "haval-dargo-2022.png",
@@ -2244,7 +2481,8 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/haval-dargo-2022-screen.webp"
  },
  "haval-f7-interior-protection-kit-2019-2021": {
   "file": "haval-f7-interior-protection-kit-2019-2021.png",
@@ -2252,7 +2490,8 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/haval-f7-interior-protection-kit-2019-2021-screen.webp"
  },
  "haval-f7-interior-protection-kit-2024": {
   "file": "haval-f7-interior-protection-kit-2024.png",
@@ -2260,47 +2499,54 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/haval-f7-interior-protection-kit-2024-screen.webp"
  },
  "haval-f7x-interior-protection-kit-2022": {
   "file": "haval-f7x-interior-protection-kit-2022.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/haval-f7x-interior-protection-kit-2022-screen.webp"
  },
  "haval-h3-2024": {
   "file": "haval-h3-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/haval-h3-2024-screen.webp"
  },
  "haval-h5-interior-protection-kit-2020": {
   "file": "haval-h5-interior-protection-kit-2020.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/haval-h5-interior-protection-kit-2020-screen.webp"
  },
  "haval-h6-2022-2025": {
   "file": "haval-h6-2022-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/haval-h6-2022-2025-screen.webp"
  },
  "haval-h6-interior-protection-kit-2021": {
   "file": "haval-h6-interior-protection-kit-2021.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/haval-h6-interior-protection-kit-2021-screen.webp"
  },
  "haval-h6-interior-protection-kit-2026-2027": {
   "file": "haval-h6-interior-protection-kit-2026-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/haval-h6-interior-protection-kit-2026-2027-screen.webp"
  },
  "haval-h7-interior-protection-kit-2025-2027": {
   "file": "haval-h7-interior-protection-kit-2025-2027.png",
@@ -2314,7 +2560,8 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/haval-h9-interior-protection-kit-2021-2024-screen.webp"
  },
  "haval-jolion-2021-2027": {
   "file": "haval-jolion-2021-2027.png",
@@ -2322,14 +2569,16 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/haval-jolion-2021-2027-screen.webp"
  },
  "haval-m6-interior-protection-kit-2023": {
   "file": "haval-m6-interior-protection-kit-2023.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/haval-m6-interior-protection-kit-2023-screen.webp"
  },
  "haval-menglong-2023": {
   "file": "haval-menglong-2023.png",
@@ -2337,7 +2586,8 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/haval-menglong-2023-screen.webp"
  },
  "haval-shenshou-interior-protection-kit-2022": {
   "file": "haval-shenshou-interior-protection-kit-2022.png",
@@ -2345,7 +2595,8 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/haval-shenshou-interior-protection-kit-2022-screen.webp"
  },
  "haval-v7-2026-2027": {
   "file": "haval-v7-2026-2027.png",
@@ -2360,20 +2611,23 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/haval-xiolmax-interior-protection-kit-2023-screen.webp"
  },
  "honda-accord-2019-2022": {
   "file": "honda-accord-2019-2022.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/honda-accord-2019-2022-screen.webp"
  },
  "honda-cr-v-2023-2025": {
   "file": "honda-cr-v-2023-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/honda-cr-v-2023-2025-screen.webp"
  },
  "honda-e-np1-2022-2024": {
   "file": "honda-e-np1-2022-2024.png",
@@ -2398,46 +2652,53 @@
   "file": "honda-pilot-2018-2022.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/honda-pilot-2018-2022-screen.webp"
  },
  "hongqi-e-hs9-2020": {
   "file": "hongqi-e-hs9-2020.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/hongqi-e-hs9-2020-screen.webp"
  },
  "hongqi-eh7-2024": {
   "file": "hongqi-eh7-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/hongqi-eh7-2024-screen.webp"
  },
  "hongqi-h5-2018": {
   "file": "hongqi-h5-2018.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/hongqi-h5-2018-screen.webp"
  },
  "hongqi-h5-2023": {
   "file": "hongqi-h5-2023.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/hongqi-h5-2023-screen.webp"
  },
  "hongqi-h9-2021": {
   "file": "hongqi-h9-2021.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/hongqi-h9-2021-screen.webp"
  },
  "hongqi-hq9-2022": {
   "file": "hongqi-hq9-2022.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/hongqi-hq9-2022-screen.webp"
  },
  "hongqi-hs3-2024-2027": {
   "file": "hongqi-hs3-2024-2027.png",
@@ -2451,47 +2712,54 @@
   "file": "hongqi-hs5-2020.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/hongqi-hs5-2020-screen.webp"
  },
  "hyundai-elantra-cn7-2020-2026": {
   "file": "hyundai-elantra-cn7-2020-2026.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/hyundai-elantra-cn7-2020-2026-screen.webp"
  },
  "hyundai-palisade-2023-2024": {
   "file": "hyundai-palisade-2023-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/hyundai-palisade-2023-2024-screen.webp"
  },
  "hyundai-santa-fe-2024-2025": {
   "file": "hyundai-santa-fe-2024-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/hyundai-santa-fe-2024-2025-screen.webp"
  },
  "hyundai-staria-2021": {
   "file": "hyundai-staria-2021.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/hyundai-staria-2021-screen.webp"
  },
  "hyundai-tucson-2020-2024": {
   "file": "hyundai-tucson-2020-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/hyundai-tucson-2020-2024-screen.webp"
  },
  "hyundai-tucson-2025-2027": {
   "file": "hyundai-tucson-2025-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/hyundai-tucson-2025-2027-screen.webp"
  },
  "icar-03-2024": {
   "file": "icar-03-2024.png",
@@ -2499,7 +2767,8 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/icar-03-2024-screen.webp"
  },
  "icar-03t-2024": {
   "file": "icar-03t-2024.png",
@@ -2507,19 +2776,22 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/icar-03t-2024-screen.webp"
  },
  "icar-v23-2025": {
   "file": "icar-v23-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/icar-v23-2025-screen.webp"
  },
  "icar-v27-2026-2027": {
   "file": "icar-v27-2026-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/icar-v27-2026-2027-screen.webp"
  },
  "im-l6-2024-2025": {
   "file": "im-l6-2024-2025.png",
@@ -2527,7 +2799,8 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/im-l6-2024-2025-screen.webp"
  },
  "im-ls7-2023-2027": {
   "file": "im-ls7-2023-2027.png",
@@ -2535,42 +2808,48 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/im-ls7-2023-2027-screen.webp"
  },
  "im-ls8-2026-2027": {
   "file": "im-ls8-2026-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/im-ls8-2026-2027-screen.webp"
  },
  "infiniti-qx50-2018-2024": {
   "file": "infiniti-qx50-2018-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/infiniti-qx50-2018-2024-screen.webp"
  },
  "infiniti-qx60-2017": {
   "file": "infiniti-qx60-2017.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/infiniti-qx60-2017-screen.webp"
  },
  "infiniti-qx80-2018": {
   "file": "infiniti-qx80-2018.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/infiniti-qx80-2018-screen.webp"
  },
  "infiniti-qx80-2020": {
   "file": "infiniti-qx80-2020.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/infiniti-qx80-2020-screen.webp"
  },
  "jac-j8-2024-interior-protection-kit-pre-cut-film": {
   "file": "jac-j8-2024-interior-protection-kit-pre-cut-film.png",
@@ -2590,14 +2869,16 @@
   "file": "jaecoo-j8-2025-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/jaecoo-j8-2025-2027-screen.webp"
  },
  "jaguar-f-pace-2020-2024": {
   "file": "jaguar-f-pace-2020-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/jaguar-f-pace-2020-2024-screen.webp"
  },
  "jaguar-f-type-2021-2024": {
   "file": "jaguar-f-type-2021-2024.png",
@@ -2611,7 +2892,8 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/jaguar-i-pace-2021-2024-screen.webp"
  },
  "jaguar-xj-2016": {
   "file": "jaguar-xj-2016.png",
@@ -2624,13 +2906,15 @@
   "file": "jeep-compass-2022-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/jeep-compass-2022-2024-screen.webp"
  },
  "jeep-grand-cherokee-2020-2024": {
   "file": "jeep-grand-cherokee-2020-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/jeep-grand-cherokee-2020-2024-screen.webp"
  },
  "jeep-grand-cherokee-4xe-2022-2024": {
   "file": "jeep-grand-cherokee-4xe-2022-2024.png",
@@ -2646,14 +2930,16 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/jetour-dashing-2023-2027-screen.webp"
  },
  "jetour-t1-2025-2026": {
   "file": "jetour-t1-2025-2026.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/jetour-t1-2025-2026-screen.webp"
  },
  "jetour-t2-2023-2027": {
   "file": "jetour-t2-2023-2027.png",
@@ -2661,37 +2947,43 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/jetour-t2-2023-2027-screen.webp"
  },
  "jetour-x50-2024": {
   "file": "jetour-x50-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/jetour-x50-2024-screen.webp"
  },
  "jetour-x70-2022-2024": {
   "file": "jetour-x70-2022-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/jetour-x70-2022-2024-screen.webp"
  },
  "jetour-x70-plus-2022-2027": {
   "file": "jetour-x70-plus-2022-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/jetour-x70-plus-2022-2027-screen.webp"
  },
  "jetour-x90-plus-2021-2027": {
   "file": "jetour-x90-plus-2021-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/jetour-x90-plus-2021-2027-screen.webp"
  },
  "jetour-x95-2020-2024": {
   "file": "jetour-x95-2020-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/jetour-x95-2020-2024-screen.webp"
  },
  "kaiyi-x3-2022": {
   "file": "kaiyi-x3-2022.png",
@@ -2709,7 +3001,8 @@
   "file": "kgm-actyon-2024-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/kgm-actyon-2024-2027-screen.webp"
  },
  "kia-carnival-2022-2024": {
   "file": "kia-carnival-2022-2024.png",
@@ -2719,21 +3012,24 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/kia-carnival-2022-2024-screen.webp"
  },
  "kia-ceed-2019-2021": {
   "file": "kia-ceed-2019-2021.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/kia-ceed-2019-2021-screen.webp"
  },
  "kia-ceed-2022-2025": {
   "file": "kia-ceed-2022-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/kia-ceed-2022-2025-screen.webp"
  },
  "kia-grand-cerato-2022-2023": {
   "file": "kia-grand-cerato-2022-2023.png",
@@ -2746,7 +3042,8 @@
   "file": "kia-k4-2026-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/kia-k4-2026-2027-screen.webp"
  },
  "kia-seltos-2021-2023": {
   "file": "kia-seltos-2021-2023.png",
@@ -2762,20 +3059,23 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/kia-seltos-2024-2026-screen.webp"
  },
  "kia-sorento-interior-protection-kit-2021-2023": {
   "file": "kia-sorento-interior-protection-kit-2021-2023.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/kia-sorento-interior-protection-kit-2021-2023-screen.webp"
  },
  "kia-sorento-interior-protection-kit-2024-2027": {
   "file": "kia-sorento-interior-protection-kit-2024-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/kia-sorento-interior-protection-kit-2024-2027-screen.webp"
  },
  "kia-sorento-prime-2018-2021": {
   "file": "kia-sorento-prime-2018-2021.png",
@@ -2791,27 +3091,31 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/kia-soul-2020-2022-screen.webp"
  },
  "kia-sportage-2019-2021": {
   "file": "kia-sportage-2019-2021.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/kia-sportage-2019-2021-screen.webp"
  },
  "kia-sportage-2022-2025": {
   "file": "kia-sportage-2022-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/kia-sportage-2022-2025-screen.webp"
  },
  "kia-sportage-2026-2027": {
   "file": "kia-sportage-2026-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/kia-sportage-2026-2027-screen.webp"
  },
  "kia-stinger-gt-interior-protection-kit-2018-2020": {
   "file": "kia-stinger-gt-interior-protection-kit-2018-2020.png",
@@ -2827,19 +3131,22 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/kia-stinger-gt-interior-protection-kit-2021-2023-screen.webp"
  },
  "kia-xceed-2021-2025": {
   "file": "kia-xceed-2021-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/kia-xceed-2021-2025-screen.webp"
  },
  "lamborghini-aventador-2019-2023": {
   "file": "lamborghini-aventador-2019-2023.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/lamborghini-aventador-2019-2023-screen.webp"
  },
  "lamborghini-urus-2018-2023": {
   "file": "lamborghini-urus-2018-2023.png",
@@ -2847,7 +3154,8 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/lamborghini-urus-2018-2023-screen.webp"
  },
  "land-rover-range-rover-defender-2020-2024": {
   "file": "land-rover-range-rover-defender-2020-2024.png",
@@ -2933,7 +3241,8 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/lexus-es-2019-2024-screen.webp"
  },
  "lexus-es-2025": {
   "file": "lexus-es-2025.png",
@@ -2948,20 +3257,23 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/lexus-es-2026-2027-screen.webp"
  },
  "lexus-gx-2022-2023": {
   "file": "lexus-gx-2022-2023.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/lexus-gx-2022-2023-screen.webp"
  },
  "lexus-is-2021-2024": {
   "file": "lexus-is-2021-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/lexus-is-2021-2024-screen.webp"
  },
  "lexus-lc-2024": {
   "file": "lexus-lc-2024.png",
@@ -2969,7 +3281,8 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/lexus-lc-2024-screen.webp"
  },
  "lexus-ls-2022-2023": {
   "file": "lexus-ls-2022-2023.png",
@@ -2977,21 +3290,24 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/lexus-ls-2022-2023-screen.webp"
  },
  "lexus-lx-2017-2021": {
   "file": "lexus-lx-2017-2021.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/lexus-lx-2017-2021-screen.webp"
  },
  "lexus-lx-2022-2024": {
   "file": "lexus-lx-2022-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/lexus-lx-2022-2024-screen.webp"
  },
  "lexus-rx-2020-2022": {
   "file": "lexus-rx-2020-2022.png",
@@ -3005,39 +3321,45 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/lexus-tx-2024-screen.webp"
  },
  "li-i6-2025": {
   "file": "li-i6-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/li-i6-2025-screen.webp"
  },
  "li-l6-2024": {
   "file": "li-l6-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/li-l6-2024-screen.webp"
  },
  "lotus-eletre-2023-2027": {
   "file": "lotus-eletre-2023-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/lotus-eletre-2023-2027-screen.webp"
  },
  "lynk-co-02-2021": {
   "file": "lynk-co-02-2021.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/lynk-co-02-2021-screen.webp"
  },
  "lynk-co-03-2023-2027": {
   "file": "lynk-co-03-2023-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/lynk-co-03-2023-2027-screen.webp"
  },
  "lynk-co-06-2024": {
   "file": "lynk-co-06-2024.png",
@@ -3051,21 +3373,24 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/lynk-co-07-2024-screen.webp"
  },
  "lynk-co-08-2024-2027": {
   "file": "lynk-co-08-2024-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/lynk-co-08-2024-2027-screen.webp"
  },
  "lynk-co-900-2025-2027": {
   "file": "lynk-co-900-2025-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/lynk-co-900-2025-2027-screen.webp"
  },
  "lynk-co-z10-2024": {
   "file": "lynk-co-z10-2024.png",
@@ -3073,14 +3398,16 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/lynk-co-z10-2024-screen.webp"
  },
  "lynk-co-z20-2025": {
   "file": "lynk-co-z20-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/lynk-co-z20-2025-screen.webp"
  },
  "maserati-ghibli-2020-2024": {
   "file": "maserati-ghibli-2020-2024.png",
@@ -3094,37 +3421,43 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/maserati-levante-2019-2024-screen.webp"
  },
  "maserati-quattroporte-2022-2023": {
   "file": "maserati-quattroporte-2022-2023.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/maserati-quattroporte-2022-2023-screen.webp"
  },
  "mazda-3-2020-2024": {
   "file": "mazda-3-2020-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mazda-3-2020-2024-screen.webp"
  },
  "mazda-6-2020-2024": {
   "file": "mazda-6-2020-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mazda-6-2020-2024-screen.webp"
  },
  "mazda-cx-5-2019-2026": {
   "file": "mazda-cx-5-2019-2026.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mazda-cx-5-2019-2026-screen.webp"
  },
  "mazda-cx-9-2016-2021": {
   "file": "mazda-cx-9-2016-2021.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mazda-cx-9-2016-2021-screen.webp"
  },
  "mazda-xc-30-2020-2024": {
   "file": "mazda-xc-30-2020-2024.png",
@@ -3134,7 +3467,8 @@
    "gauges",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mazda-xc-30-2020-2024-screen.webp"
  },
  "mercedes-benz-a-class-2019-2022": {
   "file": "mercedes-benz-a-class-2019-2022.png",
@@ -3147,13 +3481,15 @@
   "file": "mercedes-benz-a-class-2024-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-a-class-2024-2027-screen.webp"
  },
  "mercedes-benz-amg-gt-2024-2027": {
   "file": "mercedes-benz-amg-gt-2024-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-amg-gt-2024-2027-screen.webp"
  },
  "mercedes-benz-c-class-w205-2018-2021": {
   "file": "mercedes-benz-c-class-w205-2018-2021.png",
@@ -3166,7 +3502,8 @@
   "file": "mercedes-benz-c-class-w206-2022-2026.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-c-class-w206-2022-2026-screen.webp"
  },
  "mercedes-benz-cla-class-2020-2023": {
   "file": "mercedes-benz-cla-class-2020-2023.png",
@@ -3179,107 +3516,124 @@
   "file": "mercedes-benz-cla-class-2024-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-cla-class-2024-2025-screen.webp"
  },
  "mercedes-benz-cla-class-2026-2027": {
   "file": "mercedes-benz-cla-class-2026-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-cla-class-2026-2027-screen.webp"
  },
  "mercedes-benz-cle-class-2024-2027": {
   "file": "mercedes-benz-cle-class-2024-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-cle-class-2024-2027-screen.webp"
  },
  "mercedes-benz-cls-class-2019-2024": {
   "file": "mercedes-benz-cls-class-2019-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-cls-class-2019-2024-screen.webp"
  },
  "mercedes-benz-e-class-2024-2027": {
   "file": "mercedes-benz-e-class-2024-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-e-class-2024-2027-screen.webp"
  },
  "mercedes-benz-e-class-w213-2020-2023": {
   "file": "mercedes-benz-e-class-w213-2020-2023.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-e-class-w213-2020-2023-screen.webp"
  },
  "mercedes-benz-eqa-class-2021-2026": {
   "file": "mercedes-benz-eqa-class-2021-2026.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-eqa-class-2021-2026-screen.webp"
  },
  "mercedes-benz-eqb-class-2020-2025": {
   "file": "mercedes-benz-eqb-class-2020-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-eqb-class-2020-2025-screen.webp"
  },
  "mercedes-benz-eqc-class-2020-2024": {
   "file": "mercedes-benz-eqc-class-2020-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-eqc-class-2020-2024-screen.webp"
  },
  "mercedes-benz-eqe-class-2023-2027": {
   "file": "mercedes-benz-eqe-class-2023-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-eqe-class-2023-2027-screen.webp"
  },
  "mercedes-benz-eqs-class-2024-2026": {
   "file": "mercedes-benz-eqs-class-2024-2026.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-eqs-class-2024-2026-screen.webp"
  },
  "mercedes-benz-g-class-2019-2024": {
   "file": "mercedes-benz-g-class-2019-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-g-class-2019-2024-screen.webp"
  },
  "mercedes-benz-g-class-2025-2027": {
   "file": "mercedes-benz-g-class-2025-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-g-class-2025-2027-screen.webp"
  },
  "mercedes-benz-gla-class-2020-2025": {
   "file": "mercedes-benz-gla-class-2020-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-gla-class-2020-2025-screen.webp"
  },
  "mercedes-benz-glb-class-2020-2024": {
   "file": "mercedes-benz-glb-class-2020-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-glb-class-2020-2024-screen.webp"
  },
  "mercedes-benz-glc-class-2017-2022": {
   "file": "mercedes-benz-glc-class-2017-2022.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-glc-class-2017-2022-screen.webp"
  },
  "mercedes-benz-glc-class-2023-2027": {
   "file": "mercedes-benz-glc-class-2023-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-glc-class-2023-2027-screen.webp"
  },
  "mercedes-benz-glc-class-electric-ev-hyperscreen-2027": {
   "file": "mercedes-benz-glc-class-electric-ev-hyperscreen-2027.png",
@@ -3291,13 +3645,15 @@
   "file": "mercedes-benz-gle-class-2021-2026.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-gle-class-2021-2026-screen.webp"
  },
  "mercedes-benz-gle-class-2027": {
   "file": "mercedes-benz-gle-class-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-gle-class-2027-screen.webp"
  },
  "mercedes-benz-gle-class-coupe-2015-2018": {
   "file": "mercedes-benz-gle-class-coupe-2015-2018.png",
@@ -3310,26 +3666,30 @@
   "file": "mercedes-benz-gls-class-2020-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-gls-class-2020-2025-screen.webp"
  },
  "mercedes-benz-gls-class-maybach-2020-2025": {
   "file": "mercedes-benz-gls-class-maybach-2020-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-gls-class-maybach-2020-2025-screen.webp"
  },
  "mercedes-benz-gt-class-2019-2023": {
   "file": "mercedes-benz-gt-class-2019-2023.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-gt-class-2019-2023-screen.webp"
  },
  "mercedes-benz-gt-class-2024-2025": {
   "file": "mercedes-benz-gt-class-2024-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-gt-class-2024-2025-screen.webp"
  },
  "mercedes-benz-marco-polo-2024-2025": {
   "file": "mercedes-benz-marco-polo-2024-2025.png",
@@ -3344,7 +3704,8 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-s-class-2021-2026-screen.webp"
  },
  "mercedes-benz-s-class-580-2023-2026": {
   "file": "mercedes-benz-s-class-580-2023-2026.png",
@@ -3356,7 +3717,8 @@
   "file": "mercedes-benz-sl-class-2022-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-sl-class-2022-2025-screen.webp"
  },
  "mercedes-benz-sprinter-2022-2024": {
   "file": "mercedes-benz-sprinter-2022-2024.png",
@@ -3368,7 +3730,8 @@
   "file": "mercedes-benz-v-class-2024-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-v-class-2024-2025-screen.webp"
  },
  "mercedes-benz-vito-2024-2025": {
   "file": "mercedes-benz-vito-2024-2025.png",
@@ -3381,7 +3744,8 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mercedes-benz-x-2018-screen.webp"
  },
  "mg-3-2026-2027": {
   "file": "mg-3-2026-2027.png",
@@ -3395,41 +3759,47 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mg-4-ev-2025-screen.webp"
  },
  "mg-5-mg5-2020-2027": {
   "file": "mg-5-mg5-2020-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mg-5-mg5-2020-2027-screen.webp"
  },
  "mg-6-2020-2024": {
   "file": "mg-6-2020-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mg-6-2020-2024-screen.webp"
  },
  "mg-7-2023-2027": {
   "file": "mg-7-2023-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mg-7-2023-2027-screen.webp"
  },
  "mg-cloud-2023-2027": {
   "file": "mg-cloud-2023-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mg-cloud-2023-2027-screen.webp"
  },
  "mg-cyberster-2023-2025": {
   "file": "mg-cyberster-2023-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mg-cyberster-2023-2025-screen.webp"
  },
  "mg-gt-2025-2027": {
   "file": "mg-gt-2025-2027.png",
@@ -3442,20 +3812,23 @@
   "file": "mg-hs-2020-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mg-hs-2020-2024-screen.webp"
  },
  "mg-hs-2025-2027": {
   "file": "mg-hs-2025-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mg-hs-2025-2027-screen.webp"
  },
  "mg-marvel-r-2021": {
   "file": "mg-marvel-r-2021.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mg-marvel-r-2021-screen.webp"
  },
  "mg-mgs5-ev-2025-2027": {
   "file": "mg-mgs5-ev-2025-2027.png",
@@ -3469,7 +3842,8 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mg-mulan-2023-screen.webp"
  },
  "mg-one-mg-1-2022-2027": {
   "file": "mg-one-mg-1-2022-2027.png",
@@ -3477,34 +3851,39 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mg-one-mg-1-2022-2027-screen.webp"
  },
  "mg-pilot-2021": {
   "file": "mg-pilot-2021.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mg-pilot-2021-screen.webp"
  },
  "mg-rx5-2022-2027": {
   "file": "mg-rx5-2022-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mg-rx5-2022-2027-screen.webp"
  },
  "mg-rx5-max-2022": {
   "file": "mg-rx5-max-2022.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/mg-rx5-max-2022-screen.webp"
  },
  "mg-rx9-2023-2027": {
   "file": "mg-rx9-2023-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mg-rx9-2023-2027-screen.webp"
  },
  "mg-whales-2022": {
   "file": "mg-whales-2022.png",
@@ -3550,14 +3929,16 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mitsubishi-eclipse-cross-2020-2025-screen.webp"
  },
  "mitsubishi-outlander-interior-protection-kit-2022-2024": {
   "file": "mitsubishi-outlander-interior-protection-kit-2022-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mitsubishi-outlander-interior-protection-kit-2022-2024-screen.webp"
  },
  "mitsubishi-outlander-phev-interior-protection-kit-2022-2024": {
   "file": "mitsubishi-outlander-phev-interior-protection-kit-2022-2024.png",
@@ -3572,7 +3953,8 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/mitsubishi-outlander-sport-2025-2026-screen.webp"
  },
  "nissan-juke-2021-2026": {
   "file": "nissan-juke-2021-2026.png",
@@ -3583,14 +3965,16 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/nissan-n7-2025-2027-screen.webp"
  },
  "nissan-patrol-2025-2027": {
   "file": "nissan-patrol-2025-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/nissan-patrol-2025-2027-screen.webp"
  },
  "nissan-qashqai-2022-2026": {
   "file": "nissan-qashqai-2022-2026.png",
@@ -3598,14 +3982,16 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/nissan-qashqai-2022-2026-screen.webp"
  },
  "nissan-qashqai-type1-protection-kit-2017-2020": {
   "file": "nissan-qashqai-type1-protection-kit-2017-2020.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/nissan-qashqai-type1-protection-kit-2017-2020-screen.webp"
  },
  "nissan-qashqai-type2-protection-kit-2017-2020": {
   "file": "nissan-qashqai-type2-protection-kit-2017-2020.png",
@@ -3626,52 +4012,60 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/peugeot-3008-2019-2023-screen.webp"
  },
  "peugeot-3008-interior-protection-kit-2024": {
   "file": "peugeot-3008-interior-protection-kit-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/peugeot-3008-interior-protection-kit-2024-screen.webp"
  },
  "peugeot-3008-interior-protection-kit-2025-2027": {
   "file": "peugeot-3008-interior-protection-kit-2025-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/peugeot-3008-interior-protection-kit-2025-2027-screen.webp"
  },
  "peugeot-408-interior-protection-kit-2023-2027": {
   "file": "peugeot-408-interior-protection-kit-2023-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/peugeot-408-interior-protection-kit-2023-2027-screen.webp"
  },
  "peugeot-5008-2019-2023": {
   "file": "peugeot-5008-2019-2023.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/peugeot-5008-2019-2023-screen.webp"
  },
  "peugeot-5008-interior-protection-kit-2024": {
   "file": "peugeot-5008-interior-protection-kit-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/peugeot-5008-interior-protection-kit-2024-screen.webp"
  },
  "peugeot-5008-interior-protection-kit-2025-2027": {
   "file": "peugeot-5008-interior-protection-kit-2025-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/peugeot-5008-interior-protection-kit-2025-2027-screen.webp"
  },
  "peugeot-508-2020-2024": {
   "file": "peugeot-508-2020-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/peugeot-508-2020-2024-screen.webp"
  },
  "peugeot-peugeot-2008-2021-2026-interior-protection-kit-pre-cut-film-2008-2026": {
   "file": "peugeot-peugeot-2008-2021-2026-interior-protection-kit-pre-cut-film-2008-2026.png",
@@ -3684,14 +4078,16 @@
   "file": "porsche-718-protection-kit-2017-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/porsche-718-protection-kit-2017-2024-screen.webp"
  },
  "porsche-911-interior-protection-kit-2023-2027": {
   "file": "porsche-911-interior-protection-kit-2023-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/porsche-911-interior-protection-kit-2023-2027-screen.webp"
  },
  "porsche-cayenne-2019-2023": {
   "file": "porsche-cayenne-2019-2023.png",
@@ -3708,7 +4104,8 @@
    "gauges",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/porsche-cayenne-2024-2025-screen.webp"
  },
  "porsche-cayenne-type1-protection-kit-2018": {
   "file": "porsche-cayenne-type1-protection-kit-2018.png",
@@ -3734,7 +4131,8 @@
   "file": "porsche-macan-2021-2026.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/porsche-macan-2021-2026-screen.webp"
  },
  "porsche-panamera-type-1-protection-kit-2017-2023": {
   "file": "porsche-panamera-type-1-protection-kit-2017-2023.png",
@@ -3755,13 +4153,15 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/porsche-taycan-interior-protection-kit-2020-2027-screen.webp"
  },
  "renault-arkana-2023-2024": {
   "file": "renault-arkana-2023-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/renault-arkana-2023-2024-screen.webp"
  },
  "renault-austral-2024-2026": {
   "file": "renault-austral-2024-2026.png",
@@ -3772,14 +4172,16 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/renault-koleos-2020-2024-screen.webp"
  },
  "renault-koleos-2026-2027": {
   "file": "renault-koleos-2026-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/renault-koleos-2026-2027-screen.webp"
  },
  "rising-er6-2021": {
   "file": "rising-er6-2021.png",
@@ -3792,13 +4194,15 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/rising-f7-2023-screen.webp"
  },
  "rising-r7-2022": {
   "file": "rising-r7-2022.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/rising-r7-2022-screen.webp"
  },
  "roewe-d7-2023": {
   "file": "roewe-d7-2023.png",
@@ -3818,7 +4222,8 @@
   "file": "rolls-royce-ghost-interior-protection-kit-2018.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/rolls-royce-ghost-interior-protection-kit-2018-screen.webp"
  },
  "rolls-royce-phantom-2018-2024": {
   "file": "rolls-royce-phantom-2018-2024.png",
@@ -3832,21 +4237,24 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/rolls-royce-spectre-2024-2027-screen.webp"
  },
  "rolls-royce-wraith-protection-kit-2014-2024": {
   "file": "rolls-royce-wraith-protection-kit-2014-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/rolls-royce-wraith-protection-kit-2014-2024-screen.webp"
  },
  "rox-01-2024-2027": {
   "file": "rox-01-2024-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/rox-01-2024-2027-screen.webp"
  },
  "rox-adamas-2024-2027": {
   "file": "rox-adamas-2024-2027.png",
@@ -3859,13 +4267,15 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/saic-h5-2026-screen.webp"
  },
  "saic-z7-2026": {
   "file": "saic-z7-2026.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/saic-z7-2026-screen.webp"
  },
  "seat-arona-2019-2022": {
   "file": "seat-arona-2019-2022.png",
@@ -3917,7 +4327,8 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/skoda-karoq-protection-kit-2018-2026-screen.webp"
  },
  "skoda-kodiaq-2017-2024": {
   "file": "skoda-kodiaq-2017-2024.png",
@@ -3932,7 +4343,8 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/skoda-kodiaq-2025-2027-screen.webp"
  },
  "skoda-octavia-a7-interior-protection-kit-2016-2020": {
   "file": "skoda-octavia-a7-interior-protection-kit-2016-2020.png",
@@ -3940,14 +4352,16 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/skoda-octavia-a7-interior-protection-kit-2016-2020-screen.webp"
  },
  "skoda-octavia-a8-2021-2026": {
   "file": "skoda-octavia-a8-2021-2026.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/skoda-octavia-a8-2021-2026-screen.webp"
  },
  "skoda-rapid-interior-protection-kit-2020": {
   "file": "skoda-rapid-interior-protection-kit-2020.png",
@@ -3955,7 +4369,8 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/skoda-rapid-interior-protection-kit-2020-screen.webp"
  },
  "skoda-scala-protection-kit-2019-2027": {
   "file": "skoda-scala-protection-kit-2019-2027.png",
@@ -3970,7 +4385,8 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/skoda-superb-2016-2024-screen.webp"
  },
  "skoda-superb-2025-2027": {
   "file": "skoda-superb-2025-2027.png",
@@ -3978,7 +4394,8 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/skoda-superb-2025-2027-screen.webp"
  },
  "soueast-dx8s-2023-2025": {
   "file": "soueast-dx8s-2023-2025.png",
@@ -4013,20 +4430,23 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/subaru-crosstrek-2025-2027-screen.webp"
  },
  "subaru-forester-protection-kit-2022-2024": {
   "file": "subaru-forester-protection-kit-2022-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/subaru-forester-protection-kit-2022-2024-screen.webp"
  },
  "subaru-outback-protection-kit-2020-2024": {
   "file": "subaru-outback-protection-kit-2020-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/subaru-outback-protection-kit-2020-2024-screen.webp"
  },
  "subaru-xv-interior-protection-kit-2019-2024": {
   "file": "subaru-xv-interior-protection-kit-2019-2024.png",
@@ -4039,39 +4459,45 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/tesla-model-3-protection-kit-2021-2024-screen.webp"
  },
  "tesla-model-s-plaid-protection-kit-2021-2023": {
   "file": "tesla-model-s-plaid-protection-kit-2021-2023.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/tesla-model-s-plaid-protection-kit-2021-2023-screen.webp"
  },
  "tesla-model-s-protection-kit-2016-2021": {
   "file": "tesla-model-s-protection-kit-2016-2021.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/tesla-model-s-protection-kit-2016-2021-screen.webp"
  },
  "tesla-model-x-protection-kit-2020-2024": {
   "file": "tesla-model-x-protection-kit-2020-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/tesla-model-x-protection-kit-2020-2024-screen.webp"
  },
  "tesla-model-y-protection-kit-2020-2024": {
   "file": "tesla-model-y-protection-kit-2020-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/tesla-model-y-protection-kit-2020-2024-screen.webp"
  },
  "toyota-c-hr-2019-2024": {
   "file": "toyota-c-hr-2019-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/toyota-c-hr-2019-2024-screen.webp"
  },
  "toyota-camry-2021-2024": {
   "file": "toyota-camry-2021-2024.png",
@@ -4080,28 +4506,32 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/toyota-camry-2021-2024-screen.webp"
  },
  "toyota-corolla-2020-2022": {
   "file": "toyota-corolla-2020-2022.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/toyota-corolla-2020-2022-screen.webp"
  },
  "toyota-corolla-2023-2027": {
   "file": "toyota-corolla-2023-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/toyota-corolla-2023-2027-screen.webp"
  },
  "toyota-fortuner-2019-2026": {
   "file": "toyota-fortuner-2019-2026.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/toyota-fortuner-2019-2026-screen.webp"
  },
  "toyota-highlander-2021-2024": {
   "file": "toyota-highlander-2021-2024.png",
@@ -4117,28 +4547,32 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/toyota-hilux-2020-2022-screen.webp"
  },
  "toyota-land-cruiser-prado-2021-2023": {
   "file": "toyota-land-cruiser-prado-2021-2023.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/toyota-land-cruiser-prado-2021-2023-screen.webp"
  },
  "toyota-rav4-2019-2024": {
   "file": "toyota-rav4-2019-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/toyota-rav4-2019-2024-screen.webp"
  },
  "volkswagen-arteon-2018-2020": {
   "file": "volkswagen-arteon-2018-2020.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/volkswagen-arteon-2018-2020-screen.webp"
  },
  "volkswagen-golf-gti-type1-2021-2022": {
   "file": "volkswagen-golf-gti-type1-2021-2022.png",
@@ -4166,14 +4600,16 @@
   "file": "volkswagen-id-4x-interior-protection-kit-2021-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/volkswagen-id-4x-interior-protection-kit-2021-2024-screen.webp"
  },
  "volkswagen-id6-interior-protection-kit-2021": {
   "file": "volkswagen-id6-interior-protection-kit-2021.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/volkswagen-id6-interior-protection-kit-2021-screen.webp"
  },
  "volkswagen-jetta-2020-2024": {
   "file": "volkswagen-jetta-2020-2024.png",
@@ -4181,14 +4617,16 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/volkswagen-jetta-2020-2024-screen.webp"
  },
  "volkswagen-multivan-2018-2020": {
   "file": "volkswagen-multivan-2018-2020.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/volkswagen-multivan-2018-2020-screen.webp"
  },
  "volkswagen-passat-interior-protection-kit-2020-2024": {
   "file": "volkswagen-passat-interior-protection-kit-2020-2024.png",
@@ -4196,21 +4634,24 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/volkswagen-passat-interior-protection-kit-2020-2024-screen.webp"
  },
  "volkswagen-passat-interior-protection-kit-2025-2027": {
   "file": "volkswagen-passat-interior-protection-kit-2025-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/volkswagen-passat-interior-protection-kit-2025-2027-screen.webp"
  },
  "volkswagen-polo-2018": {
   "file": "volkswagen-polo-2018.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/volkswagen-polo-2018-screen.webp"
  },
  "volkswagen-polo-type2-2020": {
   "file": "volkswagen-polo-type2-2020.png",
@@ -4224,7 +4665,8 @@
   "file": "volkswagen-t-roc-interior-protection-kit-2018-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/volkswagen-t-roc-interior-protection-kit-2018-2024-screen.webp"
  },
  "volkswagen-t6-2019": {
   "file": "volkswagen-t6-2019.png",
@@ -4243,27 +4685,31 @@
   "file": "volkswagen-tayron-interior-protection-kit-2025-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/volkswagen-tayron-interior-protection-kit-2025-2027-screen.webp"
  },
  "volkswagen-teramont-atlas-2018-2023": {
   "file": "volkswagen-teramont-atlas-2018-2023.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/volkswagen-teramont-atlas-2018-2023-screen.webp"
  },
  "volkswagen-teramont-interior-protection-kit-2024-2025": {
   "file": "volkswagen-teramont-interior-protection-kit-2024-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/volkswagen-teramont-interior-protection-kit-2024-2025-screen.webp"
  },
  "volkswagen-tiguan-2020-2023": {
   "file": "volkswagen-tiguan-2020-2023.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/volkswagen-tiguan-2020-2023-screen.webp"
  },
  "volkswagen-tiguan-interior-protection-kit-2017": {
   "file": "volkswagen-tiguan-interior-protection-kit-2017.png",
@@ -4278,7 +4724,8 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/volkswagen-tiguan-interior-protection-kit-2024-2027-screen.webp"
  },
  "volkswagen-touareg-2019-2026": {
   "file": "volkswagen-touareg-2019-2026.png",
@@ -4287,39 +4734,45 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/volkswagen-touareg-2019-2026-screen.webp"
  },
  "volvo-ex30-2025-2027": {
   "file": "volvo-ex30-2025-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/volvo-ex30-2025-2027-screen.webp"
  },
  "volvo-s90-2023-2024": {
   "file": "volvo-s90-2023-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/volvo-s90-2023-2024-screen.webp"
  },
  "volvo-v60-2019-2024": {
   "file": "volvo-v60-2019-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/volvo-v60-2019-2024-screen.webp"
  },
  "volvo-v90-2020-2024": {
   "file": "volvo-v90-2020-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/volvo-v90-2020-2024-screen.webp"
  },
  "volvo-xc40-2019-2024": {
   "file": "volvo-xc40-2019-2024.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/volvo-xc40-2019-2024-screen.webp"
  },
  "volvo-xc60-2023-2024": {
   "file": "volvo-xc60-2023-2024.png",
@@ -4332,26 +4785,30 @@
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/volvo-xc90-2023-2024-screen.webp"
  },
  "xpeng-g6-2025": {
   "file": "xpeng-g6-2025.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/xpeng-g6-2025-screen.webp"
  },
  "xpeng-g7-2025-2027": {
   "file": "xpeng-g7-2025-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/xpeng-g7-2025-2027-screen.webp"
  },
  "xpeng-g9-2023-2025": {
   "file": "xpeng-g9-2023-2025.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/xpeng-g9-2023-2025-screen.webp"
  },
  "xpeng-mona-mo3-2024-2027": {
   "file": "xpeng-mona-mo3-2024-2027.png",
@@ -4363,7 +4820,8 @@
   "file": "xpeng-p7-2024-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/xpeng-p7-2024-2027-screen.webp"
  },
  "xpeng-x9-2024": {
   "file": "xpeng-x9-2024.png",
@@ -4371,35 +4829,40 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/xpeng-x9-2024-screen.webp"
  },
  "zeekr-001-2022-2024": {
   "file": "zeekr-001-2022-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/zeekr-001-2022-2024-screen.webp"
  },
  "zeekr-001-2025-2027": {
   "file": "zeekr-001-2025-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/zeekr-001-2025-2027-screen.webp"
  },
  "zeekr-001-fr-2024": {
   "file": "zeekr-001-fr-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/zeekr-001-fr-2024-screen.webp"
  },
  "zeekr-007-2024": {
   "file": "zeekr-007-2024.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/zeekr-007-2024-screen.webp"
  },
  "zeekr-009-2023": {
   "file": "zeekr-009-2023.png",
@@ -4407,7 +4870,8 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/zeekr-009-2023-screen.webp"
  },
  "zeekr-009-grand-2024": {
   "file": "zeekr-009-grand-2024.png",
@@ -4415,7 +4879,8 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/zeekr-009-grand-2024-screen.webp"
  },
  "zeekr-7x-2024-2027": {
   "file": "zeekr-7x-2024-2027.png",
@@ -4423,13 +4888,15 @@
    "screen",
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/zeekr-7x-2024-2027-screen.webp"
  },
  "zeekr-8x-2026-2027": {
   "file": "zeekr-8x-2026-2027.png",
   "parts": [
    "screen"
-  ]
+  ],
+  "src": "/assets/img/screens2/zeekr-8x-2026-2027-screen.webp"
  },
  "zeekr-9x-2025-2027": {
   "file": "zeekr-9x-2025-2027.png",
@@ -4437,13 +4904,15 @@
    "screen",
    "gauges",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/zeekr-9x-2025-2027-screen.webp"
  },
  "zeekr-x-2023-2027": {
   "file": "zeekr-x-2023-2027.png",
   "parts": [
    "screen",
    "gauges"
-  ]
+  ],
+  "src": "/assets/img/screens2/zeekr-x-2023-2027-screen.webp"
  }
 }
