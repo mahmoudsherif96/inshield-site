@@ -2059,6 +2059,11 @@ const SCREENS_CSS = `
 .screens-page .scr-modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .screens-page .scr-mode{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;color:#f2f7f4;cursor:pointer}
 .screens-page .scr-mode.is-on{background:#31d465;border-color:#31d465;color:#06140a;font-weight:700}
+.scr-book{display:inline-block;background:transparent !important;color:#8CC63E !important;font-weight:700 !important;border:1.5px solid #8CC63E !important;border-radius:12px;padding:12px 22px;text-decoration:none !important;font-size:15px;margin:10px 0 0 10px}
+.scr-book:hover,.scr-book:focus-visible{background:rgba(140,198,62,.16) !important;color:#a6dc5c !important}
+.scr-book-row{margin:14px 0 0}
+.scr-book-row .scr-book{margin:0}
+@media(max-width:520px){.scr-order .scr-book{display:block;width:100%;text-align:center;margin:10px 0 0}}
 .screens-page .scr-order a.scr-go,.screens-page a.scr-go{display:inline-block;background:#31d465 !important;color:#06140a !important;font-weight:700 !important;border-radius:12px;padding:13px 22px;text-decoration:none !important;font-size:15px;border:0}
 /* قاعدة الموقع العامة بتلوّن أي لينك جوه .guide بالأخضر الفاتح بـ!important
    وبمحدد فيه id، فده المحدد اللي بيكسبها عشان الزرار يبقى مقروء. */
@@ -2515,7 +2520,10 @@ function screensBody(doc, en, drawFor, photoFor) {
     : { h1: 'الشاشات والعدادات', p: 'فيلم TPU مقصوص لحماية شاشة اللمس والعدادات الرقمية والبيانو بلاك. اختار ماركتك وشوف موديلاتها.',
         ph: 'دوّر بالماركة أو الموديل', empty: 'كروت الشاشات بتتضاف دلوقتي. ارجع لنا بعد شوية.',
         model: 'الموديل', year: 'السنة', letters: 'حروف الماركات' };
-  let out = '<article class="guide screens-page"><h1>' + T.h1 + '</h1><p>' + T.p + '</p>';
+  let out = '<article class="guide screens-page"><h1>' + T.h1 + '</h1><p>' + T.p + '</p>' +
+    /* «احجز معاد»: الصفحة دي ملهاش بلوك إتمام طلب (الاختيارات على صفحة
+       الموديل)، فالزرار بيقف جنب المقدمة وبيوصل لنفس صفحة الحجز. */
+    '<p class="scr-book-row"><a class="scr-book" href="/book">' + (en ? 'Book an appointment' : 'احجز معاد') + '</a></p>';
   if (!cards.length) return out + '<p class="muted">' + T.empty + '</p></article>';
   /* بحث ظاهر فوق (مش بوب-أب مخفي): مربع كتابة + شيبس ماركات + شيبس موديلات/سنين،
      والكارت بيوري صورة صالون الموديل نفسه (طلب محمود، ٣١ ديسمبر). */
@@ -2644,6 +2652,9 @@ function screenItemBody(card, en, draw, photoFor, draws) {
       '<button type="button" class="scr-mode" data-mode="home" data-label="' + esc(M.home) + '">' + esc(M.home) + '</button>' +
     '</div>' +
     '<a class="scr-go" id="scrwa" data-base="' + esc(wa) + '" data-model="' + esc(brand + ' ' + card.model + (yrs ? ' ' + yrs : '')) + '" href="' + wa + '" target="_blank" rel="noopener">' + M.go + '</a>' +
+    /* «احجز معاد» جانب زرار إتمام الطلب (طلب محمود، ١ يناير): بيروح /book
+       ومعه اسم العربية عشان الحقل يتكتب لوحده. */
+    '<a class="scr-book" href="/book?model=' + encodeURIComponent(brand + ' ' + card.model + (yrs ? ' ' + yrs : '')) + '">' + (en ? 'Book an appointment' : 'احجز معاد') + '</a>' +
     '</div>';
   return h + '</article>';
 }
@@ -8000,7 +8011,12 @@ async function sectionPage(env, request, url, path, sec) {
   let html = await assetRes.text();
   const before = html;
   html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
-  const body = sectionBodyHtml(sec, en, await waDigits(env, request).catch(function () { return ''; }));
+  let body = sectionBodyHtml(sec, en, await waDigits(env, request).catch(function () { return ''; }));
+  /* صفحة الفيلم فيها زرار واتساب للطلب، فبيتقف جنبه «احجز معاد» (طلب محمود،
+     ١ يناير). الصفحة نصّها من اللوحة، فالزرار بيتحط هنا مش في النص. */
+  if (path === '/material' && body.indexOf('</article>') > 0) {
+    body = body.replace('</article>', '<p class="scr-book-row"><a class="scr-book" href="/book">' + (en ? 'Book an appointment' : 'احجز معاد') + '</a></p></article>');
+  }
   html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + body + '</section>');
   html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
   if (html === before) return new Response('section shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
