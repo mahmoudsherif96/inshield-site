@@ -1,0 +1,53 @@
+/* تعديلات النصوص اللي من اللوحة، بترجع تتطبق بعد أي رسم بيعمله الجافاسكريبت.
+   ---------------------------------------------------------------------------
+   بعض النصوص على الصفحات (زي نصوص صفحة /guides/screens) مش نص ثابت في الـHTML:
+   الصفحة بترسمها من قاموس اللغة (data-i18n) والجافاسكريبت بيكتب النص من جديد
+   بعد ما الصفحة تحمّل. يعني لو السيرفر بدّل النص، الرسم بيمسح التبديل.
+   السيرفر بيحط التعديلات في <script id="txov">، والملف ده بيرجّع يطبقها بعد كل
+   رسم (وكل تغيير لغة)، فاللي في اللوحة هو اللي الزائر بيشوفه. */
+(function () {
+  var MEM = null;
+  var busy = false;
+  function read() {
+    if (MEM) return MEM;
+    var el = document.getElementById('txov');
+    if (!el) { MEM = {}; return MEM; }
+    try { MEM = JSON.parse(el.textContent || '{}') || {}; } catch (e) { MEM = {}; }
+    return MEM;
+  }
+  function run() {
+    var m = read();
+    var keys = Object.keys(m);
+    if (!keys.length) return;
+    var root = document.body;
+    if (!root) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var node, jobs = [];
+    while ((node = walker.nextNode())) {
+      var raw = node.nodeValue || '';
+      var t = raw.trim();
+      if (!t || m[t] === undefined) continue;
+      jobs.push([node, raw, t]);
+    }
+    if (!jobs.length) return;
+    busy = true;
+    for (var i = 0; i < jobs.length; i++) {
+      var n = jobs[i][0], raw = jobs[i][1], t = jobs[i][2];
+      var val = m[t];
+      var at = raw.indexOf(t);
+      n.nodeValue = at < 0 ? val : raw.slice(0, at) + val + raw.slice(at + t.length);
+    }
+    busy = false;
+  }
+  var timer = null;
+  function later() { if (busy) return; clearTimeout(timer); timer = setTimeout(run, 100); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later);
+  else later();
+  window.addEventListener('load', later);
+  /* الرسم بيتغيّر مع كل تنقّل ومع تبديل اللغة، فالمراقب ده هو اللي بيضمن إن
+     التعديل بيرجع يطبق. بنتجاهل التغييرات اللي إحنا عملناها بنفسنا. */
+  try {
+    new MutationObserver(function () { if (!busy) later(); })
+      .observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+  } catch (e) {}
+})();

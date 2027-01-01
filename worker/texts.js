@@ -122,6 +122,28 @@ export async function withTexts(env, request, res) {
     let out = applyTextsHtml(html, items);
     if (out.indexOf('data-pg="') > -1) out = await applyPageBlocks(env, request, out);
     if (out.indexOf('دليل الحماية') > -1) out = await applyFooterOrder(env, out);
+    /* النصوص اللي بيرسمها الجافاسكريبت من قاموس اللغة (data-i18n) مش بتتغطى
+       بتبديل الـHTML، لأن الرسم بيكتب النص الأصلي تاني. بنبعت التعديلات مع
+       الصفحة، والملف tx-override.js بيرجع يطبقها بعد كل رسم. */
+    try {
+      const keys = Object.keys(items || {});
+      if (keys.length && out.indexOf('/assets/js/tx-override.js') === -1) {
+        const slim = {};
+        let bytes = 0;
+        for (const k of keys) {
+          const v = items[k];
+          if (typeof v !== 'string' || !v) continue;
+          bytes += k.length + v.length;
+          if (bytes > 240000) break;
+          slim[k] = v;
+        }
+        if (Object.keys(slim).length) {
+          const json = JSON.stringify(slim).replace(/<\//g, '<\\/');
+          out = out.replace('</body>', '<script id="txov" type="application/json">' + json + '</script>'
+            + '<script src="/assets/js/tx-override.js" defer></script></body>');
+        }
+      }
+    } catch (e) {}
     try {
       const u = new URL(request.url);
       if (u.searchParams.get('edit') === '1' && out.indexOf('/admin-inline.js') === -1) {
