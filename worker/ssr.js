@@ -560,6 +560,8 @@ export function homeBlocks(opts) {
   const logos = opts.logos || {};
   const brands = (cat.brands || []).filter((b) => b && b.id);
   const out = { featured: '', cats: '', brands: '', work: '', pieces: '' };
+  /* الوضع الإنجليزي: الكروت على الرئيسية كانت بتفضل بأسماء عربي في نص إنجليزي. */
+  const en = opts.en === true;
 
   /* الأكثر مبيعاً: نفس قاعدة app.js، الكارت لازم يكون معاه صورة (كارت مرسوم) */
   const byId = new Map(brands.map((b) => [b.id, b]));
@@ -577,17 +579,26 @@ export function homeBlocks(opts) {
   out.featured = feat.slice(0, 12).map(([b, m, shot]) => {
     const href = esc(pathFor(b.id, m.id));
     const yrs = yearsText(m);
-    const ar = esc(nameAr(b, m));
+    const nmAr = esc(nameAr(b, m));
+    const nmEn = esc(nameEn(b, m));
+    const main = en ? nmEn : nmAr;
+    const alt = en ? ('Interior protection kit for ' + nmEn) : ('حماية داخلية لسيارة ' + nmAr);
     return '<article class="feat-card is-photo ssr-card">' +
-      '<a class="fc-img" href="' + href + '"><img loading="lazy" decoding="async" src="' + esc(shot) + '" alt="' + ar + '">' +
-      '<span style="' + VH + '">حماية داخلية لسيارة ' + ar + '</span></a>' +
-      '<div class="fc-body"><a class="fc-name" href="' + href + '">' + ar + '</a>' +
-      '<span class="fc-ar" dir="ltr">' + esc(nameEn(b, m)) + '</span>' +
+      '<a class="fc-img" href="' + href + '"><img loading="lazy" decoding="async" src="' + esc(shot) + '" alt="' + alt + '">' +
+      '<span style="' + VH + '">' + alt + '</span></a>' +
+      '<div class="fc-body"><a class="fc-name" href="' + href + '">' + main + '</a>' +
+      '<span class="fc-ar" dir="ltr">' + (en ? nmAr : nmEn) + '</span>' +
       (yrs ? '<span class="fc-years">' + esc(yrs) + '</span>' : '') + '</div></article>';
   }).join('');
 
   /* الأقسام: نفس كروت app.js، بلينكات حقيقية مش hash */
-  const CATS = [
+  const CATS = en ? [
+    ['Cars', '/models', '/assets/img/hero/car-1.jpg'],
+    ['Electric cars', '/electric', '/assets/img/hero/ev-d.jpg'],
+    ['Shipping to every governorate', '/models', '/assets/img/hero/ship-d.jpg'],
+    ['Fitted at home or at the workshop', '/models', '/assets/img/hero/home-d.jpg'],
+    ['Screens and gauges', '/screens', '/assets/img/screens2/audi-a6-2019-2024-screen.webp']
+  ] : [
     ['سيارات', '/models', '/assets/img/hero/car-1.jpg'],
     ['سيارات كهربائية', '/electric', '/assets/img/hero/ev-d.jpg'],
     ['شحن لجميع المحافظات', '/models', '/assets/img/hero/ship-d.jpg'],

@@ -1533,7 +1533,10 @@
       .then(function (res) {
         PAGES = absAssets((res[0] && (res[0].pages || res[0].entries)) || []);
         CARD_SET = {};
-        ((res[2] && res[2].handles) || []).forEach(function (h) { if (h) CARD_SET[h] = 1; });
+        /* الـflat: كروت رسمها مستطيل أخضر فاضي، ما بتتعرضش. */
+        var flat = {};
+        ((res[2] && res[2].flat) || []).forEach(function (h) { if (h) flat[h] = 1; });
+        ((res[2] && res[2].handles) || []).forEach(function (h) { if (h && !flat[h]) CARD_SET[h] = 1; });
         /* جدول المفاتيح: الاسم العربي للقطعة -> اسمها الإنجليزي المعتمد.
            الليجند هو اللي بيحدد القطع، والجدول بيدّي كل قطعة اسم واحد بس،
            فمستحيل قطعتين مختلفتين ياخدوا نفس الاسم الإنجليزي. */

@@ -3631,7 +3631,8 @@ async function homePage(env, request, path, memo) {
           cat,
           cards: await cardSet(env, request, memo),
           gallery: (gal && gal.items) || [],
-          logos: (logoDoc && logoDoc.brands) || {}
+          logos: (logoDoc && logoDoc.brands) || {},
+          en: wantsEn(request)
         }));
       }
     } catch (e) { /* الأقسام مش سبب يوقف الرئيسية */ }
@@ -3741,7 +3742,7 @@ async function defaultPageInner(env, request, key) {
     const html = body.body.replace('<article class="guide">', '<article class="guide" data-pg="' + key + '">');
     return pgRootInner(html, key);
   }
-  if (key === 'garage') return garageBody(false);
+  if (key === 'garage') return garageBody(wantsEn(request));
   if (key === 'screens') {
     let doc = { cards: [] };
     try {
@@ -7259,7 +7260,10 @@ async function cardSet(env, request, memo) {
      (قرار محمود ٣٠ ديسمبر)، فكان هيرجّع رسومات مش موجودة. */
   try {
     const doc = await assetJson(env, request, '/assets/data/kit-cards.json');
-    for (const h of (doc && doc.handles) || []) if (h) set.add(h);
+    /* كروت رسمها مستطيل أخضر فاضي: مصدرها معاينة مبقتش رسمة، فبتتشال من
+       العرض زي الموديل اللي مالوش كارت (صورة الصالون أو «اسألنا» بدلها). */
+    const flat = new Set((doc && doc.flat) || []);
+    for (const h of (doc && doc.handles) || []) if (h && !flat.has(h)) set.add(h);
   } catch (e) { /* من غير الملف: مفيش كروت، والباقي بيفضل صح */ }
   CARDS_CACHE = { at: now, set };
   return set;
@@ -9115,9 +9119,9 @@ export default {
            وأول حفظ من البانل بيفشّل العلامة فالصفحة تترندر من جديد. */
         const variant = pk + (wantsEn(request) ? '-en' : '') + '.html';
         let pre = await env.ASSETS.fetch(new Request(reqUrl.origin + '/_pages/live/' + variant, { method: 'GET' }));
-        if ((!pre || pre.status !== 200) && variant !== pk + '.html') {
-          pre = await env.ASSETS.fetch(new Request(reqUrl.origin + '/_pages/live/' + pk + '.html', { method: 'GET' }));
-        }
+        /* ممنوع الاحتياطي للعربي هنا: الزائر الإنجليزي كان بياخد الملف العربي
+           لما نسخة -en تكون لسه ما اتولّدتش، فالصفحة تفتح عربي في الوضع
+           الإنجليزي. مفيش نسخة إنجليزي = رندر حيّ باللغة الصح. */
         if (pre && pre.status === 200) {
           const body = await pre.text();
           /* الرقم 1 هو قيمة الاحتياطي لما مفتاح المحتوى مش موجود، مش حفظ من
@@ -9176,6 +9180,31 @@ export default {
         if (body == null) return new Response(outRes.body, { status: outRes.status, headers: h });
         let en = shellLang(body, true);
         /* الرئيسية: عنوانها ووصفها في الملف عربي، فبيتبدلوا هنا للزائر الإنجليزي. */
+        /* عناوين الصفحات دي متولّدة عربي في الكود، وبتفضل عربي في التاب
+           عند الزائر الإنجليزي. الخريطة دي بس للعناوين. */
+        const EN_TITLES = {
+          '/about': 'About us | InShield Protection',
+          '/privacy': 'Privacy policy | InShield',
+          '/terms': 'Terms & conditions | InShield',
+          '/work': 'Our work | InShield',
+          '/garage': 'Your garage | InShield',
+          '/warranty': 'Warranty check | InShield',
+          '/guides/screens': 'Screen and gauge protection | InShield',
+          '/guides/gauges-console': 'Gauges, console and piano black protection | InShield',
+          '/guides/tpu-film': 'TPU film: what it is and what it does | InShield',
+          '/guides/interior-protection': 'Interior protection kit: what it covers | InShield',
+          '/guides/which-kit-fits': 'Which kit fits your car? | InShield',
+          '/guides/pre-cut-vs-hand-cut-ppf': 'Plotter-cut or hand-cut? | InShield',
+          '/guides/warranty-system': 'Car film warranty in Egypt | InShield',
+          '/search': 'Search protection pieces | InShield',
+          '/book': 'Book a fitting | InShield'
+        };
+        const enTitle = EN_TITLES[reqUrl.pathname.replace(/\/+$/, '') || '/'];
+        if (enTitle) {
+          en = en.replace(/<title>[^<]*<\/title>/, '<title>' + enTitle + '</title>');
+          en = en.replace(/<meta property="og:title" content="[^"]*"/, '<meta property="og:title" content="' + enTitle + '"');
+          en = en.replace(/<meta name="twitter:title" content="[^"]*"/, '<meta name="twitter:title" content="' + enTitle + '"');
+        }
         if (reqUrl.pathname === '/' || reqUrl.pathname === '/index.html') {
           en = en.replace(/<title>[^<]*<\/title>/, '<title>InShield | Car interior protection in TPU film</title>');
           en = en.replace(/<meta name="description" content="[^"]*"/, '<meta name="description" content="Interior protection for your car in pre-cut TPU film: screen, gauges and piano black, with a 5-year warranty. Pick your model and year and see the kit."');
