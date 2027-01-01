@@ -8788,6 +8788,24 @@ export default {
       }
     }
     /* معاينة: لو الطلب جاي بلينك معاينة، التخزين بيرجّع المسودة للطلب ده بس */
+    /* صفحة مولّدة وقت النشر: بتتخدم من الأصول بدل ما تترندر في الوركر. الوركر
+       بيفضل هو اللي بيجاوب كل مسار صفحة (الملفات مش بتتلمس هنا)، فالمعاينة
+       ?pv= بتروح للرندر زي ما هي. لو الملف مش موجود (صفحة جديدة لسه ما اتولّدتش)
+       بنكمّل عادي على الرندر. */
+    if (pageCacheKey && request.method === 'GET' && !reqUrl.searchParams.get('pv')) {
+      try {
+        const pk = pageCacheKey === '/' ? 'home' : pageCacheKey.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9._-]+/g, '__');
+        const pre = await env.ASSETS.fetch(new Request(reqUrl.origin + '/_pages/' + pk + '.html', { method: 'GET' }));
+        if (pre && pre.status === 200) {
+          const ph = new Headers(pre.headers);
+          ph.set('content-type', 'text/html; charset=utf-8');
+          ph.set('cache-control', 'public, max-age=0, must-revalidate');
+          ph.set('x-edge-cache', 'prerendered');
+          ph.set('x-kv-gets', '0');
+          return withSecurityHeaders(new Response(pre.body, { status: 200, headers: ph }));
+        }
+      } catch (e) { /* مفيش صفحة مولّدة: الرندر هو الطريق */ }
+    }
     let pvToken = '';
     try {
       pvToken = new URL(request.url).searchParams.get('pv') || '';
