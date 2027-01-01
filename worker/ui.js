@@ -3300,6 +3300,10 @@ function showArea(id){
   if(id==='cars'){loadPrices();loadCatalogue();}
   [].forEach.call(document.querySelectorAll('.area'),function(a){a.classList.toggle('on',a.getAttribute('data-area')===id);});
   [].forEach.call(document.querySelectorAll('#anav [data-go]'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===id);});
+  /* أي شاشة بتتفتح بتعلن نفسها، والكروت اللي جوه الشاشة بتسمع النداء ده.
+     قبل كده كانت بتسمع كليك على القايمة الجانبية بس، فلما التنقل بقى شاشات
+     (rooms) الكروت ما كانتش بتتحمّل وبتفضل «بقرا…» للأبد. */
+  try{document.dispatchEvent(new CustomEvent('panel-area',{detail:id}));}catch(e){}
 }
 /* ---------- الرئيسية: كروت كبيرة بأسماء عادية -----------------------------
    البانل كان ٢٨ زرار صغير في صف واحد. دلوقتي الرئيسية كروت قليلة، كل كارت
@@ -5447,9 +5451,8 @@ export const ORDERS_JS = String.raw`(function(){
     var area=document.querySelector('.area[data-area="orders"]');
     if(area&&area.classList.contains('on')&&!S.loaded)load();
   }
-  document.addEventListener('click',function(e){
-    var b=e.target.closest?e.target.closest('#anav [data-go]'):null;
-    if(b&&b.getAttribute('data-go')==='orders')setTimeout(boot,60);
+  document.addEventListener('panel-area',function(e){
+    if(e&&e.detail==='orders')setTimeout(boot,60);
   },false);
   if(document.readyState!=='loading')setTimeout(boot,400);else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,400);});
 })();`;
@@ -5574,9 +5577,8 @@ export const SEO_JS = String.raw`(function(){
     }).catch(function(){box.innerHTML='<p class="err">مش قادر أقرا إعدادات السيو.</p>';});
   }
   function boot(){var a=document.querySelector('.area[data-area="seo"]');if(a&&a.classList.contains('on'))load();}
-  document.addEventListener('click',function(e){
-    var b=e.target.closest?e.target.closest('#anav [data-go]'):null;
-    if(b&&b.getAttribute('data-go')==='seo')setTimeout(boot,60);
+  document.addEventListener('panel-area',function(e){
+    if(e&&e.detail==='seo')setTimeout(boot,60);
   },false);
   if(document.readyState!=='loading')setTimeout(boot,500);else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,500);});
 })();`;
@@ -5640,9 +5642,8 @@ export const OPS_JS = String.raw`(function(){
     }).catch(function(){box.innerHTML='<p class="err">مش قادر أقرا إعدادات النظام.</p>';});
   }
   function boot(){var a=document.querySelector('.area[data-area="system"]');if(a&&a.classList.contains('on'))load();}
-  document.addEventListener('click',function(e){
-    var b=e.target.closest?e.target.closest('#anav [data-go]'):null;
-    if(b&&b.getAttribute('data-go')==='system')setTimeout(boot,60);
+  document.addEventListener('panel-area',function(e){
+    if(e&&e.detail==='system')setTimeout(boot,60);
   },false);
   if(document.readyState!=='loading')setTimeout(boot,500);else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,500);});
 })();`;
@@ -5691,9 +5692,8 @@ export const STATS_JS = String.raw`(function(){
     }).catch(function(){box.innerHTML='<p class="err">مش قادر أقرا الأرقام دلوقتي.</p>';});
   }
   function boot(){var a=document.querySelector('.area[data-area="stats"]');if(a&&a.classList.contains('on'))load();}
-  document.addEventListener('click',function(e){
-    var b=e.target.closest?e.target.closest('#anav [data-go]'):null;
-    if(b&&b.getAttribute('data-go')==='stats')setTimeout(boot,60);
+  document.addEventListener('panel-area',function(e){
+    if(e&&e.detail==='stats')setTimeout(boot,60);
   },false);
   if(document.readyState!=='loading')setTimeout(boot,500);else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,500);});
 })();`;
@@ -5787,9 +5787,8 @@ export const BOOKADMIN_JS = String.raw`(function(){
     }).catch(function(){box.innerHTML='<p class="err">مش قادر أقرا الحقول.</p>';});
   }
   function boot(){var a=document.querySelector('.area[data-area="bookform"]');if(a&&a.classList.contains('on')&&!loaded)load();}
-  document.addEventListener('click',function(e){
-    var b=e.target.closest?e.target.closest('#anav [data-go]'):null;
-    if(b&&b.getAttribute('data-go')==='bookform')setTimeout(boot,60);
+  document.addEventListener('panel-area',function(e){
+    if(e&&e.detail==='bookform')setTimeout(boot,60);
   },false);
   if(document.readyState!=='loading')setTimeout(boot,500);else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,500);});
 })();
@@ -5899,9 +5898,8 @@ export const STOCK_JS = String.raw`(function(){
     }).catch(function(){box.innerHTML='<p class="err">مش قادر أقرا المخزون.</p>';});
   }
   function boot(){var a=document.querySelector('.area[data-area="stock"]');if(a&&a.classList.contains('on')&&!loaded)load();}
-  document.addEventListener('click',function(e){
-    var b=e.target.closest?e.target.closest('#anav [data-go]'):null;
-    if(b&&b.getAttribute('data-go')==='stock')setTimeout(boot,60);
+  document.addEventListener('panel-area',function(e){
+    if(e&&e.detail==='stock')setTimeout(boot,60);
   },false);
   if(document.readyState!=='loading')setTimeout(boot,500);else document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,500);});
 })();
@@ -6013,9 +6011,8 @@ async function sdCall(path,body){
     this.value='';
   });
   /* تحميل الشاشة أول ما تتفتح من القايمة، وأول مرة اللوحة تفتح عليها */
-  document.addEventListener('click',function(e){
-    var b=e.target.closest?e.target.closest('#anav [data-go]'):null;
-    if(b&&b.getAttribute('data-go')==='sitedata')setTimeout(loadSiteData,60);
+  document.addEventListener('panel-area',function(e){
+    if(e&&e.detail==='sitedata')setTimeout(loadSiteData,60);
   },false);
   var onArea=document.querySelector('.area[data-area="sitedata"].on');
   if(onArea)loadSiteData();

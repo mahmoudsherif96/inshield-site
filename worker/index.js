@@ -1194,6 +1194,8 @@ let STORAGE_DOWN = false;
    صاحب الموقع يشوف اللي حفظه في نفس اللحظة. الزوار بيفضلوا على الكاش. */
 let NO_CACHE = false;
 let KVGETS = 0;
+/* عدد مرات الرد من كاش الذاكرة — بنستخدمه عشان نعرف القراية دي طازة ولا مخزنة. */
+let KV_MEM_HITS = 0;
 
 async function kvJson(env, key, ttl) {
   /* في وضع المعاينة ممنوع نقرا أو نكتب كاش الذاكرة: القيمة هناك هي المنشور
@@ -1201,7 +1203,7 @@ async function kvJson(env, key, ttl) {
   const pv = !!(env && env.CATALOGUE_KV && env.CATALOGUE_KV.__pv);
   if (!pv && !NO_CACHE) {
     const hit = kvMemGet(key);
-    if (hit) return hit.v;
+    if (hit) { KV_MEM_HITS++; return hit.v; }
   }
   try {
     if (!env.CATALOGUE_KV) return null;
@@ -1911,9 +1913,35 @@ let TRACK_HOSTS = [];
    الصح في خطوة واحدة، لأن المسار الصح هو نفسه المسار القانوني. */
 const BRAND_ALIASES = { avartr: 'avatr' };
 const RESERVED_PATHS = ['brands', 'models', 'electric', 'material', 'work', 'search', 'credits', 'admin', 'api', 'assets', 'years', 'about', 'privacy', 'terms', 'guides', 'fonts', 'theme', 'warranty', 'garage', 'favicon.ico', 'robots.txt', 'sitemap.xml'];
+let SECTIONS_FROM_MEMO = false;
 async function readSections(env) {
-  try { const d = await kvJson(env, 'sections:v1'); return d && Array.isArray(d.items) ? d : { version: 1, items: [] }; }
-  catch (e) { return { version: 1, items: [] }; }
+  try {
+    const before = KV_MEM_HITS;
+    const d = await kvJson(env, 'sections:v1');
+    SECTIONS_FROM_MEMO = KV_MEM_HITS > before;
+    return d && Array.isArray(d.items) ? d : { version: 1, items: [] };
+  }
+  catch (e) { SECTIONS_FROM_MEMO = false; return { version: 1, items: [] }; }
+}
+/* قراية طازة بتتخطى كاش الذاكرة وكاش الحافة. بتتنادي مرة واحدة بس، ولما
+   الصفحة المطلوبة تبقى مش موجودة في النسخة المخزنة: بعد النشر، الـisolate
+   التاني بيفضل شايف النسخة القديمة لحد ٦٠ ثانية، فصفحة قسم منشور حديثاً
+   كانت بترجع «مش موجود» لمدة دقيقة. */
+async function readSectionsFresh(env) {
+  try {
+    const d = await kvGet(env, 'sections:v1', 'json', 0);
+    SECTIONS_FROM_MEMO = false;
+    return d && Array.isArray(d.items) ? d : { version: 1, items: [] };
+  } catch (e) { SECTIONS_FROM_MEMO = false; return { version: 1, items: [] }; }
+}
+function sectionBySlug(doc, slug) {
+  const want = String(slug || '').toLowerCase();
+  return liveSections(doc).filter(function (x) { return String(x.slug).toLowerCase() === want; })[0];
+}
+function itemOfSection(sec, slug) {
+  if (!sec) return null;
+  const want = String(slug || '').toLowerCase();
+  return (sec.items || []).filter(function (x) { return String(x.slug || x.id).toLowerCase() === want; })[0];
 }
 function sectionHasContent(s) {
   if (!s) return false;
@@ -8126,10 +8154,15 @@ async function handleRequest(request, env, ctx) {
       {
         const parts = path.replace(/^\//, '').split('/');
         if (parts.length === 2 && parts[0] && parts[1]) {
-          const sdoc2 = await readSections(env);
-          const sec2 = liveSections(sdoc2).filter(function (x) { return String(x.slug).toLowerCase() === parts[0].toLowerCase(); })[0];
+          let sdoc2 = await readSections(env);
+          let sec2 = sectionBySlug(sdoc2, parts[0]);
+          let it2 = itemOfSection(sec2, parts[1]);
+          if (!it2 && SECTIONS_FROM_MEMO) {
+            sdoc2 = await readSectionsFresh(env);
+            sec2 = sectionBySlug(sdoc2, parts[0]);
+            it2 = itemOfSection(sec2, parts[1]);
+          }
           if (sec2) {
-            const it2 = (sec2.items || []).filter(function (x) { return String(x.slug || x.id).toLowerCase() === parts[1].toLowerCase(); })[0];
             if (it2) {
               const en2 = wantsEn(request);
               const assetRes2 = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString(), { headers: request.headers }));
@@ -8150,8 +8183,12 @@ async function handleRequest(request, env, ctx) {
       }
       const seg = path.replace(/^\//, '');
       if (seg && seg.indexOf('/') === -1 && RESERVED_PATHS.indexOf(seg.toLowerCase()) === -1) {
-        const sdoc = await readSections(env);
-        const hitSec = liveSections(sdoc).filter(function (x) { return String(x.slug).toLowerCase() === seg.toLowerCase(); })[0];
+        let sdoc = await readSections(env);
+        let hitSec = sectionBySlug(sdoc, seg);
+        if (!hitSec && SECTIONS_FROM_MEMO) {
+          sdoc = await readSectionsFresh(env);
+          hitSec = sectionBySlug(sdoc, seg);
+        }
         if (hitSec) return await sectionPage(env, request, url, path, hitSec);
       }
       /* سجلات داخلية للشغل، مش للزوار: ما بتتخدمش على أي لينك حتى لو اتحطت في dist. */
