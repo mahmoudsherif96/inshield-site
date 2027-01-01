@@ -8466,7 +8466,7 @@ async function handleRequest(request, env, ctx) {
         html = html.replace('<html', '<html data-static-page="1"');
         html = shellLang(html, wantsEn(request));
         /* index.html بيحمّل garage.js أصلاً، فالسطر ده كان بيحمّله مرتين. */
-        if (html.indexOf('/garage.js') < 0) html = html.replace('</body>', '<script src="/garage.js" defer></script></body>');
+        /* garage.js مبقى موجود كأصل — شيلنا الوسم من index.html، فمفيش 404 كل تحميل. */
         if (html.indexOf('/contact-links.js') < 0) html = html.replace('</body>', '<script src="/contact-links.js"></script></body>');
         return new Response(injectHead(html, {
           title: wantsEn(request) ? 'Garage | InShield' : 'الجراج | InShield',
