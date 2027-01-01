@@ -1,13 +1,11 @@
 {
  "pack": "inshield legends index",
  "generated": "2026-12-15 18:22",
- "note": "transcription is the SELLER list from the product body_html; items[].nums is the badge group; empty items means no transcription yet",
  "entries": [
   {
    "model": "Skoda Superb 2025-2027",
    "handle": "skoda-superb-2025-2027-interior-protection-kit-pre-cut-film",
    "brand": "Skoda",
-   "sheet": "skodasuperb2025interiorprotection-precutfilmWMap-P6107831.png?v=1786651044",
    "items": [
     {
      "nums": [
@@ -44,7 +42,6 @@
    "model": "SKoda Kodiaq 2025-2027",
    "handle": "skoda-kodiaq-interior-protection-kit-2025-2027",
    "brand": "Skoda",
-   "sheet": "SkodaKodiaq20222025WMap02.png?v=1742656492",
    "items": [
     {
      "nums": [
@@ -105,7 +102,6 @@
    "model": "SKoda Rapid",
    "handle": "skoda-rapid-interior-protection-kit-2020",
    "brand": "Skoda",
-   "sheet": "SkodaRapid2020WMAP02.jpg?v=1697361323",
    "items": [
     {
      "nums": [
@@ -161,7 +157,6 @@
    "model": "Skoda Fabia",
    "handle": "skoda-fabia-interior-protection-kit-2015-2023",
    "brand": "Skoda",
-   "sheet": "SkodaFabia2015-2023WMap02.jpg?v=1697361157",
    "items": [
     {
      "nums": [
@@ -186,7 +181,6 @@
    "model": "Skoda Enyaq iV",
    "handle": "skoda-enyaq-iv-interior-protection-kit-2021-2024",
    "brand": "Skoda",
-   "sheet": "SkodaEnyaqiV2021-2023WMap02.jpg?v=1697361114",
    "items": [
     {
      "nums": [
@@ -233,7 +227,6 @@
    "model": "Skoda Octavia A7",
    "handle": "skoda-octavia-a7-interior-protection-kit-2016-2020",
    "brand": "Skoda",
-   "sheet": "SkodaOctaviaA7WMAP.jpg?v=1697361257",
    "items": [
     {
      "nums": [
@@ -263,7 +256,6 @@
    "model": "Skoda Kamiq Protection Kit 2020-2024",
    "handle": "skoda-kamiq-protection-kit-2020-2024",
    "brand": "Skoda",
-   "sheet": "SkodaKamiq2020-2023WMap02.jpg?v=1697361184",
    "items": [
     {
      "nums": [
@@ -279,7 +271,6 @@
    "model": "Skoda Scala Protection Kit 2019-2027",
    "handle": "skoda-scala-protection-kit-2019-2027",
    "brand": "Skoda",
-   "sheet": "SkodaScala2019-2023WMap02.jpg?v=1697361344",
    "items": [
     {
      "nums": [
@@ -316,7 +307,6 @@
    "model": "Skoda Karoq Protection Kit 2018-2026",
    "handle": "skoda-karoq-protection-kit-2018-2026",
    "brand": "Skoda",
-   "sheet": "SkodaKaroq2018-2023WMAP.jpg?v=1697361207",
    "items": [
     {
      "nums": [
@@ -346,7 +336,6 @@
    "model": "Skoda Superb 2016-2024",
    "handle": "skoda-superb-interior-protection-kit-2016-2024",
    "brand": "Skoda",
-   "sheet": "SkodaSuperb2016-2023WMAP02.jpg?v=1697361365",
    "items": [
     {
      "nums": [
@@ -376,7 +365,6 @@
    "model": "Skoda Kodiaq 2017-2024",
    "handle": "protection-kit-2020-2024",
    "brand": "Skoda",
-   "sheet": "SkodaKodiaq2022-2023WMAP.png?v=1697361229",
    "items": [
     {
      "nums": [
@@ -434,7 +422,6 @@
    "model": "Audi A4 2019-2024",
    "handle": "audi-a4-interior-protection-basic-kit-360-2019-2024",
    "brand": "Audi",
-   "sheet": "AudiA4WMAP800-800.png",
    "items": [
     {
      "nums": [
@@ -478,7 +465,6 @@
    "model": "Mercedes-Benz GLA 2020-2025",
    "handle": "mercedes-gla-class-interior-protection-2020-2024",
    "brand": "Mercedes-Benz",
-   "sheet": "MercedesGLAWMAP800-800.jpg",
    "items": [
     {
      "nums": [
@@ -501,7 +487,6 @@
    "model": "Mercedes-Benz EQA 2021-2026",
    "handle": "mercedes-benz-eqa-class-2021-2026-interior-protection-kit-pre-cut-film",
    "brand": "Mercedes-Benz",
-   "sheet": "eqa.png",
    "items": [],
    "arabic_source": "no-english-list"
   },
@@ -509,7 +494,6 @@
    "model": "BYD Atto 2 2026-2027",
    "handle": "byd-atto-2-2026-2027-interior-protection-kit-pre-cut-film",
    "brand": "BYD",
-   "sheet": "BYDATTO2.png",
    "items": [],
    "arabic_source": "no-english-list"
   }

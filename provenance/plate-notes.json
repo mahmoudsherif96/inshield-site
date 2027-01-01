@@ -1,0 +1,175 @@
+{
+ "catalogue": [
+  {
+   "brand": "byd",
+   "model": "byd-seal-07-2026-2027",
+   "field": "plateBandNote",
+   "value": "their spelling of Seal in the band"
+  },
+  {
+   "brand": "cadillac",
+   "model": "cadillac-xt4-2024-2025",
+   "field": "plateLegendSource",
+   "value": "OUR legend drawn in the reserved bottom band: the reference sheet carries no legend at all, and its art fills the sheet. Art scaled uniformly to 78% to sit above the band, no distortion, no crop."
+  },
+  {
+   "brand": "haval",
+   "model": "haval-jolion-2021-2027",
+   "field": "plateBandNote",
+   "value": "reference product page years are 2021-2027; our row is 2021-2025, same model wider window"
+  },
+  {
+   "brand": "kia",
+   "model": "kia-seltos-2021-2023",
+   "field": "plateSuppliedLabels.note",
+   "value": "SUPPLIED NAME, not the reference's word. The reference art draws disc 10 but its legend and its product description both skip 10. Name supplied on main's instruction; the disc is untouched on the art."
+  },
+  {
+   "brand": "chevrolet",
+   "model": "chevrolet-captiva-2019-2022",
+   "field": "plateLegendSource",
+   "value": "OUR legend drawn in the reserved bottom band: the reference sheet carries no legend at all, and its art fills the sheet. Art scaled uniformly to 78% to sit above the band, no distortion, no crop."
+  },
+  {
+   "brand": "skoda",
+   "model": "skoda-octavia-a8-2021-2026",
+   "field": "plateBandNote",
+   "value": "OCR noise in the band phrase; the model name reads correctly"
+  },
+  {
+   "brand": "zeekr",
+   "model": "zeekr-001-2025-2027",
+   "field": "plateBandNote",
+   "value": "OCR noise in the band phrase; the model name reads correctly"
+  },
+  {
+   "brand": "hongqi",
+   "model": "hongqi-e-hs9-2020",
+   "field": "plateBandNote",
+   "value": "their spelling of Hongqi in the band"
+  },
+  {
+   "brand": "lynk-co",
+   "model": "lynk-co-02-2021",
+   "field": "plateBandNote",
+   "value": "OCR noise in the band phrase; the model name reads correctly"
+  },
+  {
+   "brand": "honda",
+   "model": "honda-accord-2019-2022",
+   "field": "plateBandNote",
+   "value": "the reference legend prints \"Streeing Wheel Trim\"; I used the correct spelling in the patch, the plate keeps their legend as their pixels"
+  },
+  {
+   "brand": "xpeng",
+   "model": "xpeng-x9-2024",
+   "field": "plateBandNote",
+   "value": "OCR noise in the band phrase; the model name reads correctly"
+  },
+  {
+   "brand": "exeed",
+   "model": "exeed-vx-2020-2023",
+   "field": "plateBandNote",
+   "value": "reference band reads \"Exeed VX\"; Exeed is the brand's correct spelling"
+  },
+  {
+   "brand": "jeep",
+   "model": "jeep-compass-2022-2024",
+   "field": "plateBandNote",
+   "value": "reference art and legend carry one piece only"
+  },
+  {
+   "brand": "dodge",
+   "model": "dodge-ram-1500-2021-2023",
+   "field": "plateBandNote",
+   "value": "reference band reads \"Ram 1500\"; our row is the Dodge Ram 1500, same car"
+  },
+  {
+   "brand": "lotus",
+   "model": "lotus-eletre-2023-2027",
+   "field": "plateBandNote",
+   "value": "their spelling of Lotus in the band"
+  }
+ ],
+ "legends": [
+  {
+   "field": "note",
+   "value": "transcription is the SELLER list from the product body_html; items[].nums is the badge group; empty items means no transcription yet"
+  },
+  {
+   "model": "Skoda Superb 2025-2027",
+   "field": "sheet",
+   "value": "skodasuperb2025interiorprotection-precutfilmWMap-P6107831.png?v=1786651044"
+  },
+  {
+   "model": "SKoda Kodiaq 2025-2027",
+   "field": "sheet",
+   "value": "SkodaKodiaq20222025WMap02.png?v=1742656492"
+  },
+  {
+   "model": "SKoda Rapid",
+   "field": "sheet",
+   "value": "SkodaRapid2020WMAP02.jpg?v=1697361323"
+  },
+  {
+   "model": "Skoda Fabia",
+   "field": "sheet",
+   "value": "SkodaFabia2015-2023WMap02.jpg?v=1697361157"
+  },
+  {
+   "model": "Skoda Enyaq iV",
+   "field": "sheet",
+   "value": "SkodaEnyaqiV2021-2023WMap02.jpg?v=1697361114"
+  },
+  {
+   "model": "Skoda Octavia A7",
+   "field": "sheet",
+   "value": "SkodaOctaviaA7WMAP.jpg?v=1697361257"
+  },
+  {
+   "model": "Skoda Kamiq Protection Kit 2020-2024",
+   "field": "sheet",
+   "value": "SkodaKamiq2020-2023WMap02.jpg?v=1697361184"
+  },
+  {
+   "model": "Skoda Scala Protection Kit 2019-2027",
+   "field": "sheet",
+   "value": "SkodaScala2019-2023WMap02.jpg?v=1697361344"
+  },
+  {
+   "model": "Skoda Karoq Protection Kit 2018-2026",
+   "field": "sheet",
+   "value": "SkodaKaroq2018-2023WMAP.jpg?v=1697361207"
+  },
+  {
+   "model": "Skoda Superb 2016-2024",
+   "field": "sheet",
+   "value": "SkodaSuperb2016-2023WMAP02.jpg?v=1697361365"
+  },
+  {
+   "model": "Skoda Kodiaq 2017-2024",
+   "field": "sheet",
+   "value": "SkodaKodiaq2022-2023WMAP.png?v=1697361229"
+  },
+  {
+   "model": "Audi A4 2019-2024",
+   "field": "sheet",
+   "value": "AudiA4WMAP800-800.png"
+  },
+  {
+   "model": "Mercedes-Benz GLA 2020-2025",
+   "field": "sheet",
+   "value": "MercedesGLAWMAP800-800.jpg"
+  },
+  {
+   "model": "Mercedes-Benz EQA 2021-2026",
+   "field": "sheet",
+   "value": "eqa.png"
+  },
+  {
+   "model": "BYD Atto 2 2026-2027",
+   "field": "sheet",
+   "value": "BYDATTO2.png"
+  }
+ ]
+}

@@ -8993,7 +8993,6 @@
      ],
      "interiorKind": "photo",
      "plateBandStatus": "band_caveat",
-     "plateBandNote": "their spelling of Seal in the band",
      "plateSource": "redrawn for this row (batch A)"
     },
     {
@@ -23215,8 +23214,7 @@
      ],
      "interiorKind": "photo",
      "plateBandStatus": "band_exact",
-     "plateSource": "redrawn for this row (batch E)",
-     "plateLegendSource": "OUR legend drawn in the reserved bottom band: the reference sheet carries no legend at all, and its art fills the sheet. Art scaled uniformly to 78% to sit above the band, no distortion, no crop."
+     "plateSource": "redrawn for this row (batch E)"
     }
    ]
   },
@@ -27479,7 +27477,6 @@
      "exteriorKind": "photo",
      "exteriorNote": "GWM official German press kit imagery for the Haval Jolion. Teal car, near-side front three-quarter on a road, German press plate, no people. First-generation Jolion body, which is the car sold 2021-2025 in Egypt.",
      "plateBandStatus": "band_caveat",
-     "plateBandNote": "reference product page years are 2021-2027; our row is 2021-2025, same model wider window",
      "plateSource": "redrawn for this row (batch B)",
      "nameAr": "جوليون",
      "photoCredit": {
@@ -30637,8 +30634,7 @@
       {
        "n": "10",
        "en": "LED Reading",
-       "ar": "إضاءة الصالون",
-       "note": "SUPPLIED NAME, not the reference's word. The reference art draws disc 10 but its legend and its product description both skip 10. Name supplied on main's instruction; the disc is untouched on the art."
+       "ar": "إضاءة الصالون"
       }
      ],
      "nameAr": "سيلتوس"
@@ -35329,7 +35325,6 @@
      "exteriorNote": "General Motors Middle East (GM Arabia) official media gallery for the 2020 Captiva Turbo - the facelift body this 2019-2022 row covers. Silver, front three-quarter on a road, no people in frame.",
      "plateBandStatus": "band_exact",
      "plateSource": "redrawn for this row (batch E)",
-     "plateLegendSource": "OUR legend drawn in the reserved bottom band: the reference sheet carries no legend at all, and its art fills the sheet. Art scaled uniformly to 78% to sit above the band, no distortion, no crop.",
      "nameAr": "كابيتفا"
     }
    ]
@@ -37525,7 +37520,6 @@
      "exteriorKind": "photo",
      "exteriorNote": "Skoda official press/storyboard imagery for the Octavia A8. Grey sedan, front three-quarter, driving on a mountain motorway, Croatian press plate, no people. This is the pre-facelift A8 front, which is the car sold from 2021.",
      "plateBandStatus": "band_caveat",
-     "plateBandNote": "OCR noise in the band phrase; the model name reads correctly",
      "plateSource": "redrawn for this row (batch A)"
     }
    ]
@@ -38582,7 +38576,6 @@
      "exteriorKind": "photo",
      "exteriorNote": "Zeekr official press album for the 001 (Zeekr Europe press site). White car, front three-quarter, driving at dusk, no people. Album is the refreshed 001 sold from 2024 as the 2025-2027 car.",
      "plateBandStatus": "band_caveat",
-     "plateBandNote": "OCR noise in the band phrase; the model name reads correctly",
      "plateSource": "redrawn for this row (batch A)",
      "interiorKind": "photo",
      "interiorCaption": ""
@@ -44695,7 +44688,6 @@
       }
      ],
      "plateBandStatus": "band_caveat",
-     "plateBandNote": "their spelling of Hongqi in the band",
      "plateSource": "redrawn for this row (batch A)"
     }
    ]
@@ -46147,7 +46139,6 @@
      "exteriorKind": "photo",
      "exteriorNote": "Lynk & Co official press media kit for the 02. Pure side profile on the brand red studio backdrop - the kit has no clean front three-quarter of the 02, so this follows the side-on fallback. No people, no plate text.",
      "plateBandStatus": "band_caveat",
-     "plateBandNote": "OCR noise in the band phrase; the model name reads correctly",
      "plateSource": "redrawn for this row (batch A)",
      "interiorKind": "photo",
      "interiorCaption": ""
@@ -47548,7 +47539,6 @@
       619
      ],
      "plateBandStatus": "band_exact",
-     "plateBandNote": "the reference legend prints \"Streeing Wheel Trim\"; I used the correct spelling in the patch, the plate keeps their legend as their pixels",
      "plateSource": "redrawn for this row (batch D)",
      "nameAr": "أكورد"
     }
@@ -53845,7 +53835,6 @@
      "exteriorKind": "photo",
      "exteriorNote": "XPeng global newsroom imagery for the X9 MPV. Silver X9, front three-quarter, moving past a glass office facade, German press plate M XP0123E, no people.",
      "plateBandStatus": "band_caveat",
-     "plateBandNote": "OCR noise in the band phrase; the model name reads correctly",
      "plateSource": "redrawn for this row (batch A)",
      "interiorCaption": {
       "ar": "صالون X9 (سواقة شمال) على التابلوه بالكامل: كارت باب الراكب حتى شريط الفتحات وغطاء الكونسول لكارت باب السواقة. أي تغيير بعد العربية المصورة مش مغطى، والمصدر مش بيحدد سنة الموديل.",
@@ -54378,7 +54367,6 @@
      "exteriorKind": "photo",
      "exteriorNote": "Exeed official international model page imagery for the VX. Dark blue car, front three-quarter, city background, EXEED VX badge legible on the grille. Horizontal-slat grille of the 2020-2023 car, not the later facelift.",
      "plateBandStatus": "band_exact",
-     "plateBandNote": "reference band reads \"Exeed VX\"; Exeed is the brand's correct spelling",
      "plateSource": "redrawn for this row (batch D)",
      "interiorKind": "photo",
      "interiorCaption": ""
@@ -60925,7 +60913,6 @@
      "exteriorKind": "photo",
      "exteriorNote": "Stellantis North America official media site, 2022 Jeep Compass press gallery - red Compass front three-quarter in a quarry. The 2022 facelift body this row covers.",
      "plateBandStatus": "band_exact",
-     "plateBandNote": "reference art and legend carry one piece only",
      "plateSource": "redrawn for this row (batch D)",
      "nameAr": "كومباس"
     }
@@ -66012,7 +65999,6 @@
      "exteriorKind": "photo",
      "exteriorNote": "Stellantis North America official media site, 2021 Ram 1500 press gallery - white Ram 1500 front three-quarter on a suburban street. Fifth-generation DT truck, the body this 2021-2023 row covers.",
      "plateBandStatus": "band_exact",
-     "plateBandNote": "reference band reads \"Ram 1500\"; our row is the Dodge Ram 1500, same car",
      "plateSource": "redrawn for this row (batch D)"
     }
    ]
@@ -66173,7 +66159,6 @@
       }
      ],
      "plateBandStatus": "band_caveat",
-     "plateBandNote": "their spelling of Lotus in the band",
      "plateSource": "redrawn for this row (batch A)",
      "photoCredit": {
       "ar": "Lotus Eletre R (interior) at EV LIFE KOBE 2026 — Aos.1905 — 29 Nov 2026 — CC BY 4.0 — Wikimedia Commons — cropped",
@@ -67096,7 +67081,7 @@
    "interior": null,
    "redirectTo": "citroen-grand-c4-2022-2027",
    "retired_at": "2026-12-17",
-   "retired_why": "the same kit sold twice: same 2,200 EGP price, same five pieces, drawings 0.53% of pixels apart with the difference all in the header, and sheet file names CitroenC42224WMap02, CitroenC4Max2224WMap02 and CitroenC4X2224WMap02 from one upload pass. The C4 row survives; this one redirects to it."
+   "retired_why": "the same kit sold twice: same 2,200 EGP price, same five pieces, drawings 0.53% of pixels apart with the difference all in the header"
   }
  ]
 }
