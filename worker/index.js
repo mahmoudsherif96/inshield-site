@@ -2339,7 +2339,7 @@ const SCREENS_JS = String.raw`(function(){
 })();
 `;
 
-function screensBody(doc, en) {
+function screensBody(doc, en, drawFor) {
   const cards = (doc && Array.isArray(doc.cards)) ? doc.cards : [];
   const T = en
     ? { h1: 'Screens & gauges', p: 'Pre-cut TPU protectors for the touchscreen, the digital cluster and the piano-black surfaces. Pick your make to see its models.',
@@ -2355,7 +2355,9 @@ function screensBody(doc, en) {
   const data = cards.map(function (c) {
     const ys = (c.years || []).map(function (r) { return Array.isArray(r) ? r : [r, r]; });
     return { b: c.brand, bn: c.brandName || c.brand, m: c.model, id: c.modelId, y: ys,
-             img: c.image || '', p: c.photo ? (c.photo.charAt(0) === '/' ? c.photo : '/' + c.photo) : '', k: c.photoKind || 'none', n: c.piecesN || 1,
+             /* الرسمة بتتجاب من صفحة الموديل نفسها: كارت الشاشة اسمه في خط الإنتاج
+                `<handle>-screen` وده مش اسم كارت في الكتالوج، فالربط بيحصل بالـmodelId. */
+             img: (drawFor && drawFor(c.modelId)) || c.image || '', p: c.photo ? (c.photo.charAt(0) === '/' ? c.photo : '/' + c.photo) : '', k: c.photoKind || 'none', n: c.piecesN || 1,
              cats: Array.isArray(c.cats) ? c.cats : [] };
   });
   /* نفس كارت الرئيسية بالحرف: مربع بحث فوق، وتحته صف واحد ماركة/موديل/فئة/سنة/زر. */
@@ -3649,7 +3651,16 @@ async function defaultPageInner(env, request, key) {
       const jr = await env.ASSETS.fetch(new Request(new URL('/assets/data/screen-cards.json', request.url).toString()));
       if (jr.ok) doc = await jr.json();
     } catch (e) { doc = { cards: [] }; }
-    return screensBody(doc, false);
+    /* نفس الربط بتاع صفحة /screens: الرسمة بتتجاب بالـmodelId. */
+    let df = null;
+    try {
+      const cs = await cardSet(env, request, null);
+      const cat = await assetJson(env, request, '/assets/data/catalogue.json');
+      const byModel = new Map();
+      for (const b of ((cat && cat.brands) || [])) for (const m of (b.models || [])) if (m.id && m.handle) byModel.set(m.id, m.handle);
+      df = function (mid) { const h = byModel.get(mid); return (h && cs.has(h)) ? '/assets/img/cards2/' + h + '.webp' : ''; };
+    } catch (e) { df = null; }
+    return screensBody(doc, false, df);
   }
   if (key === 'material' || key === 'credits') {
     let cat = null;
@@ -8061,7 +8072,16 @@ async function handleRequest(request, env, ctx) {
           one = (doc.cards || []).filter(function (c) { return c.brand === sb && c.modelId === sm; })[0] || null;
           if (!one) return new Response('404', { status: 404, headers: { 'cache-control': 'no-store' } });
         }
-        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + (one ? screenItemBody(one, wantsEn(request)) : '<div data-pg="screens">' + screensBody(doc, wantsEn(request)) + '</div>') + '</section>');
+        /* كل موديل عنده رسمة منشورة تظهر على /screens: الربط بالـmodelId مش بالـhandle. */
+        let drawFor = null;
+        try {
+          const cs = await cardSet(env, request, memo);
+          const cat = await assetJson(env, request, '/assets/data/catalogue.json');
+          const byModel = new Map();
+          for (const b of ((cat && cat.brands) || [])) for (const m of (b.models || [])) if (m.id && m.handle) byModel.set(m.id, m.handle);
+          drawFor = function (mid) { const h = byModel.get(mid); return (h && cs.has(h)) ? '/assets/img/cards2/' + h + '.webp' : ''; };
+        } catch (e) { drawFor = null; }
+        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + (one ? screenItemBody(one, wantsEn(request)) : '<div data-pg="screens">' + screensBody(doc, wantsEn(request), drawFor) + '</div>') + '</section>');
         html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
         if (html === before) return new Response('screens shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
         html = html.replace('<html', '<html data-static-page="1"');

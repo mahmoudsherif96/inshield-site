@@ -492,9 +492,16 @@ export async function readI18nMap(env) {
   if (I18N_MEM.map && now - I18N_MEM.at < 600000) return I18N_MEM.map;
   const map = {};
   try {
-    const res = await env.ASSETS.fetch(new Request('https://site.local/assets/js/app-20261231g.js', { headers: { accept: 'application/javascript' } }));
-    if (res && res.ok) {
-      const src = await res.text();
+    /* الباندل الحالي الأول، والقديم كخط تاني: القاموس اللي في الباندل القديم
+       بيبقى ناقص، فاقتراحات الإنجليزي في اللوحة بتطلع فاضية. */
+    let src = '';
+    for (const f of ['app-20261232e.js', 'app-20261231g.js']) {
+      try {
+        const res = await env.ASSETS.fetch(new Request('https://site.local/assets/js/' + f, { headers: { accept: 'application/javascript' } }));
+        if (res && res.ok) { src = await res.text(); if (src) break; }
+      } catch (e) { /* جرّب اللي بعده */ }
+    }
+    if (src) {
       const re = /"([a-zA-Z0-9._-]{2,60})"\s*:\s*\[\s*("(?:[^"\\]|\\.)*")\s*,\s*("(?:[^"\\]|\\.)*")\s*\]/g;
       let m, n = 0;
       while ((m = re.exec(src)) && n < 4000) {
