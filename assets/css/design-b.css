@@ -1476,3 +1476,7 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
 .kp-list .kp-row .kp-ar,.kp-list .kp-row .kp-ar *,.kp-list .kp-row .kp-names *{color:#f2f7f4 !important}
 .kp-list .kp-row .kp-en{color:#cfdcd4 !important}
 .kp-list .kp-row .kp-num{background:rgba(49,212,101,.18) !important;color:#8ff0b0 !important}
+/* لينك حجز المعاد جانب زرار الواتساب في صفحة الكيت */
+.kp-order .kp-order-book{display:inline-block;margin-top:10px;padding:11px 20px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.28) !important;color:#f2f7f4 !important;text-decoration:none !important;font-weight:700}
+.kp-order .kp-order-book:hover{background:rgba(255,255,255,.10) !important}
