@@ -2611,7 +2611,9 @@
         x.addEventListener('click', function (ev) {
           ev.preventDefault(); ev.stopPropagation();
           closeList(c);
-          c.inp.value = labelFor(c.sel, c.sel.value);
+          /* الخانة تفضل فاضية لو مفيش اختيار: النص التلميحي مكانه placeholder
+             مش قيمة، وإلا أول حرف بيكتبه العميل بيلزق وراه. */
+          c.inp.value = c.sel.value ? labelFor(c.sel, c.sel.value) : '';
         });
         bar.appendChild(q);
         bar.appendChild(x);

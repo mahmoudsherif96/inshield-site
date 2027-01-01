@@ -495,7 +495,7 @@ export async function readI18nMap(env) {
     /* الباندل الحالي الأول، والقديم كخط تاني: القاموس اللي في الباندل القديم
        بيبقى ناقص، فاقتراحات الإنجليزي في اللوحة بتطلع فاضية. */
     let src = '';
-    for (const f of ['app-20261232f.js', 'app-20261231g.js']) {
+    for (const f of ['app-20261232g.js', 'app-20261231g.js']) {
       try {
         const res = await env.ASSETS.fetch(new Request('https://site.local/assets/js/' + f, { headers: { accept: 'application/javascript' } }));
         if (res && res.ok) { src = await res.text(); if (src) break; }
