@@ -140,6 +140,17 @@ function applyPageTexts(html, items) {
 }
 
 async function main() {
+  /* _headers: كلاودفلير بتقراه من جذر مجلد الأصول. الملف موجود في الريبو بس
+     مكانش بيتنسخ لـdist، فكل الأصول كانت بترجع max-age=0 (كل زيارة بتسأل عن
+     كل صورة وكل ملف). النسخة دي هي اللي بتخلّي الكاش الطويل يشتغل. */
+  try {
+    const hsrc = path.join(ROOT, '_headers');
+    if (fs.existsSync(hsrc)) {
+      fs.mkdirSync(OUT, { recursive: true });
+      fs.copyFileSync(hsrc, path.join(OUT, '_headers'));
+      console.log('prerender: _headers copied to', OUT);
+    }
+  } catch (e) { console.log('prerender: _headers copy skipped', String(e && e.message || e)); }
   const worker = (await import(pathToFileURL(path.join(ROOT, 'worker', 'index.js')).href)).default;
   /* رقم إصدار المحتوى الحالي: بيتقرا من الهيدر اللي الوركر بيحطه على الصفحات.
      النشر ما بيغيّره — البانل بس هو اللي بيزوّده — فالصفحات المولّدة بتفضل
