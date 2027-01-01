@@ -1502,3 +1502,12 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
 /* ٢ يناير: كارت «عربيتك مش موجودة» وشريط الاختيار اللاصق مالهمش لازمة على صفحات الأقسام */
 #mEscapeBox { display: none !important; }
 body:not(.is-kit-page) .kp-bar { display: none !important; }
+
+/* ٢ يناير: شريط الأقسام ٥ كروت بنفس المقاس في صف واحد، وبيتزحلق أفقي على الموبايل */
+.cat-grid{display:flex !important;flex-wrap:nowrap !important;gap:10px !important;overflow-x:auto !important;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.cat-grid .cat-tile{flex:0 0 calc((100% - 40px)/5) !important;min-width:0 !important;scroll-snap-align:start;
+  aspect-ratio:3/4;overflow:hidden}
+.cat-grid .cat-tile .cat-photo{position:absolute;inset:0}
+.cat-grid .cat-tile .cat-photo img{width:100% !important;height:100% !important;object-fit:cover !important;display:block}
+@media (max-width:760px){.cat-grid .cat-tile{flex:0 0 40% !important}}
