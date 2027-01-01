@@ -98,6 +98,18 @@ function makeEnv(dist) {
 
 async function main() {
   const worker = (await import(pathToFileURL(path.join(ROOT, 'worker', 'index.js')).href)).default;
+  /* رقم إصدار المحتوى الحالي: بيتقرا من الهيدر اللي الوركر بيحطه على الصفحات.
+     النشر ما بيغيّره — البانل بس هو اللي بيزوّده — فالصفحات المولّدة بتفضل
+     صالحة بعد النشر لحد أول حفظ من البانل. */
+  let REV = process.env.SITE_REV || '';
+  if (!REV) {
+    try {
+      const r = await fetch('https://inshieldprotection.com/', { headers: { 'cache-control': 'no-cache' } });
+      REV = r.headers.get('x-content-rev') || '';
+    } catch (e) { REV = ''; }
+  }
+  if (!REV) { console.error('::warning::no content revision (x-content-rev); defaulting to 1'); REV = '1'; }
+  console.log('prerender: content revision ' + REV);
   const env = makeEnv(OUT);
   const ctx = { waitUntil() {}, passThroughOnException() {} };
 
@@ -128,7 +140,9 @@ async function main() {
          page's own URL: the worker stays the only thing that answers a page path, so a
          preview link (?pv=) still reaches the worker and renders the draft. */
       const key = p === '/' ? 'home' : p.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9._-]+/g, '__');
-      const dest = path.join(OUT, '_pages', key + '.html');
+      /* تحت رقم إصدار المحتوى: البانل بيزوّده مع كل حفظ، والوركر بيقارن بيه،
+         فأول حفظ بعد النشر بيرجّع الصفحة للرندر بدل ما يخدم نسخة قديمة. */
+      const dest = path.join(OUT, '_pages', encodeURIComponent(REV), key + '.html');
       fs.mkdirSync(path.dirname(dest), { recursive: true });
       fs.writeFileSync(dest, html);
       made++;

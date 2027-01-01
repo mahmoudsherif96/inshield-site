@@ -1197,9 +1197,24 @@ async function kvJson(env, key, ttl) {
    فيه رقم إصدار (site:rev) بيتقرا مرة كل دقيقة لكل نسخة من الوركر، فأي حفظ
    بيزوّد الرقم بيبطّل الكاش فورًا. */
 let SITE_REV = { v: '0', at: 0 };
+/* رقم إصدار المحتوى (content:rev): البانل بيزوّده +١ مع كل حفظ ناجح. الصفحات
+   المولّدة بتتحفظ تحته، فالحفظ بيخلّي الصفحة تترندر من جديد بدل ما تخدم نسخة
+   قديمة. بيتقرا بـcacheTtl 5 ثواني، فالزائر العادي صفر قراية. */
+let SITE_KVREV = { v: '1', at: 0 };
+async function contentRev(env) {
+  const now = Date.now();
+  if (now - SITE_KVREV.at < 5000) return SITE_KVREV.v;
+  let v = SITE_KVREV.v;
+  try {
+    const raw = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get('content:rev', { cacheTtl: 5 }) : null;
+    v = String(raw == null || raw === '' ? '1' : raw);
+  } catch (e) { /* التخزين وقع: نكمّل بالرقم اللي في الذاكرة */ }
+  SITE_KVREV = { v: v, at: now };
+  return v;
+}
 async function siteRev(env) {
   const now = Date.now();
-  if (now - SITE_REV.at < 60000) return SITE_REV.v;
+  if (now - SITE_REV.at < 5000) return SITE_REV.v;
   let v = SITE_REV.v;
   /* رقم النسخة المنشورة: بيتغيّر مع كل نشر، فكاش الصفحات بيتبطّل لوحده بعد
      أي نشر — مش مستني حد يحفظ من اللوحة ولا الـ١٠ دقايق. */
@@ -1211,6 +1226,15 @@ async function siteRev(env) {
   } catch (e) { v = SITE_REV.v; }
   SITE_REV = { v: String(v), at: now };
   return SITE_REV.v;
+}
+/* الحفظ من البانل بيزوّد رقم إصدار المحتوى كمان، فالصفحات المولّدة بتترندر من
+   جديد بدل ما تخدم نسخة قديمة. الرقم بيبدأ من ١. */
+async function bumpContentRev(env) {
+  if (!env.CATALOGUE_KV) return;
+  const cur = Number(SITE_KVREV.v) || 1;
+  const next = String(cur + 1);
+  try { await env.CATALOGUE_KV.put('content:rev', next); } catch (e) { return; }
+  SITE_KVREV = { v: next, at: Date.now() };
 }
 async function bumpSiteRev(env) {
   if (!env.CATALOGUE_KV) return;
@@ -1765,6 +1789,7 @@ async function partPublishDoc(env, part, doc) {
      يحفظ ويشوف القديم فيفتكر إن الحفظ مش شغال. وبنفضّي كاش الذاكرة في نفس النسخة. */
   kvMemBust();
   try { await bumpSiteRev(env); } catch (e) {}
+  try { await bumpContentRev(env); } catch (e) {}
   return doc;
 }
 
@@ -3602,6 +3627,7 @@ async function api(request, env, url, ctx) {
         /* أي تعديل ناجح من اللوحة بيزوّد رقم إصدار الموقع، فكاش الحافة
            بتاع ملفات البيانات بيتبطّل فورًا بدل ما يستنى الـ١٠ دقايق. */
         try { await bumpSiteRev(env); } catch (e) {}
+        try { await bumpContentRev(env); } catch (e) {}
       }
     }
   } catch (e) {}
@@ -6722,6 +6748,7 @@ const SECURITY_HEADERS = {
 
 function withSecurityHeaders(res) {
   const out = new Response(res.body, res);
+  try { out.headers.set('x-content-rev', SITE_KVREV.v); } catch (e) {}
   for (const k in SECURITY_HEADERS) if (!out.headers.has(k)) out.headers.set(k, SECURITY_HEADERS[k]);
   /* لو فيه أكواد تتبع مسجّلة من اللوحة، بنفتح نطاقاتها هي بس. */
   if (TRACK_HOSTS && TRACK_HOSTS.length) {
@@ -8794,8 +8821,9 @@ export default {
        بنكمّل عادي على الرندر. */
     if (pageCacheKey && request.method === 'GET' && !reqUrl.searchParams.get('pv')) {
       try {
+        const cre = await contentRev(env);
         const pk = pageCacheKey === '/' ? 'home' : pageCacheKey.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9._-]+/g, '__');
-        const pre = await env.ASSETS.fetch(new Request(reqUrl.origin + '/_pages/' + pk + '.html', { method: 'GET' }));
+        const pre = await env.ASSETS.fetch(new Request(reqUrl.origin + '/_pages/' + encodeURIComponent(cre) + '/' + pk + '.html', { method: 'GET' }));
         if (pre && pre.status === 200) {
           const ph = new Headers(pre.headers);
           ph.set('content-type', 'text/html; charset=utf-8');
