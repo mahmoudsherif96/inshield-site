@@ -2607,7 +2607,10 @@ function screenItemBody(card, en, draw, photoFor, draws) {
   /* أصول الرسمات من مولّد الكروت: assets/img/screens/<file> مع مانيفست
      screens-drawings.json. أي موديل ملهوش أصل = مفيش رسمة خالص (مفيش بلوك). */
   const dEntry = draws && card.modelId ? draws[card.modelId] : null;
-  const drawing = (dEntry && dEntry.file) ? ('/assets/img/screens/' + dEntry.file) : (card.screenDraw || '');
+  /* الرسمة: مسار كامل لو المانيفست قاله (src، لملفات screens2 المولّدة)،
+     وإلا ملف PNG في assets/img/screens. */
+  const drawing = (dEntry && dEntry.src) ? dEntry.src
+    : ((dEntry && dEntry.file) ? ('/assets/img/screens/' + dEntry.file) : (card.screenDraw || ''));
   /* الترتيب (طلب محمود، ١ يناير): الاسم، صورة الصالون، الرسمة، المستطيلات،
      إتمام الطلب. الرسمة تتحط بس لما أصلها يوصل، والنسخة الشفافة هي اللي
      بتتعرض على الخلفية الغامقة. غير كده مكانها مخفي — مفيش بلوك فاضي. */
