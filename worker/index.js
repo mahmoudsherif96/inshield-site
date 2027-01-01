@@ -4622,7 +4622,9 @@ async function apiInner(request, env, url, ctx) {
      ok:false مع السبب — الكارت بيقول مش عارف، مش صفر. */
   if (path === 'analytics' && method === 'GET') {
     if (!env.CF_ANALYTICS_TOKEN) return jsonResp({ ok: false, error: 'توكن التحليلات مش متظبط' }, 503);
-    const days = url.searchParams.get('days') === '7' ? 7 : 1;
+    /* كان بيفهم ٧ أو ١ بس: أي مدى تاني (٣٠ يوم) كان بيرجع يوم واحد ورقم غلط. */
+    const daysN = Math.min(90, Math.max(1, parseInt(url.searchParams.get('days') || '1', 10) || 1));
+    const days = daysN;
     const now = Date.now();
     const from = new Date(now - (days - 1) * 864e5).toISOString().slice(0, 10);
     const to = new Date(now).toISOString().slice(0, 10);
