@@ -6072,7 +6072,7 @@
 { ar: 'سيارات كهربائية', en: 'ev.h', href: '#/electric',
       m: '/assets/img/hero/ev-m.jpg', d: '/assets/img/hero/ev-d.jpg' },
 { ar: 'الشاشات والعدادات', en: 'hs6.h', href: '/screens',
-      m: '/assets/img/screens2/audi-a6-2019-2024-screen.webp', d: '/assets/img/screens2/audi-a6-2019-2024-screen.webp' },
+      m: '/assets/img/hero/screens-tile2.webp', d: '/assets/img/hero/screens-tile2.webp' },
 { ar: 'تركيب عند المنزل أو في الفرع', en: 'hs4.h', href: '#/models',
       m: '/assets/img/hero/home-m.jpg', d: '/assets/img/hero/home-d.jpg' },
 { ar: 'شحن لجميع المحافظات', en: 'hs3.h', href: '#/models',
