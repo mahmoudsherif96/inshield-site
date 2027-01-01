@@ -2040,6 +2040,13 @@ const SCREENS_CSS = `
 .screens-page .scr-qres{margin:6px -12px 0;padding:8px 12px 4px;max-height:420px;overflow:auto}
 .scr-qres[hidden]{display:none}
 .screens-page .sr-item{background:#fff}
+.screens-page .scr-order{margin:18px 0 8px;background:#fff;border:1px solid var(--line-2);border-radius:16px;padding:16px}
+.screens-page .scr-order h2{margin:0 0 4px;font-size:1.05rem}
+.screens-page .scr-order p{margin:0 0 12px;color:#5d6b64;font-size:13px}
+.screens-page .scr-modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.screens-page .scr-mode{border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;color:var(--text);cursor:pointer}
+.screens-page .scr-mode.is-on{background:#0f5132;border-color:#0f5132;color:#fff}
+.screens-page .scr-draw-slot{aspect-ratio:11/7;background:#f4f6f4;border:1px dashed var(--line-2);border-radius:14px;display:grid;place-items:center;color:#5d6b64;font-size:13px;margin:0 0 14px}
 .scr-sub .scr-chips{scrollbar-width:none;-ms-overflow-style:none}
 .scr-sub .scr-chips::-webkit-scrollbar{display:none}
 @media(min-width:900px){.screens-page{max-width:1180px;margin-inline:auto}.screens-page .scr-pick{max-width:none}}
@@ -2152,6 +2159,32 @@ function normAscii(v) {
 }
 
 const SCREENS_JS = String.raw`(function(){
+  /* إتمام الطلب في صفحة الشاشة: التلات اختيارات بتتكتب في رسالة الواتساب.
+     الصفحة HTML ثابت، فالسكربت ده هو اللي بيحرّك الأزرار ويبني النص. */
+  (function(){
+    var ob=document.getElementById('scrOrder');
+    if(!ob) return;
+    var wa=document.getElementById('scrwa');
+    if(!wa) return;
+    var base='';
+    try{ base=decodeURIComponent(((wa.getAttribute('data-base')||'').split('text=')[1])||''); }catch(e){ base=''; }
+    function apply(){
+      var on=ob.querySelector('.scr-mode.is-on');
+      var lab=on?(on.getAttribute('data-label')||on.textContent.trim()):'';
+      var txt=base+(lab?'\n\n'+lab:'');
+      wa.setAttribute('href','https://wa.me/201147020100?text='+encodeURIComponent(txt));
+    }
+    ob.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('.scr-mode'):null;
+      if(!b) return;
+      var was=b.classList.contains('is-on');
+      var bs=ob.querySelectorAll('.scr-mode');
+      for(var i=0;i<bs.length;i++){ bs[i].classList.remove('is-on'); bs[i].setAttribute('aria-pressed','false'); }
+      if(!was){ b.classList.add('is-on'); b.setAttribute('aria-pressed','true'); }
+      apply();
+    });
+    apply();
+  })();
   var raw=document.getElementById('scrData');
   if(!raw) return;
   var D=null;
@@ -2511,7 +2544,10 @@ function screenItemBody(card, en, draw) {
      وصورة الصالون تتحتها بلافتة «الداخلية». «اسألنا» تفضل بس للموديل اللي
      فعلاً مفيش له رسمة منشورة. */
   const ph = card.photo ? (card.photo.charAt(0) === '/' ? card.photo : '/' + card.photo) : '';
-  const drawing = draw || card.image || '';
+  /* صفحة /screens بتعرض رسمة الشاشة والعدادات بس (طلب محمود، ١ يناير).
+     رسمة الطقم الكامل (card.image / draw) ممنوعة هنا — الطقم مكانه صفحة
+     الكيت. لحد ما الرسمة الجديدة توصل كأصل، المكان محجوز من غير بلوب. */
+  const drawing = card.screenDraw || '';
   if (drawing) {
     h += '<div class="screens-hero scr-hero-draw"><img src="' + drawing + '" alt="' + heroAlt + '" loading="eager" decoding="async"></div>';
     if (ph) {
@@ -2520,10 +2556,13 @@ function screenItemBody(card, en, draw) {
         '<figcaption style="font-size:13px;color:#5d6b64;margin-top:6px">' + (en ? 'The interior' : 'الداخلية') + '</figcaption></figure>';
     }
   } else {
+    /* مفيش رسمة للموديل ده لسه: بنحجز مكانها بمقاسها الثابت من غير بلوب فاضي
+       ولا رسمة مزيفة. الصالون بيتعرض فوقها عادي. */
     h += '<div class="screens-hero" style="position:relative">' +
       (ph ? '<img src="' + ph + '" alt="' + heroAlt + '" loading="eager" decoding="async">' : '') +
       '<span style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#8CC63E;color:#06140a;font-weight:700;padding:8px 22px;border-radius:999px">' + (en ? 'Ask us' : 'اسألنا') + '</span>' +
-      '</div>';
+      '</div>' +
+      '<div class="scr-draw-slot" data-draw-slot="' + esc(card.modelId || '') + '">' + (en ? 'The screen and cluster drawing for this model is being prepared' : 'رسمة الشاشة والعدادات للموديل ده بتتجهز') + '</div>';
   }
   h += '<dl class="screens-specs">' +
     '<div><dt>' + t.material + '</dt><dd>' + t.materialV + '</dd></div>' +
@@ -2541,10 +2580,22 @@ function screenItemBody(card, en, draw) {
     }
     h += '</ul></div>';
   }
-  h += '<div class="screens-cta">' +
-    '<a class="btn" id="scrwa" data-base="' + esc(wa) + '" data-model="' + esc(brand + ' ' + card.model + (yrs ? ' ' + yrs : '')) + '" href="' + wa + '" target="_blank" rel="noopener">' + t.wa + '</a>' +
-    '<a class="btn ghost" href="/#shipping">' + t.ship + '</a>' +
-    '<a class="btn ghost" href="/book?model=' + encodeURIComponent(brand + ' ' + card.model) + '">' + t.fit2 + '</a>' +
+  /* إتمام الطلب بالتلات اختيارات (طلب محمود، ١ يناير): الفرع، الشحن، البيت.
+     كل اختيار بيتكتب في نص رسالة الواتساب، والزر بيفضل شغال من غير أي حقول
+     إجبارية. */
+  const M = en
+    ? { h: 'Complete the order', p: 'Pick how you want it, and the choice goes into the WhatsApp message.',
+        branch: 'Fitted at our branch', ship: 'Shipping', home: 'Fitted at your home', go: 'Complete the order on WhatsApp' }
+    : { h: 'إتمام الطلب', p: 'اختار طريقة الاستلام، والاختيار بيدخل في رسالة واتساب.',
+        branch: 'تركيب في الفرع', ship: 'شحن', home: 'تركيب عند البيت', go: 'إتمام الطلب على واتساب' };
+  h += '<div class="scr-order" id="scrOrder">' +
+    '<h2>' + M.h + '</h2><p>' + M.p + '</p>' +
+    '<div class="scr-modes" id="scrModes">' +
+      '<button type="button" class="scr-mode" data-mode="branch" data-label="' + esc(M.branch) + '">' + esc(M.branch) + '</button>' +
+      '<button type="button" class="scr-mode" data-mode="ship" data-label="' + esc(M.ship) + '">' + esc(M.ship) + '</button>' +
+      '<button type="button" class="scr-mode" data-mode="home" data-label="' + esc(M.home) + '">' + esc(M.home) + '</button>' +
+    '</div>' +
+    '<a class="btn" id="scrwa" data-base="' + esc(wa) + '" data-model="' + esc(brand + ' ' + card.model + (yrs ? ' ' + yrs : '')) + '" href="' + wa + '" target="_blank" rel="noopener">' + M.go + '</a>' +
     '</div>';
   return h + '</article>';
 }
