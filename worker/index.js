@@ -287,6 +287,7 @@ export const ROUTE_PERMS = {
   'POST pages/text/reset': ['texts.edit'],
   'POST pages/text/preview': ['texts.edit'],
   'POST pages/text/publish': ['texts.publish'],
+  'POST pages/text/discard': ['texts.edit'],
   'GET brands': ['brands.edit', 'brands.publish'],
   'POST brands/draft': ['brands.edit'],
   'POST brands/reset': ['brands.edit'],

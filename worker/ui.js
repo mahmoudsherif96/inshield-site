@@ -2615,29 +2615,33 @@ document.getElementById('ptsave').addEventListener('click',async function(){
   b.disabled=false;
   if(!j||!j.ok){if(st)st.textContent='—';e.textContent=(j&&j.error)||'الحفظ فشل';return;}
   if(jm&&!jm.ok){if(st)st.textContent='—';e.textContent='الميتا محصلتش: '+((jm&&jm.error)||'');return;}
-  if(st)st.textContent='اتحفظ · '+new Date().toLocaleTimeString('ar-EG');
-  toast('الصفحة اتحفظت على الموقع');
+  if(st)st.textContent='اتحفظ في المسودة · '+new Date().toLocaleTimeString('ar-EG');
+  toast('اتحفظ في المسودة — دوس «انشر على الموقع» عشان يبان');
   loadPageText(PT.page);
 });
 document.getElementById('ptpreview').addEventListener('click',async function(){
   var e=document.getElementById('pterr');e.textContent='';
   var j;try{j=await api('pages/text/preview',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({page:PT.page,ops:ptOps()})});}catch(err){j=null;}
   if(!j||!j.ok){e.textContent=(j&&j.error)||'المعاينة فشلت';return;}
-  window.open(j.url,'_blank','noopener');
+  /* نفس معاينة باقي الأجزاء: أوفرلاي بتلات مقاسات بدل تاب جديد. */
+  if(typeof openPreview==='function')openPreview(j.url);else window.open(j.url,'_blank','noopener');
 });
 document.getElementById('ptreset').addEventListener('click',async function(){
   var b=this;
   if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='متأكد؟';setTimeout(function(){if(b.isConnected){b.dataset.armed='0';b.textContent='رجّع الصفحة لأصلها';}},4000);return;}
   b.dataset.armed='0';b.textContent='رجّع الصفحة لأصلها';
-  var j;try{j=await api('pages/text/reset',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({page:PT.page})});}catch(err){j=null;}
+  /* «رجّع» بقى بيمسح المسودة ويرجّع المنشور — من غير ما يلمس اللي على الموقع. */
+  var j;try{j=await api('pages/text/discard',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({page:PT.page})});}catch(err){j=null;}
   if(!j||!j.ok){toast((j&&j.error)||'مش عارف أرجّعها');return;}
-  toast('الصفحة رجعت لأصلها');loadPageText(PT.page);
+  toast('المسودة اتمسحت — الصفحة زي المنشور');loadPageText(PT.page);
 });
 document.getElementById('ptpublish').addEventListener('click',async function(){
   var out=document.getElementById('ptpubout');
-  var j;try{j=await api('pages/text/publish',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});}catch(err){j=null;}
-  if(!j||!j.ok){toast((j&&j.error)||'التثبيت فشل');return;}
-  if(out)out.textContent=j.commitError?('اتحفظ على الموقع، والتثبيت في الريبو فشل: '+j.commitError):'اتثبّت في الريبو: '+((j.commit&&j.commit.url)||'');
+  var j;try{j=await api('pages/text/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({page:PT.page})});}catch(err){j=null;}
+  if(!j||!j.ok){toast((j&&j.error)||'النشر مش عارف يتم');return;}
+  toast('اتنشر على الموقع');
+  if(out)out.textContent=j.commitError?('اتنشر على الموقع، والكوميت في الريبو فشل: '+j.commitError):'اتثبّت في الريبو: '+((j.commit&&j.commit.url)||'');
+  loadPageText(PT.page);
 });
 
 /* ---- التقييمات ---- */

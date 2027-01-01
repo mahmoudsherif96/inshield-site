@@ -425,6 +425,39 @@ export async function readPagesDoc(env) {
 
 export function forgetPages() { PG_MEM = { raw: null, at: 0, doc: null }; }
 
+/* مسودة صفحات الموقع: كل صفحة ليها مسودة لوحدها، والموقع مش بيشوفها.
+   «انشر» بينقل مسودة الصفحة على المنشور ويكتب الملف اللي البناء بيقراه. */
+const PAGES_DRAFT = 'pages:draft:live';
+let PGD_MEM = { raw: null, at: 0, doc: null };
+export async function readPagesDraft(env) {
+  if (!env.CATALOGUE_KV) return { pages: {} };
+  const now = Date.now();
+  if (PGD_MEM.raw === env.CATALOGUE_KV && now - PGD_MEM.at < 15000) return PGD_MEM.doc;
+  let doc = { pages: {} };
+  try {
+    const got = await env.CATALOGUE_KV.get(PAGES_DRAFT, { type: 'json', cacheTtl: 0 });
+    if (got && typeof got === 'object' && got.pages && typeof got.pages === 'object') doc = got;
+  } catch (e) { doc = { pages: {} }; }
+  PGD_MEM = { raw: env.CATALOGUE_KV, at: now, doc: doc };
+  return doc;
+}
+export function forgetPagesDraft() { PGD_MEM = { raw: null, at: 0, doc: null }; }
+async function writePagesDraft(env, doc) {
+  await env.CATALOGUE_KV.put(PAGES_DRAFT, JSON.stringify({ v: 1, pages: (doc && doc.pages) || {}, updatedAt: new Date().toISOString() }));
+  forgetPagesDraft();
+}
+async function putPageInDraft(env, key, patch) {
+  const d = await readPagesDraft(env);
+  const pages = Object.assign({}, d.pages || {});
+  const prev = pages[key] || {};
+  const next = Object.assign({}, prev, patch, { updatedAt: new Date().toISOString() });
+  if (next.ops && opsEmpty(next.ops)) delete next.ops;
+  if (next.meta && !Object.keys(next.meta).length) delete next.meta;
+  if (!next.ops && !next.meta) delete pages[key]; else pages[key] = next;
+  await writePagesDraft(env, { pages: pages });
+  return pages[key] || null;
+}
+
 export function opsFor(doc, key) {
   const p = (doc && doc.pages && doc.pages[key]) || null;
   return p && p.ops ? p.ops : null;
@@ -806,14 +839,19 @@ export async function pagesApi(path, method, request, env, opts) {
     const inner = opts && typeof opts.pageInner === 'function' ? await opts.pageInner(def.key) : null;
     if (inner == null) return { ok: false, error: 'الصفحة دي مش متظبطة للتعديل (مفيش جذر)' };
     const blocks = blocksOf(inner, enMap);
+    const draftDoc = await readPagesDraft(env);
+    const dOps = opsFor(draftDoc, def.key);
+    const dMeta = metaFor(draftDoc, def.key);
+    const hasDraft = !!(dOps || dMeta);
     return {
       ok: true,
       page: def.key,
       label: def.label,
       path: def.path,
       blocks: blocks,
-      ops: opsFor(doc, def.key) || null,
-      meta: metaFor(doc, def.key),
+      ops: dOps || opsFor(doc, def.key) || null,
+      meta: hasDraft ? dMeta : metaFor(doc, def.key),
+      hasDraft: hasDraft,
       pages: PAGE_DEFS.map(function (d) { return { key: d.key, label: d.label, path: d.path }; }),
       canPublish: canPublish
     };
@@ -825,14 +863,10 @@ export async function pagesApi(path, method, request, env, opts) {
     const def = pageByKey(body && body.page);
     if (!def) return { ok: false, error: 'صفحة مش معروفة' };
     if (!env.CATALOGUE_KV) return { ok: false, error: 'مخزن الإعدادات مش مربوط' };
+    /* الحفظ بقى في المسودة بس: الموقع مش بيتغيّر غير لما ينشر. */
     const ops = cleanOps(body && body.ops);
-    const doc = await readPagesDoc(env);
-    const pages = Object.assign({}, doc.pages || {});
-    if (opsEmpty(ops)) delete pages[def.key];
-    else pages[def.key] = { ops: ops, updatedAt: new Date().toISOString() };
-    await env.CATALOGUE_KV.put(PAGES_KEY, JSON.stringify({ v: 1, pages: pages, updatedAt: new Date().toISOString() }));
-    forgetPages();
-    return { ok: true, page: def.key, changed: !opsEmpty(ops), blocks: Object.keys(ops.text || {}).length };
+    await putPageInDraft(env, def.key, { ops: ops });
+    return { ok: true, page: def.key, changed: !opsEmpty(ops), draft: true, blocks: Object.keys(ops.text || {}).length };
   }
 
   if (path === 'pages/meta/save' && method === 'POST') {
@@ -847,16 +881,8 @@ export async function pagesApi(path, method, request, env, opts) {
       const v = String(raw[k] == null ? '' : raw[k]).trim().slice(0, 300);
       if (v) meta[k] = v;
     }
-    const doc = await readPagesDoc(env);
-    const pages = Object.assign({}, doc.pages || {});
-    const prev = pages[def.key] || {};
-    const next = Object.assign({}, prev, { updatedAt: new Date().toISOString() });
-    if (Object.keys(meta).length) next.meta = meta; else delete next.meta;
-    if (next.ops && opsEmpty(next.ops)) delete next.ops;
-    if (!next.ops && !next.meta) delete pages[def.key]; else pages[def.key] = next;
-    await env.CATALOGUE_KV.put(PAGES_KEY, JSON.stringify({ v: 1, pages: pages, updatedAt: new Date().toISOString() }));
-    forgetPages();
-    return { ok: true, page: def.key, meta: metaFor({ pages: pages }, def.key) };
+    await putPageInDraft(env, def.key, { meta: meta });
+    return { ok: true, page: def.key, meta: meta, draft: true };
   }
 
   if (path === 'guides/list' && method === 'GET') {
@@ -1083,16 +1109,54 @@ export async function pagesApi(path, method, request, env, opts) {
     return { ok: true, url: base.origin + def.path + '?pgpv=' + encodeURIComponent(token) };
   }
 
+  /* النشر: مسودة الصفحة (أو كل الصفحات اللي عليها مسودة) بتنزل على المنشور،
+     وبعدها بتتكتب في ملف الريبو عشان البناء يطلع الصفحات المولّدة بيها. */
   if (path === 'pages/text/publish' && method === 'POST') {
     if (!canPublish) return { ok: false, error: 'النشر مش من صلاحياتك' };
+    let body = {};
+    try { body = await request.json(); } catch (e) { body = {}; }
+    const only = body && body.page ? pageByKey(body.page) : null;
+    const draftDoc = await readPagesDraft(env);
+    const draftPages = Object.assign({}, draftDoc.pages || {});
+    const keys = only ? (draftPages[only.key] ? [only.key] : []) : Object.keys(draftPages);
+    if (!keys.length) return { ok: false, error: 'مفيش مسودة صفحات تنشرها' };
     const doc = await readPagesDoc(env);
+    const pages = Object.assign({}, doc.pages || {});
+    for (const k of keys) {
+      const d = draftPages[k] || {};
+      const prev = pages[k] || {};
+      const next = Object.assign({}, prev, { updatedAt: new Date().toISOString() });
+      if (d.ops) next.ops = d.ops; else delete next.ops;
+      if (d.meta) next.meta = d.meta; else delete next.meta;
+      if (next.ops && opsEmpty(next.ops)) delete next.ops;
+      if (!next.ops && !next.meta) delete pages[k]; else pages[k] = next;
+      delete draftPages[k];
+    }
+    await env.CATALOGUE_KV.put(PAGES_KEY, JSON.stringify({ v: 1, pages: pages, updatedAt: new Date().toISOString() }));
+    forgetPages();
+    await writePagesDraft(env, { pages: draftPages });
     let commit = null, commitError = '';
     try {
       commit = await commitFiles(env, 'InShield admin: نصوص الصفحات من اللوحة', [
-        { path: REPO_FILE, content: JSON.stringify({ v: 1, pages: doc.pages || {}, updatedAt: new Date().toISOString() }, null, 2) + '\n' }
+        { path: REPO_FILE, content: JSON.stringify({ v: 1, pages: pages, updatedAt: new Date().toISOString() }, null, 2) + '\n' }
       ]);
     } catch (e) { commitError = (e && e.message) ? String(e.message) : 'commit failed'; }
-    return { ok: true, commit: commit, commitError: commitError };
+    return { ok: true, pages: keys.length, commit: commit, commitError: commitError };
+  }
+
+  /* مسح مسودة صفحة والرجوع للمنشور. */
+  if (path === 'pages/text/discard' && method === 'POST') {
+    let body = {};
+    try { body = await request.json(); } catch (e) { body = {}; }
+    const def = pageByKey(body && body.page);
+    if (!def) return { ok: false, error: 'صفحة مش معروفة' };
+    if (!env.CATALOGUE_KV) return { ok: false, error: 'مخزن الإعدادات مش مربوط' };
+    const d = await readPagesDraft(env);
+    const pages = Object.assign({}, d.pages || {});
+    delete pages[def.key];
+    await writePagesDraft(env, { pages: pages });
+    const doc = await readPagesDoc(env);
+    return { ok: true, page: def.key, ops: opsFor(doc, def.key) || null, meta: metaFor(doc, def.key), hasDraft: false };
   }
 
   return null;
