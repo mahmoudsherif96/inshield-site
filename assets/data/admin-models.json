@@ -1,1 +1,22 @@
-{"version":1,"updated":"2026-12-28T18:43:00.000Z","models":[]}
+{
+  "version": 1,
+  "updated": "2027-01-01T15:21:11.707Z",
+  "models": [
+    {
+      "id": "mmyd541j2",
+      "handle": "toyota-corolla-2026-2027-interior-protection-kit",
+      "brandId": "toyota",
+      "brandName": "Toyota",
+      "brandAr": "تويوتا",
+      "name": "Corolla",
+      "ar": "طقم الحماية الداخلي تويوتا كورولا 2026",
+      "yearFrom": 2026,
+      "yearTo": 2027,
+      "trims": [
+        "فئة واحدة"
+      ],
+      "file": "admin-myd540yh-xxbbh.webp",
+      "createdAt": "2027-01-01T15:20:56.510Z"
+    }
+  ]
+}
