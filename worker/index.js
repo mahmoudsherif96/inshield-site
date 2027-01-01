@@ -371,6 +371,7 @@ export const ROUTE_PERMS = {
   'GET users': ['team.manage'],
   'POST users/add': ['team.manage'],
   'POST users/update': ['team.manage'],
+  'POST users/owner': ['team.manage'],
   'POST users/password': ['team.manage'],
   'POST users/remove': ['team.manage']
 };
@@ -6689,6 +6690,23 @@ async function apiInner(request, env, url, ctx) {
     if (changed) rec.epoch = Date.now();
     await writeUsersDoc(env, users);
     return jsonResp({ ok: true, user: publicUser(rec), changed: changed });
+  }
+
+  /* ترقية حساب لمستوى صاحب الحساب: نفس الصلاحيات وكل حاجة، بطلب من صاحب
+     الحساب نفسه بس. التوهيب من شاشة الصلاحيات العادية لسه ممنوع — ده مسار
+     منفصل ومقصود، ومحدش غير صاحب الحساب بيقدر ينفّذه. */
+  if (path === 'users/owner' && method === 'POST') {
+    if (!session.user || !session.user.owner) return jsonResp({ ok: false, error: 'الصلاحية دي لصاحب الحساب بس' }, 403);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const users = await listUsers(env);
+    const rec = users.filter((u) => u.id === String(body.id || ''))[0];
+    if (!rec) return jsonResp({ ok: false, error: 'المستخدم مش موجود' }, 404);
+    rec.owner = true;
+    rec.perms = [OWNER];
+    rec.epoch = Date.now();
+    await writeUsersDoc(env, users);
+    return jsonResp({ ok: true, user: publicUser(rec) });
   }
 
   if (path === 'users/password' && method === 'POST') {
