@@ -607,7 +607,7 @@ export function homeBlocks(opts) {
   ];
   out.cats = CATS.map(([label, href, img]) =>
     '<a class="cat-tile cat-tile--svc" href="' + href + '">' +
-    '<span class="cat-photo"><img src="' + img + '" alt="" loading="lazy" decoding="async"></span>' +
+    '<span class="cat-photo"><img src="' + img + '" alt="' + esc(label) + '" loading="lazy" decoding="async"></span>' +
     '<span class="cat-name">' + esc(label) + '</span></a>').join('');
 
   /* الماركات: كلها، أبجدي عربي زي قايمة الصفحة */
@@ -615,7 +615,7 @@ export function homeBlocks(opts) {
   out.brands = sorted.map((b) => {
     const L = logos[b.id];
     const mark = (L && L.file)
-      ? '<span class="bl' + (L.plate === 'dark' ? ' is-dark' : '') + '"><img src="' + esc(L.file) + '" alt="" width="192" height="192" loading="lazy" decoding="async"></span>'
+      ? '<span class="bl' + (L.plate === 'dark' ? ' is-dark' : '') + '"><img src="' + esc(L.file) + '" alt="' + esc(b.name || b.ar || '') + '" width="192" height="192" loading="lazy" decoding="async"></span>'
       : '<span class="bl is-empty" aria-hidden="true"></span>';
     return '<a class="brand-card ssr-card" href="' + esc(brandPath(b.id)) + '">' + mark +
       '<span class="ar">' + esc(b.ar || b.name || '') + '</span>' +
