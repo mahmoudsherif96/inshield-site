@@ -5,5 +5,8 @@
   "main": "worker/certworker.js",
   "compatibility_date": "2026-12-16",
   "preview_urls": false,
-  "workers_dev": false
+  "workers_dev": false,
+  "rules": [
+    { "type": "Data", "globs": ["assets/fonts/*.ttf", "assets/img/cert-*.png"] }
+  ]
 }

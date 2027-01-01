@@ -10,20 +10,41 @@ import { buildCertOne } from './certone-srv.js';
 import { buildCertPdf } from './certpdf-srv.js';
 import { certPdfData } from './certdata.js';
 
-const SITE = 'https://inshieldprotection.com';
-const RAW = 'https://raw.githubusercontent.com/mahmoudsherif96/inshield-catalogue/main';
+/* الأصول (الخطوط والختم) بقت متحزمة مع العامل نفسه.
+   قبل كده كنا بنجيبها من الموقع، والنداء من جوّه العامل على نفس النطاق بيرجع
+   404 (كلاودفلير بتمنع العامل ينده على نطاقه)، والخطة البديلة كانت على ريبو
+   تاني خاص — فالرسم كان بيفشل بـ500 وكل شهادة ترجع «الملف مش جاهز». */
+import fLaR from '../assets/fonts/quicksand-la-400.ttf';
+import fLaM from '../assets/fonts/quicksand-la-500.ttf';
+import fLaB from '../assets/fonts/quicksand-la-700.ttf';
+import fArR from '../assets/fonts/cert-ar-400.ttf';
+import fArB from '../assets/fonts/cert-ar-700.ttf';
+import fKufiR from '../assets/fonts/notokufi-ar-400.ttf';
+import fKufiB from '../assets/fonts/notokufi-ar-700.ttf';
+import imgMark from '../assets/img/cert-seal-mark.png';
+import imgLock from '../assets/img/cert-lockup.png';
+import imgHead from '../assets/img/logo-head.png';
 
-/* أصول الموقع (الخطوط والختم): الموقع الأول، والريبو خطة بديلة. */
+const BUNDLED = {
+  '/assets/fonts/quicksand-la-400.ttf': fLaR,
+  '/assets/fonts/quicksand-la-500.ttf': fLaM,
+  '/assets/fonts/quicksand-la-700.ttf': fLaB,
+  '/assets/fonts/cert-ar-400.ttf': fArR,
+  '/assets/fonts/cert-ar-700.ttf': fArB,
+  '/assets/fonts/notokufi-ar-400.ttf': fKufiR,
+  '/assets/fonts/notokufi-ar-700.ttf': fKufiB,
+  '/assets/img/cert-seal-mark.png': imgMark,
+  '/assets/img/cert-lockup.png': imgLock,
+  '/assets/img/logo-head.png': imgHead
+};
+
 const SITE_ASSETS = {
   async fetch(req) {
     const u = new URL(req.url);
-    const path = u.pathname + (u.search || '');
-    let first = null;
-    try { first = await fetch(SITE + path); } catch (err) { first = null; }
-    if (first && first.ok) return first;
-    try { return await fetch(RAW + path); } catch (err) {
-      return first || new Response('asset ' + path, { status: 502 });
-    }
+    const path = u.pathname;
+    const hit = BUNDLED[path];
+    if (hit) return new Response(hit, { status: 200, headers: { 'content-type': 'application/octet-stream' } });
+    return new Response('asset ' + path + ' not bundled', { status: 404 });
   }
 };
 
