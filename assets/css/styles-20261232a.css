@@ -5087,10 +5087,16 @@ html:not(.is-app-ready) .ask-panel .ap-name { color: #0b0f0c !important; }
     flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
     padding: 10px 12px; border-bottom: 1px solid var(--line-2, #e6efe0); background: #fff;
   }
-  .sel-pop.is-brand.is-sheet { flex-wrap: wrap; }
-  .sel-pop.is-brand.is-sheet .sel-sheet-bar { order: 0; width: 100%; }
-  .sel-pop.is-brand.is-sheet .sel-list { order: 1; }
-  .sel-pop.is-brand.is-sheet .sel-rail { order: 2; }
+  /* شبكة: شريط الكتابة فوق بعرض الشيت، وتحته الشبكة وشريط الحروف جانبها.
+     بالـflex كان الشريط بيلف لسطر تاني فيطلع بره الشاشة. */
+  .sel-pop.is-brand.is-sheet {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 34px;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .sel-pop.is-brand.is-sheet .sel-sheet-bar { grid-column: 1 / -1; grid-row: 1; width: 100%; }
+  .sel-pop.is-brand.is-sheet .sel-list { grid-column: 1; grid-row: 2; overflow-y: auto; }
+  .sel-pop.is-brand.is-sheet .sel-rail { grid-column: 2; grid-row: 2; overflow-y: auto; }
   .sel-pop.is-brand.is-sheet .sel-sheet-q {
     width: 100%; font: inherit; font-size: 15px; padding: 10px 12px;
     border: 1px solid var(--line-2, #e6efe0); border-radius: 12px; background: #f7faf8; color: var(--text, #111);
