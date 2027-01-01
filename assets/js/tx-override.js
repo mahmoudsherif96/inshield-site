@@ -33,11 +33,19 @@
       })
       .catch(function () { MEM = {}; });
   }
+  /* المقارنة بتتجاهل علامات الترقيم في آخر النص والمسافات الزيادة: النص
+     اللي في الـHTML ساعات من غير نقطة، واللي بيترسم بالجافاسكريبت بنقطة —
+     والاتنين نفس الجملة. */
+  function norm(t) {
+    return String(t || '').replace(/\s+/g, ' ').trim().replace(/[.،,؛;:!\u061F?]+$/, '');
+  }
   function run() {
     var m = read();
     if (!m) return;
     var keys = Object.keys(m);
     if (!keys.length) return;
+    var byNorm = {};
+    for (var ki = 0; ki < keys.length; ki++) byNorm[norm(keys[ki])] = m[keys[ki]];
     var root = document.body;
     if (!root) return;
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
@@ -45,14 +53,15 @@
     while ((node = walker.nextNode())) {
       var raw = node.nodeValue || '';
       var t = raw.trim();
-      if (!t || m[t] === undefined) continue;
-      jobs.push([node, raw, t]);
+      if (!t) continue;
+      var val = m[t] !== undefined ? m[t] : byNorm[norm(t)];
+      if (val === undefined) continue;
+      jobs.push([node, raw, t, val]);
     }
     if (!jobs.length) return;
     busy = true;
     for (var i = 0; i < jobs.length; i++) {
-      var n = jobs[i][0], raw = jobs[i][1], t = jobs[i][2];
-      var val = m[t];
+      var n = jobs[i][0], raw = jobs[i][1], t = jobs[i][2], val = jobs[i][3];
       var at = raw.indexOf(t);
       n.nodeValue = at < 0 ? val : raw.slice(0, at) + val + raw.slice(at + t.length);
     }
