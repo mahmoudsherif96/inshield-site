@@ -8500,7 +8500,7 @@ async function handleRequest(request, env, ctx) {
           : (wantsEn(request) ? 'Screens & gauges | InShield' : 'الشاشات والعدادات | InShield');
         const itemDesc = one
           ? (wantsEn(request) ? 'Pre-cut TPU protector for the screen and the digital cluster of the ' + (one.brandName || one.brand) + ' ' + one.model + '.' : 'فيلم TPU مقصوص لحماية شاشة وعدادات ' + (one.brandName || one.brand) + ' ' + one.model + '.')
-          : (wantsEn(request) ? 'Pre-cut TPU screen and gauge protectors for every model we cover.' : 'أفيلم TPU مقصوصة لحماية الشاشات والعدادات لكل موديل بنغطيه.');
+          : (wantsEn(request) ? 'Pre-cut TPU screen and gauge protection, cut to size for every model we cover, with the piano black. Pick your car and see the piece.' : 'حماية الشاشات والعدادات بفيلم TPU مقصوص على المقاس لكل موديل بنغطيه، مع البيانو بلاك. اختار عربيتك وشوف القطعة.');
         return new Response(injectHead(html, {
           title: itemTitle,
           desc: itemDesc,
