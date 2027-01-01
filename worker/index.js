@@ -1166,6 +1166,19 @@ async function kvGet(env, key, type, ttl) {
   }
 }
 
+/* رقم إصدار المحتوى: البانل بيزوّده واحد مع كل حفظ أو نشر ناجح، والوركر
+   بيقارن بيه عشان يبني الصفحة اللي اتغيرت. لو الحفظ فشل، الرقم ما بيتحركش. */
+async function bumpContentRev(env) {
+  if (!env || !env.CATALOGUE_KV) return null;
+  try {
+    const raw = await env.CATALOGUE_KV.get('content:rev');
+    const cur = parseInt(raw, 10);
+    const next = (Number.isFinite(cur) && cur > 0 ? cur : 0) + 1;
+    await env.CATALOGUE_KV.put('content:rev', String(next));
+    return next;
+  } catch (e) { return null; }
+}
+
 const STORAGE_MSG = 'مش قادر أقرا البيانات دلوقتي، جرّب بعد شوية.';
 let STORAGE_DOWN = false;
 /* البانل بعد أي حفظ بيطلب قراءة طازجة: الكاش بيتخطى للطلب ده بس، عشان
@@ -1779,6 +1792,7 @@ async function partDraftSave(env, part, doc) {
   doc.version = 1;
   doc.updatedAt = new Date().toISOString();
   await env.CATALOGUE_KV.put(partDraftKey(part), JSON.stringify(doc));
+  await bumpContentRev(env);
   return doc;
 }
 async function partPublishDoc(env, part, doc) {
@@ -1788,6 +1802,7 @@ async function partPublishDoc(env, part, doc) {
      من غير كده كاش الحافة بيفضل بالنسخة القديمة لحد ما وقته يخلص، وصاحب الموقع
      يحفظ ويشوف القديم فيفتكر إن الحفظ مش شغال. وبنفضّي كاش الذاكرة في نفس النسخة. */
   kvMemBust();
+  await bumpContentRev(env);
   try { await bumpSiteRev(env); } catch (e) {}
   try { await bumpContentRev(env); } catch (e) {}
   return doc;
@@ -3736,6 +3751,7 @@ async function apiInner(request, env, url, ctx) {
   /* نصوص الموقع: قايمة من الموقع نفسه، تعديل، حفظ فوري، وتثبيت في الريبو. */
   if (path.indexOf('texts') === 0) {
     const tx = await textsApi(path, method, request, env, { canPublish: hasPerm(session.user, ['texts.publish']) });
+    if (tx && tx.ok && method === 'POST') await bumpContentRev(env);
     if (tx) return jsonResp(tx, tx.ok ? 200 : 400);
   }
 
@@ -3746,6 +3762,7 @@ async function apiInner(request, env, url, ctx) {
       canPublish: hasPerm(session.user, ['texts.publish']),
       pageInner: async function (key) { return await defaultPageInner(env, request, key); }
     });
+    if (pg && pg.ok && method === 'POST') await bumpContentRev(env);
     if (pg) return jsonResp(pg, pg.ok ? 200 : 400);
   }
 
@@ -4433,6 +4450,7 @@ async function apiInner(request, env, url, ctx) {
       return jsonResp({ ok: false, error: 'اكتب بند واحد على الأقل، واللينك يبدأ بـ / أو # أو http' }, 400);
     }
     await env.CATALOGUE_KV.put(CHROME_KEY_DRAFT, JSON.stringify(Object.assign({}, doc, { updatedAt: new Date().toISOString() })));
+    await bumpContentRev(env);
     return jsonResp({ ok: true, doc: doc, draft: true });
   }
   if (path === 'chrome/discard' && method === 'POST') {
@@ -4447,6 +4465,7 @@ async function apiInner(request, env, url, ctx) {
     const publishedAt = new Date().toISOString();
     await env.CATALOGUE_KV.put(CHROME_KEY_LIVE, JSON.stringify(Object.assign({}, doc, { publishedAt: publishedAt })));
     await env.CATALOGUE_KV.delete(CHROME_KEY_DRAFT);
+    await bumpContentRev(env);
     return jsonResp({ ok: true, doc: doc, publishedAt: publishedAt, publishCount: await bumpPublish(env, 'chrome') });
   }
 
