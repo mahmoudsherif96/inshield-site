@@ -9083,7 +9083,7 @@ export default {
         /* الصفحات المولّدة في مجلد ثابت، وجوّه علامة برقم إصدار المحتوى اللي
            اتبنت بيه. كده تصفير الرقم في التخزين مش بيحرق كل الصفحات (زي ما حصل)،
            وأول حفظ من البانل بيفشّل العلامة فالصفحة تترندر من جديد. */
-        const variant = pk + (wantsEn(request) ? '@en' : '') + '.html';
+        const variant = pk + (wantsEn(request) ? '-en' : '') + '.html';
         let pre = await env.ASSETS.fetch(new Request(reqUrl.origin + '/_pages/live/' + variant, { method: 'GET' }));
         if ((!pre || pre.status !== 200) && variant !== pk + '.html') {
           pre = await env.ASSETS.fetch(new Request(reqUrl.origin + '/_pages/live/' + pk + '.html', { method: 'GET' }));

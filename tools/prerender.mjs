@@ -148,7 +148,7 @@ async function main() {
         const html = await res.text();
         if (!/<html[\s>]/i.test(html) || html.length < 2000) { failed++; failures.push([p + ' [' + lang + ']', 'short:' + html.length]); continue; }
         const marked = html.replace(/<head([^>]*)>/i, '<head$1><meta name="x-content-rev" content="' + REV + '">');
-        const dest = path.join(OUT, '_pages', 'live', key + (lang === 'en' ? '@en' : '') + '.html');
+        const dest = path.join(OUT, '_pages', 'live', key + (lang === 'en' ? '-en' : '') + '.html');
         fs.mkdirSync(path.dirname(dest), { recursive: true });
         fs.writeFileSync(dest, marked);
         made++;
