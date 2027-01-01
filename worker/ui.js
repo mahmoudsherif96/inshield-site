@@ -4222,15 +4222,16 @@ th{color:var(--muted);font-weight:600;position:sticky;top:0;background:#08170f}
   .tbox{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--green) transparent}
   .tbox::-webkit-scrollbar{height:9px}
   .tbox::-webkit-scrollbar-thumb{background:var(--green);border-radius:9px}
-  table.wtbl{font-size:13.5px}
-  table.wtbl thead{display:none}
-  table.wtbl,table.wtbl tbody{display:block;width:100%}
-  table.wtbl tr{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;background:#07160e}
-  table.wtbl td{display:flex;gap:10px;align-items:baseline;justify-content:space-between;border:0;padding:4px 0;text-align:start;white-space:normal!important;overflow-wrap:anywhere}
-  table.wtbl td::before{content:attr(data-l);color:var(--muted);font-size:12px;flex:0 0 78px}
-  table.wtbl td[data-l=""]{display:block;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
-  table.wtbl td[data-l=""]::before{display:none}
-  table.wtbl td[data-l=""] a,table.wtbl td[data-l=""] button{margin:0 0 6px}
+  table.wtbl,table.mcards{font-size:13.5px}
+  table.wtbl thead,table.mcards thead{display:none}
+  table.wtbl,table.wtbl tbody,table.mcards,table.mcards tbody{display:block;width:100%}
+  table.wtbl tr,table.mcards tr{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;background:#07160e}
+  table.wtbl td,table.mcards td{display:flex;gap:10px;align-items:baseline;justify-content:space-between;border:0;padding:4px 0;text-align:start;white-space:normal!important;overflow-wrap:anywhere}
+  table.wtbl td::before,table.mcards td::before{content:attr(data-l);color:var(--muted);font-size:12px;flex:0 0 78px}
+  table.wtbl td[data-l=""],table.mcards td[data-l=""]{display:block;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
+  table.wtbl td[data-l=""]::before,table.mcards td[data-l=""]::before{display:none}
+  table.wtbl td[data-l=""] a,table.wtbl td[data-l=""] button,table.mcards td[data-l=""] a,table.mcards td[data-l=""] button{margin:0 0 6px}
+  table.mcards td input{width:100%!important;max-width:none}
 }
 .toast{position:fixed;inset-inline:0;bottom:18px;display:flex;justify-content:center;pointer-events:none;z-index:9}
 .toast div{background:#0e2a19;border:1px solid var(--green);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;max-width:92vw}
@@ -6278,7 +6279,32 @@ export const PARTS_JS = String.raw`(function(){
     if(g==='occasions'&&window.occInit)setTimeout(window.occInit,80);
     setTimeout(simplify,150);
   };
-  /* ---------- شريط المسودة في شاشة الجزء ---------- */
+  /* ---------- الجداول على الموبايل ----------
+   محمود بيشتغل من التليفون، فأي جدول في البانل بيتحوّل كروت على الشاشات
+   الضيقة: كل صف كارت، وكل خانة جنبها اسم عمودها (بيتاخد من رأس الجدول نفسه).
+   مفيش عمود بيتقص، ومفيش سكرول أفقي مستخبي. */
+(function(){
+  function label(root){
+    var tables=(root||document).querySelectorAll('.tbox table');
+    [].forEach.call(tables,function(t){
+      if(t.getAttribute('data-mc')==='1')return;
+      var heads=[].map.call(t.querySelectorAll('thead th'),function(th){return (th.textContent||'').trim();});
+      if(!heads.length)return;
+      t.setAttribute('data-mc','1');t.classList.add('mcards');
+      [].forEach.call(t.querySelectorAll('tbody tr'),function(tr){
+        [].forEach.call(tr.children,function(td,i){
+          if(td.tagName==='TD'&&!td.getAttribute('data-l'))td.setAttribute('data-l',heads[i]||'');
+        });
+      });
+    });
+  }
+  var tm=null;
+  function later(){clearTimeout(tm);tm=setTimeout(function(){label(document);},120);}
+  if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);
+  try{new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+})();
+
+/* ---------- شريط المسودة في شاشة الجزء ---------- */
   /* شريط واحد في أول كل شاشة: الحالة، معاينة، انشر، امسح المسودة.
      قبل كده كان في ٣ شاشات بس، والزرار كان مدفون تحت الفورم في الباقي. */
   var BARS=[['slides','slides','/'],['faq','faq','/#faq'],['gallery','gallery','/work'],['brands','brands','/brands'],
