@@ -7723,6 +7723,12 @@ const SHELL_EN = [
   ['من نحن', 'About us'], ['سياسة الخصوصية', 'Privacy policy'],
   ['الشروط والأحكام', 'Terms'], ['اتصال وواتساب', 'Call and WhatsApp'],
   ['فيسبوك', 'Facebook'], ['افتح صفحتنا', 'Open our page'],
+  ['دليل الحماية', 'Protection guide'],
+  ['حماية الشاشة', 'Screen protection'],
+  ['العدادات والكونسول', 'Cluster and console'],
+  ['فيلم TPU', 'TPU film'],
+  ['القص بالماكينة مقابل القص بالقطر', 'Machine cutting vs hand cutting'],
+  ['الضمان الإلكتروني', 'Electronic warranty'],
   ['اللوكيشن', 'Location'], ['افتح اللوكيشن على الخريطة', 'Open the location on the map'],
   ['مصادر الصور', 'Image credits'], ['دخول الإدارة', 'Admin login']
 ];
