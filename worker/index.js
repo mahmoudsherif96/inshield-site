@@ -7704,7 +7704,7 @@ async function serveRoute(env, request, url, memo) {
 const SHELL_EN = [
   ['الرئيسية', 'Home'], ['الماركات', 'Brands'], ['الموديلات', 'Models'],
   ['سابقة الأعمال', 'Our work'], ['الكيتات', 'Kits'], ['القطع', 'Kits'],
-  ['الماتريال', 'Material'], ['الضمان', 'Warranty'], ['الجراج', 'Garage'],
+  ['الماتريال', 'Material'], ['الشاشات والعدادات', 'Screens & gauges'], ['الضمان', 'Warranty'], ['الجراج', 'Garage'],
   ['ليه إن شيلد', 'Why InShield'], ['تواصل', 'Contact'], ['واتساب', 'WhatsApp'],
   ['اللغة', 'Language'], ['تسوّق', 'Shop'], ['الكتالوج', 'Catalogue'],
   ['ابحث عن عربيتك', 'Find your car'], ['الأسئلة الشائعة', 'FAQ'],
