@@ -47,7 +47,52 @@
     if (/سنة|سنوات|سنين/.test(rest)) return n + ' ' + unit(['year', 'years']) + ' ago';
     return t;
   }
-  function dateText(s) { return LANG === 'en' ? enDate(s) : String(s == null ? '' : s); }
+  /* التاريخ الحقيقي (ISO) هو الأساس: بنحسب «قبل كام» وقت العرض عشان ما يقدمش.
+     لو الخانة لسه فيها نص نسبي قديم («قبل أسبوعين») بنسيبه زي ما هو. */
+  function isoDays(s) {
+    var m = String(s == null ? '' : s).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return null;
+    var then = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    var now = new Date();
+    var today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    var d = Math.round((today - then) / 86400000);
+    return d >= 0 ? d : 0;
+  }
+  function arAgo(days) {
+    if (days <= 0) return 'اليوم';
+    if (days === 1) return 'قبل يوم واحد';
+    if (days < 7) return days === 2 ? 'قبل يومين' : 'قبل ' + days + ' أيام';
+    if (days < 30) {
+      var w = Math.max(1, Math.round(days / 7));
+      if (w === 1) return 'قبل أسبوع';
+      if (w === 2) return 'قبل أسبوعين';
+      return 'قبل ' + w + (w <= 10 ? ' أسابيع' : ' أسبوعًا');
+    }
+    if (days < 365) {
+      var mo = Math.max(1, Math.round(days / 30));
+      if (mo === 1) return 'قبل شهر';
+      if (mo === 2) return 'قبل شهرين';
+      return 'قبل ' + mo + (mo <= 10 ? ' أشهر' : ' شهرًا');
+    }
+    var y = Math.max(1, Math.round(days / 365));
+    if (y === 1) return 'قبل سنة';
+    if (y === 2) return 'قبل سنتين';
+    return 'قبل ' + y + (y <= 10 ? ' سنوات' : ' سنة');
+  }
+  function enAgo(days) {
+    if (days <= 0) return 'today';
+    if (days === 1) return 'yesterday';
+    if (days < 7) return days + ' days ago';
+    if (days < 30) { var w = Math.max(1, Math.round(days / 7)); return w + (w === 1 ? ' week ago' : ' weeks ago'); }
+    if (days < 365) { var mo = Math.max(1, Math.round(days / 30)); return mo + (mo === 1 ? ' month ago' : ' months ago'); }
+    var y = Math.max(1, Math.round(days / 365));
+    return y + (y === 1 ? ' year ago' : ' years ago');
+  }
+  function dateText(s) {
+    var d = isoDays(s);
+    if (d !== null) return LANG === 'en' ? enAgo(d) : arAgo(d);
+    return LANG === 'en' ? enDate(s) : String(s == null ? '' : s);
+  }
 
   var root = document.querySelector('.isr-section');
   if (!root) return;
