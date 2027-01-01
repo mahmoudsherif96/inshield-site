@@ -1230,6 +1230,16 @@ let SITE_REV = { v: '0', at: 0 };
 let SITE_KVREV = { v: '1', at: 0 };
 /* المفتاح اللي بنخزّن فيه الرقم على كاش الحافة. مش مسار حقيقي: مجرد اسم مفتاح. */
 const REV_CACHE_URL = 'https://inshieldprotection.com/__rev';
+/* الصفحة المولّدة بتتخدم من الأصول: صفر قراءة من التخزين. */
+function servePre(body, pre) {
+  const ph = new Headers(pre.headers);
+  ph.set('content-type', 'text/html; charset=utf-8');
+  ph.set('cache-control', 'public, max-age=0, must-revalidate');
+  ph.set('x-edge-cache', 'prerendered');
+  ph.set('x-kv-gets', '0');
+  return withSecurityHeaders(new Response(body, { status: 200, headers: ph }));
+}
+
 async function contentRev(env) {
   /* كاش الحافة الأول: صفر قراية من التخزين. الـcacheTtl في كلاودفلير حدها
      الأدنى ٣٠ ثانية، فمش بتنفع لظهور التعديل في ثواني — الكاش ده بنتحكم في
@@ -9072,18 +9082,18 @@ export default {
         const pk = pageCacheKey === '/' ? 'home' : pageCacheKey.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9._-]+/g, '__');
         /* نسختين وقت النشر: عربي و(إنجليزي بلاحقة @en). الزائر بياخد نسخة
            لغته من أول بايت بدل ما الجافاسكريبت يترجم بعد التحميل. */
+        /* الصفحات المولّدة في مجلد ثابت، وجوّه علامة برقم إصدار المحتوى اللي
+           اتبنت بيه. كده تصفير الرقم في التخزين مش بيحرق كل الصفحات (زي ما حصل)،
+           وأول حفظ من البانل بيفشّل العلامة فالصفحة تترندر من جديد. */
         const variant = pk + (wantsEn(request) ? '@en' : '') + '.html';
-        let pre = await env.ASSETS.fetch(new Request(reqUrl.origin + '/_pages/' + encodeURIComponent(cre) + '/' + variant, { method: 'GET' }));
+        let pre = await env.ASSETS.fetch(new Request(reqUrl.origin + '/_pages/live/' + variant, { method: 'GET' }));
         if ((!pre || pre.status !== 200) && variant !== pk + '.html') {
-          pre = await env.ASSETS.fetch(new Request(reqUrl.origin + '/_pages/' + encodeURIComponent(cre) + '/' + pk + '.html', { method: 'GET' }));
+          pre = await env.ASSETS.fetch(new Request(reqUrl.origin + '/_pages/live/' + pk + '.html', { method: 'GET' }));
         }
         if (pre && pre.status === 200) {
-          const ph = new Headers(pre.headers);
-          ph.set('content-type', 'text/html; charset=utf-8');
-          ph.set('cache-control', 'public, max-age=0, must-revalidate');
-          ph.set('x-edge-cache', 'prerendered');
-          ph.set('x-kv-gets', '0');
-          return withSecurityHeaders(new Response(pre.body, { status: 200, headers: ph }));
+          const body = await pre.text();
+          if (body.indexOf('name="x-content-rev" content="' + cre + '"') < 0) { pre = null; }
+          if (pre) { return servePre(body, pre); }
         }
       } catch (e) { /* مفيش صفحة مولّدة: الرندر هو الطريق */ }
     }

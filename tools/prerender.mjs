@@ -147,9 +147,10 @@ async function main() {
         if (res.status !== 200) { failed++; failures.push([p + ' [' + lang + ']', res.status]); continue; }
         const html = await res.text();
         if (!/<html[\s>]/i.test(html) || html.length < 2000) { failed++; failures.push([p + ' [' + lang + ']', 'short:' + html.length]); continue; }
-        const dest = path.join(OUT, '_pages', encodeURIComponent(REV), key + (lang === 'en' ? '@en' : '') + '.html');
+        const marked = html.replace(/<head([^>]*)>/i, '<head$1><meta name="x-content-rev" content="' + REV + '">');
+        const dest = path.join(OUT, '_pages', 'live', key + (lang === 'en' ? '@en' : '') + '.html');
         fs.mkdirSync(path.dirname(dest), { recursive: true });
-        fs.writeFileSync(dest, html);
+        fs.writeFileSync(dest, marked);
         made++;
       }
       /* One flat file per page under _pages/, named after the path. It is NOT at the
