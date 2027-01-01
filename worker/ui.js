@@ -2263,6 +2263,23 @@ async function loadPageText(page){
   ptMetaCount();
   PT.rows=ptMerge(PT.defs,j.ops);
   paintPtPages();paintPageText();
+  /* لو مفيش مسودة وقت الفتح، بنسأل تاني بعد شوية: التخزين ممكن ياخد لحظة
+     عشان يبان، والمحرر ما ينفعش يفضل شايل قيمة قديمة وانت لسه حافظ. */
+  if(!j.hasDraft && !PT.recheck){
+    PT.recheck=true;
+    setTimeout(async function(){
+      PT.recheck=false;
+      var jj=null;
+      try{jj=await ptApi('?page='+encodeURIComponent(PT.page||'privacy'));}catch(e){jj=null;}
+      if(jj&&jj.ok&&jj.hasDraft){
+        PT.rows=ptMerge(PT.defs,jj.ops);
+        var mm2=jj.meta||{};
+        var mt2=document.getElementById('ptmt'),md2=document.getElementById('ptmd');
+        if(mt2)mt2.value=mm2.title||'';if(md2)md2.value=mm2.desc||'';
+        paintPageText();
+      }
+    },7000);
+  }
 }
 function ptMetaCount(){
   var out=document.getElementById('ptmcount');if(!out)return;
@@ -2615,9 +2632,21 @@ document.getElementById('ptsave').addEventListener('click',async function(){
   b.disabled=false;
   if(!j||!j.ok){if(st)st.textContent='—';e.textContent=(j&&j.error)||'الحفظ فشل';return;}
   if(jm&&!jm.ok){if(st)st.textContent='—';e.textContent='الميتا محصلتش: '+((jm&&jm.error)||'');return;}
+  /* المحرر بيفضل زي ما هو بعد الحفظ: مفيش إعادة قراية من السيرفر، عشان
+     التخزين بياخد لحظة والمحرر كان بيرجع يعرض القيمة القديمة ويبان كأن
+     الحفظ ضاع. بنأكد في الخلفية من غير ما نلمس اللي المستخدم كاتبه. */
   if(st)st.textContent='اتحفظ في المسودة · '+new Date().toLocaleTimeString('ar-EG');
   toast('اتحفظ في المسودة — دوس «انشر على الموقع» عشان يبان');
-  loadPageText(PT.page);
+  var savedOps=JSON.stringify(ptOps());
+  var tries=0;
+  var chk=setInterval(async function(){
+    tries++;
+    var jj=null;
+    try{jj=await ptApi('?page='+encodeURIComponent(PT.page||'privacy'));}catch(e){jj=null;}
+    var okNow=!!(jj&&jj.ok&&jj.hasDraft);
+    if(okNow||tries>=4){clearInterval(chk);}
+    if(okNow&&st&&st.textContent.indexOf('اتحفظ')===0){st.textContent='المسودة محفوظة · '+new Date().toLocaleTimeString('ar-EG');}
+  },4000);
 });
 document.getElementById('ptpreview').addEventListener('click',async function(){
   var e=document.getElementById('pterr');e.textContent='';
