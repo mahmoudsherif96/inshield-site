@@ -1491,3 +1491,10 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
 /* رسمة الشاشات/العدادات في صفحة الكيت، فوق كارت الصالون */
 .km-draw{margin:12px 0 0;background:#0d1a13;border-radius:16px;overflow:hidden;line-height:0}
 .km-draw img{display:block;width:100%;height:auto}
+
+/* كروت الأقسام: كلها بنفس المقاس بالظبط، والصورة تملأ الكارت من غير هوامش */
+.cat-grid{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr)) !important;gap:10px !important}
+.cat-tile{padding:0 !important;overflow:hidden !important;border-radius:14px !important;display:flex !important;flex-direction:column !important;background:var(--b-glass-hi) !important}
+.cat-tile .cat-photo{display:block !important;width:100% !important;aspect-ratio:4/3 !important;padding:0 !important;margin:0 !important;overflow:hidden !important;border-radius:0 !important}
+.cat-tile .cat-photo img{width:100% !important;height:100% !important;object-fit:cover !important;display:block !important;border-radius:0 !important}
+.cat-tile .cat-name{display:block !important;padding:9px 10px !important;font-weight:700 !important;text-align:center}

@@ -597,13 +597,13 @@ export function homeBlocks(opts) {
     ['Electric cars', '/electric', '/assets/img/hero/ev-d.jpg'],
     ['Shipping to every governorate', '/models', '/assets/img/hero/ship-d.jpg'],
     ['Fitted at home or at the workshop', '/models', '/assets/img/hero/home-d.jpg'],
-    ['Screens and gauges', '/screens', '/assets/img/screens2/audi-a6-2019-2024-screen.webp']
+    ['Screens and gauges', '/screens', '/assets/img/hero/screens-tile.webp']
   ] : [
     ['سيارات', '/models', '/assets/img/hero/car-1.jpg'],
     ['سيارات كهربائية', '/electric', '/assets/img/hero/ev-d.jpg'],
     ['شحن لجميع المحافظات', '/models', '/assets/img/hero/ship-d.jpg'],
     ['تركيب عند المنزل أو في الفرع', '/models', '/assets/img/hero/home-d.jpg'],
-    ['الشاشات والعدادات', '/screens', '/assets/img/screens2/audi-a6-2019-2024-screen.webp']
+    ['الشاشات والعدادات', '/screens', '/assets/img/hero/screens-tile.webp']
   ];
   out.cats = CATS.map(([label, href, img]) =>
     '<a class="cat-tile cat-tile--svc" href="' + href + '">' +
