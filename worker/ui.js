@@ -3331,6 +3331,13 @@ function showArea(id){
   /* أي شاشة بتتفتح بتعلن نفسها، والكروت اللي جوه الشاشة بتسمع النداء ده.
      قبل كده كانت بتسمع كليك على القايمة الجانبية بس، فلما التنقل بقى شاشات
      (rooms) الكروت ما كانتش بتتحمّل وبتفضل «بقرا…» للأبد. */
+  /* عناوين لسه إنجليزي في البانل (FAQ / Brands / Our work) كانت جاية من نسخة
+     قديمة من الكارت. بنترجمها وقت العرض عشان البانل يبقى عربي بالكامل. */
+  var ARHEAD={'FAQ':'الأسئلة الشائعة','Frequently asked questions':'الأسئلة الشائعة','Brands':'الماركات','Our work':'سابقة الأعمال'};
+  [].forEach.call(document.querySelectorAll('.area.on h1, .area.on h2, .area.on h3'),function(x){
+    var t=String(x.textContent||'').trim();
+    if(ARHEAD[t])x.textContent=ARHEAD[t];
+  });
   try{document.dispatchEvent(new CustomEvent('panel-area',{detail:id}));}catch(e){}
 }
 /* ---------- الرئيسية: كروت كبيرة بأسماء عادية -----------------------------
