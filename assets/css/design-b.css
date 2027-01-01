@@ -1471,3 +1471,8 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
 .kp-pick .kp-chip.is-on{background:#31d465 !important;border-color:#31d465 !important}
 .kp-pick .kp-chip.is-on,.kp-pick .kp-chip.is-on *{color:#06140a !important;font-weight:700 !important}
 .kp-pick .kp-all{background:rgba(255,255,255,.06) !important;color:#f2f7f4 !important;border-color:rgba(255,255,255,.22) !important}
+/* سطر الاختيار (الطقم الكامل) في صفحة الكيت: كان كارت أبيض على صفحة غامقة */
+.kp-list .kp-row{background:rgba(255,255,255,.06) !important;border-color:rgba(255,255,255,.22) !important}
+.kp-list .kp-row .kp-ar,.kp-list .kp-row .kp-ar *,.kp-list .kp-row .kp-names *{color:#f2f7f4 !important}
+.kp-list .kp-row .kp-en{color:#cfdcd4 !important}
+.kp-list .kp-row .kp-num{background:rgba(49,212,101,.18) !important;color:#8ff0b0 !important}
