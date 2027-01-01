@@ -533,8 +533,6 @@ footer.site-foot{background:rgba(6,14,9,.82) !important}
 .brand-card .bl,.bl{background:rgba(255,255,255,.92) !important;border-radius:10px !important}
 .brand-card .bl img,.bl img{filter:none !important}
 .bl.is-dark{background:rgba(255,255,255,.92) !important}
-/* brand tiles: no white plate, so nothing flashes before the logo paints */
-.brand-grid .brand-card .bl{background:transparent !important}
 
 /* footer icons were drawn dark for a light footer */
 footer.site-foot svg,footer.site-foot svg path{fill:rgba(233,241,235,.88) !important}
