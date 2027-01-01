@@ -430,15 +430,14 @@ export function forgetPages() { PG_MEM = { raw: null, at: 0, doc: null }; }
 const PAGES_DRAFT = 'pages:draft:live';
 let PGD_MEM = { raw: null, at: 0, doc: null };
 export async function readPagesDraft(env) {
+  /* من غير كاش في الذاكرة: المسودة بتتقرا بعد الحفظ على طول، وأي كاش هنا
+     بيخلي اللوحة تعرض قيم قديمة بعد ما تحفظ. المسودة قراية واحدة رخيصة. */
   if (!env.CATALOGUE_KV) return { pages: {} };
-  const now = Date.now();
-  if (PGD_MEM.raw === env.CATALOGUE_KV && now - PGD_MEM.at < 15000) return PGD_MEM.doc;
   let doc = { pages: {} };
   try {
     const got = await env.CATALOGUE_KV.get(PAGES_DRAFT, { type: 'json', cacheTtl: 0 });
     if (got && typeof got === 'object' && got.pages && typeof got.pages === 'object') doc = got;
   } catch (e) { doc = { pages: {} }; }
-  PGD_MEM = { raw: env.CATALOGUE_KV, at: now, doc: doc };
   return doc;
 }
 export function forgetPagesDraft() { PGD_MEM = { raw: null, at: 0, doc: null }; }
