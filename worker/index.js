@@ -372,6 +372,7 @@ export const ROUTE_PERMS = {
   'POST users/add': ['team.manage'],
   'POST users/update': ['team.manage'],
   'POST users/owner': ['team.manage'],
+  'POST users/unlock': ['team.manage'],
   'POST users/password': ['team.manage'],
   'POST users/remove': ['team.manage']
 };
@@ -6708,6 +6709,21 @@ async function apiInner(request, env, url, ctx) {
     rec.owner = true;
     rec.perms = [OWNER];
     rec.epoch = Date.now();
+    await writeUsersDoc(env, users);
+    return jsonResp({ ok: true, user: publicUser(rec) });
+  }
+
+  /* شيل علامة «الباسورد مؤقتة» من حساب، لصاحب الحساب بس. بتستخدم لما حد
+     يغيّر باسورده والعلامة تفضل معلّقة عليه، أو لما صاحب الحساب يقرر يفتح
+     حساب على طول. مابتلمسش الباسورد نفسه. */
+  if (path === 'users/unlock' && method === 'POST') {
+    if (!session.user || !session.user.owner) return jsonResp({ ok: false, error: 'الصلاحية دي لصاحب الحساب بس' }, 403);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const users = await listUsers(env);
+    const rec = users.filter((u) => u.id === String(body.id || ''))[0];
+    if (!rec) return jsonResp({ ok: false, error: 'المستخدم مش موجود' }, 404);
+    rec.mustChange = false;
     await writeUsersDoc(env, users);
     return jsonResp({ ok: true, user: publicUser(rec) });
   }
