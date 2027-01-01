@@ -7,6 +7,6 @@
   "preview_urls": false,
   "workers_dev": false,
   "rules": [
-    { "type": "Data", "globs": ["assets/fonts/*.ttf", "assets/img/cert-*.png"] }
+    { "type": "Data", "globs": ["**/*.ttf", "**/*.png"] }
   ]
 }
