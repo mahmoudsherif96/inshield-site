@@ -1425,3 +1425,17 @@ body.has-pagebg #view-app .crumb{
 }
 body.has-pagebg #view-app .crumb a,
 body.has-pagebg #view-app .crumb span{color:rgba(242,247,244,.92) !important}
+
+/* readability: guide + warranty text on the dark page photo — colour only */
+body.has-pagebg #view-app.guide-page .guide,
+body.has-pagebg #view-app.guide-page .guide h1,
+body.has-pagebg #view-app.guide-page .guide h2,
+body.has-pagebg #view-app.guide-page .guide h3,
+body.has-pagebg #view-app.guide-page .guide p,
+body.has-pagebg #view-app.guide-page .guide li,
+body.has-pagebg #view-app.guide-page .guide summary{color:#f2f7f4 !important}
+body.has-pagebg #view-app.guide-page .guide a{color:#8fe0ae !important}
+body.has-pagebg #view-app.guide-page .guide .guide-links,
+body.has-pagebg #view-app.guide-page .guide .guide-en,
+body.has-pagebg #view-app.guide-page .guide .guide-en-h{color:#c8d6ce !important}
+body.has-pagebg #view-app.guide-page .guide li::marker{color:#8fe0ae !important}
