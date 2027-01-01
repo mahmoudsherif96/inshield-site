@@ -2068,19 +2068,23 @@ const SCREENS_CSS = `
 /* بطاقة الاختيار في /screens بيضاء، لكن مكوّنات الشريط (sel-*) والأقراص
    وشريط الحروف متستايلة لخلفية غامقة بـ!important، فكانت بتطلع أبيض على
    أبيض. هنا نفس العناصر بألوان خلفية فاتحة وبنفس القوة. */
-#view-app .scr-pick .sel-row{background:#f4f8f5 !important;border:1px solid #dbe7df !important;backdrop-filter:none !important}
-#view-app .scr-pick .sel-f{background:#fff !important;border:1px solid #dbe7df !important}
-#view-app .scr-pick .sel-lbl,#view-app .scr-pick .sel-f>span{color:#5d6b64 !important}
-#view-app .scr-pick .sel-inp{color:#0b120e !important;background:#fff !important}
-#view-app .scr-pick .sel-inp option{color:#0b120e !important;background:#fff !important}
-#view-app .scr-pick .screens-az .az{color:#0b120e !important;background:transparent !important;border:0 !important;font-weight:600 !important}
-#view-app .scr-pick .screens-az .az.on{color:#fff !important;background:#0b7a3b !important}
-#view-app .scr-pick .screens-az .az:disabled{color:#a9b7ae !important}
-#view-app .scr-pick .scr-chip{color:#0b120e !important;background:#fff !important;border:1px solid #dbe7df !important}
-#view-app .scr-pick .scr-chip.on,#view-app .scr-pick .scr-chip[aria-pressed="true"]{color:#0b6b31 !important;background:#e8f7ee !important;border-color:#2f9e5f !important}
-#view-app .scr-pick .scr-chip:hover{background:#f2f8f4 !important;color:#0b120e !important}
-#view-app .scr-pick .scr-hint,#view-app .scr-pick .scr-lab{color:#5d6b64 !important}
-#view-app .scr-pick .scr-qres{color:#0b120e !important;background:#fff !important}
+body.has-pagebg #view-app .scr-pick .sel-row{background:#f4f8f5 !important;border:1px solid #dbe7df !important;backdrop-filter:none !important}
+body.has-pagebg #view-app .scr-pick .sel-f{color:#0b120e !important;background:#fff !important;border:1px solid #dbe7df !important}
+body.has-pagebg #view-app .scr-pick .sel-lbl,
+body.has-pagebg #view-app .scr-pick .sel-f>span{color:#5d6b64 !important}
+body.has-pagebg #view-app .scr-pick .sel-inp{color:#0b120e !important;background:#fff !important}
+body.has-pagebg #view-app .scr-pick .sel-inp option{color:#0b120e !important;background:#fff !important}
+body.has-pagebg #view-app .scr-pick .screens-az .az{color:#0b120e !important;background:transparent !important;border:0 !important;font-weight:600 !important}
+body.has-pagebg #view-app .scr-pick .screens-az .az.on{color:#fff !important;background:#0b7a3b !important}
+body.has-pagebg #view-app .scr-pick .screens-az .az:disabled{color:#a9b7ae !important}
+body.has-pagebg #view-app .scr-pick #scrChips .scr-chip,
+body.has-pagebg #view-app .scr-pick .scr-cats .scr-chip{color:#0b120e !important;background:#fff !important;border:1px solid #dbe7df !important}
+body.has-pagebg #view-app .scr-pick #scrChips .scr-chip.on,
+body.has-pagebg #view-app .scr-pick #scrChips .scr-chip[aria-pressed="true"],
+body.has-pagebg #view-app .scr-pick .scr-cats .scr-chip.on,
+body.has-pagebg #view-app .scr-pick .scr-cats .scr-chip[aria-pressed="true"]{color:#0b6b31 !important;background:#e8f7ee !important;border-color:#2f9e5f !important}
+body.has-pagebg #view-app .scr-pick .scr-hint,
+body.has-pagebg #view-app .scr-pick .scr-lab{color:#5d6b64 !important}
 /* الشريط الثابت تحت كان بيغطي آخر صف في البطاقة */
 @media(max-width:979px){.screens-page{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
 .scr-f-brand{position:static}
