@@ -108,17 +108,38 @@ async function api(p,o){o=o||{};o.headers=Object.assign({'x-inshield':'1'},o.hea
     saveWarn('التغيير نزل على الموقع بس مش محفوظ. أول ديبلوي جديد هيرجّعه زي ما كان — احفظه من هنا تاني أو قول لنا.');}
   return j;}
 
-function storageBanner(){
+function storageBanner(text){
   var old=document.getElementById('storedown');
   if(old)old.remove();
   var bar=document.createElement('div');
   bar.id='storedown';
   bar.setAttribute('role','status');
   bar.style.cssText='margin:12px 0;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,180,60,.45);background:rgba(255,180,60,.12);color:#ffd89b;font-size:14px;line-height:1.7';
-  bar.textContent='مش قادر أقرا البيانات دلوقتي، جرّب بعد شوية. الحفظ ممكن ينجح، بس القوايم والنشر مش هيشتغلوا غير لما القراءة ترجع.';
+  bar.textContent=text||'مش قادر أقرا البيانات دلوقتي، جرّب بعد شوية. الحفظ ممكن ينجح، بس القوايم والنشر مش هيشتغلوا غير لما القراءة ترجع.';
   var host=document.querySelector('main')||document.body;
   host.insertBefore(bar, host.firstChild);
 }
+function clearStorageBanner(){var old=document.getElementById('storedown');if(old)old.remove();}
+/* شبكة أمان واحدة لكل الشاشات: لو النت فصل أو السيرفر رد خطأ، البانر بيطلع
+   في وش صاحب الموقع على طول — بدل ما كارت يفضل فاضي من غير ما يقول حاجة.
+   كان فيه شاشات كتير بتفضل ساكتة خالص لما القراية تفشل، وده اللي مش مسموح. */
+(function(){
+  if(window.__netGuard)return;window.__netGuard=1;
+  var real=window.fetch.bind(window);
+  window.fetch=function(){
+    var args=arguments;
+    return real.apply(null,args).then(function(r){
+      try{
+        if(r&&r.status>=500)storageBanner('السيرفر مش رادّ دلوقتي ('+r.status+'). اللي على الشاشة ممكن يكون قديم — جرّب تحديث الصفحة.');
+        else if(r&&r.ok)clearStorageBanner();
+      }catch(e){}
+      return r;
+    },function(err){
+      try{storageBanner('النت وقع أو السيرفر مش رادّ. اللي على الشاشة ممكن يكون قديم — جرّب تحديث الصفحة لما النت يرجع.');}catch(e){}
+      throw err;
+    });
+  };
+})();
 async function load(){
   var s=await api('state');
   if(!s||!s.ok){return null;}
