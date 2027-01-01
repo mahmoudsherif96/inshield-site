@@ -2602,7 +2602,19 @@
           c.inp.value = q.value;
           c.inp.dispatchEvent(new Event('input', { bubbles: true }));
         });
+        /* زر إغلاق: الشيت بيغطي الشاشة كلها، ومن غير الزر ده العميل ما كانش
+           قدامه غير إنه يختار ماركة عشان يخرج (Escape مش موجود على الموبايل). */
+        var x = document.createElement('button');
+        x.type = 'button'; x.className = 'sel-sheet-x';
+        x.setAttribute('aria-label', LANG === 'en' ? 'Close' : 'إغلاق');
+        x.innerHTML = '&times;';
+        x.addEventListener('click', function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          closeList(c);
+          c.inp.value = labelFor(c.sel, c.sel.value);
+        });
         bar.appendChild(q);
+        bar.appendChild(x);
         c.pop.insertBefore(bar, c.pop.firstChild);
         setTimeout(function () { try { q.focus(); } catch (e) {} }, 30);
       }

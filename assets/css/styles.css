@@ -4970,6 +4970,12 @@ html:not(.is-app-ready) .ap-art { visibility: hidden; }
     width: 100%; font: inherit; font-size: 15px; padding: 10px 12px;
     border: 1px solid var(--line-2, #e6efe0); border-radius: 12px; background: #f7faf8; color: var(--text, #111);
   }
+  .sel-pop.is-brand.is-sheet .sel-sheet-x {
+    flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; cursor: pointer;
+    border: 1px solid var(--line-2, #e6efe0); background: #f7faf8; color: var(--text, #111);
+    font-size: 22px; line-height: 1; display: grid; place-items: center; padding: 0;
+  }
+  .sel-pop.is-brand.is-sheet .sel-sheet-q { flex: 1 1 auto; min-width: 0; }
 }
 
 /* صفحة الشاشة: الرسمة هي الصورة الأساسية على أرض غامقة، زي كارت الكيت. */
