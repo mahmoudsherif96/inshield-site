@@ -2940,6 +2940,15 @@ function normalizeElectricKeys(data) {
 async function mergedCatalogue(env, request, memo) {
   const data = await assetJson(env, request, '/assets/data/catalogue.json');
   stripSourceFields(data);
+  /* قسم السيارات الكهربائية بقى له ملفه المستقل: electric-models.json هو
+     مصدره، مش catalogue.json. تعديل عربية في الكتالوج ما بيغيّرش القسم،
+     والعكس. لو الملف مش موجود، بنرجع لقايمة الكتالوج عشان الصفحة ما تقعش. */
+  try {
+    const ev = await assetJson(env, request, '/assets/data/electric-models.json');
+    if (ev && Array.isArray(ev.models)) {
+      data.electric = Object.assign({}, data.electric || {}, { models: ev.models.slice(), count: ev.models.length });
+    }
+  } catch (e) {}
   /* محافظات الشحن المنشورة من اللوحة بتغلب اللي في الملف، والملف بيفضل زي ما هو.
      الموقع بيقرا المحافظة ككائن {ar, en}، فبنطابق الاسم المنشور مع اللي في
      الملف عشان الاسم الإنجليزي ما يضيعش، والجديد بيتحط عربي=إنجليزي. */
