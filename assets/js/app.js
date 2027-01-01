@@ -2576,9 +2576,53 @@
         closeList(c);
       });
     }
+    /* على الموبايل النافذة بتتنقل لـbody وقت الفتح: جوه كارت الفورم بتبقى
+       محبوسة في طبقة أقل من فورم البحث وشبكة النتائج، فاللي بيتشوف هو خانة
+       طايرة في نص الشبكة وكروت من وراها. بره الكارت مفيش أي حبس. */
+    function portalPop(c) {
+      if (!c.pop || c.pop === c.list) return;
+      if ((document.documentElement.clientWidth || 999) > 560) return;
+      if (c.pop.parentNode === document.body) return;
+      c.__popHome = c.pop.parentNode;
+      c.__popNext = c.pop.nextSibling;
+      document.body.appendChild(c.pop);
+      c.pop.classList.add('is-sheet');
+      document.documentElement.classList.add('sel-sheet-open');
+      /* خانة كتابة جوه الشيت: الخانة الأصلية بقت مستورة تحته، والكتابة فيها
+         بتتنسخ على الخانة الأصلية عشان الفلترة تشتغل زي ما هي. */
+      if (!c.pop.querySelector('.sel-sheet-bar')) {
+        var bar = document.createElement('div');
+        bar.className = 'sel-sheet-bar';
+        var q = document.createElement('input');
+        q.type = 'search'; q.className = 'sel-sheet-q'; q.setAttribute('autocomplete', 'off');
+        q.placeholder = c.inp.getAttribute('placeholder') || (c.inp.getAttribute('aria-label') || '');
+        q.setAttribute('aria-label', c.inp.getAttribute('aria-label') || '');
+        q.value = c.inp.value || '';
+        q.addEventListener('input', function () {
+          c.inp.value = q.value;
+          c.inp.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        bar.appendChild(q);
+        c.pop.insertBefore(bar, c.pop.firstChild);
+        setTimeout(function () { try { q.focus(); } catch (e) {} }, 30);
+      }
+    }
+    function unportalPop(c) {
+      if (!c.__popHome) return;
+      c.pop.classList.remove('is-sheet');
+      var bar = c.pop.querySelector('.sel-sheet-bar');
+      if (bar) bar.remove();
+      try {
+        if (c.__popNext && c.__popNext.parentNode === c.__popHome) c.__popHome.insertBefore(c.pop, c.__popNext);
+        else c.__popHome.appendChild(c.pop);
+      } catch (e) { c.__popHome.appendChild(c.pop); }
+      c.__popHome = null; c.__popNext = null;
+      document.documentElement.classList.remove('sel-sheet-open');
+    }
     function closeList(c) {
       c.pop.hidden = true; c.inp.setAttribute('aria-expanded', 'false');
       c.inp.removeAttribute('aria-activedescendant'); c.at = -1;
+      unportalPop(c);
     }
     function optsOf(c) {
       var out = [];
@@ -2718,8 +2762,9 @@
         }).join('');
       }
       paintRail(c, typed);
+      portalPop(c);
       c.pop.hidden = false;
-      placePop(c, c.list.scrollHeight + 14);
+      if (!c.pop.classList.contains('is-sheet')) placePop(c, c.list.scrollHeight + 14);
       c.inp.setAttribute('aria-expanded', 'true'); c.at = -1;
     }
     function openList(c, filter) {

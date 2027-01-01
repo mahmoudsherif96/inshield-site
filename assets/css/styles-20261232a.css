@@ -5056,3 +5056,43 @@ html:not(.is-app-ready) .ask-panel .ap-name { color: #0b0f0c !important; }
 .ko-sub[hidden] { display: none; }
 .ko-sub select, .ko-sub input { display: block; width: 100%; min-height: 46px; margin-top: 4px; border: 1px solid rgba(140,198,62,.55); border-radius: 12px; background: #0b2418; color: #fff; color-scheme: dark; padding: 8px 12px; font: inherit; }
 .ko a.ko-send { display: block; text-align: center; margin-top: 14px; padding: 14px; border-radius: 999px; background: #0b7a33; color: #fff; font-weight: 700; text-decoration: none; }
+
+/* ============================================================
+   نافذة اختيار الماركة على الموبايل: شيت بارتفاع الشاشة.
+   النافذة بتتنقل لـbody وقت الفتح (portal) عشان تخرج من طبقة
+   الكارت، والشيت ده هو اللي بيحدد شكلها ساعتها.
+   ============================================================ */
+@media (max-width: 560px) {
+  html.sel-sheet-open, html.sel-sheet-open body { overflow: hidden; }
+  .sel-pop.is-brand.is-sheet {
+    position: fixed !important; inset: 0 !important;
+    width: 100% !important; height: 100dvh !important; max-height: none !important;
+    top: 0 !important; bottom: 0 !important; left: 0 !important; right: 0 !important;
+    z-index: 400 !important; display: flex !important; flex-direction: row; align-items: stretch;
+    border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+    background: #fff !important; overflow: hidden;
+  }
+  .sel-pop.is-brand.is-sheet .sel-list {
+    flex: 1 1 auto; min-width: 0; overflow-y: auto;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+    padding: 10px 8px 24px; margin: 0; max-height: none;
+  }
+  .sel-pop.is-brand.is-sheet .sel-rail {
+    flex: 0 0 34px; align-self: stretch; overflow-y: auto;
+    display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+    background: #fff; border-inline-start: 1px solid var(--line-2, #e6efe0); padding: 6px 0;
+  }
+  .sel-pop.is-brand.is-sheet .sel-rail button { min-height: 22px; font-size: 11px; padding: 0; }
+  .sel-pop.is-brand.is-sheet .sel-sheet-bar {
+    flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px; border-bottom: 1px solid var(--line-2, #e6efe0); background: #fff;
+  }
+  .sel-pop.is-brand.is-sheet { flex-wrap: wrap; }
+  .sel-pop.is-brand.is-sheet .sel-sheet-bar { order: 0; width: 100%; }
+  .sel-pop.is-brand.is-sheet .sel-list { order: 1; }
+  .sel-pop.is-brand.is-sheet .sel-rail { order: 2; }
+  .sel-pop.is-brand.is-sheet .sel-sheet-q {
+    width: 100%; font: inherit; font-size: 15px; padding: 10px 12px;
+    border: 1px solid var(--line-2, #e6efe0); border-radius: 12px; background: #f7faf8; color: var(--text, #111);
+  }
+}
