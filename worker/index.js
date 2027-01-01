@@ -1760,6 +1760,11 @@ async function partDraftSave(env, part, doc) {
 async function partPublishDoc(env, part, doc) {
   await env.CATALOGUE_KV.put(partLiveKey(part), JSON.stringify(doc));
   await env.CATALOGUE_KV.delete(partDraftKey(part));
+  /* النشر من البانل بيزوّد رقم إصدار الموقع بنفس الطريقة اللي الناشر بيستخدمها.
+     من غير كده كاش الحافة بيفضل بالنسخة القديمة لحد ما وقته يخلص، وصاحب الموقع
+     يحفظ ويشوف القديم فيفتكر إن الحفظ مش شغال. وبنفضّي كاش الذاكرة في نفس النسخة. */
+  kvMemBust();
+  try { await bumpSiteRev(env); } catch (e) {}
   return doc;
 }
 
