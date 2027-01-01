@@ -4936,7 +4936,9 @@ async function apiInner(request, env, url, ctx) {
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
     let body = {};
     try { body = await request.json(); } catch (e) {}
-    const ids = (body && body.ids) || [];
+    const ids = (body && body.ids);
+    /* مدخلات غلط مش بتعمل 500: لازم ترجع رسالة مفهومة بدل ما الصفحة تقع. */
+    if (!Array.isArray(ids)) return jsonResp({ ok: false, error: 'ترتيب الأقسام محتاج قايمة معرفات' }, 400);
     const doc = await partDraftDoc(env, 'sections', await readSections(env));
     const pos = {};
     ids.forEach(function (id, i) { pos[id] = i + 1; });
