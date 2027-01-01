@@ -1383,3 +1383,45 @@ html body #mFilter .bi,
 html body #mFilter .bi-en,
 html body .models-bar #mFilter,
 html body .models-bar #mFilter span{color:#fff !important;-webkit-text-fill-color:#fff !important}
+
+/* ============================================================
+   PASS 17 — top of an inner page reads the same on every engine
+   Fault: on iPhone the top of a model page came out white while the
+   crumb and the line above the card stayed light, so they could not
+   be read. Android and desktop showed the photo and the words.
+   Two layers can turn that strip white: the light veil the base sheet
+   puts on .page-bg::after, and the white page sheet it puts on
+   #view-app.guide-page. Both are forced back here, with !important,
+   in every state the app can be in, so no engine difference brings
+   them back. The crumb also gets its own dark chip, so it stays
+   readable even over a bright photo.
+   ============================================================ */
+body.has-pagebg .page-bg::after,
+body:has(#view-app.guide-page) .page-bg::after{background:rgba(5,12,8,.52) !important}
+
+/* a guide page never paints a white sheet over the photo */
+body:has(#view-app.guide-page){background:transparent !important}
+body.has-pagebg #view-app,
+body.has-pagebg #view-app.guide-page,
+#view-app.guide-page{background:transparent !important}
+
+/* the header keeps a dark face even where backdrop-filter does nothing */
+body.has-pagebg .site-head{background:rgba(8,18,12,.90) !important}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+  body.has-pagebg .site-head{background:#08120c !important}
+}
+
+/* the crumb carries its own dark chip: readable on the photo, and still
+   readable if a bright layer ever shows up behind it */
+body.has-pagebg #view-app .crumb{
+  display:inline-flex !important;flex-wrap:wrap;align-items:center;gap:7px;
+  width:auto !important;max-width:100%;box-sizing:border-box;
+  padding:7px 12px !important;margin-bottom:16px !important;
+  background:rgba(6,15,10,.66) !important;
+  border:1px solid rgba(255,255,255,.10) !important;
+  border-radius:12px !important;
+  -webkit-backdrop-filter:blur(8px) saturate(1.1);
+  backdrop-filter:blur(8px) saturate(1.1);
+}
+body.has-pagebg #view-app .crumb a,
+body.has-pagebg #view-app .crumb span{color:rgba(242,247,244,.92) !important}
