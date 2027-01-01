@@ -9049,7 +9049,11 @@ export default {
     const pageCacheKey = (function () {
       try {
         if (request.method !== 'GET') return null;
-        if (reqUrl.searchParams.get('pv')) return null;
+        /* أي لينك معاينة لازم يعدّي الكاش: الكاش مفتاحه المسار بس، فطلب
+           ?txpv= كان بياخد نسخة الزوار المنشورة — يعني معاينة النصوص
+           ومعاينة الصفحات كانوا بيرجعوا بالمنشور وانت فاكرهم شغالين. */
+        const sp = reqUrl.searchParams;
+        if (sp.get('pv') || sp.get('txpv') || sp.get('pgpv') || sp.get('edit') === '1' || sp.get('fresh') === '1') return null;
         const pth = reqUrl.pathname;
         if (/^\/(admin|api)(\/|$)/.test(pth)) return null;
         if (/\.(png|jpe?g|webp|gif|svg|ico|css|js|mjs|json|xml|txt|pdf|woff2?|ttf|mp4|webm)$/i.test(pth)) return null;
