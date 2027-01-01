@@ -1503,11 +1503,25 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
 #mEscapeBox { display: none !important; }
 body:not(.is-kit-page) .kp-bar { display: none !important; }
 
-/* ٢ يناير: شريط الأقسام ٥ كروت بنفس المقاس في صف واحد، وبيتزحلق أفقي على الموبايل */
-.cat-grid{display:flex !important;flex-wrap:nowrap !important;gap:10px !important;overflow-x:auto !important;
-  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding-bottom:4px}
-.cat-grid .cat-tile{flex:0 0 calc((100% - 40px)/5) !important;min-width:0 !important;scroll-snap-align:start;
-  aspect-ratio:3/4;overflow:hidden}
-.cat-grid .cat-tile .cat-photo{position:absolute;inset:0}
-.cat-grid .cat-tile .cat-photo img{width:100% !important;height:100% !important;object-fit:cover !important;display:block}
-@media (max-width:760px){.cat-grid .cat-tile{flex:0 0 40% !important}}
+/* ٢ يناير: شريط الأقسام — ٥ كروت صغيرة متساوية في صف واحد، على خلفية الصفحة، وصورة تغطي الكارت */
+#cats, #cats .wrap, #cats .sec-head{background:transparent !important;box-shadow:none !important;border:0 !important}
+.cat-grid{display:flex !important;flex-wrap:nowrap !important;align-items:stretch !important;gap:8px !important;
+  overflow-x:auto !important;overflow-y:hidden !important;padding:0 !important;margin:0 !important;
+  background:transparent !important;border:0 !important;box-shadow:none !important;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.cat-grid .cat-tile{position:relative !important;flex:0 0 calc((100% - 32px)/5) !important;
+  width:calc((100% - 32px)/5) !important;min-width:0 !important;aspect-ratio:1/1 !important;height:auto !important;
+  border-radius:12px !important;overflow:hidden !important;background:#14251b !important;
+  border:0 !important;box-shadow:none !important;display:block !important;scroll-snap-align:start}
+.cat-grid .cat-tile .cat-photo{position:absolute !important;inset:0 !important;display:block !important;
+  width:100% !important;height:100% !important}
+.cat-grid .cat-tile .cat-photo img{position:absolute !important;inset:0 !important;width:100% !important;
+  height:100% !important;object-fit:cover !important;object-position:center !important;display:block !important}
+.cat-grid .cat-tile .cat-name{position:absolute !important;inset:auto 0 0 0 !important;margin:0 !important;
+  padding:16px 4px 5px !important;font-size:10.5px !important;line-height:1.2 !important;color:#fff !important;
+  text-align:center !important;white-space:normal !important;overflow:hidden !important;
+  background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0)) !important}
+@media (max-width:760px){
+  .cat-grid .cat-tile{flex-basis:calc((100% - 32px)/5) !important;width:calc((100% - 32px)/5) !important}
+  .cat-grid .cat-tile .cat-name{font-size:9px !important;padding:12px 2px 4px !important}
+}
