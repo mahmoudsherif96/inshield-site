@@ -7371,6 +7371,16 @@ function headFor(kind, cat, hit, index, en) {
     const b = hit.brand;
     const n = (b.models || []).length;
     const nm = b.ar || b.name;
+    /* الزائر الإنجليزي: عنوان الصفحة والوصف إنجليزي (كانوا عربي في التاب). */
+    if (en) {
+      const nmEn = b.name || b.ar || '';
+      return {
+        title: 'Interior protection kits for ' + nmEn + ' — ' + n + ' models | InShield',
+        desc: 'Every ' + nmEn + ' model we cut an interior protection kit for, ' + n + ' models. Pick your model and see the pieces.',
+        image: ORIGIN + '/assets/img/og/inshield-share-1200x630.jpg',
+        noindex: false
+      };
+    }
     return {
       title: 'حماية سيارات ' + nm + ' — ' + n + ' موديل بكيتات مقصوصة | إن شيلد Protection',
       desc: 'كل موديلات ' + nm + ' اللي بنقصّ لها كيت حماية داخلي، ' + n + ' موديل. اختار موديلك وشوف القطع.',
@@ -7379,6 +7389,12 @@ function headFor(kind, cat, hit, index, en) {
     };
   }
   if (kind.kind === 'year') {
+    if (en) return {
+      title: kind.year + ' car models — interior protection kits | InShield',
+      desc: 'Every ' + kind.year + ' car we have a pre-cut interior protection kit for.',
+      image: ORIGIN + '/assets/img/og/inshield-share-1200x630.jpg',
+      noindex: false
+    };
     return {
       title: 'موديلات ' + kind.year + ' — كيتات حماية داخلية | إن شيلد',
       desc: 'كل العربيات موديل ' + kind.year + ' اللي عندنا لها كيت حماية داخلي مقصوص على المقاس.',
