@@ -2554,7 +2554,7 @@ function screensBody(doc, en, drawFor, photoFor) {
 
 /* صفحة شاشة لموديل واحد: كارت الشاشة + بيانات العربية + أزرار التواصل/الشحن/
    التركيب. مفيش أي ذكر للكيت الداخلي هنا — القسم ده للشاشات والعدادات بس. */
-function screenItemBody(card, en, draw, photoFor) {
+function screenItemBody(card, en, draw, photoFor, draws) {
   if (!card) return '';
   const brand = card.brandName || card.brand || '';
   const yrs = (card.years || []).map(function (s) { return Array.isArray(s) ? (s[0] === s[1] ? String(s[0]) : s[0] + '-' + s[1]) : s; }).join(' · ');
@@ -2574,7 +2574,10 @@ function screenItemBody(card, en, draw, photoFor) {
   /* صفحة /screens بتعرض رسمة الشاشة والعدادات بس (طلب محمود، ١ يناير).
      رسمة الطقم الكامل (card.image / draw) ممنوعة هنا — الطقم مكانه صفحة
      الكيت. لحد ما الرسمة الجديدة توصل كأصل، المكان محجوز من غير بلوب. */
-  const drawing = card.screenDraw || '';
+  /* أصول الرسمات من مولّد الكروت: assets/img/screens/<file> مع مانيفست
+     screens-drawings.json. أي موديل ملهوش أصل = مفيش رسمة خالص (مفيش بلوك). */
+  const dEntry = draws && card.modelId ? draws[card.modelId] : null;
+  const drawing = (dEntry && dEntry.file) ? ('/assets/img/screens/' + dEntry.file) : (card.screenDraw || '');
   /* الترتيب (طلب محمود، ١ يناير): الاسم، صورة الصالون، الرسمة، المستطيلات،
      إتمام الطلب. الرسمة تتحط بس لما أصلها يوصل، والنسخة الشفافة هي اللي
      بتتعرض على الخلفية الغامقة. غير كده مكانها مخفي — مفيش بلوك فاضي. */
@@ -2601,7 +2604,11 @@ function screenItemBody(card, en, draw, photoFor) {
      الاختيارات بيتبع الرسمة: موديل فيه شاشة بس = اختيار واحد، وفيه شاشة
      وعدادات = اختيارين. البيانو بلاك والطقم الكامل مش خيارات في القسم ده. */
   const cats = Array.isArray(card.cats) ? card.cats : [];
-  const hasG = cats.indexOf('g') >= 0 || cats.indexOf('s+g') >= 0;
+  /* عدد الاختيارات من مانيفست الرسمة نفسها (parts)، ولو مفيش مانيفست
+     بنرجع لبيانات الكارت. */
+  const mparts = (dEntry && Array.isArray(dEntry.parts)) ? dEntry.parts : null;
+  const hasG = mparts ? mparts.indexOf('gauges') >= 0
+                      : (cats.indexOf('g') >= 0 || cats.indexOf('s+g') >= 0);
   const pieceOpts = [{ id: 's', ar: 'الشاشة', en: 'Screen' }];
   if (hasG) pieceOpts.push({ id: 'g', ar: 'العدادات', en: 'Gauges' });
   h += '<div class="screens-pick" id="scrParts"><h2>' + (en ? 'Pieces' : 'القطع') + '</h2><div class="scr-modes">' +
@@ -8399,7 +8406,10 @@ async function handleRequest(request, env, ctx) {
           drawFor = function (mid) { const h = byModel.get(mid); return (h && cs.has(h)) ? '/assets/img/cards2/' + h + '.webp' : ''; };
           photoFor = function (mid) { return byPhoto.get(mid) || ''; };
         } catch (e) { drawFor = null; photoFor = null; }
-        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + (one ? screenItemBody(one, wantsEn(request), drawFor ? drawFor(one.modelId) : '', photoFor) : '<div data-pg="screens">' + screensBody(doc, wantsEn(request), drawFor, photoFor) + '</div>') + '</section>');
+        /* مانيفست رسمات الشاشة/العدادات (مولّد الكروت). */
+        let screenDraws = null;
+        try { screenDraws = await assetJson(env, request, '/assets/data/screens-drawings.json'); } catch (e) { screenDraws = null; }
+        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + (one ? screenItemBody(one, wantsEn(request), drawFor ? drawFor(one.modelId) : '', photoFor, screenDraws) : '<div data-pg="screens">' + screensBody(doc, wantsEn(request), drawFor, photoFor) + '</div>') + '</section>');
         html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
         if (html === before) return new Response('screens shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
         html = html.replace('<html', '<html data-static-page="1"');
