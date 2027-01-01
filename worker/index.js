@@ -34,7 +34,7 @@ import { pagesApi, rootInner as pgRootInner, PAGE_DEFS, pageMetaOverrides, readI
 import { siteApi, withSiteData, readSiteLive } from './sitedata.js';
 import { previewEnv, mintPreview } from './preview.js';
 import { validateItems, MAX_ITEMS } from './gallery.js';
-import { pathFor, brandPath, buildIndex, resolve as resolvePath, SECTIONS, screenSlug, screenRawId } from './routes.js';
+import { pathFor, brandPath, buildIndex, resolve as resolvePath, SECTIONS, SLUG_FIX, screenSlug, screenRawId } from './routes.js';
 import { buildSsr } from './ssr.js';
 import { findModel, rowsForPicker, piecesOf, validatePieces, writePieces, photoEntry, readLedger, upsertLedger, removeFromLedger, PHOTO_LEDGER } from './cars.js';
 import { validateAggregate, validateCards, buildFiles } from './reviews.js';
@@ -2157,6 +2157,10 @@ const SCREENS_JS = String.raw`(function(){
   var D=null;
   try{ D=JSON.parse(raw.textContent); }catch(e){ return; }
   var en=document.documentElement.lang==='en';
+  /* نفس تصحيح الـslug اللي السيرفر بيستخدمه (SLUG_FIX في routes.js):
+     الجدول بيتبعت جوه السكربت، فمفيش نسخة تانية تتفرّق عنه. */
+  var SLUG_FIX=__SCREEN_SLUG_FIX__;
+  function screenSlug(b,id){ return SLUG_FIX[String(id||'')]||String(id||''); }
   var Q=document.getElementById('scrQ'), QRes=document.getElementById('scrQRes'),
       Chips=document.getElementById('scrChips'), Mchips=document.getElementById('scrMchips'),
       Ychips=document.getElementById('scrYchips'), Mwrap=document.getElementById('scrMwrap'),
@@ -2427,7 +2431,7 @@ const SCREENS_JS = String.raw`(function(){
   syncPickers(); paintAz(); paintCats();
   paintBrandChips(); paintModelChips(); paintYearChips(); paintRes();
 })();
-`;
+`.replace('__SCREEN_SLUG_FIX__', JSON.stringify(SLUG_FIX));
 
 function screensBody(doc, en, drawFor) {
   const cards = (doc && Array.isArray(doc.cards)) ? doc.cards : [];
