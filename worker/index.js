@@ -65,6 +65,7 @@ function jsonResp(obj, status = 200, headers = {}) {
     }
   } catch (e) {}
   try { if (obj && typeof obj === 'object' && !Array.isArray(obj)) obj.kvGets = KVGETS; } catch (e) {}
+  try { if (KV_ERR && obj && typeof obj === 'object' && !Array.isArray(obj)) obj.kvErr = KV_ERR; } catch (e) {}
   return new Response(JSON.stringify(obj), {
     status,
     headers: Object.assign({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }, headers)
@@ -1157,7 +1158,7 @@ export function resetKvMemo() { KV_MEM.clear(); }
 /* حصة التخزين اليومية بتتحسب على القراءات اللي بتوصل لكلاودفلير. القراءة
    المتخزنة على الحافة (cacheTtl) مش بتتحسب، فكل مفتاح بياخد ٦٠ ثانية كاش
    افتراضي، وأي كتابة على المفتاح بتفضّي الكاش لوحده. المعاينة مستثناة. */
-const KV_CACHE_TTL = 60;
+const KV_CACHE_TTL = 300;
 /* كل قراءة من التخزين بتعدّي من هنا: عدّاد واحد، وكاش حافة واحد،
    وعلامة واحدة لما التخزين يقفل. القراءة المتخزنة على الحافة مش بتتحسب على
    الحصة اليومية، فالمفتاح اللي بيتقرا كتير بيكلف قراية واحدة كل ٦٠ ثانية. */
@@ -1171,6 +1172,7 @@ async function kvGet(env, key, type, ttl) {
     return t ? await env.CATALOGUE_KV.get(key, { cacheTtl: t }) : await env.CATALOGUE_KV.get(key);
   } catch (e) {
     STORAGE_DOWN = true;
+    KV_ERR = String((e && e.message) || e).slice(0, 180);
     throw e;
   }
 }
@@ -1194,6 +1196,9 @@ async function bumpContentRev(env) {
 
 const STORAGE_MSG = 'مش قادر أقرا البيانات دلوقتي، جرّب بعد شوية.';
 let STORAGE_DOWN = false;
+/* نص آخر خطأ جاي من التخزين نفسه (429 حصة / 10000 صلاحية / غيره).
+   من غيره البانل بيقول «السيرفر مش رادّ» وما بنعرفش السبب. */
+let KV_ERR = '';
 /* البانل بعد أي حفظ بيطلب قراءة طازجة: الكاش بيتخطى للطلب ده بس، عشان
    صاحب الموقع يشوف اللي حفظه في نفس اللحظة. الزوار بيفضلوا على الكاش. */
 let NO_CACHE = false;
@@ -1215,7 +1220,7 @@ async function kvJson(env, key, ttl) {
     KVGETS++;
     const v = useTtl ? await env.CATALOGUE_KV.get(key, { type: 'json', cacheTtl: useTtl }) : await env.CATALOGUE_KV.get(key, 'json');
     return pv ? v : kvMemSet(key, v);
-  } catch (e) { STORAGE_DOWN = true; return null; }
+  } catch (e) { STORAGE_DOWN = true; KV_ERR = String((e && e.message) || e).slice(0, 180); return null; }
 }
 
 
@@ -1593,6 +1598,7 @@ async function readDraft(env) {
     return draft && Array.isArray(draft.models) ? draft : { models: [], updatedAt: null };
   } catch (e) {
     STORAGE_DOWN = true;
+    KV_ERR = String((e && e.message) || e).slice(0, 180);
     return { models: [], updatedAt: null, unavailable: true };
   }
 }
@@ -9073,6 +9079,7 @@ export default {
   async fetch(request, env, ctx) {
     KVGETS = 0;
     STORAGE_DOWN = false;
+    KV_ERR = '';
     try {
       NO_CACHE = request.headers.get('x-fresh') === '1' || new URL(request.url).searchParams.get('fresh') === '1';
     } catch (e) { NO_CACHE = false; }
