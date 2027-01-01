@@ -119,6 +119,11 @@ async function main() {
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   if (!urls.length) { console.error('::error::no sitemap urls'); process.exit(1); }
 
+  /* دفتر مصادر صور الصالون (assets/data/interiors/group-*.json) مُدخل بناء:
+     merge-interiors بيقراه ويكتب الكتالوج. جواه ملاحظات مصدر لكل صورة (معارض
+     وكلاء ومستوردين)، ومكانها الريبو كسجل، مش الموقع العام. بنشيلها من dist
+     بعد ما البناء يخلص، فهي مش بتتخدم على الموقع. */
+  try { fs.rmSync(path.join(OUT, 'assets', 'data', 'interiors'), { recursive: true, force: true }); } catch (e) {}
   let made = 0, skipped = 0, failed = 0;
   const failures = [];
   const queue = [...urls];
