@@ -1,0 +1,15 @@
+import puppeteer from 'puppeteer-core';
+const BASE='http://127.0.0.1:8099';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-dev-shm-usage','--lang=ar-EG']});
+const p=await b.newPage(); await p.setViewport({width:1100,height:1000});
+await p.goto(BASE+'/admin',{waitUntil:'networkidle2',timeout:60000});
+await new Promise(r=>setTimeout(r,2200));
+await p.screenshot({path:'/downloads/screens/panel-home2.png'});
+await p.evaluate(()=>{document.querySelector('#rooms [data-room="look"]').click();});
+await new Promise(r=>setTimeout(r,400));
+await p.evaluate(()=>{document.querySelector('#rooms [data-screen="zina"]').click();});
+await new Promise(r=>setTimeout(r,2200));
+await p.screenshot({path:'/downloads/screens/panel-look.png'});
+const home = await p.evaluate(()=>{document.getElementById('homego').click(); return document.getElementById('rooms').innerText.split('\n').filter(Boolean).length;});
+console.log('back home lines:', home);
+await b.close();

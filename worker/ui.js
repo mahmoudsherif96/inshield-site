@@ -605,8 +605,13 @@ async function loadQuota(){
       +'<div style="font-size:18px;font-weight:700" dir="ltr">'+fmt(val)+'</div></div>';
   };
   var hosts=(src.hosts||[]).slice(0,5).map(function(x){ return h(x.host)+' ('+fmt(x.n)+')'; }).join(' · ');
-  var workerCap=cap('worker_requests'), viewsCeiling=workerCap? Math.floor(workerCap/(pv.worker||11)) : 0;
-  var viewsLeft=Math.max(0,viewsCeiling-opens);
+  /* الحد اللي بيوقف الموقع فعلاً هو طلبات الوركر: ١٠٠٬٠٠٠ في اليوم على الخطة
+     المجانية. بعد ما الصفحات بقت جاهزة، الزيارة بقت طلب وكرر واحد والصور
+     بتتخدم من كاش كلاودفلير — فحساب الحد على قرايات التخزين بقى رقم مش حقيقي. */
+  var workerCap=cap('worker_requests');
+  var todayPV=(aToday&&aToday.ok&&typeof aToday.pageViews==='number')?aToday.pageViews:null;
+  var usedToday=(todayPV!=null)?todayPV:opens;
+  var viewsLeft=Math.max(0,workerCap-usedToday);
   var analyticsBlock = function(){
     var a = (aToday && aToday.ok) ? aToday : null;
     var w = (aWeek && aWeek.ok) ? aWeek : null;
@@ -657,12 +662,12 @@ async function loadQuota(){
   box.innerHTML=
      '<div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap">'
       +'<div><div class="muted" style="font-size:13px">فاضل لك النهاردة</div>'
-      +(todayOk
-        ? '<div style="display:flex;align-items:baseline;gap:10px"><div style="font-size:44px;font-weight:800;line-height:1.05" dir="ltr">'+fmt(viewsLeft)+'</div>'
+      +'<div style="display:flex;align-items:baseline;gap:10px"><div style="font-size:44px;font-weight:800;line-height:1.05" dir="ltr">'+fmt(viewsLeft)+'</div>'
           +'<div class="muted" style="font-size:13px">فتحة صفحة</div></div>'
-        : '<div style="font-size:20px;font-weight:700;color:#e0a53d">مش عارف أقرا أرقام النهاردة</div>')
       +'</div>'
-      +(todayOk? '<div class="muted">من حد '+fmt(viewsCeiling)+' فتحة في اليوم — استخدمت <bdi dir="ltr">'+fmt(opens)+'</bdi> ('+(viewsCeiling>0?(opens/viewsCeiling*100):0).toFixed(1)+'%)</div>' : '')
+      +'<div class="muted">من حد '+fmt(workerCap)+' طلب وكرر في اليوم (الخطة المجانية) — استخدمت <bdi dir="ltr">'+fmt(usedToday)+'</bdi> ('+(workerCap>0?(usedToday/workerCap*100):0).toFixed(1)+'%)'
+      +'<br>محسوب على طلبات الوركر: كل صفحة جاهزة بتاخد طلب واحد، والصور والملفات بتتخدم من كاش كلاودفلير ومش بتتحسب'
+      +(todayPV!=null?' — والعدد ده عدد الصفحات المفتوحة النهاردة من كلاودفلير.':' — والعدد ده من عدّادنا لأن تحليلات كلاودفلير مش راجية دلوقتي.')+'</div>'
      +'</div>'
      +'<p class="muted" style="margin:4px 0 0">النقرة أقرب حاجة للطلب اللي الموقع يقدر يشوفها: الطلب نفسه بيتم على واتساب عندك، والموقع مش بيعرف حصل طلب ولا لأ.</p>'
      +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">'
@@ -678,11 +683,9 @@ async function loadQuota(){
      +'<h3 style="margin:18px 0 0;font-size:15px">أكتر ١٠ عربيات بتاخد نقرة واتساب</h3>'
      +list(j.topTaps,'نقرات','مفيش نقرات واتساب في آخر أسبوع.')
      +'<h3 style="margin:18px 0 0;font-size:15px">فاضل كام في الحد اليومي</h3>'
-     +'<p class="muted" style="margin:6px 0 0">الموقع بيقف لو تعدّى حد كلاودفلير المجاني في اليوم. أول حد بيتمس هو طلبات الوركر: كل صفحة عربية بتكلّف حوالي '+(pv.worker||11)+' طلب، يعني حوالي '+fmt(viewsCeiling)+' فتحة صفحة في اليوم.</p>'
-     +head('طلبات الوركر',u.worker||0,workerCap)
-     +head('قرايات قاعدة البيانات (KV)',u.kv_read||0,cap('kv_reads'))
-     +head('كتابات قاعدة البيانات (KV)',u.kv_write||0,cap('kv_writes'))
-     +head('طلبات العدّاد (Durable Object)',opens,cap('do_requests'))
+     +'<p class="muted" style="margin:6px 0 0">الحد اللي بيوقف الموقع هو طلبات الوركر. التخزين مش هو اللي بيوقفنا دلوقتي: الصفحات بتتخدم جاهزة، والزيارة العادية مبتقراش من التخزين خالص.</p>'
+     +head('طلبات الوركر',usedToday,workerCap)
+     +'<p class="muted" style="margin:10px 0 0">قرايات وكتابات التخزين وطلبات العدّاد مش معروضة هنا عن قصد: بعد التجهيز مبقتش هي اللي بتوقف الموقع، وعدّادها عندنا مش مقاس، فنعرض اللي بنقيسه بدل رقم مضلل.</p>'
      +'<p class="muted" style="margin:10px 0 0">الرقم ده قياس بتاعنا إحنا مش فاتورة كلاودفلير: إحنا بنعدّ اللي الكود بيطلبه، وكلاودفلير بتحسب اللي بتتنفذه. ممكن رقمنا يطلع أعلى من الحقيقة، ومستحيل أقل — فخُده كحد أقصى واتجاه، مش كفاتورة.</p>'
      +'<p class="muted" style="margin:10px 0 0">آخر تحديث للأرقام: <bdi dir="ltr">'+h(lastTxt)+'</bdi> (بتوقيت القاهرة). الكارت بيقرا من العدّاد كل ما تفتحه، فلو الرقم قديم يبقى مفيش زيارات جديدة من الوقت ده.</p>';
 }
@@ -2838,15 +2841,26 @@ async function loadNumbers(){
     ['n7','n30','nm','nw'].forEach(function(id){set(id,'—');});
     return;
   }
-  if(j.views){
-    set('n7',j.views.week.opens);
-    set('n30',j.views.month.opens);
-    set('n7d','على '+j.views.week.days+' يوم فيه بيانات');
-    set('n30d','على '+j.views.month.days+' يوم فيه بيانات');
-  }else{
-    set('n7','—');set('n30','—');
-    set('n7d',j.viewsError||'العدّاد مش متاح');
-  }
+  /* فتحات الصفحات: كلاودفلير عندها الأرقام الحقيقية (متصفحات حقيقية والبوتس
+     مستبعدة)، وعدّادنا احتياطي لو التحليلات مش راجية. مفيش «—» غير لما
+     الاتنين يقعوا، وساعتها بنقول السبب. */
+  var a7=null,a30=null;
+  try{a7=await api('analytics?days=7');}catch(e){a7=null;}
+  try{a30=await api('analytics?days=30');}catch(e){a30=null;}
+  var putViews=function(id,idn,a,c){
+    if(a&&a.ok&&typeof a.pageViews==='number'){
+      set(id,fmt(a.pageViews));
+      set(idn,'من كلاودفلير · '+a.from+' → '+a.to);
+    }else if(c&&typeof c.opens==='number'){
+      set(id,fmt(c.opens));
+      set(idn,'من عدّادنا · '+c.days+' يوم فيه بيانات');
+    }else{
+      set(id,'—');
+      set(idn,'مفيش مصدر زيارات شغال دلوقتي'+(j.viewsError?' ('+j.viewsError+')':''));
+    }
+  };
+  putViews('n7','n7d',a7,j.views&&j.views.week);
+  putViews('n30','n30d',a30,j.views&&j.views.month);
   set('nm',j.models.catalogue);
   set('nmb',(typeof j.models.plated==='number'?'منهم '+j.models.plated+' عليهم رسمة':'')+(j.models.panel?' · '+j.models.panel+' من اللوحة':''));
   set('nw',(typeof j.warranty==='number'?j.warranty:'—'));
@@ -3279,7 +3293,7 @@ document.getElementById('sesave').addEventListener('click',async function(){
 });
 
 function showArea(id){
-  if(id==='numbers')loadNumbers();
+  if(id==='numbers'||id==='stats')loadNumbers();
   if(id==='banners')loadBanners();
   if(id==='sections')loadSections();
   if(id==='pagetext'&&!PT.loaded)loadPageText('privacy');
@@ -3322,6 +3336,10 @@ function openScreen(id){
 function renderRooms(){
   var box=document.getElementById('rooms');
   if(!box)return;
+  /* الرئيسية لازم ترجع نضيفة: القسم اللي كان مفتوح بيتشال بالكامل (مش بس
+     بيتخفي تحت القايمة)، والقايمة الجانبية بترجع من غير تحديد، والصفحة لفوق. */
+  [].forEach.call(document.querySelectorAll('.area'),function(a){a.classList.remove('on');});
+  [].forEach.call(document.querySelectorAll('#anav [data-go]'),function(b){b.classList.remove('on');});
   document.getElementById('homebar').hidden=true;
   box.hidden=false;
   var cards=ROOMS.map(function(r){
@@ -3336,6 +3354,7 @@ function renderRooms(){
   [].forEach.call(box.querySelectorAll('[data-room]'),function(b){
     b.addEventListener('click',function(){openRoom(b.getAttribute('data-room'));});
   });
+  window.scrollTo(0,0);
 }
 function openRoom(id){
   var room=null;

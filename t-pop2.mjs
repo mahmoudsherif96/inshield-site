@@ -1,0 +1,17 @@
+import puppeteer from 'puppeteer-core';
+const BASE='http://127.0.0.1:8099';
+const r = await fetch(BASE+'/admin',{redirect:'manual'});
+const ck = r.headers.getSetCookie ? r.headers.getSetCookie() : [r.headers.get('set-cookie')];
+const cookie = ck.filter(Boolean).map(c=>c.split(';')[0]).join('; ');
+const api = async (p, body) => (await fetch(BASE+'/api/admin/'+p, body===undefined?{headers:{cookie,'x-inshield':'1'}}:{method:'POST',headers:{cookie,'x-inshield':'1','content-type':'application/json'},body:JSON.stringify(body)})).json();
+await api('popup/save',{on:true,title:'خصم',text:'على أول طلب',code:'INSH10',delay:0,pages:'all'});
+await api('popup/publish',{});
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-dev-shm-usage','--lang=ar-EG']});
+const p=await b.newPage(); await p.setViewport({width:1280,height:900});
+const errs=[]; p.on('pageerror',e=>errs.push(String(e))); p.on('console',m=>{if(m.type()==='error')errs.push('console: '+m.text().slice(0,120));});
+await p.goto(BASE+'/',{waitUntil:'networkidle2',timeout:45000});
+await new Promise(r2=>setTimeout(r2,3500));
+console.log('popup?', await p.evaluate(()=>!!document.getElementById('shPopup')));
+console.log('cat popup:', await p.evaluate(()=>{try{return JSON.stringify(window.CAT && window.CAT.popup);}catch(e){return 'err';}}));
+console.log('errors:', errs.slice(0,4).join(' || '));
+await b.close();

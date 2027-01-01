@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const BASE='http://127.0.0.1:8099';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-dev-shm-usage','--lang=ar-EG']});
+const p=await b.newPage(); await p.setViewport({width:360,height:800,deviceScaleFactor:2});
+await p.goto(BASE+'/work',{waitUntil:'networkidle2',timeout:40000});
+await new Promise(r=>setTimeout(r,1800));
+const el = await p.evaluateHandle(()=>{const els=[...document.querySelectorAll('.bi-ar')]; return els.find(e=>e.textContent.includes('فيلم')) || null;});
+const box = el.asElement() ? await el.asElement().boundingBox() : null;
+console.log('found:', !!box, box?Math.round(box.y):'');
+if (box) await p.screenshot({path:'/downloads/screens/work-film.png', clip:{x:Math.max(0,box.x-30), y:Math.max(0,box.y-80), width:Math.min(360,box.width+60), height:Math.min(300,box.height+160)}});
+await b.close();

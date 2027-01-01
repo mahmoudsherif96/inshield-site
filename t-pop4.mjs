@@ -1,0 +1,16 @@
+import puppeteer from 'puppeteer-core';
+const BASE='http://127.0.0.1:8099';
+const r = await fetch(BASE+'/admin',{redirect:'manual'});
+const ck = r.headers.getSetCookie ? r.headers.getSetCookie() : [r.headers.get('set-cookie')];
+const cookie = ck.filter(Boolean).map(c=>c.split(';')[0]).join('; ');
+const api = async (p, body) => (await fetch(BASE+'/api/admin/'+p, body===undefined?{headers:{cookie,'x-inshield':'1'}}:{method:'POST',headers:{cookie,'x-inshield':'1','content-type':'application/json'},body:JSON.stringify(body)})).json();
+await api('popup/save',{on:true,title:'خصم ١٠٪ على أول طلب',text:'العرض ساري لحد آخر الشهر.',code:'INSH10',delay:0,pages:'all'});
+await api('popup/publish',{});
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-dev-shm-usage','--lang=ar-EG']});
+const p=await b.newPage(); await p.setViewport({width:390,height:844,deviceScaleFactor:2});
+await p.goto(BASE+'/',{waitUntil:'networkidle2',timeout:45000});
+await new Promise(r2=>setTimeout(r2,3200));
+const box = await p.evaluate(()=>{const w=document.getElementById('shPopup'); if(!w)return null; const r=w.getBoundingClientRect(); return {x:r.x,y:r.y,w:r.width,h:r.height};});
+if(box) await p.screenshot({path:'/downloads/screens/site-popup-mobile.png', clip:{x:box.x,y:box.y,width:box.w,height:box.h}});
+console.log('mobile popup:', !!box);
+await b.close();

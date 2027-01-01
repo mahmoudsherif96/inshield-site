@@ -2483,8 +2483,11 @@ function itemPageBody(s, it, en, wa, origin) {
   const line = en ? (it.lineEn || it.lineAr) : (it.lineAr || it.lineEn);
   const price = (it.showPrice === false) ? '' : String(it.price || '').trim();
   const url = origin + '/' + s.slug + '/' + (it.slug || it.id);
-  const msg = (s.waMsg || (en ? 'Hello, I want to ask about {item} from {section}' : 'السلام عليكم، عايز أسأل عن {item} من {section}'))
-    .replace(/\{item\}/g, t || '').replace(/\{section\}/g, en ? (s.titleEn || s.titleAr) : (s.titleAr || ''));
+  /* رسالة الواتساب بلغة المنتج نفسه: منتج من غير عنوان إنجليزي بيطلع برسالة
+     عربية حتى لو الزائر متصفحه إنجليزي — رسالة إنجليزي باسم عربي مش مفهومة. */
+  const msgEn = en && !!(it.titleEn || it.lineEn || it.descEn);
+  const msg = (s.waMsg || (msgEn ? 'Hello, I want to ask about {item} from {section}' : 'السلام عليكم، عايز أسأل عن {item} من {section}'))
+    .replace(/\{item\}/g, t || '').replace(/\{section\}/g, msgEn ? (s.titleEn || s.titleAr) : (s.titleAr || ''));
   const shots = (Array.isArray(it.images) && it.images.length ? it.images : (it.image ? [it.image] : []));
   const firstShot = shots.length ? origin + '/assets/img/banners/' + shots[0] : '';
   /* رسالة الواتساب: اسم المنتج + اللينك + صورة المنتج، زي ما طلب صاحب الموقع. */
@@ -2502,9 +2505,12 @@ function itemPageBody(s, it, en, wa, origin) {
     (line ? '<p>' + e(line) + '</p>' : '') + descHtml +
     (price ? '<p style="font-weight:700;font-size:16px;margin:10px 0">' + (en ? 'Price: ' : 'السعر: ') + e(price) + '</p>' : '') +
     '<div class="ap-acts" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">' +
-      '<a class="btn btn-wa" href="' + waHref + '" rel="noopener">' + (en ? 'Ask on WhatsApp' : 'اسأل على واتساب') + '</a>' +
-      '<a class="btn btn-ghost" href="https://www.facebook.com/inshield" rel="noopener" target="_blank">فيسبوك</a>' +
-      '<a class="btn btn-ghost" href="tel:01147020100">اتصل بنا</a>' +
+      /* أزرار صفحة المنتج بتتحط على خلفية فاتحة، وأزرار الموقع في التصميم
+         الغامق متظبطة على خلفية غامقة — فبتطلع باهتة ومش مقروءة. كل زرار هنا
+         جايب لونه معاه عشان يبان على أي خلفية. */
+      '<a class="btn btn-wa" style="background:#1f8b45 !important;color:#fff !important;border:1px solid #1f8b45 !important;font-weight:700" href="' + waHref + '" rel="noopener">' + (en ? 'Ask on WhatsApp' : 'اسأل على واتساب') + '</a>' +
+      '<a class="btn btn-ghost" style="background:#fff !important;color:#12321f !important;border:1px solid #cfded4 !important" href="https://www.facebook.com/inshield" rel="noopener" target="_blank">فيسبوك</a>' +
+      '<a class="btn btn-ghost" style="background:#fff !important;color:#12321f !important;border:1px solid #cfded4 !important" href="tel:01147020100">اتصل بنا</a>' +
     '</div></article>';
 }
 

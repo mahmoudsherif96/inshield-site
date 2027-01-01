@@ -1,0 +1,18 @@
+import puppeteer from 'puppeteer-core';
+import fs from 'node:fs';
+const BASE='http://127.0.0.1:8099'; const OUT='/downloads/panel-shots';
+const browser=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-dev-shm-usage','--lang=ar-EG']});
+const page=await browser.newPage();
+await page.setViewport({width:1400,height:950,deviceScaleFactor:2});
+await page.goto(BASE+'/admin',{waitUntil:'networkidle2',timeout:60000});
+await new Promise(r=>setTimeout(r,2500));
+await page.evaluate(()=>{const b=document.querySelector('#anav [data-go="index"]');if(b)b.click();});
+await new Promise(r=>setTimeout(r,800));
+await page.evaluate(()=>{const b=document.getElementById('pvsite');if(b)b.click();});
+await new Promise(r=>setTimeout(r,7000));
+await page.screenshot({path:OUT+'/09-preview-desktop.png'});
+await page.evaluate(()=>{const b=document.querySelectorAll('#pvdevs button')[1];if(b)b.click();});
+await new Promise(r=>setTimeout(r,4000));
+await page.screenshot({path:OUT+'/10-preview-iphone-tab.png'});
+await browser.close();
+console.log('done');

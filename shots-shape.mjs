@@ -1,0 +1,24 @@
+import puppeteer from 'puppeteer-core';
+const BASE='http://127.0.0.1:8099';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-dev-shm-usage','--lang=ar-EG']});
+const p=await b.newPage(); await p.setViewport({width:1100,height:1200,deviceScaleFactor:1});
+await p.goto(BASE+'/admin',{waitUntil:'networkidle2',timeout:60000});
+await new Promise(r=>setTimeout(r,2000));
+await p.evaluate(()=>{const x=document.querySelector('#anav [data-go="zina"]');if(x)x.click();});
+await new Promise(r=>setTimeout(r,2500));
+await p.screenshot({path:'/downloads/screens/shape-zina.png',fullPage:true});
+const h = await p.evaluate(()=>{const a=document.querySelector('.area.on');return a?a.scrollHeight:0;});
+console.log('zina height now', h);
+// fill the shape form and save, then look at the site with the preview
+await p.evaluate(()=>{document.getElementById('shpgap').value='40';document.getElementById('shprad').value='20';document.getElementById('shppad').value='14';document.getElementById('shpshad').value='soft';document.getElementById('shpsave').click();});
+await new Promise(r=>setTimeout(r,1800));
+const st = await p.evaluate(()=>document.getElementById('shpst').textContent);
+console.log('save state:', st);
+await p.screenshot({path:'/downloads/screens/shape-zina-saved.png',fullPage:true});
+const p2=await b.newPage(); await p2.setViewport({width:1280,height:900});
+await p2.goto(BASE+'/models',{waitUntil:'networkidle2',timeout:60000});
+await new Promise(r=>setTimeout(r,1500));
+await p2.screenshot({path:'/downloads/screens/site-models-live.png'});
+const cssLive = await (await fetch(BASE+'/theme.css')).text();
+console.log('live css has shape:', cssLive.includes('شكل الموقع'));
+await b.close();

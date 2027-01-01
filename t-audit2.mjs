@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const BASE='http://127.0.0.1:8099';
+const r = await fetch(BASE+'/admin',{redirect:'manual'});
+const ck = r.headers.getSetCookie ? r.headers.getSetCookie() : [r.headers.get('set-cookie')];
+const cookie = ck.filter(Boolean).map(c=>c.split(';')[0]).join('; ');
+const api = async (p, body) => (await fetch(BASE+'/api/admin/'+p, body===undefined?{headers:{cookie,'x-inshield':'1'}}:{method:'POST',headers:{cookie,'x-inshield':'1','content-type':'application/json'},body:JSON.stringify(body)})).json();
+await api('occasions/save',{items:[{name:'اختبار',from:'2026-12-25',to:'2027-01-05',on:true,deco:{overlay:'strong',frame:'border',color:'#c0392b'}}]});
+await api('occasions/publish',{});
+await api('popup/save',{on:true,title:'خصم ١٠٪',text:'على أول طلب',code:'INSH10',delay:0,pages:'all'});
+await api('popup/publish',{});
+console.log('decorated + popup on');

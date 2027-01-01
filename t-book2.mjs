@@ -1,0 +1,23 @@
+import puppeteer from 'puppeteer-core';
+const BASE='http://127.0.0.1:8099';
+const r = await fetch(BASE+'/admin',{redirect:'manual'});
+const ck = r.headers.getSetCookie ? r.headers.getSetCookie() : [r.headers.get('set-cookie')];
+const cookie = ck.filter(Boolean).map(c=>c.split(';')[0]).join('; ');
+const api = async (p, body) => (await fetch(BASE+'/api/admin/'+p, body===undefined?{headers:{cookie,'x-inshield':'1'}}:{method:'POST',headers:{cookie,'x-inshield':'1','content-type':'application/json'},body:JSON.stringify(body)})).json();
+await api('install/save',{areas:['القاهرة','الجيزة','الإسكندرية']});
+const pub = await api('install/publish',{});
+console.log('published', pub.ok, JSON.stringify(pub.areas));
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-dev-shm-usage','--lang=ar-EG']});
+const p=await b.newPage(); await p.setViewport({width:1280,height:900});
+await p.goto(BASE+'/brands/abarth/600e-2024-2027',{waitUntil:'networkidle2',timeout:60000});
+await new Promise(r2=>setTimeout(r2,2500));
+const info = await p.evaluate(()=>{
+  const btn=[...document.querySelectorAll('.kp-mode-btn')].find(b=>b.getAttribute('data-mode')==='install');
+  if(!btn) return {err:'no install button'};
+  btn.click();
+  const sel=document.querySelector('.kp-gov-sel[data-mode-gov="install"]');
+  return {installOpts:[...sel.querySelectorAll('.kp-gov-opt')].map(o=>o.textContent.trim())};
+});
+console.log('after publish:', JSON.stringify(info));
+await p.screenshot({path:'/downloads/screens/book-install-after.png'});
+await b.close();

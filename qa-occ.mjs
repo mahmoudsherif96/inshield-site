@@ -1,0 +1,38 @@
+const BASE='http://127.0.0.1:8099';
+const r = await fetch(BASE+'/admin',{redirect:'manual'});
+const ck = r.headers.getSetCookie ? r.headers.getSetCookie() : [r.headers.get('set-cookie')];
+const cookie = ck.filter(Boolean).map(c=>c.split(';')[0]).join('; ');
+const api = async (p, body) => (await fetch(BASE+'/api/admin/'+p, body===undefined?{headers:{cookie,'x-inshield':'1'}}:{method:'POST',headers:{cookie,'x-inshield':'1','content-type':'application/json'},body:JSON.stringify(body)})).json();
+const css = async (tok) => await (await fetch(BASE+'/theme.css'+(tok?'?pv='+encodeURIComponent(tok):''),{headers:{cookie}})).text();
+let pass=0,fail=0; const chk=(n,c,e)=>{c?(pass++,console.log('PASS',n)):(fail++,console.log('FAIL',n,e||''));};
+const g = await api('occasions');
+chk('GET default empty', g.ok===true && g.published.items.length===0 && g.active===null, JSON.stringify(g).slice(0,120));
+chk('baseline css has no occasion', !(await css()).includes('زينة المناسبة'));
+const save = await api('occasions/save',{items:[{name:'عيد ميلاد المحل',from:'2026-12-25',to:'2027-01-05',on:true,deco:{overlay:'medium',frame:'corners',color:'#c0392b'}}]});
+chk('save ok', save.ok===true && save.doc.items.length===1, JSON.stringify(save).slice(0,140));
+chk('live css untouched by draft', !(await css()).includes('زينة المناسبة'));
+const mint = await api('preview/mint',{part:'occasions',path:'/'});
+const tok = new URL(mint.url).searchParams.get('pv');
+const pv = await css(tok);
+chk('preview css carries occasion', pv.includes('زينة المناسبة') && pv.includes('--occ-color:#c0392b'), pv.slice(-160));
+chk('preview overlay is pointer-events none', /body::after\{[^}]*pointer-events:none/.test(pv));
+const pub = await api('occasions/publish',{});
+chk('publish ok', pub.ok===true);
+const live = await css();
+chk('live css now decorated', live.includes('زينة المناسبة') && live.includes('body::before'), live.slice(-160));
+const g2 = await api('occasions');
+chk('active reported', g2.active && g2.active.length>0, String(g2.active));
+// future occasion is not active
+const fut = await api('occasions/save',{items:[{name:'رمضان',from:'2027-02-01',to:'2027-03-01',on:true,deco:{overlay:'strong',frame:'border',color:'#123456'}}]});
+await api('occasions/publish',{});
+chk('future occasion not shown today', !(await css()).includes('زينة المناسبة'));
+// clamps
+const cl = await api('occasions/save',{items:[{name:'x',from:'2026-12-31',to:'2020-01-01',on:true,deco:{overlay:'nonsense',frame:'nonsense',color:'red'}}]});
+chk('to<from -> to=from', cl.doc.items[0].to===cl.doc.items[0].from, JSON.stringify(cl.doc.items[0]));
+chk('bad overlay -> light', cl.doc.items[0].deco.overlay==='light', cl.doc.items[0].deco.overlay);
+chk('bad frame -> corners', cl.doc.items[0].deco.frame==='corners', cl.doc.items[0].deco.frame);
+chk('bad color -> default', cl.doc.items[0].deco.color==='#2fb45a', cl.doc.items[0].deco.color);
+const many = await api('occasions/save',{items:Array.from({length:20},(_,i)=>({name:'m'+i,from:'2026-12-01',to:'2026-12-31'}))});
+chk('max 12 items', many.doc.items.length===12, String(many.doc.items.length));
+await api('occasions/discard',{});
+console.log(pass+' passed, '+fail+' failed');
