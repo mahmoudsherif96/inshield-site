@@ -8,6 +8,12 @@ on:
 permissions:
   contents: read
 
+# نشر واحد في المرة: لو اتنين نشروا ورا بعض، البناء القديم بيتلغي بدل ما يوصل
+# بعد الأحدث ويكتب فوقه (حصل فعلاً: تعديل من اللوحة اختفى لأن بناء أقدم نزل بعده).
+concurrency:
+  group: deploy-main
+  cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -92,7 +98,21 @@ jobs:
           accountId: 05c8b21915ac24240b44db40dc84da85
           wranglerVersion: '4'
           command: deploy -c wrangler-cert.jsonc
+      # شبكة أمان تانية: لو البناء ده مش آخر حاجة على main، ما ينشرش خالص.
+      - name: Skip if a newer commit is already on main
+        id: tip
+        run: |
+          set -euo pipefail
+          TIP=$(git ls-remote origin refs/heads/main | cut -f1)
+          echo "tip=$TIP sha=$GITHUB_SHA"
+          if [ "$TIP" != "$GITHUB_SHA" ]; then
+            echo "::notice::build for $GITHUB_SHA skipped: main is now $TIP"
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+          fi
       - name: Deploy to Cloudflare
+        if: steps.tip.outputs.skip != '1'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
