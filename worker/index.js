@@ -2346,10 +2346,17 @@ const SCREENS_JS = String.raw`(function(){
     });
     if(!list.length){ R.innerHTML='<p class="muted">'+T.none+'</p>'; return; }
     CUR=list; SHOWN=0;
+    /* عدد الموديلات في القسم مكتوب صريح (طلب ٢ يناير) */
+    try{
+      var oldCnt=document.getElementById('scrTotal'); if(oldCnt) oldCnt.remove();
+      var cntEl=document.createElement('p'); cntEl.id='scrTotal'; cntEl.className='scr-total';
+      cntEl.textContent=CUR.length+(document.documentElement.lang==='en'?' models':' موديل');
+      R.parentNode.insertBefore(cntEl,R);
+    }catch(e){}
     R.innerHTML=(st.b?'':'<p class="scr-hint">'+esc(T.hint)+'</p>')+'<div class="scr-page" id="scrPage"></div><button type="button" class="btn ghost scr-more" id="scrMore" hidden></button>';
     more();
   }
-  var PAGE=48, CUR=[], SHOWN=0;
+  var PAGE=120, CUR=[], SHOWN=0;
   function more(){
     var host=document.getElementById('scrPage'), btn=document.getElementById('scrMore');
     if(!host) return;

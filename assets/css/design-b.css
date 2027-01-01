@@ -1549,3 +1549,4 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
 @media (max-width:760px){
   #catGrid > * .cat-name{font-size:8.5px !important;padding:12px 2px 3px !important}
 }
+.scr-total{font-size:13px;color:#9fb3a8;margin:2px 0 10px}
