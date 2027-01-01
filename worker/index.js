@@ -2855,6 +2855,37 @@ function dropBrands(cat, ids) {
   return cat;
 }
 
+/* قسم الكهربائي بيقرا electric.models كمفاتيح «ماركة/موديل». أي مدخل جاي
+   بصيغة هاندل كارت (زي اللي اتكتب غلط في كوميت efcd1ad) بيتطبّع هنا وقت
+   القراءة، فالصفحة ما تفرقش معاها نسخة التخزين قديمة ولا جديدة. */
+function normalizeElectricKeys(data) {
+  try {
+    if (!data || !data.electric || !Array.isArray(data.electric.models)) return data;
+    const byHandle = new Map(), brandOfModel = new Map();
+    for (const b of (data.brands || [])) {
+      for (const m of (b.models || [])) {
+        if (!m || !m.id) continue;
+        brandOfModel.set(m.id, b.id);
+        const hs = [m.handle].concat(((m.kitRows || []).map(function (r) { return r && r.handle; })));
+        for (const h of hs) if (h && !byHandle.has(h)) byHandle.set(h, { b: b.id, id: m.id });
+      }
+    }
+    const out = [];
+    for (const key of data.electric.models) {
+      const str = String(key == null ? '' : key);
+      const parts = str.split('/');
+      if (parts.length === 2 && brandOfModel.get(parts[1]) === parts[0]) { if (out.indexOf(str) < 0) out.push(str); continue; }
+      const h = parts.length === 2 ? parts[1] : str;
+      const hit = byHandle.get(h);
+      if (hit) { const k = hit.b + '/' + hit.id; if (out.indexOf(k) < 0) out.push(k); continue; }
+      if (out.indexOf(str) < 0) out.push(str);
+    }
+    data.electric.models = out;
+    if (typeof data.electric.count === 'number') data.electric.count = out.length;
+  } catch (e) {}
+  return data;
+}
+
 async function mergedCatalogue(env, request, memo) {
   const data = await assetJson(env, request, '/assets/data/catalogue.json');
   stripSourceFields(data);
@@ -2904,7 +2935,7 @@ async function mergedCatalogue(env, request, memo) {
     dropBrands(data, await readBrandHides(env));
     dropModelDeletes(data, await readModelDeletes(env));
     dropHidden(data, await readHidden(env));
-    return jsonResp(data);
+    return jsonResp(normalizeElectricKeys(data));
   }
   try {
   for (const row of rows) {
@@ -2938,7 +2969,7 @@ async function mergedCatalogue(env, request, memo) {
   dropBrands(data, await readBrandHides(env));
   dropModelDeletes(data, await readModelDeletes(env));
   dropHidden(data, await readHidden(env));
-  return jsonResp(data);
+  return jsonResp(normalizeElectricKeys(data));
 }
 
 /* اللوحة لازم تقرا نفس اللي الموقع بيقراه: الملف بعد دمج اللي اتنشر في التخزين.
