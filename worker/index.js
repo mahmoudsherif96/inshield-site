@@ -411,7 +411,10 @@ function publicUser(u) {
 async function readUsersDoc(env) {
   if (!env.CATALOGUE_KV) return null;
   try {
-    const raw = await kvGet(env, USERS_KEY, 'text');
+    /* ملف المستخدمين بيتقرا من غير أي كاش: الجلسة والصلاحيات و«الباسورد
+       المؤقتة» كلهم بيتقروا منه في كل طلب. لو القراية رجعت نسخة قديمة، اللي
+       غيّر باسورده يفضل شايف «لسه ما غيّرتهاش». الحجم صغير (طلب إداري واحد). */
+    const raw = await kvGet(env, USERS_KEY, 'text', 0);
     if (!raw) return null;
     const d = JSON.parse(raw);
     if (d && Array.isArray(d.users) && d.users.length) return d;
