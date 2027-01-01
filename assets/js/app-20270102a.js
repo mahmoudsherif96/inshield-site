@@ -4744,6 +4744,8 @@
      evOnly معناها نفس الصفحة بالظبط، بس على القايمة اللي في
      catalogue.json تحت electric.models — مفيش استنتاج من الاسم. */
   function renderModels(yearSel, evOnly) {
+    /* ١ يناير: الشريط اللاصق بتاع صفحة العربية مايفضلش عالق على صفحات الأقسام */
+    var _kpStale = document.getElementById('kpBar'); if (_kpStale) _kpStale.remove();
     var host = document.getElementById('view-app');
     var evKeys = null;
     if (evOnly) {
@@ -4807,11 +4809,7 @@
       '<p class="m-unc-note">' + t('models.uncNote') + '</p>' +
       '<div class="model-grid" id="mUncGrid"></div>' +
       '<div class="brand-more" id="mUncMore"></div></section>' +
-      '<div class="nudge"><p>' + (LANG === 'en'
-        ? 'Not seeing your car? Send us the make, model and year and we will confirm the kit.'
-        : '') + '</p>' +
-      '<a class="btn btn-wa btn-sm" data-wa href="#" rel="noopener" target="_blank">' + ICON.wa +
-      '<span>' + t('cta.whatsapp') + '</span></a></div>' +
+      
       '</div>';
 
     bindContactLinks(host);
