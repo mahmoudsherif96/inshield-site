@@ -9117,6 +9117,8 @@ export default {
       }
     } catch (e) { pvToken = ''; }
     const effEnv = pvToken ? await previewEnv(env, pvToken) : env;
+    /* تشخيص مؤقت: هل توكن المعاينة (?pv=) لقى مسودة في التخزين ولا لأ. */
+    const pvHit = pvToken ? (effEnv !== env ? 'hit' : 'miss') : 'none';
     /* كاش الـisolate بيتفتح للمعاينة: من غيره، طلب زائر قبله بيدّي الصفحة
        المنشورة، وقراية المسودة بتتخزن في الكاش فتطلع للزوار بعد كده.
        بنفضّي الكاش قبل الطلب وبعده، والطلب ده لوحده اللي بيشوف المسودة. */
@@ -9133,6 +9135,7 @@ export default {
         const h = new Headers(outRes.headers);
         h.set('cache-control', 'no-store, no-cache, must-revalidate');
         h.set('x-robots-tag', 'noindex, nofollow');
+        h.set('x-pv', pvHit);
         return new Response(outRes.body, { status: outRes.status, headers: h });
       } catch (e) { return outRes; }
     }

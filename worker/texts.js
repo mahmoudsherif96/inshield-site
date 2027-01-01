@@ -156,6 +156,9 @@ export async function withTexts(env, request, res) {
     headers.delete('content-length');
     headers.delete('content-encoding');
     headers.delete('etag');
+    /* تشخيص مؤقت: هل توكن معاينة النصوص اتقرا من التخزين ولا لأ. */
+    if (pv) headers.set('x-tx-pv', pvDoc ? 'hit' : 'miss');
+    headers.set('x-tx-items', String(Object.keys(items || {}).length));
     return new Response(out, { status: res.status, statusText: res.statusText, headers: headers });
   } catch (e) {
     return res;
