@@ -8083,6 +8083,11 @@ async function guidePage(env, request, url, path) {
       gBody = gBody.split(k).join(over[k]);
     }
   } catch (e) {}
+  /* صفحة الفيلم دليل، مش سكشن: زرار «احجز معاد» بيتحط هنا جانب زرار الواتساب
+     اللي في نص الصفحة (طلب محمود، ١ يناير). */
+  if (path === '/material' && gBody.indexOf('</article>') > 0) {
+    gBody = gBody.replace('</article>', '<p class="scr-book-row"><a class="scr-book" href="/book">' + (en ? 'Book an appointment' : 'احجز معاد') + '</a></p></article>');
+  }
   html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + gBody + '</section>');
   /* عنوان h1 واحد في الصفحة: الهوم بيتخفي، بس عنوانه البطل بيفضل في الـbytes.
      بنحوّله لـdiv زي ما بنعمل في صفحات الموديل، عشان أول h1 اللي جوجل بيقراه
