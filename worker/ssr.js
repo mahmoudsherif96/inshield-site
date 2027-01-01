@@ -637,7 +637,7 @@ export function homeBlocks(opts) {
   const PIECES = ['الشاشات', 'العدادات', 'البيانو بلاك'];
   out.pieces = '<div class="pieces-ref-wrap">' +
     '<a class="pieces-ref-btn" href="/assets/img/pieces/interior-pieces.jpg?v=2" target="_blank" rel="noopener">' +
-    '<img class="pieces-ref" src="/assets/img/pieces/interior-pieces.jpg?v=2" alt="" width="1072" height="960" decoding="async">' +
+    '<img class="pieces-ref" src="/assets/img/pieces/interior-pieces.jpg?v=2" alt="قطع حماية إن شيلد مقصوصة على المقاس" width="1072" height="960" decoding="async">' +
     '<span class="pieces-zoom">دوس للتكبير</span></a></div>' +
     '<div class="group-list is-three">' + PIECES.map((k) => '<article class="group-card"><h3>' + esc(k) + '</h3></article>').join('') + '</div>';
 
