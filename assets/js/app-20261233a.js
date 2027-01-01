@@ -4241,7 +4241,7 @@
         '<span dir="ltr">' + trimList + '</span></p>' : '') +
       '</div>' +
       '<div class="ki-stage">' + (cardSrcFor(m)
-        ? '<img class="km-page is-full" src="' + esc(cardSrcFor(m)) + '" alt="' + esc(nameAr) + '" width="2200" height="1400" loading="lazy" decoding="async">'
+        ? '<img class="km-page is-full" src="' + esc(cardSrcFor(m)) + '" alt="' + esc(nameAr) + '" width="2200" height="1400" loading="eager" fetchpriority="high" decoding="async">'
         : (modelPhoto(m) ? cabinCardHTML(b, m) : (m && m.status === 'no_diagram' ? askArtHTML() : kpStageHTML(m)))) + '</div>' +
       kpPickHTML(m) +
       modeBlockHTML() +
@@ -4407,7 +4407,7 @@
 
     /* كارت الكيت الجديد بيقف مكان الرسم في نفس المسرح، وباقي الصفحة زي ما هي. */
     if (cardSrcFor(m)) {
-      art = '<img class="km-page is-full" src="' + esc(cardSrcFor(m)) + '" alt="' + esc(kitArtAlt(b, m)) + '" width="2200" height="1400" loading="lazy" decoding="async">';
+      art = '<img class="km-page is-full" src="' + esc(cardSrcFor(m)) + '" alt="' + esc(kitArtAlt(b, m)) + '" width="2200" height="1400" loading="eager" fetchpriority="high" decoding="async">';
     } else if (page && page.png) { var pimg = pageFullImg(page, '', !kmCard, kitArtAlt(b, m)); if (pimg) art = pimg; }
     var stagePins = false;
     /* مفيش بلاطة للعربية دي: صورتها الحقيقية (صالون، أو من برّه لو مفيش صالون)
