@@ -3710,13 +3710,14 @@ document.getElementById('uadd').addEventListener('submit',async function(ev){
 });
 
 /* ---- نصوص الموقع ---- */
-var TX={items:{},list:[],at:null,filter:'',onlyEdited:false};
+var TX={items:{},en:{},list:[],at:null,filter:'',onlyEdited:false};
 async function loadTexts(){
   try{bindTexts();}catch(e){}
   var j=await api('texts');
   var e=document.getElementById('txerr');
   if(!j||!j.ok){if(e)e.textContent=(j&&j.error)||'مش عارف أقرا النصوص';return;}
   TX.items=Object.assign({},j.items||{});
+  TX.en=Object.assign({},j.en||{});
   TX.list=(j.index&&j.index.list)||[];
   TX.at=(j.index&&j.index.at)||null;
   paintTexts();txState();
@@ -3748,9 +3749,18 @@ function paintTexts(){
       '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'+
       '<div dir="'+dir+'" style="flex:1;min-width:160px"><b>'+h(x.t)+'</b></div>'+
       '<input data-tx="'+i+'" dir="'+dir+'" value="'+h(val)+'" placeholder="سيبها فاضية = النص الأصلي" style="flex:1;min-width:160px">'+
+      '<input data-txen="'+i+'" dir="ltr" value="'+h(TX.en[x.t]||'')+'" placeholder="English (optional)" style="flex:1;min-width:160px">'+
       '</div></div>';
   }).join('')||'<p class="muted">مفيش نص بالبحث ده.</p>';
   if(rows.length>cap)d.innerHTML+='<p class="muted">بيبان أول '+cap+' من '+rows.length+' — ضيّق البحث.</p>';
+  [].forEach.call(d.querySelectorAll('[data-txen]'),function(inp){
+    inp.addEventListener('input',function(){
+      var i=+inp.getAttribute('data-txen'),x=shown[i];if(!x)return;
+      var v=inp.value;
+      if(v.trim()==='')delete TX.en[x.t];else TX.en[x.t]=v;
+      txState();
+    });
+  });
   [].forEach.call(d.querySelectorAll('[data-tx]'),function(inp){
     inp.addEventListener('input',function(){
       var i=+inp.getAttribute('data-tx'),x=shown[i];if(!x)return;
@@ -3776,7 +3786,7 @@ document.getElementById('txscan').addEventListener('click',async function(){
 });
 document.getElementById('txsave').addEventListener('click',async function(){
   var b=this,e=document.getElementById('txerr');e.textContent='';b.disabled=true;
-  var j=await api('texts/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:TX.items})});
+  var j=await api('texts/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:TX.items,en:TX.en})});
   b.disabled=false;
   if(!j||!j.ok){e.textContent=(j&&j.error)||'مش عارف أحفظ';return;}
   toast('اتحفظ في المسودة · '+j.count+' نص — لسه مش على الموقع');
@@ -3784,7 +3794,7 @@ document.getElementById('txsave').addEventListener('click',async function(){
 });
 document.getElementById('txpreview').addEventListener('click',async function(){
   var b=this,e=document.getElementById('txerr');e.textContent='';b.disabled=true;
-  var j=await api('texts/preview',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:TX.items})});
+  var j=await api('texts/preview',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:TX.items,en:TX.en})});
   b.disabled=false;
   if(!j||!j.ok){e.textContent=(j&&j.error)||'المعاينة فشلت';return;}
   openPreview(j.url);
@@ -3792,7 +3802,7 @@ document.getElementById('txpreview').addEventListener('click',async function(){
 });
 document.getElementById('txpublish').addEventListener('click',async function(){
   var b=this,out=document.getElementById('txpubout'),e=document.getElementById('txerr');e.textContent='';b.disabled=true;
-  var j=await api('texts/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:TX.items})});
+  var j=await api('texts/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:TX.items,en:TX.en})});
   b.disabled=false;out.className='pub on';
   if(!j||!j.ok){out.innerHTML='<p class="err">'+h((j&&j.error)||'التثبيت فشل')+'</p>';return;}
   out.innerHTML=pubOk(j,'النصوص اتسجلت في الريبو.','');

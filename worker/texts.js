@@ -113,7 +113,12 @@ export async function withTexts(env, request, res) {
     try { pv = new URL(request.url).searchParams.get('txpv') || ''; } catch (e) { pv = ''; }
     const pvDoc = pv ? await readTextPreview(env, pv) : null;
     const doc = pvDoc || await readTextsDoc(env);
-    const items = (doc && doc.items) || {};
+    /* النسخة الإنجليزية: نفس المفاتيح، والقيمة الإنجليزية بتغلب لو موجودة.
+       الخانة الفاضية معناها «سيّب العربي زي ما هو»، فالموقع ما بيتغيّرش. */
+    let isEn = false;
+    try { isEn = /(?:^|;\s*)inshield_lang=en(?:;|$)/.test(request.headers.get('cookie') || ''); } catch (e) { isEn = false; }
+    const enMap = (isEn && doc && doc.en && typeof doc.en === 'object') ? doc.en : null;
+    const items = Object.assign({}, (doc && doc.items) || {}, enMap || {});
     let wantEdit = false;
     try { wantEdit = new URL(request.url).searchParams.get('edit') === '1'; } catch (e) {}
     const html = await res.text();
@@ -270,7 +275,8 @@ export async function textsApi(path, method, request, env, opts) {
       const a = Object.keys(items), b = Object.keys(liveItems);
       differs = a.length !== b.length || a.some(function (k) { return items[k] !== liveItems[k]; });
     }
-    return { ok: true, items: items, live: liveItems, hasDraft: hasDraft, differs: differs, draftUpdatedAt: (draft && draft.at) || null, index: index, canPublish: canPublish };
+    const en = (draft && draft.en) || (live && live.en) || {};
+    return { ok: true, items: items, en: en, live: liveItems, hasDraft: hasDraft, differs: differs, draftUpdatedAt: (draft && draft.at) || null, index: index, canPublish: canPublish };
   }
   if (path === 'texts/scan' && method === 'POST') {
     const doc = await scanTexts(env, request);
@@ -282,8 +288,9 @@ export async function textsApi(path, method, request, env, opts) {
     try { body = await request.json(); } catch (e) { return { ok: false, error: 'بيانات غير مقروءة' }; }
     if (!env.CATALOGUE_KV) return { ok: false, error: 'مخزن الإعدادات مش مربوط' };
     const items = cleanItems(body && body.items);
-    await env.CATALOGUE_KV.put(DRAFT_KEY, JSON.stringify({ v: 1, items: items, at: new Date().toISOString() }));
-    return { ok: true, count: Object.keys(items).length, draft: true };
+    const en = cleanItems(body && body.en);
+    await env.CATALOGUE_KV.put(DRAFT_KEY, JSON.stringify({ v: 1, items: items, en: en, at: new Date().toISOString() }));
+    return { ok: true, count: Object.keys(items).length, enCount: Object.keys(en).length, draft: true };
   }
 
   /* معاينة قبل النشر: المسودة بتتحفظ بلينك مؤقت، والزوار مش بيشوفوه. */
@@ -293,7 +300,8 @@ export async function textsApi(path, method, request, env, opts) {
     if (!env.CATALOGUE_KV) return { ok: false, error: 'مخزن الإعدادات مش مربوط' };
     const items = cleanItems(body && body.items);
     const token = 'tx' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-    await env.CATALOGUE_KV.put(PV_PREFIX + token, JSON.stringify({ items: items, at: new Date().toISOString() }));
+    const en = cleanItems(body && body.en);
+    await env.CATALOGUE_KV.put(PV_PREFIX + token, JSON.stringify({ items: items, en: en, at: new Date().toISOString() }));
     const u = new URL(request.url);
     const to = String((body && body.path) || '/');
     return { ok: true, url: u.origin + (to.charAt(0) === '/' ? to : '/' + to) + (to.indexOf('?') > -1 ? '&' : '?') + 'txpv=' + encodeURIComponent(token) };
@@ -321,7 +329,10 @@ export async function textsApi(path, method, request, env, opts) {
       if (!draftDoc || !draftDoc.items) return { ok: false, error: 'مفيش مسودة نصوص تنشرها' };
       items = cleanItems(draftDoc.items);
     }
-    await env.CATALOGUE_KV.put(TEXTS_KEY, JSON.stringify({ v: 1, items: items, updatedAt: new Date().toISOString() }));
+    let en;
+    if (body && body.en) en = cleanItems(body.en);
+    else { const d = await readTextDraft(env); en = cleanItems((d && d.en) || {}); }
+    await env.CATALOGUE_KV.put(TEXTS_KEY, JSON.stringify({ v: 1, items: items, en: en, updatedAt: new Date().toISOString() }));
     if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete(DRAFT_KEY);
     forgetTexts();
     let commit = null, commitError = '';
