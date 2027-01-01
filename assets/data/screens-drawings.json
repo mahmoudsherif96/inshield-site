@@ -1223,8 +1223,9 @@
  "byd-tang-l": {
   "file": "byd-tang-l.png",
   "parts": [
-   "Screen"
-  ]
+   "screen"
+  ],
+  "src": "/assets/img/screens2/byd-tang-l-screen.webp"
  },
  "byd-ti7-2025-2027": {
   "file": "byd-ti7-2025-2027.png",
@@ -1344,8 +1345,9 @@
  "cadillac-lyriq-v": {
   "file": "cadillac-lyriq-v.png",
   "parts": [
-   "Screen"
-  ]
+   "screen"
+  ],
+  "src": "/assets/img/screens2/cadillac-lyriq-v-screen.webp"
  },
  "cadillac-optiq-2025-2027": {
   "file": "cadillac-optiq-2025-2027.png",
@@ -2049,8 +2051,9 @@
  "forthing-s7-2025-2027": {
   "file": "forthing-s7-2025-2027.png",
   "parts": [
-   "Screen"
-  ]
+   "screen"
+  ],
+  "src": "/assets/img/screens2/forthing-s7-2025-2027-screen.webp"
  },
  "forthing-t5-2022-2027": {
   "file": "forthing-t5-2022-2027.png",
@@ -3530,8 +3533,9 @@
  "mitsubishi-destinator-2025-2027": {
   "file": "mitsubishi-destinator-2025-2027.png",
   "parts": [
-   "Screen"
-  ]
+   "screen"
+  ],
+  "src": "/assets/img/screens2/mitsubishi-destinator-2025-2027-screen.webp"
  },
  "mitsubishi-eclipse-cross-2020-2025": {
   "file": "mitsubishi-eclipse-cross-2020-2025.png",
@@ -3865,7 +3869,11 @@
  },
  "seat-ibiza-protection-kit-2020-2024": {
   "file": "seat-ibiza-protection-kit-2020-2024.png",
-  "parts": 2
+  "parts": [
+   "screen",
+   "gauges"
+  ],
+  "src": "/assets/img/screens2/seat-ibiza-protection-kit-2020-2024-screen.webp"
  },
  "seat-leon-interior-protection-kit-2019-2020": {
   "file": "seat-leon-interior-protection-kit-2019-2020.png",
@@ -3974,8 +3982,9 @@
  "soueast-s06-2024-2027": {
   "file": "soueast-s06-2024-2027.png",
   "parts": [
-   "Screen"
-  ]
+   "screen"
+  ],
+  "src": "/assets/img/screens2/soueast-s06-2024-2027-screen.webp"
  },
  "soueast-s07-2024-2027": {
   "file": "soueast-s07-2024-2027.png",
@@ -3986,9 +3995,10 @@
  "ssangyong-torres": {
   "file": "ssangyong-torres.png",
   "parts": [
-   "Screen",
-   "Gauges"
-  ]
+   "screen",
+   "gauges"
+  ],
+  "src": "/assets/img/screens2/ssangyong-torres-screen.webp"
  },
  "subaru-crosstrek-2025-2027": {
   "file": "subaru-crosstrek-2025-2027.png",
