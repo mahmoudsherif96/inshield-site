@@ -161,7 +161,12 @@ export async function withTexts(env, request, res) {
     headers.set('x-tx-items', String(Object.keys(items || {}).length));
     return new Response(out, { status: res.status, statusText: res.statusText, headers: headers });
   } catch (e) {
-    return res;
+    /* تشخيص مؤقت: لو الاستبدال وقع، لازم يبان في الهيدر بدل ما يختفي. */
+    try {
+      const h = new Headers(res.headers);
+      h.set('x-tx-err', String((e && e.message) || e).replace(/[^\x20-\x7e]/g, ' ').slice(0, 120));
+      return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+    } catch (e2) { return res; }
   }
 }
 
