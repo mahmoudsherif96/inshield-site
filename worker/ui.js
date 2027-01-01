@@ -2637,7 +2637,7 @@ document.getElementById('ptreset').addEventListener('click',async function(){
 });
 document.getElementById('ptpublish').addEventListener('click',async function(){
   var out=document.getElementById('ptpubout');
-  var j;try{j=await api('pages/text/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({page:PT.page})});}catch(err){j=null;}
+  var j;try{j=await api('pages/text/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({page:PT.page,ops:ptOps(),meta:ptMeta()})});}catch(err){j=null;}
   if(!j||!j.ok){toast((j&&j.error)||'النشر مش عارف يتم');return;}
   toast('اتنشر على الموقع');
   if(out)out.textContent=j.commitError?('اتنشر على الموقع، والكوميت في الريبو فشل: '+j.commitError):'اتثبّت في الريبو: '+((j.commit&&j.commit.url)||'');

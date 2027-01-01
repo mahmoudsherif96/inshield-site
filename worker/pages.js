@@ -1117,6 +1117,23 @@ export async function pagesApi(path, method, request, env, opts) {
     const only = body && body.page ? pageByKey(body.page) : null;
     const draftDoc = await readPagesDraft(env);
     const draftPages = Object.assign({}, draftDoc.pages || {});
+    /* اللوحة بتبعت اللي في المحرر دلوقتي، فالنشر مش مستني قراية التخزين
+       (التخزين بياخد لحظة عشان يبان في كل مكان). لو مبعتتش، بنقرا المسودة. */
+    if (only && (body.ops || body.meta)) {
+      const sendOps = body.ops ? cleanOps(body.ops) : null;
+      const sendMeta = body.meta ? body.meta : null;
+      const entry = Object.assign({}, draftPages[only.key] || {});
+      if (sendOps) entry.ops = sendOps;
+      if (sendMeta) {
+        const m = {};
+        for (const k of META_FIELDS) {
+          const v = String(sendMeta[k] == null ? '' : sendMeta[k]).trim().slice(0, 300);
+          if (v) m[k] = v;
+        }
+        entry.meta = m;
+      }
+      draftPages[only.key] = entry;
+    }
     const keys = only ? (draftPages[only.key] ? [only.key] : []) : Object.keys(draftPages);
     if (!keys.length) return { ok: false, error: 'مفيش مسودة صفحات تنشرها' };
     const doc = await readPagesDoc(env);
