@@ -2511,6 +2511,15 @@ const SCREENS_JS = String.raw`(function(){
 })();
 `.replace('__SCREEN_SLUG_FIX__', JSON.stringify(SLUG_FIX));
 
+/* صورة الكارت في قسم الشاشات: من الكارت نفسه (حقل image)، مفيش أي قراءة
+   من الكتالوج هنا. القسم بقى نسخة مستقلة، وتعديل عربية في الكتالوج ما
+   بيغيّرش حاجة فيه. */
+function cardArtFn(doc) {
+  const map = new Map();
+  for (const c of ((doc && doc.cards) || [])) if (c && c.modelId && c.image) map.set(c.modelId, c.image);
+  return function (mid) { return map.get(mid) || ''; };
+}
+
 function screensBody(doc, en, drawFor, photoFor) {
   const cards = (doc && Array.isArray(doc.cards)) ? doc.cards : [];
   const T = en
@@ -3917,16 +3926,8 @@ async function defaultPageInner(env, request, key) {
       const jr = await env.ASSETS.fetch(new Request(new URL('/assets/data/screen-cards.json', request.url).toString()));
       if (jr.ok) doc = await jr.json();
     } catch (e) { doc = { cards: [] }; }
-    /* نفس الربط بتاع صفحة /screens: الرسمة بتتجاب بالـmodelId. */
-    let df = null;
-    try {
-      const cs = await cardSet(env, request, null);
-      const cat = await assetJson(env, request, '/assets/data/catalogue.json');
-      const byModel = new Map();
-      for (const b of ((cat && cat.brands) || [])) for (const m of (b.models || [])) if (m.id && m.handle) byModel.set(m.id, m.handle);
-      df = function (mid) { const h = byModel.get(mid); return (h && cs.has(h)) ? '/assets/img/cards2/' + h + '.webp' : ''; };
-    } catch (e) { df = null; }
-    return screensBody(doc, false, df);
+    /* القسم مستقل: صورة الكارت من الكارت نفسه، مفيش قراءة من الكتالوج. */
+    return screensBody(doc, false, cardArtFn(doc));
   }
   if (key === 'material' || key === 'credits') {
     let cat = null;
@@ -8489,22 +8490,10 @@ async function handleRequest(request, env, ctx) {
             return new Response(null, { status: 301, headers: { location: '/screens/' + encodeURIComponent(sb) + '/' + encodeURIComponent(canon), 'cache-control': 'public, max-age=86400' } });
           }
         }
-        /* كل موديل عنده رسمة منشورة تظهر على /screens: الربط بالـmodelId مش بالـhandle. */
-        let drawFor = null, photoFor = null;
-        try {
-          const cs = await cardSet(env, request, memo);
-          const cat = await assetJson(env, request, '/assets/data/catalogue.json');
-          const byModel = new Map(), byPhoto = new Map();
-          for (const b of ((cat && cat.brands) || [])) for (const m of (b.models || [])) {
-            if (m.id && m.handle) byModel.set(m.id, m.handle);
-            /* نفس مصدر صورة الصالون اللي صفحة الموديل بتستخدمه: حقل interior
-               في الكاتالوج. الكروت اللي ملهاش صورة في مستند الشاشات بتاخد
-               صورة الموديل من هنا بدل البلوب الفاضي. */
-            if (m.id && m.interior) byPhoto.set(m.id, '/assets/img/interiors/' + String(m.interior).replace(/^\/+/, ''));
-          }
-          drawFor = function (mid) { const h = byModel.get(mid); return (h && cs.has(h)) ? '/assets/img/cards2/' + h + '.webp' : ''; };
-          photoFor = function (mid) { return byPhoto.get(mid) || ''; };
-        } catch (e) { drawFor = null; photoFor = null; }
+        /* القسم مستقل تمامًا: صورة الكارت من الكارت (image)، وصورة الصالون من
+           الكارت (photo/interior)، والرسمة من مانيفست screens-drawings.json.
+           مفيش أي قراءة من catalogue.json في المسار ده. */
+        const drawFor = cardArtFn(doc), photoFor = null;
         /* مانيفست رسمات الشاشة/العدادات (مولّد الكروت). */
         let screenDraws = null;
         try { screenDraws = await assetJson(env, request, '/assets/data/screens-drawings.json'); } catch (e) { screenDraws = null; }
