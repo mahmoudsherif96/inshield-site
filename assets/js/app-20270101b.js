@@ -55,6 +55,17 @@
     'ev.ph': ['دور في العربيات الكهربائية بس…', 'Search electric cars only…'],
     'ev.count': ['عربية كهربائية', 'electric cars'],
     'ev.none': ['مفيش عربية كهربائية بالاسم ده', 'No electric car matches that'],
+    /* Alt للصور اللي في index.html: النص بيتغيّر مع اللغة عن طريق data-i18n-alt. */
+    'alt.why1': ['حماية الشاشات والعدادات بفيلم TPU شفاف', 'Clear TPU protection for the screens and gauges'],
+    'alt.why2': ['حماية البيانو بلاك اللامع من الخدوش', 'Protecting the gloss piano black from scratches'],
+    'alt.why3': ['معالجة ذاتية للخدوش السطحية', 'Self-healing of light surface scratches'],
+    'alt.why4': ['قص مخصص لكل موديل على المقاس', 'Cut to fit every model'],
+    'alt.why5': ['ضمان خمس سنين على التركيب والخامة', 'Five-year warranty on the fitting and the film'],
+    'alt.why6': ['تركيب عند البيت في القاهرة والجيزة', 'Fitted at your home in Cairo and Giza'],
+    'alt.why7': ['فنيين متخصصين في التركيب', 'Technicians who specialise in fitting'],
+    'alt.slide1': ['إن شيلد — حماية داخلية للسيارات', 'InShield - interior protection for cars'],
+    'alt.slide2': ['شحن كيتات الحماية لكل محافظات مصر', 'Protection kits shipped to every governorate in Egypt'],
+    'alt.slide3': ['تركيب كيت الحماية قدام البيت', 'Fitting a protection kit at your door'],
     'ev.all': ['كل الماركات', 'All makes'],
     'ev.modelAll': ['كل الموديلات', 'All models'],
     'hero.eyebrow': ['كيتات حماية مقصوصة على مقاس عربيتك', 'Protection kits cut to your car\'s size'],
@@ -2457,8 +2468,11 @@
       if (!nb) return '<span class="bl is-empty" aria-hidden="true"></span>';
       return '<span class="bl is-empty has-name"><span class="bl-name" dir="ltr">' + esc(nb) + '</span></span>';
     }
+    /* alt اللوجو = اسم الماركة من الداتا، بلغة الصفحة نفسها. */
+    var bd = brandById[id];
+    var nm = bd ? (LANG === 'en' ? brandName(bd) : (bd.ar || bd.name)) : '';
     return '<span class="bl' + (L.plate === 'dark' ? ' is-dark' : '') + '">' +
-      '<img src="' + esc(L.file) + '" alt="" width="192" height="192" loading="eager" decoding="async">' +
+      '<img src="' + esc(L.file) + '" alt="' + esc(nm) + '" width="192" height="192" loading="eager" decoding="async">' +
       '</span>';
   }
 
@@ -5500,6 +5514,10 @@
     });
     [].forEach.call(document.querySelectorAll('[data-i18n-ph]'), function (el) {
       el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph')));
+    });
+    /* alt بيتغيّر مع اللغة: من غيره الإنجليزي كان بيقرا alt عربي. */
+    [].forEach.call(document.querySelectorAll('[data-i18n-alt]'), function (el) {
+      el.setAttribute('alt', t(el.getAttribute('data-i18n-alt')));
     });
     /* شرائح السلايدر بقت بيانات في slides.json، فالنصين (عربي/إنجليزي) جايين مع
        الشريحة نفسها بدل قاموس الترجمة. الإنجليزي لو فاضي، العربي بيفضل زي ما هو. */
