@@ -6069,13 +6069,13 @@
   var SERVICES = [
 { ar: 'سيارات', en: 'nav.brands', href: '#/models',
       m: '/assets/img/hero/car-1.jpg', d: '/assets/img/hero/car-1.jpg' },
-{ ar: 'سيارات كهربائية', en: 'ev.h', href: '#/electric',
+{ ar: 'كهربائية', en: 'ev.h', href: '#/electric',
       m: '/assets/img/hero/ev-m.jpg', d: '/assets/img/hero/ev-d.jpg' },
-{ ar: 'الشاشات والعدادات', en: 'hs6.h', href: '/screens',
+{ ar: 'شاشات وعدادات', en: 'hs6.h', href: '/screens',
       m: '/assets/img/hero/screens-tile2.webp', d: '/assets/img/hero/screens-tile2.webp' },
-{ ar: 'تركيب عند المنزل أو في الفرع', en: 'hs4.h', href: '#/models',
+{ ar: 'تركيب عند المنزل', en: 'hs4.h', href: '#/models',
       m: '/assets/img/hero/home-m.jpg', d: '/assets/img/hero/home-d.jpg' },
-{ ar: 'شحن لجميع المحافظات', en: 'hs3.h', href: '#/models',
+{ ar: 'شحن المحافظات', en: 'hs3.h', href: '#/models',
       m: '/assets/img/hero/ship-m.jpg', d: '/assets/img/hero/ship-d.jpg' }
   ];
 

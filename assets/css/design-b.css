@@ -1538,3 +1538,14 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
   .cat-grid .cat-tile{flex-basis:calc((100% - 32px)/5) !important;width:calc((100% - 32px)/5) !important}
   .cat-grid .cat-tile .cat-name{font-size:9px !important;padding:12px 2px 4px !important}
 }
+
+/* ٢ يناير: الاسم جوه الكارت على الصورة دايمًا — مفيش نص يطلع بره */
+#catGrid > *{overflow:hidden !important;position:relative !important}
+#catGrid > * .cat-name{position:absolute !important;inset:auto 0 0 0 !important;top:auto !important;
+  display:block !important;z-index:3 !important;max-height:100% !important;overflow:hidden !important;
+  margin:0 !important;padding:14px 3px 4px !important;font-size:9.5px !important;line-height:1.15 !important;
+  white-space:normal !important;text-align:center !important;color:#fff !important;
+  background:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,0)) !important}
+@media (max-width:760px){
+  #catGrid > * .cat-name{font-size:8.5px !important;padding:12px 2px 3px !important}
+}
