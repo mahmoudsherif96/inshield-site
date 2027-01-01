@@ -69,4 +69,12 @@
     new MutationObserver(function () { if (!busy) later(); })
       .observe(document.documentElement, { childList: true, subtree: true, characterData: true });
   } catch (e) {}
+  /* بعض النصوص بترسم متأخر (قاموس اللغة بيشتغل بعد التحميل)، والمراقب لوحده
+     ممكن يفوّت آخر رسم. بنعيد المحاولة كام مرة في أول ثواني الصفحة وبعدها نوقف. */
+  var tries = 0;
+  var iv = setInterval(function () {
+    tries++;
+    if (tries > 14) { clearInterval(iv); return; }
+    if (!busy) run();
+  }, 500);
 })();
