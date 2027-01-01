@@ -4232,6 +4232,11 @@ th{color:var(--muted);font-weight:600;position:sticky;top:0;background:#08170f}
   table.wtbl td[data-l=""]::before,table.mcards td[data-l=""]::before{display:none}
   table.wtbl td[data-l=""] a,table.wtbl td[data-l=""] button,table.mcards td[data-l=""] a,table.mcards td[data-l=""] button{margin:0 0 6px}
   table.mcards td input{width:100%!important;max-width:none}
+  /* الخانة اللي جواها إدخال + كلمة «اعرض»: الكلام كان بيتقص على الشمال لأن
+     الخانة كانت سطر واحد. بنسمح باللف ونخلي المحتوى ياخد عرضه. */
+  table.mcards td,table.wtbl td{flex-wrap:wrap}
+  table.mcards td > *,table.wtbl td > *{min-width:0;max-width:100%}
+  table.mcards td label,table.wtbl td label{flex:1 1 100%;margin-top:2px}
 }
 .toast{position:fixed;inset-inline:0;bottom:18px;display:flex;justify-content:center;pointer-events:none;z-index:9}
 .toast div{background:#0e2a19;border:1px solid var(--green);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;max-width:92vw}

@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { applyTextsHtml } from '../worker/texts.js';
 
 const ROOT = process.cwd();
 const OUT = process.argv[2] || 'dist';
@@ -102,6 +103,41 @@ function makeEnv(dist) {
   };
 }
 
+
+/* النصوص المنشورة (assets/data/texts.json) بتتطبق على الصفحة المولّدة، وبنحط
+   التعديلات مع الصفحة كـJSON عشان tx-override.js يرجّع يطبقها بعد أي رسم
+   بيعمله الجافاسكريبت (نصوص data-i18n بترجع لأصلها بعد التحميل). */
+const TEXTS = (() => {
+  try {
+    const f = path.join(DATA, 'texts.json');
+    if (!fs.existsSync(f)) return {};
+    const doc = JSON.parse(fs.readFileSync(f, 'utf8'));
+    return (doc && doc.items) || {};
+  } catch (e) { return {}; }
+})();
+function applyPageTexts(html, items) {
+  try {
+    const keys = Object.keys(items || {});
+    if (!keys.length) return html;
+    let out = applyTextsHtml(html, items);
+    const slim = {};
+    let bytes = 0;
+    for (const k of keys) {
+      const v = items[k];
+      if (typeof v !== 'string' || !v) continue;
+      bytes += k.length + v.length;
+      if (bytes > 240000) break;
+      slim[k] = v;
+    }
+    if (Object.keys(slim).length && out.indexOf('/assets/js/tx-override.js') === -1) {
+      const json = JSON.stringify(slim).replace(/<\//g, '<\\/');
+      out = out.replace('</body>', '<script id="txov" type="application/json">' + json + '</script>'
+        + '<script src="/assets/js/tx-override.js" defer></script></body>');
+    }
+    return out;
+  } catch (e) { return html; }
+}
+
 async function main() {
   const worker = (await import(pathToFileURL(path.join(ROOT, 'worker', 'index.js')).href)).default;
   /* رقم إصدار المحتوى الحالي: بيتقرا من الهيدر اللي الوركر بيحطه على الصفحات.
@@ -154,9 +190,13 @@ async function main() {
         const html = await res.text();
         if (!/<html[\s>]/i.test(html) || html.length < 2000) { failed++; failures.push([p + ' [' + lang + ']', 'short:' + html.length]); continue; }
         const marked = html.replace(/<head([^>]*)>/i, '<head$1><meta name="x-content-rev" content="' + REV + '">');
+        /* تعديلات النصوص المنشورة من اللوحة بتتطبق هنا على الملف النهائي.
+           كانت بتتحط على الطلب في الوركر، لكن صفحات كتير بتتخدم كملفات جاهزة
+           من الأصول فالوركر مش بيشوفها، فالتعديل ما كانش بيوصل للزائر. */
+        const withTexts = applyPageTexts(marked, TEXTS);
         const dest = path.join(OUT, '_pages', 'live', key + (lang === 'en' ? '-en' : '') + '.html');
         fs.mkdirSync(path.dirname(dest), { recursive: true });
-        fs.writeFileSync(dest, marked);
+        fs.writeFileSync(dest, withTexts);
         made++;
       }
       /* One flat file per page under _pages/, named after the path. It is NOT at the
