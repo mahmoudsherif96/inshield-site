@@ -30,7 +30,7 @@ const KV_FILES = {
      لينكات الفوتر. من غيرها الصفحات المولّدة كانت بتطلع بنسخة الكود، فأي نص
      بيتعدّل من اللوحة ما كانش بيبان على الصفحات اللي بتتخدم كملفات جاهزة. */
   'texts:v1': 'texts.json',
-  'pages:v1': 'pages.json',
+  'pages:v1': 'pages-text.json',
   'footGuide:v1': 'footer-guides.json'
 };
 
