@@ -8564,9 +8564,15 @@ const CONTACT_LINKS_JS = "(function(){var c=(window.INSHIELD_CONFIG||{}).contact
    لو العامل مش مربوط أو وقع، بنرمي خطأ عشان الخطة البديلة (صورة الشهادة
    المخزّنة) تشتغل زي الأول. */
 async function certWorker(env, path, init) {
-  if (!env.CERTS) throw new Error("عامل الشهادات مش مربوط");
+  if (!env.CERTS) throw new Error("certs-not-bound");
   const r = await env.CERTS.fetch("https://certs" + path, init);
-  if (!r.ok) throw new Error("عامل الشهادات: " + r.status);
+  if (!r.ok) {
+    /* رسالة العامل نفسه بتشرح السبب (اسم الملف الناقص أو الاستثناء)، فبناخدها
+       بدل ما نرمي رقم الحالة وبس. */
+    let body = '';
+    try { body = (await r.text()).slice(0, 220); } catch (e) { body = ''; }
+    throw new Error("certs " + r.status + " " + body);
+  }
   return r;
 }
 
