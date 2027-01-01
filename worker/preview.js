@@ -59,6 +59,8 @@ export const PV_PARTS = {
      فالمعاينة بتقرا مفتاح المسودة مكان المنشور وقت الطلب ده بس. */
   sections: { swap: ['sections:v1', 'sections:draft'] },
   banners: { swap: ['banners:v1', 'banners:draft'] },
+  /* قبل/بعد: نفس فكرة البانرات — المسودة مفتاح لوحدها. */
+  beforeafter: { swap: ['beforeafter:v1', 'beforeafter:draft'] },
   seo: { swap: ['seo:v1', 'seo:draft'] },
   prices: { swap: ['prices:v1', 'prices:draft'] },
   /* الكتالوج: المسودة قايمة موديلات جديدة بس، مش نسخة كاملة من المنشور،

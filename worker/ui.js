@@ -2943,7 +2943,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={zina:'شكل الموقع',prices:'الأسعار',stock:'المخزون',bookform:'خانات فورم الحجز',orders:'الطلبات',stats:'أرقام الموقع',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الصالون',gallery:'سابقة الأعمال',slides:'الشرائح اللي بتتقلب',banners:'الإعلانات في الصفحات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'كلام الموقع',texts2:'كلام الصفحات',warranty:'الضمان',seo:'ظهور الموقع في جوجل',users:'الناس اللي بتدخل البانل',settings:'أقسام الموقع',index:'فهرس الموقع',system:'إعدادات متقدمة',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'تليفونات ولينكات التواصل',chrome:'القائمة وروابط الفوتر',notlisted:'فورم «العربية مش موجودة»',popup:'بوب أب الخصم',occasions:'الزينة — المناسبات',shape:'شكل الموقع',shipping:'محافظات الشحن',install:'مناطق التركيب'};
+var AREA_LABEL={zina:'شكل الموقع',prices:'الأسعار',stock:'المخزون',bookform:'خانات فورم الحجز',orders:'الطلبات',stats:'أرقام الموقع',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الصالون',gallery:'سابقة الأعمال',slides:'الشرائح اللي بتتقلب',banners:'الإعلانات في الصفحات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'كلام الموقع',texts2:'كلام الصفحات',warranty:'الضمان',seo:'ظهور الموقع في جوجل',users:'الناس اللي بتدخل البانل',settings:'أقسام الموقع',index:'فهرس الموقع',system:'إعدادات متقدمة',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'تليفونات ولينكات التواصل',chrome:'القائمة وروابط الفوتر',notlisted:'فورم «العربية مش موجودة»',popup:'بوب أب الخصم',occasions:'الزينة — المناسبات',beforeafter:'قبل/بعد',shape:'شكل الموقع',shipping:'محافظات الشحن',install:'مناطق التركيب'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -3409,9 +3409,148 @@ document.getElementById('sesave').addEventListener('click',async function(){
   loadSections();
 });
 
+/* ---------- قبل/بعد ---------- */
+var BA={items:[],services:[],pages:[],edit:null,file1:'',file2:''};
+async function loadBa(){
+  var j;try{j=await api('beforeafter');}catch(e){j=null;}
+  var box=document.getElementById('balist');
+  if(!j||!j.ok){if(box)box.innerHTML='<p class="muted">مش قادر أقرا قبل/بعد دلوقتي</p>';return;}
+  BA.items=j.items||[];BA.services=j.services||[];
+  var sv=document.getElementById('baservice');
+  if(sv&&!sv.options.length)sv.innerHTML=BA.services.map(function(s){return '<option value="'+h(s.id)+'">'+h(s.ar)+'</option>';}).join('');
+  loadBaPages();
+  paintBa();
+}
+async function loadBaPages(){
+  var pg=document.getElementById('bapage');if(!pg)return;
+  if(!BA.pages.length){
+    try{
+      var r=await fetch('/assets/data/search-index.json',{cache:'force-cache'});
+      var rows=await r.json();
+      BA.pages=(rows||[]).map(function(x){return {path:String(x[0]||''),label:((x[1]||'')+' '+(x[3]||'')+' '+(x[4]||'')).trim()};});
+    }catch(e){BA.pages=[];}
+  }
+  var keep=pg.value;
+  pg.innerHTML='<option value="/material">صفحة الفيلم (/material)</option>'+BA.pages.map(function(p){
+    return '<option value="'+h(p.path)+'">'+h(p.label||p.path)+'</option>';
+  }).join('');
+  if(keep)pg.value=keep;
+}
+function baPageLabel(path){
+  if(path==='/material')return 'صفحة الفيلم';
+  for(var i=0;i<BA.pages.length;i++)if(BA.pages[i].path===path)return BA.pages[i].label;
+  return path||'—';
+}
+function baSvcAr(id){
+  for(var i=0;i<BA.services.length;i++)if(BA.services[i].id===id)return BA.services[i].ar;
+  return id;
+}
+function paintBa(){
+  var l=document.getElementById('balist');if(!l)return;
+  if(!BA.items.length){l.innerHTML='<p class="muted">مفيش صور قبل/بعد لسه. أول عنصر تنشره هو اللي بيطلّع السكشن على الموقع.</p>';return;}
+  l.innerHTML=BA.items.map(function(it,i){
+    return '<div class="srow" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line2)">'+
+      '<div style="display:flex;gap:8px;align-items:center;min-width:0">'+
+      '<img src="/assets/img/banners/'+h(it.before)+'" alt="" style="width:64px;height:44px;object-fit:cover;border-radius:6px">'+
+      '<img src="/assets/img/banners/'+h(it.after)+'" alt="" style="width:64px;height:44px;object-fit:cover;border-radius:6px">'+
+      '<div style="min-width:0"><b style="display:block">'+h(it.capAr||baSvcAr(it.service))+'</b>'+
+      '<span class="muted" style="font-size:12px">'+h(baPageLabel(it.path))+' · '+h(baSvcAr(it.service))+' · '+(it.on?'شغّال':'مقفول')+'</span></div></div>'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
+      '<button class="ghost" data-batoggle="'+i+'" type="button">'+(it.on?'اقفله':'شغّله')+'</button>'+
+      '<button class="ghost" data-baedit="'+i+'" type="button">تعديل</button>'+
+      '<button class="ghost" data-badel="'+i+'" type="button">حذف</button></div></div>';
+  }).join('');
+  [].forEach.call(l.querySelectorAll('[data-batoggle]'),function(b){b.addEventListener('click',async function(){
+    var it=Object.assign({},BA.items[+b.getAttribute('data-batoggle')]);it.on=!it.on;
+    var j;try{j=await api('beforeafter/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({item:it})});}catch(e){j=null;}
+    if(!j||!j.ok){toast((j&&j.error)||'مش عارف أحفظ');return;}
+    loadBa();
+  });});
+  [].forEach.call(l.querySelectorAll('[data-baedit]'),function(b){b.addEventListener('click',function(){
+    var it=BA.items[+b.getAttribute('data-baedit')];if(!it)return;
+    BA.edit=it;BA.file1=it.before;BA.file2=it.after;
+    document.getElementById('bapage').value=it.path||'/material';
+    document.getElementById('baservice').value=it.service||'piano';
+    document.getElementById('bacapar').value=it.capAr||'';
+    document.getElementById('bacapen').value=it.capEn||'';
+    document.getElementById('baorder').value=it.order||0;
+    document.getElementById('baon').checked=it.on!==false;
+    var p1=document.getElementById('baprev1'),p2=document.getElementById('baprev2');
+    p1.src='/assets/img/banners/'+it.before;p1.hidden=false;
+    p2.src='/assets/img/banners/'+it.after;p2.hidden=false;
+    document.getElementById('bacancel').hidden=false;
+    document.getElementById('bapage').scrollIntoView({block:'center'});
+  });});
+  [].forEach.call(l.querySelectorAll('[data-badel]'),function(b){b.addEventListener('click',async function(){
+    if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='متأكد؟';setTimeout(function(){if(b.isConnected){b.dataset.armed='0';b.textContent='حذف';}},4000);return;}
+    var j;try{j=await api('beforeafter/delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:BA.items[+b.getAttribute('data-badel')].id})});}catch(e){j=null;}
+    if(!j||!j.ok){toast((j&&j.error)||'الحذف فشل');return;}
+    loadBa();
+  });});
+}
+function baUpload(n){
+  var f=document.getElementById(n===1?'bafile1':'bafile2').files&&document.getElementById(n===1?'bafile1':'bafile2').files[0];
+  if(!f)return;
+  var busy=document.getElementById('babusy'),err=document.getElementById('baerr');
+  err.textContent='';
+  var mb=Math.round(f.size/1048576*10)/10;
+  if(f.size>6*1048576){err.textContent='الصورة '+mb+' ميجا، والمسموح ٦ ميجا. صغّرها وجرّب تاني.';return;}
+  var x=new XMLHttpRequest();
+  x.open('POST','/api/admin/upload?dest=banner');
+  x.setRequestHeader('x-inshield','1');
+  x.setRequestHeader('content-type',f.type||'image/jpeg');
+  x.upload.onprogress=function(e){if(e.lengthComputable){busy.textContent='برفع الصورة… '+Math.round(e.loaded*100/e.total)+'%';}}
+  x.onload=function(){
+    busy.textContent='';
+    var j=null;try{j=JSON.parse(x.responseText);}catch(e2){}
+    if(!j||!j.ok){err.textContent=(j&&j.error)||('الرفع فشل ('+x.status+')');return;}
+    if(n===1)BA.file1=j.file;else BA.file2=j.file;
+    var pv=document.getElementById(n===1?'baprev1':'baprev2');
+    pv.src=j.url;pv.hidden=false;
+  };
+  x.onerror=function(){busy.textContent='';err.textContent='الرفع فشل — اتأكد من النت وجرّب تاني.';};
+  busy.textContent='برفع الصورة… 0%';
+  x.send(f);
+}
+document.getElementById('badrop1').addEventListener('click',function(){document.getElementById('bafile1').click();});
+document.getElementById('badrop2').addEventListener('click',function(){document.getElementById('bafile2').click();});
+document.getElementById('bafile1').addEventListener('change',function(){baUpload(1);});
+document.getElementById('bafile2').addEventListener('change',function(){baUpload(2);});
+document.getElementById('bacancel').addEventListener('click',function(){
+  BA.edit=null;BA.file1='';BA.file2='';
+  document.getElementById('bacapar').value='';document.getElementById('bacapen').value='';
+  document.getElementById('baorder').value=0;document.getElementById('baon').checked=true;
+  document.getElementById('bapage').value='/material';document.getElementById('baservice').value='piano';
+  document.getElementById('baprev1').hidden=true;document.getElementById('baprev2').hidden=true;
+  document.getElementById('bafile1').value='';document.getElementById('bafile2').value='';
+  this.hidden=true;document.getElementById('baerr').textContent='';
+});
+document.getElementById('basave').addEventListener('click',async function(){
+  var err=document.getElementById('baerr'),busy=document.getElementById('babusy');
+  err.textContent='';
+  if(!BA.file1){err.textContent='ارفع صورة «قبل» الأول.';return;}
+  if(!BA.file2){err.textContent='ارفع صورة «بعد» الأول.';return;}
+  var item={id:BA.edit?BA.edit.id:undefined,
+    path:document.getElementById('bapage').value,
+    service:document.getElementById('baservice').value,
+    before:BA.file1,after:BA.file2,
+    capAr:document.getElementById('bacapar').value.trim(),
+    capEn:document.getElementById('bacapen').value.trim(),
+    order:Number(document.getElementById('baorder').value)||0,
+    on:document.getElementById('baon').checked};
+  busy.textContent='بحفظ…';
+  var j;try{j=await api('beforeafter/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({item:item})});}catch(e){j=null;}
+  busy.textContent='';
+  if(!j||!j.ok){err.textContent=(j&&j.error)||'الحفظ فشل';return;}
+  toast(BA.edit?'العنصر اتحدّث':'العنصر اتضاف — انشره عشان يظهر على الموقع');
+  document.getElementById('bacancel').click();
+  loadBa();
+});
+
 function showArea(id){
   if(id==='numbers'||id==='stats')loadNumbers();
   if(id==='banners')loadBanners();
+  if(id==='beforeafter')loadBa();
   if(id==='sections')loadSections();
   if(id==='pagetext'&&!PT.loaded)loadPageText('privacy');
   if(id==='cars'){loadPrices();loadCatalogue();}
@@ -3438,7 +3577,7 @@ var ROOMS=[
   {id:'stock',name:'المخزون',desc:'مخزون الرولات: الطول اللي جه، اللي اتصرف، والباقي',areas:['stock']},
   {id:'cars',name:'العربيات والأسعار',desc:'الكتالوج والأسعار والماركات وقطع الكيت وصور الصالون، وفورم «العربية مش موجودة»',areas:['cars','prices','notlisted','brands','pieces','photos']},
   {id:'site',name:'كلام الموقع وصفحاته',desc:'أقسام الموقع، وكلام كل صفحة، والقائمة اللي فوق، وروابط الفوتر، وتليفونات ولينكات التواصل، وبوب أب الخصم',areas:['settings','texts','texts2','chrome','sitedata','home','index']},
-  {id:'media',name:'الصور والشرائح',desc:'الشرائح اللي بتتقلب، والإعلانات، وسابقة الأعمال، والتقييمات',areas:['slides','banners','gallery','reviews','faq','featured']},
+  {id:'media',name:'الصور والشرائح',desc:'الشرائح اللي بتتقلب، والإعلانات، وسابقة الأعمال، والتقييمات',areas:['slides','banners','beforeafter','gallery','reviews','faq','featured']},
   {id:'look',name:'شكل الموقع',desc:'الألوان والخطوط والمسافات واستدارة الكروت وأحجام الخط',areas:['zina']},
   {id:'occ',name:'الزينة والمناسبات',desc:'تزين الموقع لمناسبة بتاريخها، وبوب أب الخصم',areas:['occasions','popup']},
   {id:'ship',name:'الشحن والتركيب',desc:'محافظات الشحن، ومناطق التركيب عند البيت',areas:['shipping','install']},
@@ -5140,6 +5279,35 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div class="list" id="blist" style="margin-top:14px"></div>
     </section>
   </div>
+  <div class="area" data-area="beforeafter">
+    <section class="card" data-perm="beforeafter.edit,beforeafter.publish">
+      <h2>قبل/بعد</h2>
+      <p class="muted" style="margin:0 0 10px">صورتين لنفس العربية: قبل الحماية وبعدها. السكشن بيظهر على الموقع أول ما تنشر أول عنصر — ولو مفيش عناصر منشورة مش بيظهر خالص، مش بلوك فاضي. خلي الصورتين بنفس المقاس والزاوية.</p>
+      <div class="row g2">
+        <div><label>صورة «قبل»</label><div class="drop2" id="badrop1">دوس واختار الصورة<input id="bafile1" type="file" accept="image/*" hidden></div><img id="baprev1" alt="" hidden style="width:100%;max-width:280px;border-radius:10px;margin-top:8px;display:block"></div>
+        <div><label>صورة «بعد»</label><div class="drop2" id="badrop2">دوس واختار الصورة<input id="bafile2" type="file" accept="image/*" hidden></div><img id="baprev2" alt="" hidden style="width:100%;max-width:280px;border-radius:10px;margin-top:8px;display:block"></div>
+      </div>
+      <div class="row g2" style="margin-top:8px">
+        <div><label for="bapage">بيظهر في</label><select id="bapage"><option value="/material">صفحة الفيلم (/material)</option></select></div>
+        <div><label for="baservice">الخدمة</label><select id="baservice"></select></div>
+      </div>
+      <div class="row g2" style="margin-top:8px">
+        <div><label for="bacapar">كابشن بالعربي (اختياري)</label><input id="bacapar" maxlength="140" placeholder="مثال: بيانو بلاك كونسول بي إم دبليو X3"></div>
+        <div><label for="bacapen">Caption in English (اختياري)</label><input id="bacapen" maxlength="140" dir="ltr"></div>
+      </div>
+      <div class="row g2" style="margin-top:8px">
+        <div><label for="baorder">الترتيب (الأصغر الأول)</label><input id="baorder" type="number" value="0" dir="ltr"></div>
+        <div><label style="display:flex;gap:8px;align-items:center;margin-top:26px"><input id="baon" type="checkbox" checked style="width:auto"> شغّال</label></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px">
+        <button class="primary" id="basave" type="button">احفظ في المسودة</button>
+        <button class="ghost" id="bacancel" type="button" hidden>إلغاء التعديل</button>
+        <span class="muted" id="babusy"></span>
+      </div>
+      <p class="err" id="baerr"></p>
+      <div class="list" id="balist" style="margin-top:14px"></div>
+    </section>
+  </div>
   <div class="area" data-area="system">
     <section class="card" data-perm="team.manage">
       <h2>النظام</h2>
@@ -6268,6 +6436,7 @@ export const PARTS_JS = String.raw`(function(){
     {id:'sitedata',label:'بيانات الموقع',area:'sitedata',path:'/',pub:'site-data/publish'},
     {id:'sections',label:'الأقسام',area:'settings',path:'/',pub:'sections/publish'},
     {id:'banners',label:'البانرات',area:'banners',path:'/',pub:'banners/publish'},
+    {id:'beforeafter',label:'قبل/بعد',area:'beforeafter',path:'/material',pub:'beforeafter/publish'},
     {id:'seo',label:'السيو (عناوين وأوصاف الصفحات)',area:'seo',path:'/',pub:'seo/publish'},
     {id:'cars',label:'الكتالوج والموديلات',area:'cars',path:'/models',pub:''},
     {id:'shipping',label:'محافظات الشحن',area:'shipping',path:'/book',pub:'shipping/publish'},
@@ -6347,7 +6516,7 @@ export const PARTS_JS = String.raw`(function(){
      قبل كده كان في ٣ شاشات بس، والزرار كان مدفون تحت الفورم في الباقي. */
   var BARS=[['slides','slides','/'],['faq','faq','/#faq'],['gallery','gallery','/work'],['brands','brands','/brands'],
     ['reviews','reviews','/#reviews'],['featured','featured','/electric'],
-    ['texts','texts','/'],['sitedata','sitedata','/'],['settings','sections','/'],['banners','banners','/'],['seo','seo','/'],['prices','prices','/models'],['shipping','shipping','/book'],['install','install','/book'],['chrome','chrome','/'],['notlisted','notlisted','/search'],['popup','popup','/'],['occasions','occasions','/']];
+    ['texts','texts','/'],['sitedata','sitedata','/'],['settings','sections','/'],['banners','banners','/'],['beforeafter','beforeafter','/material'],['seo','seo','/'],['prices','prices','/models'],['shipping','shipping','/book'],['install','install','/book'],['chrome','chrome','/'],['notlisted','notlisted','/search'],['popup','popup','/'],['occasions','occasions','/']];
   BARS.forEach(function(b){
     var area=document.querySelector('.area[data-area="'+b[0]+'"]');
     if(!area)return;

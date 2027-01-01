@@ -29,6 +29,7 @@ import { shippedBrands, validateBrands, applyBrands, applyBrandMarks, validateMa
 import { FONT_FAMILIES, FONT_WEIGHTS, FONT_LINES, FONT_SCALE_MIN, FONT_SCALE_MAX, FONT_DEFAULT, normalizeFonts, fontsFromDoc, fontsCss } from './fonts.js';
 import { GUIDES, GUIDE_PATHS } from './guides.js';
 import { commitFiles, ghHeaders } from './commit.js';
+import { BA_SERVICES, baClean, injectBeforeAfter } from './beforeafter.js';
 import { withTexts, textsApi, readTextPreview } from './texts.js';
 import { pagesApi, rootInner as pgRootInner, PAGE_DEFS, pageMetaOverrides, readImageOverrides, guideMapFor } from './pages.js';
 import { siteApi, withSiteData, readSiteLive } from './sitedata.js';
@@ -146,6 +147,8 @@ export const PERMS = [
   { id: 'sections.publish', ar: 'نشر الأقسام', desc: 'ينشر تعديلات الأقسام على الموقع.', ownerOnly: true },
   { id: 'banners.edit', ar: 'البانرات', desc: 'يضيف بانر، ويغيّر صورته ولينكه ومكانه ونطاقه، ويشغّله أو يوقفه.' },
   { id: 'banners.publish', ar: 'نشر البانرات', desc: 'ينشر البانرات على الموقع، والمفتاح الواحد اللي بيطفي كل البانرات مرة واحدة.', ownerOnly: true },
+  { id: 'beforeafter.edit', ar: 'قبل/بعد', desc: 'يرفع صور قبل وبعد لنفس العربية، ويربطها بصفحة العربية أو بصفحة الفيلم، ويكتب الكابشن بالعربي والإنجليزي.' },
+  { id: 'beforeafter.publish', ar: 'نشر قبل/بعد', desc: 'ينشر صور قبل/بعد على الموقع، ويشيل أي واحدة منها.', ownerOnly: true },
   { id: 'cars.add', ar: 'إضافة عربية أو ماركة', desc: 'يضيف عربية جديدة أو ماركة جديدة، وتفضل مسودة لحد ما حد ينشرها.' },
   { id: 'cars.edit', ar: 'تعديل بيانات عربية أو ماركة', desc: 'يغيّر اسم عربية موجودة أو ماركة موجودة، وعنوانها وسنينها وفئاتها.' },
   { id: 'cars.remove', ar: 'شيل عربية أو ماركة', desc: 'يشيل عربية أو ماركة من الموقع. الشيل بيفضل في المسودة الأول، والرجوع عنه دوسة واحدة.' },
@@ -205,7 +208,7 @@ export const ROUTE_PERMS = {
   'POST brands/add': ['cars.add'],
   'POST models/delete': ['cars.remove'],
   'POST models': ['cars.add'],
-  'POST upload': ['cars.add', 'cars.media', 'cars.pieces', 'slider.edit', 'gallery.edit', 'brands.edit', 'theme.edit'],
+  'POST upload': ['cars.add', 'cars.media', 'cars.pieces', 'slider.edit', 'gallery.edit', 'brands.edit', 'theme.edit', 'beforeafter.edit'],
   'GET logo': ['theme.edit', 'theme.publish'],
   'POST logo': ['theme.edit'],
   'POST logo/reset': ['theme.edit'],
@@ -273,7 +276,7 @@ export const ROUTE_PERMS = {
   'POST texts/preview': ['texts.edit'],
   'POST texts/discard': ['texts.edit'],
   /* معاينة قبل النشر: توكن مؤقت بيعرض المسودة لصاحب الموقع بس */
-  'POST preview/mint': ['slides.edit', 'faq.edit', 'gallery.edit', 'brands.edit', 'reviews.edit', 'featured.edit', 'theme.edit', 'fonts.edit', 'sections.edit', 'banners.edit', 'seo.edit'],
+  'POST preview/mint': ['slides.edit', 'faq.edit', 'gallery.edit', 'brands.edit', 'reviews.edit', 'featured.edit', 'theme.edit', 'fonts.edit', 'sections.edit', 'banners.edit', 'seo.edit', 'beforeafter.edit'],
   /* شاشة أجزاء الموقع: حالة كل جزء (فيه مسودة ولا لأ) */
   'GET parts': [],
   /* بيانات الموقع: الأرقام والروابط واللوجو */
@@ -344,6 +347,11 @@ export const ROUTE_PERMS = {
   'POST banners/off': ['banners.publish'],
   'POST banners/publish': ['banners.publish'],
   'POST banners/discard': ['banners.edit'],
+  'GET beforeafter': ['beforeafter.edit', 'beforeafter.publish'],
+  'POST beforeafter/save': ['beforeafter.edit'],
+  'POST beforeafter/delete': ['beforeafter.edit'],
+  'POST beforeafter/publish': ['beforeafter.publish'],
+  'POST beforeafter/discard': ['beforeafter.edit'],
   'GET sheet': ['cars.pieces', 'cars.edit'],
   'POST sheet': ['cars.pieces', 'cars.edit'],
   'GET gallery': ['gallery.edit', 'gallery.publish'],
@@ -1734,6 +1742,7 @@ const BANNER_PAGES = [
   ['/guides/which-kit-fits', 'دليل: كيت عربيتك'], ['/privacy', 'سياسة الخصوصية'], ['/terms', 'الشروط والأحكام']
 ];
 let BANNER_DOC = null;
+let BA_DOC = null;
 let CHROME_DOC = null;
   /* ---------- فحص الضمان للعميل ----------
      العميل بيكتب رقم لوحته أو تليفونه، وبيشوف سجله هو بس. الشروط:
@@ -1866,6 +1875,10 @@ async function partPublishDoc(env, part, doc) {
   return doc;
 }
 
+async function readBeforeAfter(env) {
+  try { const d = await kvJson(env, 'beforeafter:v1'); return d && Array.isArray(d.items) ? d : { version: 1, items: [] }; }
+  catch (e) { return { version: 1, items: [] }; }
+}
 async function readBanners(env) {
   try { const d = await kvJson(env, 'banners:v1'); return d && Array.isArray(d.items) ? d : { version: 1, allOff: false, items: [] }; }
   catch (e) { return { version: 1, allOff: false, items: [] }; }
@@ -3716,6 +3729,7 @@ async function withSeoStatic(env, request, res) {
 
 async function homePage(env, request, path, memo) {
   BANNER_DOC = await readBanners(env);
+  try { BA_DOC = await readBeforeAfter(env); } catch (e) { BA_DOC = null; }
   SECTION_DOC = await readSections(env);
   try { CHROME_DOC = await readChromeLive(env); } catch (e) { CHROME_DOC = null; }
   const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString()));
@@ -5291,6 +5305,66 @@ async function apiInner(request, env, url, ctx) {
     return jsonResp({ ok: true, items: live.items || [], allOff: !!live.allOff, hasDraft: false });
   }
 
+  /* ---- قبل/بعد ----
+     العنصر = صورتين لنفس العربية + ربط بصفحة + كابشن بالعربي والإنجليزي + مفتاح
+     تشغيل. الحفظ في مسودة، والنشر هو اللي بيطلعه على الموقع. */
+  if (path === 'beforeafter' && method === 'GET') {
+    const shipped = baClean(await readBeforeAfter(env));
+    const bdraft = await kvJson(env, partDraftKey('beforeafter'));
+    const bhas = !!(bdraft && Array.isArray(bdraft.items));
+    const doc = bhas ? baClean(bdraft) : shipped;
+    return jsonResp({
+      ok: true, services: BA_SERVICES, items: doc.items || [],
+      hasDraft: bhas, differs: bhas && canonJson(doc.items) !== canonJson(shipped.items),
+      draftUpdatedAt: (bdraft && bdraft.updatedAt) || null
+    });
+  }
+  if (path === 'beforeafter/save' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const it = (body && body.item) || {};
+    const doc = await partDraftDoc(env, 'beforeafter', baClean(await readBeforeAfter(env)));
+    if (!String(it.before || '')) return jsonResp({ ok: false, error: 'ارفع صورة «قبل» الأول' }, 400);
+    if (!String(it.after || '')) return jsonResp({ ok: false, error: 'ارفع صورة «بعد» الأول' }, 400);
+    const rec = baCleanItem(it);
+    if (!rec) return jsonResp({ ok: false, error: 'الصور مش مقروءة — ارفعهم تاني' }, 400);
+    const target = String(it.id || '');
+    const prev = (doc.items || []).filter(function (x) { return x.id === rec.id || (target && x.id === target); })[0];
+    if (prev) { rec.id = prev.id; rec.at = prev.at; rec.onAt = rec.on ? (prev.onAt || new Date().toISOString()) : null; }
+    const next = (doc.items || []).filter(function (x) { return x.id !== rec.id; });
+    next.push(rec);
+    doc.items = next;
+    await partDraftSave(env, 'beforeafter', doc);
+    const clean = baClean(doc);
+    return jsonResp({ ok: true, item: rec, items: clean.items, hasDraft: true });
+  }
+  if (path === 'beforeafter/delete' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    const id = String((body && body.id) || '');
+    const doc = await partDraftDoc(env, 'beforeafter', baClean(await readBeforeAfter(env)));
+    doc.items = (doc.items || []).filter(function (x) { return x.id !== id; });
+    await partDraftSave(env, 'beforeafter', doc);
+    return jsonResp({ ok: true, items: baClean(doc).items, hasDraft: true });
+  }
+  if (path === 'beforeafter/publish' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const draft = await kvJson(env, partDraftKey('beforeafter'));
+    if (!draft || !Array.isArray(draft.items)) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة تنشرها' }, 400);
+    const clean = baClean(draft);
+    const live = await partPublishDoc(env, 'beforeafter', clean);
+    BA_DOC = live;
+    auditAdd(env, 'beforeafter/publish', 'نشر صور قبل/بعد من اللوحة');
+    return jsonResp({ ok: true, items: live.items || [], publishedAt: new Date().toISOString() });
+  }
+  if (path === 'beforeafter/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete(partDraftKey('beforeafter'));
+    const live = baClean(await readBeforeAfter(env));
+    return jsonResp({ ok: true, items: live.items || [], hasDraft: false });
+  }
+
   if (path === 'numbers' && method === 'GET') {
     const cat = await assetJson(env, request, '/assets/data/catalogue.json').catch(function () { return null; });
     const manDoc = await assetJson(env, request, '/assets/data/pages-manifest.json').catch(function () { return null; });
@@ -5791,6 +5865,7 @@ async function apiInner(request, env, url, ctx) {
       { id: 'sitedata', label: 'بيانات الموقع', area: 'sitedata', path: '/', pub: 'site-data/publish', draft: 'site:draft' },
       { id: 'sections', label: 'الأقسام', area: 'settings', path: '/', pub: 'sections/publish', draft: 'sections:draft' },
       { id: 'banners', label: 'البانرات', area: 'banners', path: '/', pub: 'banners/publish', draft: 'banners:draft' },
+      { id: 'beforeafter', label: 'قبل/بعد', area: 'beforeafter', path: '/material', pub: 'beforeafter/publish', draft: 'beforeafter:draft' },
       { id: 'seo', label: 'السيو', area: 'seo', path: '/', pub: 'seo/publish', draft: 'seo:draft' },
       { id: 'cars', label: 'الكتالوج والموديلات', area: 'cars', path: '/models', pub: 'publish', draft: 'draft:v1' },
       { id: 'prices', label: 'الأسعار', area: 'prices', path: '/models', pub: 'prices/publish', draft: 'prices:draft' }
@@ -7665,6 +7740,8 @@ function injectHead(html, head, canonical, noindex) {
   let headPath = '/';
   try { headPath = new URL(canonical).pathname; } catch (e) {}
   try { html = injectBanners(html, headPath); } catch (e) {}
+  /* قبل/بعد: سكشن مستقل بيظهر على صفحة العربية وصفحة الفيلم بس، ومش بيطلع خالص لو مفيش صور منشورة. */
+  try { html = injectBeforeAfter(html, headPath, BA_DOC, false); } catch (e) {}
   /* القائمة وروابط الفوتر من اللوحة (لو اتنشرت). */
   try { html = withChrome(html, CHROME_DOC); } catch (e) {}
   /* تعديلات السيو اللي من اللوحة بتغلب اللي الكود بيحسبه. */
@@ -7815,6 +7892,7 @@ async function serveRoute(env, request, url, memo) {
     }
   }
   BANNER_DOC = await readBanners(env);
+  try { BA_DOC = await readBeforeAfter(env); } catch (e) { BA_DOC = null; }
   SECTION_DOC = await readSections(env);
   try { CHROME_DOC = await readChromeLive(env); } catch (e) { CHROME_DOC = null; }
   try { SEO_DOC = await seoRead(env); TRACK_HOSTS = trackHosts(SEO_DOC.track); } catch (e) { SEO_DOC = emptySeo(); TRACK_HOSTS = []; }
@@ -7967,6 +8045,7 @@ async function guidePage(env, request, url, path) {
     if (gMeta.descEn) g.descEn = gMeta.descEn;
   }
   BANNER_DOC = await readBanners(env);
+  try { BA_DOC = await readBeforeAfter(env); } catch (e) { BA_DOC = null; }
   SECTION_DOC = await readSections(env);
   try { CHROME_DOC = await readChromeLive(env); } catch (e) { CHROME_DOC = null; }
   const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString(), { headers: request.headers }));
