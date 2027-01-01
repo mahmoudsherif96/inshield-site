@@ -1230,7 +1230,7 @@ async function contentRev(env) {
   if (cache) {
     try {
       const hit = await cache.match(key);
-      if (hit) { const t = (await hit.text()).trim(); if (t) return t; }
+      if (hit) { const t = (await hit.text()).trim(); if (t) { SITE_KVREV = { v: t, at: Date.now() }; return t; } }
     } catch (e) {}
   }
   let v = SITE_KVREV.v;
