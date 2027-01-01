@@ -264,8 +264,16 @@ export function blocksOf(rootInner, enMap) {
 }
 
 /* تطبيق الفروق على شجرة الصفحة. بيرجّع HTML الداخل بتاع الجذر. */
-export function applyOps(rootInner, ops) {
+export function applyOps(rootInner, ops, opts) {
   const o = ops || {};
+  /* لغة الزائر: لو إنجليزي وفيه نص إنجليزي مكتوب في البانل بنستخدمه، وإلا العربي
+     زي ما هو. الخانة الفاضية = مفيش تغيير. */
+  const wantEn = !!(opts && opts.lang === 'en');
+  const pickText = function (t) {
+    if (!t) return '';
+    if (wantEn && typeof t.en === 'string' && t.en.trim()) return t.en;
+    return typeof t.ar === 'string' ? t.ar : '';
+  };
   const text = o.text || {};
   const order = o.order || {};
   const del = {};
@@ -285,6 +293,7 @@ export function applyOps(rootInner, ops) {
       if (del[n._id]) { pushAdds(out, n._id); continue; }
       if (isLeaf(n)) {
         const t = text[n._id];
+        const chosen = t ? pickText(t) : '';
         if (t && typeof t.ar === 'string') {
           const cur = blockText(n).trim();
           const base = String(t.base == null ? '' : t.base).trim();
@@ -294,11 +303,11 @@ export function applyOps(rootInner, ops) {
             const attrs = Object.assign({}, n.attrs);
             delete attrs['data-i18n'];
             delete attrs['data-i18n-html'];
-            attrs['data-ar'] = t.ar;
+            attrs['data-ar'] = typeof t.ar === 'string' ? t.ar : '';
             attrs['data-en'] = typeof t.en === 'string' ? t.en : '';
             attrs['data-pgt'] = '1';
             n.attrs = attrs;
-            n.children = t.ar.trim() ? [{ type: 'raw', html: inlineHtml(t.ar) }] : [];
+            n.children = chosen.trim() ? [{ type: 'raw', html: inlineHtml(chosen) }] : [];
           }
         }
         out.push(n);
@@ -337,11 +346,12 @@ export function applyOps(rootInner, ops) {
     for (const a of list) {
       const tag = String(a.tag || 'p').toLowerCase();
       const okTag = ['p', 'h2', 'h3', 'li'].indexOf(tag) > -1 ? tag : 'p';
+      const addTxt = wantEn && String(a.en || '').trim() ? String(a.en) : String(a.ar || '');
       const node = {
         type: 'el',
         tag: okTag,
         attrs: { 'data-ar': String(a.ar || ''), 'data-en': String(a.en || ''), 'data-pgt': '1' },
-        children: String(a.ar || '').trim() ? [{ type: 'raw', html: inlineHtml(a.ar) }] : []
+        children: addTxt.trim() ? [{ type: 'raw', html: inlineHtml(addTxt) }] : []
       };
       out.push(node);
     }
@@ -538,7 +548,9 @@ export async function applyPageBlocks(env, request, html) {
       const inner = rootInner(out, def.key);
       if (inner == null) continue;
       let next;
-      try { next = applyOps(inner, ops); } catch (e) { next = null; }
+      let lang = 'ar';
+      try { lang = /(?:^|;\s*)inshield_lang=en(?:;|$)/.test(request.headers.get('cookie') || '') ? 'en' : 'ar'; } catch (e) { lang = 'ar'; }
+      try { next = applyOps(inner, ops, { lang: lang }); } catch (e) { next = null; }
       if (next == null) continue;
       out = replaceRootInner(out, def.key, next);
     }
