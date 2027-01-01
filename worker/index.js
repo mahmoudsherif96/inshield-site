@@ -1175,6 +1175,8 @@ async function bumpContentRev(env) {
     const cur = parseInt(raw, 10);
     const next = (Number.isFinite(cur) && cur > 0 ? cur : 0) + 1;
     await env.CATALOGUE_KV.put('content:rev', String(next));
+    /* النسخة دي من الوركر تشوف الرقم الجديد فورًا بدل ما تستنى الـ٥ ثواني. */
+    try { SITE_KVREV = { v: String(next), at: Date.now() }; } catch (e) {}
     return next;
   } catch (e) { return null; }
 }
@@ -1239,15 +1241,6 @@ async function siteRev(env) {
   } catch (e) { v = SITE_REV.v; }
   SITE_REV = { v: String(v), at: now };
   return SITE_REV.v;
-}
-/* الحفظ من البانل بيزوّد رقم إصدار المحتوى كمان، فالصفحات المولّدة بتترندر من
-   جديد بدل ما تخدم نسخة قديمة. الرقم بيبدأ من ١. */
-async function bumpContentRev(env) {
-  if (!env.CATALOGUE_KV) return;
-  const cur = Number(SITE_KVREV.v) || 1;
-  const next = String(cur + 1);
-  try { await env.CATALOGUE_KV.put('content:rev', next); } catch (e) { return; }
-  SITE_KVREV = { v: next, at: Date.now() };
 }
 async function bumpSiteRev(env) {
   if (!env.CATALOGUE_KV) return;
