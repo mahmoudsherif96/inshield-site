@@ -2064,6 +2064,25 @@ const SCREENS_CSS = `
 .scr-row{display:grid;grid-template-columns:1fr;gap:12px;align-items:end}
 @media(min-width:700px){.scr-row{grid-template-columns:1.15fr 1fr 1fr}}
 .scr-pick{position:relative}
+
+/* بطاقة الاختيار في /screens بيضاء، لكن مكوّنات الشريط (sel-*) والأقراص
+   وشريط الحروف متستايلة لخلفية غامقة بـ!important، فكانت بتطلع أبيض على
+   أبيض. هنا نفس العناصر بألوان خلفية فاتحة وبنفس القوة. */
+#view-app .scr-pick .sel-row{background:#f4f8f5 !important;border:1px solid #dbe7df !important;backdrop-filter:none !important}
+#view-app .scr-pick .sel-f{background:#fff !important;border:1px solid #dbe7df !important}
+#view-app .scr-pick .sel-lbl,#view-app .scr-pick .sel-f>span{color:#5d6b64 !important}
+#view-app .scr-pick .sel-inp{color:#0b120e !important;background:#fff !important}
+#view-app .scr-pick .sel-inp option{color:#0b120e !important;background:#fff !important}
+#view-app .scr-pick .screens-az .az{color:#0b120e !important;background:transparent !important;border:0 !important;font-weight:600 !important}
+#view-app .scr-pick .screens-az .az.on{color:#fff !important;background:#0b7a3b !important}
+#view-app .scr-pick .screens-az .az:disabled{color:#a9b7ae !important}
+#view-app .scr-pick .scr-chip{color:#0b120e !important;background:#fff !important;border:1px solid #dbe7df !important}
+#view-app .scr-pick .scr-chip.on,#view-app .scr-pick .scr-chip[aria-pressed="true"]{color:#0b6b31 !important;background:#e8f7ee !important;border-color:#2f9e5f !important}
+#view-app .scr-pick .scr-chip:hover{background:#f2f8f4 !important;color:#0b120e !important}
+#view-app .scr-pick .scr-hint,#view-app .scr-pick .scr-lab{color:#5d6b64 !important}
+#view-app .scr-pick .scr-qres{color:#0b120e !important;background:#fff !important}
+/* الشريط الثابت تحت كان بيغطي آخر صف في البطاقة */
+@media(max-width:979px){.screens-page{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
 .scr-f-brand{position:static}
 .scr-brand-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:start;cursor:pointer;min-height:44px}
 .scr-brand-btn .scr-caret{opacity:.55;font-size:.8rem}
@@ -2161,11 +2180,11 @@ const SCREENS_JS = String.raw`(function(){
     var ask='position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#8CC63E;color:#06140a;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap';
     return '<a class="screens-card has-photo" href="/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(d.id)+'">'+
       '<span class="sc-img" style="'+box+'">'+
-        (d.img
-          ? '<img class="sc-diag-full" style="'+full+'" src="'+esc(d.img)+'" alt="" loading="lazy" decoding="async">'
-          : (d.p?'<img class="sc-photo" style="'+ph+'" src="'+esc(webpOf(d.p))+'" data-fb="'+esc(d.p)+'" alt="" loading="lazy" decoding="async">':'<span class="sc-nophoto" style="display:grid;place-items:center;height:100%;color:#8fa39a;font-size:12px">'+esc(T.needPhoto)+'</span>'))+
+        /* كارت الجريد = صورة الصالون بتاعة العربية. الرسمة مكانها صفحة الكارت
+           بس، ومش بنحطها بدل صورة ناقصة. */
+        (d.p?'<img class="sc-photo" style="'+ph+'" src="'+esc(webpOf(d.p))+'" data-fb="'+esc(d.p)+'" alt="" loading="lazy" decoding="async">':'<span class="sc-nophoto" style="display:grid;place-items:center;height:100%;color:#8fa39a;font-size:12px">'+esc(T.needPhoto)+'</span>')+
         '<span class="sc-badge" style="'+bd+'">'+esc(label)+'</span>'+
-        (d.img?'':'<span class="sc-ask" style="'+ask+'">'+esc(T.ask)+'</span>')+
+        (d.p?'':'<span class="sc-ask" style="'+ask+'">'+esc(T.ask)+'</span>')+
       '</span>'+
       '<span class="screens-name">'+esc(d.m)+'</span>'+
       (yearsText(d)?'<span class="screens-years">'+esc(yearsText(d))+'</span>':'')+'</a>';
