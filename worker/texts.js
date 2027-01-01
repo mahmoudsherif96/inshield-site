@@ -49,6 +49,8 @@ export async function readTextsDoc(env) {
   return doc;
 }
 
+let TX_CALLED = 0;
+export function txCalled() { return TX_CALLED; }
 export function forgetTexts() { TX_MEM = { raw: null, at: 0, doc: null }; }
 
 /* مسودة النصوص. نفس شكل المنشور بالحرف، عشان التبديل بينهم ما يغيّرش أي حاجة. */
@@ -105,10 +107,13 @@ export function applyTextsHtml(html, items) {
 /* غلاف الطلب: بيشتغل على صفحات HTML بس، وبيرجّع نفس الرد لما مفيش تعديلات. */
 export async function withTexts(env, request, res) {
   try {
-    if (!res || !request || request.method !== 'GET') return res;
-    if (res.status !== 200 && res.status !== 404) return res;
-    const ct = res.headers.get('content-type') || '';
-    if (ct.indexOf('text/html') === -1) return res;
+    TX_CALLED = (typeof TX_CALLED === 'number' ? TX_CALLED : 0) + 1;
+    const skip = (!res || !request || request.method !== 'GET') ? 'req'
+      : (res.status !== 200 && res.status !== 404) ? 'status' + res.status
+      : ((res.headers.get('content-type') || '').indexOf('text/html') === -1 ? 'ct' + (res.headers.get('content-type') || 'none') : '');
+    if (skip) {
+      try { const h = new Headers(res.headers); h.set('x-tx-skip', skip); return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h }); } catch (e) { return res; }
+    }
     let pv = '';
     try { pv = new URL(request.url).searchParams.get('txpv') || ''; } catch (e) { pv = ''; }
     const pvDoc = pv ? await readTextPreview(env, pv) : null;
