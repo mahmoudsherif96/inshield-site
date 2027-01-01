@@ -435,7 +435,7 @@ export async function readPagesDraft(env) {
   if (!env.CATALOGUE_KV) return { pages: {} };
   let doc = { pages: {} };
   try {
-    const got = await env.CATALOGUE_KV.get(PAGES_DRAFT, { type: 'json', cacheTtl: 0 });
+    const got = await env.CATALOGUE_KV.get(PAGES_DRAFT, { type: 'json' });
     if (got && typeof got === 'object' && got.pages && typeof got.pages === 'object') doc = got;
   } catch (e) { doc = { pages: {} }; }
   return doc;
