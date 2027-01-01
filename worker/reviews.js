@@ -59,17 +59,20 @@ export function validateCards(list) {
 /* بيبني الملفين من حقيقة واحدة، وبيحافظ على أي حقل تاني كان فيهم. */
 export function buildFiles(aggregate, cards, prevReviews, prevGoogle) {
   const a = aggregate;
+  /* تاريخ القراءة بيتختم وقت النشر نفسه (بتوقيت القاهرة)، عشان الملف مايفضلش
+     شايل تاريخ قديم لو حد نسي يغيّره. */
+  const readAt = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
   const reviewsJson = Object.assign({}, prevReviews || {}, {
     rating: a.rating,
     count: a.count,
     listing: a.listing,
-    readAt: a.readAt
+    readAt: readAt
   });
   const googleJson = Object.assign({}, prevGoogle || {}, {
     listing: a.listing,
     rating: a.rating,
     count: a.count,
-    readAt: a.readAt,
+    readAt: readAt,
     reviews: cards.map((c) => Object.assign({}, c))
   });
   if (!googleJson.source) googleJson.source = 'خرائط Google';
