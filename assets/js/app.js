@@ -5583,7 +5583,12 @@
   function init() {
     initSafe('buildIndex', buildIndex);
     initSafe('buildBiIndex', buildBiIndex);
-    initSafe('year', function () { document.getElementById('year').textContent = new Date().getFullYear(); });
+    initSafe('year', function () {
+      var y = document.getElementById('year');
+      /* الفوتر ممكن يتبني من غير سطر الحقوق: مفيش عنصر يعني مفيش شغل،
+         مش خطأ في الكونسول على كل صفحة. */
+      if (y) y.textContent = new Date().getFullYear();
+    });
     initSafe('applyLang', applyLang);
     initSafe('initSlider', initSlider);
     initSafe('renderHome', renderHome);
