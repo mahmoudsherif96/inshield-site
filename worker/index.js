@@ -2071,8 +2071,11 @@ body.has-pagebg #view-app.guide-page .guide .scr-order a.scr-go{background:#31d4
 .scr-badge{position:absolute;inset-inline-start:6px;top:6px;background:rgba(6,33,15,.78);color:#8ef0b0;font-size:11px;padding:3px 8px;border-radius:999px}
 .screens-card{display:flex;flex-direction:column;gap:6px;border:1px solid #dbe7df;border-radius:14px;padding:8px;text-decoration:none;background:#fff;color:inherit}
 .screens-card img{width:100%;height:auto;border-radius:10px;display:block;background:#0b0b0b}
-.screens-name{font-weight:600;font-size:.95rem}
-.screens-years{font-size:.8rem;opacity:.7}
+.screens-name{font-weight:600;font-size:.95rem;color:#0f1b14 !important}
+.screens-years{font-size:.8rem;opacity:1;color:#40514a !important}
+/* كارت الجريد أبيض، وقاعدة الموقع بتلوّن أي لينك جوه .guide بالأخضر الفاتح
+   (1.56:1 على أبيض). النص هنا بقى غامق عشان يتقري. */
+.screens-page .screens-card .screens-name,.screens-page .screens-card .screens-years{color:#0f1b14 !important}
 .screens-interior{width:100%;height:auto;border-radius:10px;display:block;margin-top:4px;object-fit:cover}
 .screens-back{display:inline-block;margin-bottom:8px;font-size:.9rem}
 .screens-item .screens-hero{margin:18px 0;max-width:620px}
