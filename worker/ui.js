@@ -136,9 +136,18 @@ function clearStorageBanner(){var old=document.getElementById('storedown');if(ol
   var real=window.fetch.bind(window);
   window.fetch=function(){
     var args=arguments;
+    var o=args[1];
     return real.apply(null,args).then(function(r){
       try{
         if(r&&r.status>=500)storageBanner('السيرفر مش رادّ دلوقتي ('+r.status+'). اللي على الشاشة ممكن يكون قديم — جرّب تحديث الصفحة.');
+        /* فشل الكوميت لازم يبان في وشه مهما كانت الشاشة اللي حفظت — في موديولات
+           بتحفظ بنداءاتها الخاصة ومش بتعدّي على api()، فالتحذير كان بيضيع. */
+        var isWrite=o&&o.method&&String(o.method).toUpperCase()!=='GET';
+        if(r&&r.ok&&isWrite&&(r.headers.get('content-type')||'').indexOf('application/json')>-1){
+          r.clone().json().then(function(j){
+            if(j&&j.commitError)saveWarn('التغيير نزل على الموقع بس مش محفوظ. أول ديبلوي جديد هيرجّعه زي ما كان — احفظه من هنا تاني أو قول لنا.');
+          }).catch(function(){});
+        }
       }catch(e){}
       return r;
     },function(err){
