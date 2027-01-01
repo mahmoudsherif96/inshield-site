@@ -2040,12 +2040,17 @@ const SCREENS_CSS = `
 .screens-page .scr-qres{margin:6px -12px 0;padding:8px 12px 4px;max-height:420px;overflow:auto}
 .scr-qres[hidden]{display:none}
 .screens-page .sr-item{background:#fff}
-.screens-page .scr-order{margin:18px 0 8px;background:#fff;border:1px solid var(--line-2);border-radius:16px;padding:16px}
-.screens-page .scr-order h2{margin:0 0 4px;font-size:1.05rem}
-.screens-page .scr-order p{margin:0 0 12px;color:#5d6b64;font-size:13px}
+.screens-page .scr-order{margin:18px 0 8px;background:rgba(6,14,9,.78);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px}
+.screens-page .scr-order h2{margin:0 0 4px;font-size:1.05rem;color:#f2f7f4}
+.screens-page .scr-order p{margin:0 0 12px;color:#cfdcd4;font-size:13px}
 .screens-page .scr-modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.screens-page .scr-mode{border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;color:var(--text);cursor:pointer}
-.screens-page .scr-mode.is-on{background:#0f5132;border-color:#0f5132;color:#fff}
+.screens-page .scr-mode{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;color:#f2f7f4;cursor:pointer}
+.screens-page .scr-mode.is-on{background:#31d465;border-color:#31d465;color:#06140a;font-weight:700}
+.screens-page .scr-order a.scr-go,.screens-page a.scr-go{display:inline-block;background:#31d465 !important;color:#06140a !important;font-weight:700 !important;border-radius:12px;padding:13px 22px;text-decoration:none !important;font-size:15px;border:0}
+/* قاعدة الموقع العامة بتلوّن أي لينك جوه .guide بالأخضر الفاتح بـ!important
+   وبمحدد فيه id، فده المحدد اللي بيكسبها عشان الزرار يبقى مقروء. */
+body.has-pagebg #view-app.guide-page .guide .scr-order a.scr-go{background:#31d465 !important;color:#06140a !important}
+.screens-page .scr-order a.scr-go:hover,.screens-page .scr-order a.scr-go:focus-visible,.screens-page a.scr-go:hover{background:#3fe073 !important;color:#06140a !important}
 
 .scr-sub .scr-chips{scrollbar-width:none;-ms-overflow-style:none}
 .scr-sub .scr-chips::-webkit-scrollbar{display:none}
@@ -2567,19 +2572,20 @@ function screenItemBody(card, en, draw, photoFor) {
      رسمة الطقم الكامل (card.image / draw) ممنوعة هنا — الطقم مكانه صفحة
      الكيت. لحد ما الرسمة الجديدة توصل كأصل، المكان محجوز من غير بلوب. */
   const drawing = card.screenDraw || '';
+  /* الترتيب (طلب محمود، ١ يناير): الاسم، صورة الصالون، الرسمة، المستطيلات،
+     إتمام الطلب. الرسمة تتحط بس لما أصلها يوصل، والنسخة الشفافة هي اللي
+     بتتعرض على الخلفية الغامقة. غير كده مكانها مخفي — مفيش بلوك فاضي. */
+  if (ph) {
+    h += '<figure class="screens-interior" style="margin:0 0 14px">' +
+      '<img src="' + ph + '" alt="' + esc(brand + ' ' + card.model + ' ' + (en ? 'interior' : 'الصالون')) + '" loading="eager" decoding="async" style="width:100%;height:auto;border-radius:14px;display:block">' +
+      '<figcaption style="font-size:13px;color:#cfdcd4;margin-top:6px">' + (en ? 'The interior' : 'الداخلية') + '</figcaption></figure>';
+  }
   if (drawing) {
-    h += '<div class="screens-hero scr-hero-draw"><img src="' + drawing + '" alt="' + heroAlt + '" loading="eager" decoding="async"></div>';
-    if (ph) {
-      h += '<figure class="screens-interior" style="margin:0 0 18px">' +
-        '<img src="' + ph + '" alt="' + esc(brand + ' ' + card.model + ' ' + (en ? 'interior' : 'الصالون')) + '" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:14px;display:block">' +
-        '<figcaption style="font-size:13px;color:#5d6b64;margin-top:6px">' + (en ? 'The interior' : 'الداخلية') + '</figcaption></figure>';
-    }
-  } else {
-    /* مفيش رسمة للموديل ده لسه: بنحجز مكانها بمقاسها الثابت من غير بلوب فاضي
-       ولا رسمة مزيفة. الصالون بيتعرض فوقها عادي. */
-    h += '<div class="screens-hero" style="position:relative">' +
-      (ph ? '<img src="' + ph + '" alt="' + heroAlt + '" loading="eager" decoding="async">' : '') +
-      '<span style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#8CC63E;color:#06140a;font-weight:700;padding:8px 22px;border-radius:999px">' + (en ? 'Ask us' : 'اسألنا') + '</span>' +
+    h += '<div class="screens-hero scr-hero-draw" data-draw-slot="' + esc(card.modelId || '') + '"><img src="' + drawing + '" alt="' + heroAlt + '" loading="eager" decoding="async"></div>';
+  } else if (!ph) {
+    /* مفيش صالون ولا رسمة: زرار «اسألنا» بس، من غير أي مستطيل فاضي. */
+    h += '<div class="screens-hero" style="position:relative;min-height:0">' +
+      '<span style="display:inline-block;background:#8CC63E;color:#06140a;font-weight:700;padding:8px 22px;border-radius:999px">' + (en ? 'Ask us' : 'اسألنا') + '</span>' +
       '</div>';
   }
   h += '<dl class="screens-specs">' +
@@ -2605,9 +2611,9 @@ function screenItemBody(card, en, draw, photoFor) {
      إجبارية. */
   const M = en
     ? { h: 'Complete the order', p: 'Pick how you want it, and the choice goes into the WhatsApp message.',
-        branch: 'Fitted at our branch', ship: 'Shipping', home: 'Fitted at your home', go: 'Complete the order on WhatsApp' }
+        branch: 'Fitted at our branch', ship: 'Shipping to all governorates', home: 'Fitted at your home', go: 'Complete the order on WhatsApp' }
     : { h: 'إتمام الطلب', p: 'اختار طريقة الاستلام، والاختيار بيدخل في رسالة واتساب.',
-        branch: 'تركيب في الفرع', ship: 'شحن', home: 'تركيب عند البيت', go: 'إتمام الطلب على واتساب' };
+        branch: 'تركيب في الفرع', ship: 'شحن لجميع المحافظات', home: 'تركيب عند البيت', go: 'إتمام الطلب على واتساب' };
   h += '<div class="scr-order" id="scrOrder">' +
     '<h2>' + M.h + '</h2><p>' + M.p + '</p>' +
     '<div class="scr-modes" id="scrModes">' +
@@ -2615,7 +2621,7 @@ function screenItemBody(card, en, draw, photoFor) {
       '<button type="button" class="scr-mode" data-mode="ship" data-label="' + esc(M.ship) + '">' + esc(M.ship) + '</button>' +
       '<button type="button" class="scr-mode" data-mode="home" data-label="' + esc(M.home) + '">' + esc(M.home) + '</button>' +
     '</div>' +
-    '<a class="btn" id="scrwa" data-base="' + esc(wa) + '" data-model="' + esc(brand + ' ' + card.model + (yrs ? ' ' + yrs : '')) + '" href="' + wa + '" target="_blank" rel="noopener">' + M.go + '</a>' +
+    '<a class="scr-go" id="scrwa" data-base="' + esc(wa) + '" data-model="' + esc(brand + ' ' + card.model + (yrs ? ' ' + yrs : '')) + '" href="' + wa + '" target="_blank" rel="noopener">' + M.go + '</a>' +
     '</div>';
   return h + '</article>';
 }
