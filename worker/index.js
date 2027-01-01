@@ -2046,7 +2046,7 @@ const SCREENS_CSS = `
 .screens-page .scr-modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .screens-page .scr-mode{border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;color:var(--text);cursor:pointer}
 .screens-page .scr-mode.is-on{background:#0f5132;border-color:#0f5132;color:#fff}
-.screens-page .scr-draw-slot{aspect-ratio:11/7;background:#f4f6f4;border:1px dashed var(--line-2);border-radius:14px;display:grid;place-items:center;color:#5d6b64;font-size:13px;margin:0 0 14px}
+
 .scr-sub .scr-chips{scrollbar-width:none;-ms-overflow-style:none}
 .scr-sub .scr-chips::-webkit-scrollbar{display:none}
 @media(min-width:900px){.screens-page{max-width:1180px;margin-inline:auto}.screens-page .scr-pick{max-width:none}}
@@ -2168,10 +2168,20 @@ const SCREENS_JS = String.raw`(function(){
     if(!wa) return;
     var base='';
     try{ base=decodeURIComponent(((wa.getAttribute('data-base')||'').split('text=')[1])||''); }catch(e){ base=''; }
+    var parts=document.getElementById('scrParts');
+    function picked(){
+      if(!parts) return [];
+      var out=[], bs=parts.querySelectorAll('.scr-piece.is-on');
+      for(var i=0;i<bs.length;i++) out.push(bs[i].getAttribute('data-label')||bs[i].textContent.trim());
+      return out;
+    }
     function apply(){
       var on=ob.querySelector('.scr-mode.is-on');
       var lab=on?(on.getAttribute('data-label')||on.textContent.trim()):'';
-      var txt=base+(lab?'\n\n'+lab:'');
+      var txt=base;
+      var pp=picked();
+      if(pp.length) txt+='\n\nالقطع: '+pp.join('، ');
+      if(lab) txt+='\n'+lab;
       wa.setAttribute('href','https://wa.me/201147020100?text='+encodeURIComponent(txt));
     }
     ob.addEventListener('click',function(e){
@@ -2183,6 +2193,15 @@ const SCREENS_JS = String.raw`(function(){
       if(!was){ b.classList.add('is-on'); b.setAttribute('aria-pressed','true'); }
       apply();
     });
+    if(parts){
+      parts.addEventListener('click',function(e){
+        var b=e.target.closest?e.target.closest('.scr-piece'):null;
+        if(!b) return;
+        var on=b.classList.toggle('is-on');
+        b.setAttribute('aria-pressed',on?'true':'false');
+        apply();
+      });
+    }
     apply();
   })();
   var raw=document.getElementById('scrData');
@@ -2466,7 +2485,7 @@ const SCREENS_JS = String.raw`(function(){
 })();
 `.replace('__SCREEN_SLUG_FIX__', JSON.stringify(SLUG_FIX));
 
-function screensBody(doc, en, drawFor) {
+function screensBody(doc, en, drawFor, photoFor) {
   const cards = (doc && Array.isArray(doc.cards)) ? doc.cards : [];
   const T = en
     ? { h1: 'Screens & gauges', p: 'Pre-cut TPU protectors for the touchscreen, the digital cluster and the piano-black surfaces. Pick your make to see its models.',
@@ -2484,7 +2503,7 @@ function screensBody(doc, en, drawFor) {
     return { b: c.brand, bn: c.brandName || c.brand, m: c.model, id: c.modelId, y: ys,
              /* الرسمة بتتجاب من صفحة الموديل نفسها: كارت الشاشة اسمه في خط الإنتاج
                 `<handle>-screen` وده مش اسم كارت في الكتالوج، فالربط بيحصل بالـmodelId. */
-             img: (drawFor && drawFor(c.modelId)) || c.image || '', p: c.photo ? (c.photo.charAt(0) === '/' ? c.photo : '/' + c.photo) : '', k: c.photoKind || 'none', n: c.piecesN || 1,
+             img: (drawFor && drawFor(c.modelId)) || c.image || '', p: c.photo ? (c.photo.charAt(0) === '/' ? c.photo : '/' + c.photo) : ((photoFor && photoFor(c.modelId)) || ''), k: c.photoKind || 'none', n: c.piecesN || 1,
              cats: Array.isArray(c.cats) ? c.cats : [] };
   });
   /* نفس كارت الرئيسية بالحرف: مربع بحث فوق، وتحته صف واحد ماركة/موديل/فئة/سنة/زر. */
@@ -2527,7 +2546,7 @@ function screensBody(doc, en, drawFor) {
 
 /* صفحة شاشة لموديل واحد: كارت الشاشة + بيانات العربية + أزرار التواصل/الشحن/
    التركيب. مفيش أي ذكر للكيت الداخلي هنا — القسم ده للشاشات والعدادات بس. */
-function screenItemBody(card, en, draw) {
+function screenItemBody(card, en, draw, photoFor) {
   if (!card) return '';
   const brand = card.brandName || card.brand || '';
   const yrs = (card.years || []).map(function (s) { return Array.isArray(s) ? (s[0] === s[1] ? String(s[0]) : s[0] + '-' + s[1]) : s; }).join(' · ');
@@ -2543,7 +2562,7 @@ function screenItemBody(card, en, draw) {
   /* الصورة الأساسية في صفحة الشاشة هي الرسمة (زي القايمة وزي صفحة الموديل)،
      وصورة الصالون تتحتها بلافتة «الداخلية». «اسألنا» تفضل بس للموديل اللي
      فعلاً مفيش له رسمة منشورة. */
-  const ph = card.photo ? (card.photo.charAt(0) === '/' ? card.photo : '/' + card.photo) : '';
+  const ph = card.photo ? (card.photo.charAt(0) === '/' ? card.photo : '/' + card.photo) : ((photoFor && photoFor(card.modelId)) || '');
   /* صفحة /screens بتعرض رسمة الشاشة والعدادات بس (طلب محمود، ١ يناير).
      رسمة الطقم الكامل (card.image / draw) ممنوعة هنا — الطقم مكانه صفحة
      الكيت. لحد ما الرسمة الجديدة توصل كأصل، المكان محجوز من غير بلوب. */
@@ -2561,8 +2580,7 @@ function screenItemBody(card, en, draw) {
     h += '<div class="screens-hero" style="position:relative">' +
       (ph ? '<img src="' + ph + '" alt="' + heroAlt + '" loading="eager" decoding="async">' : '') +
       '<span style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#8CC63E;color:#06140a;font-weight:700;padding:8px 22px;border-radius:999px">' + (en ? 'Ask us' : 'اسألنا') + '</span>' +
-      '</div>' +
-      '<div class="scr-draw-slot" data-draw-slot="' + esc(card.modelId || '') + '">' + (en ? 'The screen and cluster drawing for this model is being prepared' : 'رسمة الشاشة والعدادات للموديل ده بتتجهز') + '</div>';
+      '</div>';
   }
   h += '<dl class="screens-specs">' +
     '<div><dt>' + t.material + '</dt><dd>' + t.materialV + '</dd></div>' +
@@ -2570,16 +2588,18 @@ function screenItemBody(card, en, draw) {
     '<div><dt>' + t.warranty + '</dt><dd>' + t.warrantyV + '</dd></div>' +
     '<div><dt>' + t.fit + '</dt><dd>' + t.fitV + '</dd></div>' +
     '</dl>';
-  const parts = Array.isArray(card.parts) ? card.parts : [];
-  if (parts.length) {
-    h += '<div class="screens-pick"><h2>' + (en ? 'What do you want covered?' : 'تحب نغطّي إيه؟') + '</h2><ul class="screens-parts">';
-    for (const pt of parts) {
-      const label = en ? (pt.en || pt.ar) : (pt.ar || pt.en);
-      if (!label) continue;
-      h += '<li><label><input type="checkbox" class="scr-part" checked value="' + esc(label) + '"> <span>' + esc(label) + '</span></label></li>';
-    }
-    h += '</ul></div>';
-  }
+  /* اختيارات القطع هنا: الشاشة والعدادات بس (طلب محمود، ١ يناير). عدد
+     الاختيارات بيتبع الرسمة: موديل فيه شاشة بس = اختيار واحد، وفيه شاشة
+     وعدادات = اختيارين. البيانو بلاك والطقم الكامل مش خيارات في القسم ده. */
+  const cats = Array.isArray(card.cats) ? card.cats : [];
+  const hasG = cats.indexOf('g') >= 0 || cats.indexOf('s+g') >= 0;
+  const pieceOpts = [{ id: 's', ar: 'الشاشة', en: 'Screen' }];
+  if (hasG) pieceOpts.push({ id: 'g', ar: 'العدادات', en: 'Gauges' });
+  h += '<div class="screens-pick" id="scrParts"><h2>' + (en ? 'Pieces' : 'القطع') + '</h2><div class="scr-modes">' +
+    pieceOpts.map(function (p) {
+      return '<button type="button" class="scr-mode scr-piece" data-piece="' + p.id + '" data-label="' + esc(en ? p.en : p.ar) + '">' + esc(en ? p.en : p.ar) + '</button>';
+    }).join('') +
+    '</div></div>';
   /* إتمام الطلب بالتلات اختيارات (طلب محمود، ١ يناير): الفرع، الشحن، البيت.
      كل اختيار بيتكتب في نص رسالة الواتساب، والزر بيفضل شغال من غير أي حقول
      إجبارية. */
@@ -8324,15 +8344,22 @@ async function handleRequest(request, env, ctx) {
           }
         }
         /* كل موديل عنده رسمة منشورة تظهر على /screens: الربط بالـmodelId مش بالـhandle. */
-        let drawFor = null;
+        let drawFor = null, photoFor = null;
         try {
           const cs = await cardSet(env, request, memo);
           const cat = await assetJson(env, request, '/assets/data/catalogue.json');
-          const byModel = new Map();
-          for (const b of ((cat && cat.brands) || [])) for (const m of (b.models || [])) if (m.id && m.handle) byModel.set(m.id, m.handle);
+          const byModel = new Map(), byPhoto = new Map();
+          for (const b of ((cat && cat.brands) || [])) for (const m of (b.models || [])) {
+            if (m.id && m.handle) byModel.set(m.id, m.handle);
+            /* نفس مصدر صورة الصالون اللي صفحة الموديل بتستخدمه: حقل interior
+               في الكاتالوج. الكروت اللي ملهاش صورة في مستند الشاشات بتاخد
+               صورة الموديل من هنا بدل البلوب الفاضي. */
+            if (m.id && m.interior) byPhoto.set(m.id, '/assets/img/interiors/' + String(m.interior).replace(/^\/+/, ''));
+          }
           drawFor = function (mid) { const h = byModel.get(mid); return (h && cs.has(h)) ? '/assets/img/cards2/' + h + '.webp' : ''; };
-        } catch (e) { drawFor = null; }
-        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + (one ? screenItemBody(one, wantsEn(request), drawFor ? drawFor(one.modelId) : '') : '<div data-pg="screens">' + screensBody(doc, wantsEn(request), drawFor) + '</div>') + '</section>');
+          photoFor = function (mid) { return byPhoto.get(mid) || ''; };
+        } catch (e) { drawFor = null; photoFor = null; }
+        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + (one ? screenItemBody(one, wantsEn(request), drawFor ? drawFor(one.modelId) : '', photoFor) : '<div data-pg="screens">' + screensBody(doc, wantsEn(request), drawFor, photoFor) + '</div>') + '</section>');
         html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
         if (html === before) return new Response('screens shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
         html = html.replace('<html', '<html data-static-page="1"');
