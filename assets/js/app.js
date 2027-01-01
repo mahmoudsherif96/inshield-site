@@ -2133,7 +2133,9 @@
             '<img loading="lazy" decoding="async" src="' + esc(src) + '" alt="' + esc(nm) + '">' +
             (ownDraw ? '<span class="fc-draw" aria-hidden="true">' + kitTileArt(r.m) + '</span>' : '') +
             '<span class="ph-mark" aria-hidden="true"><img src="' + MARK_SRC + '" alt=""></span>' +
-            '<span style="' + VH + '">' + esc('حماية داخلية لسيارة ' + arLine(r.b, r.m)) + '</span>' +
+            '<span style="' + VH + '">' + esc(LANG === 'en'
+              ? ('Interior protection kit for ' + ((r.b && r.b.name) || '') + ' ' + (r.m ? (r.m.name || '') : '')).replace(/\s+/g, ' ').trim()
+              : ('حماية داخلية لسيارة ' + arLine(r.b, r.m))) + '</span>' +
             '</a>' +
             '<div class="fc-body">' +
             '<a class="fc-name" href="' + href + '">' + esc(nm) + '</a>' +
