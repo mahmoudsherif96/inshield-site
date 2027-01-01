@@ -4236,7 +4236,7 @@ th{color:var(--muted);font-weight:600;position:sticky;top:0;background:#08170f}
      الخانة كانت سطر واحد. بنسمح باللف ونخلي المحتوى ياخد عرضه. */
   table.mcards td,table.wtbl td{flex-wrap:wrap}
   table.mcards td > *,table.wtbl td > *{min-width:0;max-width:100%}
-  table.mcards td label,table.wtbl td label{flex:1 1 100%;margin-top:2px}
+  table.mcards td label,table.wtbl td label{flex:1 1 100%;margin-top:2px;white-space:nowrap;flex-wrap:nowrap;justify-content:flex-start}
 }
 .toast{position:fixed;inset-inline:0;bottom:18px;display:flex;justify-content:center;pointer-events:none;z-index:9}
 .toast div{background:#0e2a19;border:1px solid var(--green);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;max-width:92vw}
