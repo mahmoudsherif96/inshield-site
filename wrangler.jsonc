@@ -9,6 +9,12 @@
   // الصفحات بتتولّد HTML جاهز وقت النشر: الوركر بيخدمها من الأصول بدل ما
   // يرندرها في الطلب، وده اللي بيمنع خطأ 1102 (حد ١٠ مللي CPU على الخطة المجانية).
   "build": { "command": "node tools/prerender.mjs dist" },
+  // الخطوط بتتحزم مع الوركر كبيانات (Data) لأن كود الشهادات بيستورد ملفات .ttf.
+  // من غير القاعدة دي esbuild بيرفض البناء كله: No loader is configured for ".ttf".
+  "rules": [
+    { "type": "Data", "globs": ["**/*.ttf"], "fallthrough": true },
+    { "type": "Data", "globs": ["assets/img/cert-*.png"], "fallthrough": true }
+  ],
   "preview_urls": false,
   // الوركر بيشتغل الأول على المسارات اللي فيها كود أو دمج من التخزين بس.
   // الباقي - صور وCSS وJS وخطوط - بيتخدم كأصل ثابت من غير ما يلمس الوركر.

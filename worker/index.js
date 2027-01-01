@@ -9092,7 +9092,10 @@ export default {
         }
         if (pre && pre.status === 200) {
           const body = await pre.text();
-          if (body.indexOf('name="x-content-rev" content="' + cre + '"') < 0) { pre = null; }
+          /* الرقم 1 هو قيمة الاحتياطي لما مفتاح المحتوى مش موجود، مش حفظ من
+             البانل. فلو التخزين رجّع 1 بنخدم الصفحة المولّدة زي ما هي، وأي رقم
+             حقيقي (حفظ من البانل) لازم يطابق العلامة بالظبط. */
+          if (cre !== '1' && body.indexOf('name="x-content-rev" content="' + cre + '"') < 0) { pre = null; }
           if (pre) { return servePre(body, pre); }
         }
       } catch (e) { /* مفيش صفحة مولّدة: الرندر هو الطريق */ }
