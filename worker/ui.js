@@ -3138,7 +3138,7 @@ function paintCatalogue(){
   if(!rows.length){tb.innerHTML='<tr><td colspan="6" class="muted">مفيش نتايج.</td></tr>';return;}
   tb.innerHTML=rows.map(function(r,i){
     return '<tr'+(r.hidden?' style="opacity:.55"':'')+'><td>'+h(r.brandAr||r.brand)+'</td><td><b>'+h(r.name)+'</b>'+
-      '<div class="muted" dir="ltr" style="font-size:11px">'+h(r.id)+'</div></td>'+
+      '<div class="muted" dir="ltr" style="font-size:12.5px;letter-spacing:.3px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin-top:3px">'+h(r.id)+'</div></td>'+
       '<td dir="ltr">'+h(r.years||'—')+'</td><td>'+(r.plate?'✓':'<span class="muted">اسألنا</span>')+'</td>'+
       '<td>'+priceCell(r.handle||r.id)+'</td>'+
       '<td style="white-space:nowrap">'+(r.hidden?'<span class="muted">مخفي</span> ':'')+
