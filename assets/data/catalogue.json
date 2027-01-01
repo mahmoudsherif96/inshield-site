@@ -1,33 +1,6 @@
 {
  "version": 8,
  "updated": "2026-12-30",
- "source": {
-  "file": "inshield-site-export-2026-12-15-678075ff.json",
-  "asserted": {
-   "brands": 81,
-   "rows": 702,
-   "excluded": 1,
-   "live": 701,
-   "interior_kits": 687,
-   "with_diagram": 666,
-   "distinct_sheets": 665,
-   "not_interior_kit": 14,
-   "rows_with_handle": 702,
-   "rows_without_handle": 0,
-   "kits_without_diagram_live": 21,
-   "excluded_kits": 1,
-   "genuine_gaps_total": 22
-  },
-  "on_site": {
-   "brands": 80,
-   "models": 687,
-   "kits": 687,
-   "has_diagram": 666,
-   "no_diagram": 21,
-   "dropped_not_interior_kit": 14,
-   "dropped_excluded": 1
-  }
- },
  "yearWindow": [
   2013,
   2027
@@ -5343,8 +5316,7 @@
          "en": "Gauges",
          "ar": "العداد"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "pieces": [
@@ -5868,8 +5840,7 @@
          "en": "Gauges",
          "ar": "العداد"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/byd-shark-2025.jpg",
@@ -6460,8 +6431,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/byd-seal-05-2025.jpg",
@@ -6546,8 +6516,7 @@
          "en": "Seats",
          "ar": "المقاعد"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/byd-sea-lion-05-dm-i-2024-2025.jpg",
@@ -6912,8 +6881,7 @@
          "en": "Screen",
          "ar": "الشاشة"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "pieces": [
@@ -7290,8 +7258,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/byd-e2-2023.jpg",
@@ -7355,8 +7322,7 @@
          "en": "Gauges",
          "ar": "العداد"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/byd-dolphin-surf-2025-2027.jpg?v=2",
@@ -7422,8 +7388,7 @@
          "en": "Air Vents",
          "ar": "فتحات التهوية"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/byd-destroyer-05-2022.jpg?v=2",
@@ -7607,8 +7572,7 @@
          "en": "Screen",
          "ar": "الشاشة"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/byd-atto-2-2026-2027.jpg?v=2",
@@ -7752,8 +7716,7 @@
          "en": "Screen",
          "ar": "الشاشة"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/byd-seal-u-dm-i-2024-2025.jpg",
@@ -8040,8 +8003,7 @@
          "en": "Gauges",
          "ar": "العداد"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/byd-dolphin-2025.jpg",
@@ -9177,8 +9139,7 @@
          "en": "Steering Wheel Button",
          "ar": "أزرار التحكم"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/chery-tiggo-4-pro-2022-2027.jpg",
@@ -9257,8 +9218,7 @@
          "en": "Center Console",
          "ar": "الكونسول"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/chery-tiggo-7-pro-2027.jpg",
@@ -13159,8 +13119,7 @@
          "en": "Air Vents",
          "ar": "فتحات التهوية"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-gle-class-2027.jpg?v=2",
@@ -13246,8 +13205,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-glc-class-electric-ev-hyperscreen-2027.jpg",
@@ -13370,8 +13328,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "mercedes.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-cla-class-2026-2027.jpg",
@@ -13461,8 +13418,7 @@
          "en": "Steering Wheel Button",
          "ar": "أزرار التحكم"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-sprinter-2022-2024.jpg",
@@ -13532,8 +13488,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-amg-gt-2024-2027.jpg",
@@ -13615,8 +13570,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-eqa-class-2021-2026.jpg",
@@ -13696,8 +13650,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-sl-class-2022-2025.jpg",
@@ -13757,8 +13710,7 @@
          "en": "Screen",
          "ar": "الشاشة"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "pieces": [
@@ -13828,8 +13780,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-x-2018.jpg",
@@ -13921,8 +13872,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-v-class-2024-2025.jpg?v=2",
@@ -13982,8 +13932,7 @@
          "en": "Screen",
          "ar": "الشاشة"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "pieces": [
@@ -14046,8 +13995,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-cle-class-2024-2027.jpg",
@@ -14135,8 +14083,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-g-class-2025-2027.jpg",
@@ -14216,8 +14163,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-gt-class-2024-2025.jpg",
@@ -14305,8 +14251,7 @@
          "en": "Door Control Trim",
          "ar": "تحكم الأبواب"
         }
-       ],
-       "piecesFrom": "mercedes.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-cla-class-2024-2025.jpg",
@@ -14408,8 +14353,7 @@
          "en": "Door Controls",
          "ar": "أزرار الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-a-class-2024-2027.jpg",
@@ -14525,8 +14469,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "mercedes.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-e-class-2024-2027.jpg",
@@ -14634,8 +14577,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "ownPageOnly": true,
@@ -14744,8 +14686,7 @@
          "en": "Rear AC",
          "ar": "فتحة التكييف الخلفية"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-glc-class-2023-2027.jpg",
@@ -14862,8 +14803,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-s-class-580-2023-2026.jpg?v=2",
@@ -14970,8 +14910,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-eqs-class-2024-2026.jpg?v=2",
@@ -15052,8 +14991,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-gt-class-2019-2023.jpg",
@@ -15153,8 +15091,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-gls-class-maybach-2020-2025.jpg",
@@ -15263,8 +15200,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-glb-class-2020-2024.jpg",
@@ -15351,8 +15287,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-gle-class-2021-2026.jpg",
@@ -15442,8 +15377,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "ownPageOnly": true,
@@ -15547,8 +15481,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-gls-class-2020-2025.jpg",
@@ -15657,8 +15590,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-glc-class-2017-2022.jpg",
@@ -15745,8 +15677,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-gla-class-2020-2025.jpg",
@@ -15839,8 +15770,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "ownPageOnly": true,
@@ -15933,8 +15863,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-eqc-class-2020-2024.jpg",
@@ -16016,8 +15945,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-e-class-w213-2020-2023.jpg",
@@ -16097,8 +16025,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-cls-class-2019-2024.jpg",
@@ -16186,8 +16113,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-cla-class-2020-2023.jpg",
@@ -16282,8 +16208,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-c-class-w206-2022-2026.jpg",
@@ -16379,8 +16304,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-c-class-w205-2018-2021.jpg",
@@ -16472,8 +16396,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-a-class-2019-2022.jpg?v=2",
@@ -16586,8 +16509,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mercedes-benz-s-class-2021-2026.jpg?v=2",
@@ -16808,8 +16730,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-a6-2019-2024.jpg",
@@ -16914,8 +16835,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-s6-e-tron-2025-2027.jpg",
@@ -17017,8 +16937,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-sq8-e-tron-2023-2024.jpg",
@@ -17110,8 +17029,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-rs7-interior-protection-kit-2021-2024.jpg",
@@ -17201,8 +17119,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-q8-e-tron-interior-protection-kit-2023-2024.jpg",
@@ -17277,8 +17194,7 @@
          "en": "Passenger Screen",
          "ar": "شاشة الراكب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-sq5-2025.jpg",
@@ -17350,8 +17266,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-sq5-interior-protection-kit-2021-2024.jpg",
@@ -17441,8 +17356,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-s7-2025.jpg",
@@ -17534,8 +17448,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-s6-2025.jpg",
@@ -17607,8 +17520,7 @@
          "en": "Center Console",
          "ar": "الكونسول"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-s5-2025-2027.jpg",
@@ -17670,8 +17582,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-s4-2020-2024.jpg",
@@ -17748,8 +17659,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-s3-2022-2025.jpg",
@@ -17831,8 +17741,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-rs6-interior-protection-kit-2020-2025.jpg",
@@ -17907,8 +17816,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-rs5-sportback-2025.jpg",
@@ -17980,8 +17888,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-rs5-interior-protection-kit-2021-2024.jpg",
@@ -18051,8 +17958,7 @@
          "en": "Dashboard Trim",
          "ar": "التابلوه"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-rs3-interior-protection-kit-2022-2024.jpg",
@@ -18129,8 +18035,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-q3-2026-2027.jpg",
@@ -18212,8 +18117,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-e5-2026-2027.jpg",
@@ -18295,8 +18199,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-sq7-2020-2026.jpg",
@@ -18373,8 +18276,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-sq8-2020-2027.jpg",
@@ -18466,8 +18368,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-sq6-e-tron-2025-2027.jpg",
@@ -18554,8 +18455,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-rs-q8-2020-2027.jpg",
@@ -18640,8 +18540,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-q6-e-tron-2025-2025-2027.jpg",
@@ -18718,8 +18617,7 @@
          "en": "Passenger Screen",
          "ar": "شاشة الراكب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-q5-2025-2027.jpg",
@@ -18766,8 +18664,7 @@
          "en": "Screen",
          "ar": "الشاشة"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-q2-2017-2026.jpg",
@@ -18847,8 +18744,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-a5-2025-2027.jpg",
@@ -18958,8 +18854,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-a3-2021-2027.jpg",
@@ -19054,8 +18949,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-q4-e-tron-2023-2027.jpg",
@@ -19147,8 +19041,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "ownPageOnly": true,
@@ -19253,8 +19146,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-q8-2019-2027.jpg",
@@ -19367,8 +19259,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-q7-2020-2026.jpg",
@@ -19503,8 +19394,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "ownPageOnly": true,
@@ -19647,8 +19537,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/audi-a4-2019-2024.jpg?v=2",
@@ -25888,8 +25777,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/haval-v7-2026-2027.jpg?v=2",
@@ -25985,8 +25873,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/haval-chitu-interior-protection-kit-2021.jpg?v=2",
@@ -26076,8 +25963,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/haval-dargo-2022.jpg",
@@ -26145,8 +26031,7 @@
          "en": "Screen",
          "ar": "الشاشة"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "pieces": [
@@ -26196,8 +26081,7 @@
          "en": "Center Console",
          "ar": "الكونسول"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/haval-f7x-interior-protection-kit-2022.jpg?v=2",
@@ -26278,8 +26162,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/haval-h3-2024.jpg",
@@ -26379,8 +26262,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/haval-h5-interior-protection-kit-2020.jpg",
@@ -26477,8 +26359,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/haval-h6-interior-protection-kit-2021.jpg",
@@ -26582,8 +26463,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "pageAlias": "haval-h9-interior-protection-kit-2024",
@@ -26682,8 +26562,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/haval-m6-interior-protection-kit-2023.jpg",
@@ -26773,8 +26652,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/haval-menglong-2023.jpg?v=2",
@@ -26859,8 +26737,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/haval-shenshou-interior-protection-kit-2022.jpg",
@@ -26937,8 +26814,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/haval-xiolmax-interior-protection-kit-2023.jpg",
@@ -27013,8 +26889,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/haval-h7-interior-protection-kit-2025-2027.jpg",
@@ -27091,8 +26966,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "ownPageOnly": true,
@@ -27163,8 +27037,7 @@
          "en": "Center Console",
          "ar": "الكونسول"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "ownPageOnly": true,
@@ -27238,8 +27111,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "pageAlias": "haval-h6-interior-protection-kit-2023",
@@ -27541,8 +27413,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/changan-qiyuan-q07-2025.jpg",
@@ -27627,8 +27498,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/changan-qiyuan-q05-2024.jpg",
@@ -27718,8 +27588,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/changan-qiyuan-e07-2024.jpg",
@@ -27814,8 +27683,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/changan-qiyuan-a07-2023.jpg?v=2",
@@ -27910,8 +27778,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/changan-qiyuan-a06-2026-2027.jpg?v=2",
@@ -28008,8 +27875,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/changan-uni-v-2027.jpg?v=2",
@@ -28107,8 +27973,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/changan-uni-v-2022-2026-pre-cut-film.jpg",
@@ -28205,8 +28070,7 @@
          "en": "Cabin Light",
          "ar": "إضاءة الصالون"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/changan-eado-plus-2024-2027.jpg",
@@ -28304,8 +28168,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/changan-cs75-plus-2024-2027.jpg?v=2",
@@ -28399,8 +28262,7 @@
          "en": "Steering Wheel Button",
          "ar": "أزرار التحكم"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/changan-cs75-plus-2023.jpg",
@@ -28480,8 +28342,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/changan-cs75-2018.jpg",
@@ -28566,8 +28427,7 @@
          "en": "Dashboard Trim",
          "ar": "التابلوه"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/changan-eado-2024-2027.jpg?v=2",
@@ -28638,8 +28498,7 @@
          "en": "Center Console",
          "ar": "الكونسول"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/changan-uni-t-interior-protection-kit-2023-2025.jpg",
@@ -28716,8 +28575,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/changan-cs85-interior-protection-kit-2022.jpg",
@@ -28802,8 +28660,7 @@
          "en": "Steering Wheel Button",
          "ar": "أزرار التحكم"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/changan-uni-k-interior-protection-kit-2022.jpg",
@@ -28894,8 +28751,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/changan-cs55-plus-2023-2027.jpg",
@@ -29010,8 +28866,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/changan-cs35-plus-interior-protection-kit-2019-2021.jpg",
@@ -30819,8 +30674,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/geely-coolray-2027.jpg",
@@ -30919,8 +30773,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/geely-ex5-2024-2027.jpg?v=2",
@@ -31001,8 +30854,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/geely-ex5-em-i-interior-protection-kit-2025-2027.jpg?v=2",
@@ -31107,8 +30959,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/geely-monjaro-2022-2027.jpg",
@@ -31216,8 +31067,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/geely-ex2-2024-2027.jpg",
@@ -31307,8 +31157,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/geely-cityray-interior-protection-kit-2025-2027.jpg",
@@ -31390,8 +31239,7 @@
          "en": "Steering Wheel Button",
          "ar": "أزرار التحكم"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/geely-okavango-interior-protection-kit-2024-2025.jpg",
@@ -31479,8 +31327,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/geely-starray-interior-protection-kit-2023-2025.jpg?v=2",
@@ -31576,8 +31423,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/geely-emgrand-interior-protection-kit-2021-2027.jpg?v=2",
@@ -31675,8 +31521,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/geely-coolray-2023-2026.jpg",
@@ -31753,8 +31598,7 @@
          "en": "Center Console",
          "ar": "الكونسول"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/geely-okavango-interior-protection-kit-2020-2023.jpg",
@@ -31827,8 +31671,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/geely-coolray-interior-protection-kit-2020-2022.jpg",
@@ -36076,8 +35919,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/porsche-718-protection-kit-2017-2024.jpg",
@@ -36399,8 +36241,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/porsche-911-interior-protection-kit-2023-2027.jpg",
@@ -36493,8 +36334,7 @@
          "en": "Center Console",
          "ar": "الكونسول"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/skoda-superb-2025-2027.jpg",
@@ -36585,8 +36425,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/skoda-kodiaq-2025-2027.jpg",
@@ -36682,8 +36521,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/skoda-rapid-interior-protection-kit-2020.jpg",
@@ -36753,8 +36591,7 @@
          "en": "Dashboard Trim",
          "ar": "التابلوه"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "ownPageOnly": true,
@@ -36820,8 +36657,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/skoda-enyaq-iv-interior-protection-kit-2021-2026.jpg",
@@ -36906,8 +36742,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/skoda-octavia-a7-interior-protection-kit-2016-2020.jpg",
@@ -36982,8 +36817,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/skoda-kamiq-protection-kit-2020-2024.jpg",
@@ -37058,8 +36892,7 @@
          "en": "Rear AC",
          "ar": "فتحة التكييف الخلفية"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/skoda-scala-protection-kit-2019-2027.jpg?v=2",
@@ -37154,8 +36987,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/skoda-karoq-protection-kit-2018-2026.jpg",
@@ -37261,8 +37093,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/skoda-superb-2016-2024.jpg",
@@ -37363,8 +37194,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "ownPageOnly": true,
@@ -38436,8 +38266,7 @@
          "en": "Dashboard Trim",
          "ar": "التابلوه"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/zeekr-x-2023-2027.jpg",
@@ -38761,8 +38590,7 @@
          "en": "Screen",
          "ar": "الشاشة"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "pieces": [
@@ -38802,8 +38630,7 @@
          "en": "Screen",
          "ar": "الشاشة"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "pieces": [
@@ -38958,8 +38785,7 @@
          "en": "Screen",
          "ar": "الشاشة"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "pieces": [
@@ -39014,8 +38840,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "ownPageOnly": true,
@@ -43915,8 +43740,7 @@
          "en": "Dashboard Trim",
          "ar": "التابلوه"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/hongqi-h5-2018.jpg?v=2",
@@ -43991,8 +43815,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/hongqi-h5-2023.jpg",
@@ -44094,8 +43917,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/hongqi-h9-2021.jpg",
@@ -44220,8 +44042,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/hongqi-hq9-2022.jpg",
@@ -44316,8 +44137,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/hongqi-hs5-2020.jpg",
@@ -44415,8 +44235,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/hongqi-eh7-2024.jpg",
@@ -44518,8 +44337,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/hongqi-hs3-2024-2027.jpg",
@@ -44751,8 +44569,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/jetour-x50-2024.jpg?v=2",
@@ -44848,8 +44665,7 @@
          "en": "Cabin Light",
          "ar": "إضاءة الصالون"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/jetour-x70-plus-2022-2027.jpg?v=2",
@@ -44948,8 +44764,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/jetour-t1-2025-2026.jpg",
@@ -45040,8 +44855,7 @@
          "en": "Steering Wheel Button",
          "ar": "أزرار التحكم"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/jetour-t2-2023-2027.jpg",
@@ -45135,8 +44949,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/jetour-dashing-2023-2027.jpg?v=2",
@@ -45250,8 +45063,7 @@
          "en": "Cabin Light",
          "ar": "إضاءة الصالون"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "pageNote": "pageAlias to the X70 Plus page removed: that page's band reads X70 Plus. This row's own handle carries a page whose band reads X70, so it resolves by handle now.",
@@ -45344,8 +45156,7 @@
          "en": "Cabin Light",
          "ar": "إضاءة الصالون"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/jetour-x90-plus-2021-2027.jpg",
@@ -45420,8 +45231,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/jetour-x95-2020-2024.jpg",
@@ -45519,8 +45329,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/lynk-co-03-2023-2027.jpg",
@@ -45621,8 +45430,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/lynk-co-z20-2025.jpg",
@@ -45709,8 +45517,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/lynk-co-07-2024.jpg",
@@ -45792,8 +45599,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/lynk-co-06-2024.jpg?v=2",
@@ -45879,8 +45685,7 @@
          "en": "Cabin Light",
          "ar": "إضاءة الصالون"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/lynk-co-08-2024-2027.jpg",
@@ -45986,8 +45791,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/lynk-co-900-2025-2027.jpg",
@@ -48177,8 +47981,7 @@
          "en": "Gauges",
          "ar": "العداد"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/seat-arona-2019-2022.jpg?v=2",
@@ -48235,8 +48038,7 @@
          "en": "Gauges",
          "ar": "العداد"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/seat-ibiza-2026-2027.jpg",
@@ -48302,8 +48104,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "ownPageOnly": true,
@@ -48394,8 +48195,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "ownPageOnly": true,
@@ -48477,8 +48277,7 @@
          "en": "Center Console",
          "ar": "الكونسول"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/seat-leon-interior-protection-kit-2019-2020.jpg",
@@ -48534,8 +48333,7 @@
          "en": "Gauges",
          "ar": "العداد"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/seat-ibiza-protection-kit-2020-2024.jpg?v=2",
@@ -49591,8 +49389,7 @@
          "en": "Screen",
          "ar": "الشاشة"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "pieces": [
@@ -49647,8 +49444,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/acura-tlx-2021-2024.jpg",
@@ -49723,8 +49519,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/acura-rdx-2019-2024.jpg",
@@ -49784,8 +49579,7 @@
          "en": "Screen",
          "ar": "الشاشة"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/acura-nsx-2022-2025.jpg",
@@ -49855,8 +49649,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/acura-mdx-2022-2027.jpg",
@@ -49941,8 +49734,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/acura-integra-2023-2027.jpg",
@@ -50040,8 +49832,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/arcfox-alfa-s-2021-2027.jpg?v=2",
@@ -50146,8 +49937,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/arcfox-kaola-2023.jpg",
@@ -50237,8 +50027,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/arcfox-alfa-t5-2023-2027.jpg",
@@ -50318,8 +50107,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/arcfox-alfa-t1-2025-2027.jpg",
@@ -50411,8 +50199,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/arcfox-alfa-s5-2024-2027.jpg",
@@ -50522,8 +50309,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "ownPageOnly": true,
@@ -52159,8 +51945,7 @@
          "en": "Rear Screen",
          "ar": "الشاشة الخلفية"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/nissan-patrol-2025-2027.jpg",
@@ -53920,8 +53705,7 @@
          "en": "Door Sill",
          "ar": "عتبة الباب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/exeed-et-2026-2027.jpg",
@@ -54024,8 +53808,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/exeed-vx-2024-2027.jpg",
@@ -54118,8 +53901,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "ownPageOnly": true,
@@ -54212,8 +53994,7 @@
          "en": "Cabin Light",
          "ar": "إضاءة الصالون"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/exeed-lx-2024-2027.jpg",
@@ -54539,8 +54320,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/jac-j7-2023-2024-pre-cut-film.jpg",
@@ -54628,8 +54408,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/jac-js6-2020-2026.jpg",
@@ -54776,8 +54555,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mazda-xc-30-2020-2024.jpg",
@@ -54872,8 +54650,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mazda-cx-9-2016-2021.jpg",
@@ -54973,8 +54750,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mazda-cx-5-2019-2026.jpg",
@@ -55059,8 +54835,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mazda-6-2020-2024.jpg",
@@ -55143,8 +54918,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mazda-3-2020-2024.jpg",
@@ -55247,8 +55021,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/rolls-royce-spectre-2024-2027.jpg",
@@ -55368,8 +55141,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/rolls-royce-wraith-protection-kit-2014-2024.jpg?v=2",
@@ -55494,8 +55266,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/rolls-royce-phantom-2018-2024.jpg?v=2",
@@ -55620,8 +55391,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/rolls-royce-ghost-interior-protection-kit-2018.jpg",
@@ -55756,8 +55526,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/rolls-royce-cullinan-2019-2023.jpg",
@@ -55860,8 +55629,7 @@
          "en": "Center Console",
          "ar": "الكونسول"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/subaru-crosstrek-2025-2027.jpg",
@@ -55928,8 +55696,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/subaru-outback-protection-kit-2020-2024.jpg",
@@ -56009,8 +55776,7 @@
          "en": "Data Screen",
          "ar": "شاشة البيانات"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/subaru-forester-protection-kit-2022-2024.jpg",
@@ -56095,8 +55861,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/subaru-xv-interior-protection-kit-2019-2024.jpg",
@@ -56186,8 +55951,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/subaru-impreza-protection-kit-2020-2023.jpg?v=2",
@@ -56285,8 +56049,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/tesla-model-s-plaid-protection-kit-2021-2023.jpg",
@@ -56371,8 +56134,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/tesla-model-s-protection-kit-2016-2021.jpg",
@@ -56447,8 +56209,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/tesla-model-3-protection-kit-2021-2024.jpg",
@@ -56519,8 +56280,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/tesla-model-y-protection-kit-2020-2024.jpg",
@@ -56603,8 +56363,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/tesla-model-x-protection-kit-2020-2024.jpg",
@@ -56702,8 +56461,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/aion-i60-2026-2027.jpg",
@@ -56798,8 +56556,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/aion-v-2024.jpg",
@@ -56889,8 +56646,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/aion-ut-2025.jpg",
@@ -56975,8 +56731,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "ownPageOnly": true,
@@ -57080,8 +56835,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/aito-m9-2024.jpg",
@@ -57181,8 +56935,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/aito-m8-2025.jpg",
@@ -57287,8 +57040,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/aito-m7-2024.jpg",
@@ -57388,8 +57140,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/aito-m5-2022.jpg",
@@ -57487,8 +57238,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/avatr-06-2025.jpg",
@@ -57592,8 +57342,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/avatr-07-2025-2027.jpg",
@@ -57693,8 +57442,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/avatr-12-2024-2025.jpg",
@@ -57775,8 +57523,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/avatr-11-2023-2025.jpg?v=2",
@@ -57865,8 +57612,7 @@
          "en": "Key Cover",
          "ar": "المفتاح"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/cupra-terramar-protection-kit-2025-2027.jpg",
@@ -57946,8 +57692,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/cupra-ateca-2021-2024.jpg",
@@ -58037,8 +57782,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "ownPageOnly": true,
@@ -58143,8 +57887,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "ownPageOnly": true,
@@ -58233,8 +57976,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/forthing-friday-2023-2025.jpg",
@@ -58292,8 +58034,7 @@
          "en": "Gauges",
          "ar": "العداد"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "pieces": [
@@ -58348,8 +58089,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/forthing-t5-2022-2027.jpg",
@@ -58409,8 +58149,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "drawing.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/forthing-m4-2023-2024.jpg",
@@ -58990,8 +58729,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/jaguar-xj-2016.jpg",
@@ -59088,8 +58826,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/jaguar-i-pace-2021-2024.jpg",
@@ -59184,8 +58921,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/jaguar-f-type-2021-2024.jpg",
@@ -59295,8 +59031,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "ownPageOnly": true,
@@ -59409,8 +59144,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mitsubishi-destinator-2025-2027.jpg",
@@ -59490,8 +59224,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mitsubishi-outlander-phev-interior-protection-kit-2022-2024.jpg",
@@ -59571,8 +59304,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mitsubishi-outlander-interior-protection-kit-2022-2024.jpg",
@@ -59663,8 +59395,7 @@
          "ar": "البيانو بلاك في الأبواب",
          "canonical": "Door Trim"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mitsubishi-eclipse-cross-2020-2025.jpg",
@@ -59762,8 +59493,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/mitsubishi-outlander-sport-2025-2026.jpg",
@@ -60232,8 +59962,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/icar-03-2024.jpg",
@@ -60316,8 +60045,7 @@
          "en": "Screen",
          "ar": "الشاشة"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "pieces": [
@@ -60970,8 +60698,7 @@
          "en": "Steering Wheel Button",
          "ar": "أزرار التحكم"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/kaiyi-x7-2025-2027.jpg?v=2",
@@ -61055,8 +60782,7 @@
          "en": "Steering Wheel Button",
          "ar": "أزرار التحكم"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/kaiyi-x3-pro-2023-2027.jpg?v=2",
@@ -61152,8 +60878,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/kaiyi-x3-2022.jpg",
@@ -62500,8 +62225,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/maserati-quattroporte-2022-2023.jpg",
@@ -62698,8 +62422,7 @@
          "en": "AC Control",
          "ar": "التكييف"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/opel-grandland-2025-2027.jpg?v=2",
@@ -62759,8 +62482,7 @@
          "en": "Center Console",
          "ar": "الكونسول"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/opel-insignia-protection-kit-2019-2023.jpg?v=2",
@@ -62815,8 +62537,7 @@
          "en": "Center Console",
          "ar": "الكونسول"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/opel-mokka-protection-kit-2022-2026.jpg?v=2",
@@ -62875,8 +62596,7 @@
          "en": "Screen",
          "ar": "الشاشة"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/alfa-romeo-tonale-2023-2024.jpg",
@@ -62919,8 +62639,7 @@
          "en": "Screen",
          "ar": "الشاشة"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/alfa-romeo-giulia-2016-2024.jpg",
@@ -63090,8 +62809,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "ownPageOnly": true,
@@ -63162,8 +62880,7 @@
          "en": "Screen",
          "ar": "الشاشة"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/abarth-600e-2024-2027.jpg",
@@ -63251,8 +62968,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/bestune-t99-2022-2025.jpg",
@@ -63352,8 +63068,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/bestune-t77-2023-2025.jpg",
@@ -63438,8 +63153,7 @@
          "en": "Steering Wheel Button",
          "ar": "أزرار التحكم"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/dfsk-e5-2026-2027.jpg",
@@ -63501,8 +63215,7 @@
          "en": "Gauges",
          "ar": "العداد"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "pieces": [
@@ -63555,8 +63268,7 @@
          "en": "Screen",
          "ar": "الشاشة"
         }
-       ],
-       "piecesFrom": "lane-f.legends.json"
+       ]
       }
      ],
      "pieces": [
@@ -63609,8 +63321,7 @@
          "en": "Gauges",
          "ar": "العداد"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "pieces": [
@@ -63675,8 +63386,7 @@
          "en": "Center Console",
          "ar": "الكونسول"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/great-wall-poer-2022.jpg",
@@ -64038,8 +63748,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/li-l6-2024.jpg?v=2",
@@ -64124,8 +63833,7 @@
          "en": "Cabin Light",
          "ar": "إضاءة الصالون"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/li-i6-2025.jpg",
@@ -64233,8 +63941,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/rox-adamas-2024-2027.jpg",
@@ -64349,8 +64056,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "lane-acura-to-bestune.legends.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/rox-01-2024-2027.jpg",
@@ -64453,8 +64159,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/ssangyong-torres-2023-2025.jpg",
@@ -64522,8 +64227,7 @@
          "en": "Door Trim",
          "ar": "البيانو بلاك في الأبواب"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/bugatti-chiron-interior-protection-kit-2020-2024.jpg",
@@ -64880,8 +64584,7 @@
          "en": "Screen",
          "ar": "الشاشة"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/fiat-500x-2024-2026.jpg",
@@ -64947,8 +64650,7 @@
          "en": "Steering Wheel Button",
          "ar": "أزرار التحكم"
         }
-       ],
-       "piecesFrom": "legends-index.json"
+       ]
       }
      ],
      "interior": "assets/img/interiors/kgm-actyon-2024-2027.jpg",
@@ -66471,12 +66173,6 @@
   }
  ],
  "piecesNote": "kitRows[].pieces: one entry per piece the pack legend prints, n = the badge number(s) exactly as the diagram shows them, en = the label the page prints, ar = the label that record carries (empty means the row is English-only). A kit with no pieces has no legend record in the pack yet; nothing is filled from a sibling model.",
- "published": {
-  "models": 636,
-  "brands": 80,
-  "rows_without_drawing": 60,
-  "source": "catalogue-full.json filtered by pages-manifest.json"
- },
  "unpublished": [
   {
    "id": "cadillac-escalade-2021-2023",
@@ -66647,8 +66343,7 @@
        "en": "Door Trim",
        "ar": "الأبواب"
       }
-     ],
-     "piecesFrom": "LANE-AUDI-MAHMOUD.legends.json"
+     ]
     }
    ],
    "interior": "assets/img/interiors/changan-uni-v-2022-2026.jpg?v=2",
@@ -67074,8 +66769,7 @@
        "en": "LED Trim",
        "ar": "الإضاءة"
       }
-     ],
-     "piecesFrom": "legends-index.json"
+     ]
     }
    ],
    "interior": null,
