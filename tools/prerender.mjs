@@ -129,7 +129,7 @@ function applyPageTexts(html, items) {
       if (bytes > 240000) break;
       slim[k] = v;
     }
-    if (Object.keys(slim).length && out.indexOf('/assets/js/tx-override.js') === -1) {
+    if (Object.keys(slim).length && out.indexOf('id="txov"') === -1) {
       const json = JSON.stringify(slim).replace(/<\//g, '<\\/');
       out = out.replace('</body>', '<script id="txov" type="application/json">' + json + '</script>'
         + '<script src="/assets/js/tx-override.js" defer></script></body>');

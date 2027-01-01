@@ -132,7 +132,7 @@ export async function withTexts(env, request, res) {
        الصفحة، والملف tx-override.js بيرجع يطبقها بعد كل رسم. */
     try {
       const keys = Object.keys(items || {});
-      if (keys.length && out.indexOf('/assets/js/tx-override.js') === -1) {
+      if (keys.length && out.indexOf('id="txov"') === -1) {
         const slim = {};
         let bytes = 0;
         for (const k of keys) {
