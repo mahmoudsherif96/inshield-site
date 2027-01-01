@@ -1828,7 +1828,7 @@ async function partDraftSave(env, part, doc) {
   doc.version = 1;
   doc.updatedAt = new Date().toISOString();
   await env.CATALOGUE_KV.put(partDraftKey(part), JSON.stringify(doc));
-  await bumpContentRev(env);
+  /* مسودة: مش بتلمس الصفحات المنشورة، فما بتبطّلش المولّد. */
   return doc;
 }
 async function partPublishDoc(env, part, doc) {
@@ -3784,10 +3784,17 @@ async function api(request, env, url, ctx) {
         let who = '';
         try { const ses = await sessionFrom(request, env); who = ses && ses.user ? String(ses.user) : ''; } catch (e) {}
         await auditAdd(env, { user: who, action: p, detail: '' });
-        /* أي تعديل ناجح من اللوحة بيزوّد رقم إصدار الموقع، فكاش الحافة
-           بتاع ملفات البيانات بيتبطّل فورًا بدل ما يستنى الـ١٠ دقايق. */
+        /* كاش الحافة بتاع ملفات البيانات بيتصفّر مع أي تعديل، عشان الصفحات
+           اللي بتترسم في الطلب تشوف الجديد فورًا. */
         try { await bumpSiteRev(env); } catch (e) {}
-        try { await bumpContentRev(env); } catch (e) {}
+        /* رقم إصدار المحتوى — اللي بيبطّل الصفحات المولّدة — بيتغيّر مع النشر
+           بس. «حفظ» مسودة في اللوحة ما يلمسش الموقع المنشور: الصفحات المولّدة
+           تفضل هي اللي بتتخدم، وأول ما يتداس «انشر» الرقم يتغيّر والجديد يظهر.
+           قبل كده أي حفظ (حتى مسودة) كان بيرجّع الموقع كله للرندر الحيّ، وده
+           اللي بيعمل خطر 1102 على الخطة المجانية. */
+        if (!/(^|\/)save$/.test(p) && !/(^|\/)draft$/.test(p)) {
+          try { await bumpContentRev(env); } catch (e) {}
+        }
       }
     }
   } catch (e) {}
@@ -3896,7 +3903,6 @@ async function apiInner(request, env, url, ctx) {
   /* نصوص الموقع: قايمة من الموقع نفسه، تعديل، حفظ فوري، وتثبيت في الريبو. */
   if (path.indexOf('texts') === 0) {
     const tx = await textsApi(path, method, request, env, { canPublish: hasPerm(session.user, ['texts.publish']) });
-    if (tx && tx.ok && method === 'POST') await bumpContentRev(env);
     if (tx) return jsonResp(tx, tx.ok ? 200 : 400);
   }
 
@@ -3907,7 +3913,6 @@ async function apiInner(request, env, url, ctx) {
       canPublish: hasPerm(session.user, ['texts.publish']),
       pageInner: async function (key) { return await defaultPageInner(env, request, key); }
     });
-    if (pg && pg.ok && method === 'POST') await bumpContentRev(env);
     if (pg) return jsonResp(pg, pg.ok ? 200 : 400);
   }
 
@@ -4621,7 +4626,7 @@ async function apiInner(request, env, url, ctx) {
       return jsonResp({ ok: false, error: 'اكتب بند واحد على الأقل، واللينك يبدأ بـ / أو # أو http' }, 400);
     }
     await env.CATALOGUE_KV.put(CHROME_KEY_DRAFT, JSON.stringify(Object.assign({}, doc, { updatedAt: new Date().toISOString() })));
-    await bumpContentRev(env);
+    /* مسودة القائمة: ما بتبطّلش الصفحات المولّدة. */
     return jsonResp({ ok: true, doc: doc, draft: true });
   }
   if (path === 'chrome/discard' && method === 'POST') {
