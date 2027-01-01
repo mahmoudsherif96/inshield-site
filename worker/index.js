@@ -1246,55 +1246,71 @@ function servePre(body, pre) {
   return withSecurityHeaders(new Response(body, { status: 200, headers: ph }));
 }
 
-async function contentRev(env) {
-  /* كاش الحافة الأول: صفر قراية من التخزين. الـcacheTtl في كلاودفلير حدها
-     الأدنى ٣٠ ثانية، فمش بتنفع لظهور التعديل في ثواني — الكاش ده بنتحكم في
-     مدته بنفسنا (٥ ثواني)، والبانل بيمسحه في نفس لحظة الحفظ. */
+/* رقمان الإصدار مع بعض في مدخل واحد على كاش الحافة: رقم النشر (site:rev)
+   ورقم المحتوى (content:rev). قبل كده كان كل طلب بيقرا الاتنين من التخزين،
+   فكل طلب — حتى 404 من بوتات — كان بيكلف قراءتين، وده اللي كان بيوصل
+   الحصة اليومية لقفلها. دلوقتي: قراءة واحدة لكل نسخة من الوركر كل ٣٠ ثانية،
+   والبانل بيمسح المدخل في نفس لحظة الحفظ فالتعديل بيظهر فورًا. */
+const REVS_CACHE_URL = 'https://inshieldprotection.com/__revs';
+const REVS_TTL = 30;
+let REVS_MEM = { s: '', c: '', at: 0 };
+
+async function revs(env) {
+  const now = Date.now();
+  if (!NO_CACHE && now - REVS_MEM.at < 5000 && REVS_MEM.s) return REVS_MEM;
   let cache = null;
   try { cache = caches.default; } catch (e) { cache = null; }
-  const key = new Request(REV_CACHE_URL, { method: 'GET' });
-  if (cache) {
+  const key = new Request(REVS_CACHE_URL, { method: 'GET' });
+  if (cache && !NO_CACHE) {
     try {
       const hit = await cache.match(key);
-      if (hit) { const t = (await hit.text()).trim(); if (t) { SITE_KVREV = { v: t, at: Date.now() }; return t; } }
+      if (hit) {
+        const j = await hit.json();
+        if (j && j.s) { REVS_MEM = { s: String(j.s), c: String(j.c || '1'), at: now }; return REVS_MEM; }
+      }
     } catch (e) {}
   }
-  let v = SITE_KVREV.v;
+  let dep = '';
+  try { dep = (env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id) ? String(env.CF_VERSION_METADATA.id).slice(0, 8) : ''; } catch (e) { dep = ''; }
+  let s = REVS_MEM.s || '0';
+  let c = REVS_MEM.c || '1';
+  /* cacheTtl: القراية المتخزنة في كلاودفلير مش بتتحسب على الحصة اليومية.
+     ٣٠ ثانية أقصى تأخير لتعديل من البانل، والبانل نفسه بيقرا طازة (NO_CACHE). */
+  const opt = NO_CACHE ? undefined : { cacheTtl: 30 };
   try {
-    const raw = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get('content:rev') : null;
-    v = String(raw == null || raw === '' ? '1' : raw);
+    const kv = (env.CATALOGUE_KV ? await env.CATALOGUE_KV.get('site:rev', opt) : null) || '0';
+    s = dep ? (dep + '.' + kv) : kv;
   } catch (e) { /* التخزين وقع: نكمّل بالرقم اللي في الذاكرة */ }
-  SITE_KVREV = { v: v, at: Date.now() };
+  try {
+    const raw = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get('content:rev', opt) : null;
+    c = String(raw == null || raw === '' ? '1' : raw);
+  } catch (e) { /* نفس الحكاية */ }
+  REVS_MEM = { s: String(s), c: String(c), at: now };
   if (cache) {
-    try { await cache.put(key, new Response(v, { headers: { 'cache-control': 'public, max-age=5', 'content-type': 'text/plain' } })); } catch (e) {}
+    try {
+      await cache.put(key, new Response(JSON.stringify({ s: REVS_MEM.s, c: REVS_MEM.c }), {
+        headers: { 'cache-control': 'public, max-age=' + REVS_TTL, 'content-type': 'application/json' }
+      }));
+    } catch (e) {}
   }
-  return v;
+  return REVS_MEM;
 }
+
+async function contentRev(env) { return (await revs(env)).c; }
 /* بعد أي حفظ: الرقم الجديد في التخزين، والمفتاح بيتشال من كاش الحافة عشان
    أول زيارة بعده تقرا الرقم الجديد على طول. */
 async function dropRevCache() {
   try { await caches.default.delete(new Request(REV_CACHE_URL, { method: 'GET' })); } catch (e) {}
+  try { await caches.default.delete(new Request(REVS_CACHE_URL, { method: 'GET' })); } catch (e) {}
+  REVS_MEM = { s: '', c: '', at: 0 };
 }
-async function siteRev(env) {
-  const now = Date.now();
-  if (now - SITE_REV.at < 5000) return SITE_REV.v;
-  let v = SITE_REV.v;
-  /* رقم النسخة المنشورة: بيتغيّر مع كل نشر، فكاش الصفحات بيتبطّل لوحده بعد
-     أي نشر — مش مستني حد يحفظ من اللوحة ولا الـ١٠ دقايق. */
-  let dep = '';
-  try { dep = (env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id) ? String(env.CF_VERSION_METADATA.id).slice(0, 8) : ''; } catch (e) { dep = ''; }
-  try {
-    const kv = (env.CATALOGUE_KV ? await env.CATALOGUE_KV.get('site:rev') : null) || '0';
-    v = dep ? (dep + '.' + kv) : kv;
-  } catch (e) { v = SITE_REV.v; }
-  SITE_REV = { v: String(v), at: now };
-  return SITE_REV.v;
-}
+async function siteRev(env) { return (await revs(env)).s; }
 async function bumpSiteRev(env) {
   if (!env.CATALOGUE_KV) return;
   const next = String(Date.now());
   await env.CATALOGUE_KV.put('site:rev', next);
   SITE_REV = { v: next, at: Date.now() };
+  await dropRevCache();
 }
 const EDGE_DATA_TTL = 600;
 async function edgeDataCache(env, request, path, build) {
@@ -9149,7 +9165,6 @@ export default {
        بنكمّل عادي على الرندر. */
     if (preKey && request.method === 'GET' && !reqUrl.searchParams.get('pv')) {
       try {
-        const cre = await contentRev(env);
         const pk = preKey === '/' ? 'home' : preKey.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9._-]+/g, '__');
         /* نسختين وقت النشر: عربي و(إنجليزي بلاحقة @en). الزائر بياخد نسخة
            لغته من أول بايت بدل ما الجافاسكريبت يترجم بعد التحميل. */
@@ -9158,6 +9173,9 @@ export default {
            وأول حفظ من البانل بيفشّل العلامة فالصفحة تترندر من جديد. */
         const variant = pk + (wantsEn(request) ? '-en' : '') + '.html';
         let pre = await env.ASSETS.fetch(new Request(reqUrl.origin + '/_pages/live/' + variant, { method: 'GET' }));
+        /* رقم المحتوى بيتقرا بس لو الصفحة المولّدة موجودة فعلاً: مسار مش موجود
+           (زي طلبات البوتات) ما بيكلفش ولا قراية من التخزين. */
+        const cre = (pre && pre.status === 200) ? await contentRev(env) : '1';
         /* ممنوع الاحتياطي للعربي هنا: الزائر الإنجليزي كان بياخد الملف العربي
            لما نسخة -en تكون لسه ما اتولّدتش، فالصفحة تفتح عربي في الوضع
            الإنجليزي. مفيش نسخة إنجليزي = رندر حيّ باللغة الصح. */
