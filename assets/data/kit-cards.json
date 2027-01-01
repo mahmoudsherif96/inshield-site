@@ -1,5 +1,5 @@
 {
- "version": 20,
+ "version": 21,
  "updated": "2027-01-01",
  "note": "كروت الكيت الجديدة (ستايل ٣٠ ديسمبر). الـhandle هنا هو الوحيد اللي بيعرض كارت على صفحة الموديل. الملف: assets/img/cards2/<handle>.webp | flat: كروت رسمها مستطيل أخضر فاضي (معاينة المصدر مبقتش رسمة) — بتتشال من العرض لحد ما تترسم",
  "count": 685,
@@ -694,7 +694,6 @@
   "acura-adx-2025-2027-interior-protection-kit-pre-cut-film",
   "alfa-romeo-tonale-interior-protection-kit-2023-2024",
   "cupra-formentor-protection-kit-2021-2027",
-  "honda-e-ns1-interior-protection-kit-2023-2024",
   "li-l6-2024-interior-protection-kit-pre-cut-film-1",
   "renault-austral-interior-protection-kit-2024",
   "subaru-crosstrek-2025-2027-interior-protection-kit-pre-cut-film",
