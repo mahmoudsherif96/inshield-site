@@ -26,6 +26,20 @@ export const SLUG_FIX = {
   'lexus-ls-2022-2023': 'ls-2022-2024'
 };
 
+/* عنوان صفحة الشاشات بيتبني من الـmodelId زي ما هو، وده كان بيسيب ٤ موديلات
+   بعنوان فيه سنين قديمة (جاك JS6 مثلًا: 2020-2026 في العنوان و2020-2024 على
+   الصفحة). الدالة دي بترجّع نفس تصحيح الـslug اللي صفحة الكيت بتستخدمه،
+   فالعنوانين بيتكلموا بنفس السنوات. */
+export function screenSlug(brandId, modelId) {
+  const fixed = SLUG_FIX[String(modelId || '')];
+  return fixed || String(modelId || '');
+}
+export function screenRawId(modelId) {
+  const want = String(modelId || '');
+  for (const raw of Object.keys(SLUG_FIX)) if (SLUG_FIX[raw] === want) return raw;
+  return want;
+}
+
 export function slug(brandId, modelId) {
   const fixed = SLUG_FIX[String(modelId || '')];
   if (fixed) return fixed;

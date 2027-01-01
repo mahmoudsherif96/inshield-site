@@ -34,7 +34,7 @@ import { pagesApi, rootInner as pgRootInner, PAGE_DEFS, pageMetaOverrides, readI
 import { siteApi, withSiteData, readSiteLive } from './sitedata.js';
 import { previewEnv, mintPreview } from './preview.js';
 import { validateItems, MAX_ITEMS } from './gallery.js';
-import { pathFor, brandPath, buildIndex, resolve as resolvePath, SECTIONS } from './routes.js';
+import { pathFor, brandPath, buildIndex, resolve as resolvePath, SECTIONS, screenSlug, screenRawId } from './routes.js';
 import { buildSsr } from './ssr.js';
 import { findModel, rowsForPicker, piecesOf, validatePieces, writePieces, photoEntry, readLedger, upsertLedger, removeFromLedger, PHOTO_LEDGER } from './cars.js';
 import { validateAggregate, validateCards, buildFiles } from './reviews.js';
@@ -2196,7 +2196,7 @@ const SCREENS_JS = String.raw`(function(){
     var full='width:100%;height:100%;object-fit:contain;display:block;background:#0b0b0b';
     var bd='position:absolute;left:6px;top:6px;background:rgba(6,33,15,.82);color:#8ef0b0;font-size:11px;padding:3px 8px;border-radius:999px';
     var ask='position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#8CC63E;color:#06140a;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap';
-    return '<a class="screens-card has-photo" href="/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(d.id)+'">'+
+    return '<a class="screens-card has-photo" href="/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(screenSlug(d.b, d.id))+'">'+
       '<span class="sc-img" style="'+box+'">'+
         /* كارت الجريد = صورة الصالون بتاعة العربية. الرسمة مكانها صفحة الكارت
            بس، ومش بنحطها بدل صورة ناقصة. */
@@ -2310,7 +2310,7 @@ const SCREENS_JS = String.raw`(function(){
     }).slice(0,12);
     if(!hits.length){ QRes.innerHTML='<p class="sr-empty" role="status">'+esc(T.noRes)+'</p>'; QRes.hidden=false; return; }
     QRes.innerHTML=hits.map(function(d){
-      return '<a class="sr-item" href="/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(d.id)+'">'+
+      return '<a class="sr-item" href="/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(screenSlug(d.b, d.id))+'">'+
         '<span><span class="sr-name" dir="ltr">'+esc(d.bn||d.b)+' '+esc(d.m)+'</span>'+
         '<span class="sr-brand">'+esc(d.bn||d.b)+'</span></span>'+
         '<span class="sr-years" dir="ltr">'+esc(yearsText(d)||'')+'</span></a>';
@@ -7174,7 +7174,7 @@ function sitemapRoutes(data, base, sections, guidePaths, screenCards) {
     for (const it of (sec.items || [])) { if (it && it.slug) routes.push('/' + sec.slug + '/' + it.slug); }
   }
   for (const c of screenCards) {
-    if (c && c.brand && c.modelId) routes.push('/screens/' + c.brand + '/' + c.modelId);
+    if (c && c.brand && c.modelId) routes.push('/screens/' + c.brand + '/' + screenSlug(c.brand, c.modelId));
   }
   return routes.map((r) => base + r);
 }
@@ -8234,7 +8234,14 @@ async function handleRequest(request, env, ctx) {
         if (screenMatch) {
           const sb = decodeURIComponent(screenMatch[1]);
           const sm = decodeURIComponent(screenMatch[2]);
-          one = (doc.cards || []).filter(function (c) { return c.brand === sb && c.modelId === sm; })[0] || null;
+          /* عنوان قديم فيه سنين غلط: تحويل دائم للعنوان الصح، والكارت نفسه
+             بيتجاب بالـmodelId الأصلي. */
+          const canon = screenSlug(sb, sm);
+          if (canon !== sm) {
+            return new Response(null, { status: 301, headers: { location: '/screens/' + encodeURIComponent(sb) + '/' + encodeURIComponent(canon), 'cache-control': 'public, max-age=86400' } });
+          }
+          const raw = screenRawId(sm);
+          one = (doc.cards || []).filter(function (c) { return c.brand === sb && (c.modelId === sm || c.modelId === raw); })[0] || null;
           if (!one) return new Response('404', { status: 404, headers: { 'cache-control': 'no-store' } });
         }
         /* كل موديل عنده رسمة منشورة تظهر على /screens: الربط بالـmodelId مش بالـhandle. */
