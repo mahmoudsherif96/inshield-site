@@ -1220,12 +1220,12 @@
    "gauges"
   ]
  },
- "byd-tang-l": {
-  "file": "byd-tang-l.png",
+ "byd-tang-l-interior-protection-kit-2025": {
+  "file": "byd-tang-l-interior-protection-kit-2025.png",
   "parts": [
    "screen"
   ],
-  "src": "/assets/img/screens2/byd-tang-l-screen.webp"
+  "src": "/assets/img/screens2/byd-tang-l-interior-protection-kit-2025-screen.webp"
  },
  "byd-ti7-2025-2027": {
   "file": "byd-ti7-2025-2027.png",
@@ -1342,12 +1342,12 @@
    "screen"
   ]
  },
- "cadillac-lyriq-v": {
-  "file": "cadillac-lyriq-v.png",
+ "cadillac-lyriq-v-2026-2027": {
+  "file": "cadillac-lyriq-v-2026-2027.png",
   "parts": [
    "screen"
   ],
-  "src": "/assets/img/screens2/cadillac-lyriq-v-screen.webp"
+  "src": "/assets/img/screens2/cadillac-lyriq-v-2026-2027-screen.webp"
  },
  "cadillac-optiq-2025-2027": {
   "file": "cadillac-optiq-2025-2027.png",
@@ -4000,13 +4000,13 @@
    "Screen"
   ]
  },
- "ssangyong-torres": {
-  "file": "ssangyong-torres.png",
+ "ssangyong-torres-2023-2025": {
+  "file": "ssangyong-torres-2023-2025.png",
   "parts": [
    "screen",
    "gauges"
   ],
-  "src": "/assets/img/screens2/ssangyong-torres-screen.webp"
+  "src": "/assets/img/screens2/ssangyong-torres-2023-2025-screen.webp"
  },
  "subaru-crosstrek-2025-2027": {
   "file": "subaru-crosstrek-2025-2027.png",
