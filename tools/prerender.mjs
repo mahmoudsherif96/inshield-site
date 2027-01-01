@@ -137,20 +137,24 @@ async function main() {
     if (/\.[a-z0-9]+$/i.test(p)) { skipped++; return; }         // a file, not a page
     if (p === '/credits') { skipped++; return; }               // served from credits.html already
     try {
-      const res = await worker.fetch(new Request('https://inshieldprotection.com' + p, { headers: { accept: 'text/html' } }), env, ctx);
-      if (res.status !== 200) { failed++; failures.push([p, res.status]); return; }
-      const html = await res.text();
-      if (!/<html[\s>]/i.test(html) || html.length < 2000) { failed++; failures.push([p, 'short:' + html.length]); return; }
+      /* نسختين لكل صفحة: عربي (من غير كوكي) وإنجليزي (كوكي اللغة اللي
+         الوركر بيقراها). الصفحة لازم تتقدم بلغة الزائر من السيرفر. */
+      const key = p === '/' ? 'home' : p.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9._-]+/g, '__');
+      for (const lang of ['ar', 'en']) {
+        const headers = { accept: 'text/html' };
+        if (lang === 'en') headers.cookie = 'inshield_lang=en';
+        const res = await worker.fetch(new Request('https://inshieldprotection.com' + p, { headers }), env, ctx);
+        if (res.status !== 200) { failed++; failures.push([p + ' [' + lang + ']', res.status]); continue; }
+        const html = await res.text();
+        if (!/<html[\s>]/i.test(html) || html.length < 2000) { failed++; failures.push([p + ' [' + lang + ']', 'short:' + html.length]); continue; }
+        const dest = path.join(OUT, '_pages', encodeURIComponent(REV), key + (lang === 'en' ? '@en' : '') + '.html');
+        fs.mkdirSync(path.dirname(dest), { recursive: true });
+        fs.writeFileSync(dest, html);
+        made++;
+      }
       /* One flat file per page under _pages/, named after the path. It is NOT at the
          page's own URL: the worker stays the only thing that answers a page path, so a
          preview link (?pv=) still reaches the worker and renders the draft. */
-      const key = p === '/' ? 'home' : p.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9._-]+/g, '__');
-      /* تحت رقم إصدار المحتوى: البانل بيزوّده مع كل حفظ، والوركر بيقارن بيه،
-         فأول حفظ بعد النشر بيرجّع الصفحة للرندر بدل ما يخدم نسخة قديمة. */
-      const dest = path.join(OUT, '_pages', encodeURIComponent(REV), key + '.html');
-      fs.mkdirSync(path.dirname(dest), { recursive: true });
-      fs.writeFileSync(dest, html);
-      made++;
     } catch (e) {
       failed++; failures.push([p, String(e.message || e)]);
     }

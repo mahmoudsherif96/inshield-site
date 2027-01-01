@@ -9064,7 +9064,13 @@ export default {
       try {
         const cre = await contentRev(env);
         const pk = pageCacheKey === '/' ? 'home' : pageCacheKey.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9._-]+/g, '__');
-        const pre = await env.ASSETS.fetch(new Request(reqUrl.origin + '/_pages/' + encodeURIComponent(cre) + '/' + pk + '.html', { method: 'GET' }));
+        /* نسختين وقت النشر: عربي و(إنجليزي بلاحقة @en). الزائر بياخد نسخة
+           لغته من أول بايت بدل ما الجافاسكريبت يترجم بعد التحميل. */
+        const variant = pk + (wantsEn(request) ? '@en' : '') + '.html';
+        let pre = await env.ASSETS.fetch(new Request(reqUrl.origin + '/_pages/' + encodeURIComponent(cre) + '/' + variant, { method: 'GET' }));
+        if ((!pre || pre.status !== 200) && variant !== pk + '.html') {
+          pre = await env.ASSETS.fetch(new Request(reqUrl.origin + '/_pages/' + encodeURIComponent(cre) + '/' + pk + '.html', { method: 'GET' }));
+        }
         if (pre && pre.status === 200) {
           const ph = new Headers(pre.headers);
           ph.set('content-type', 'text/html; charset=utf-8');
