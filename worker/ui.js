@@ -3171,6 +3171,11 @@ function paintSeItems(){
       '<div class="row g2" style="margin-top:6px"><div><label>سعر العنصر (اختياري)</label><input data-sei="'+i+'" data-f="price" maxlength="60" value="'+h(it.price||'')+'">'+
       '<label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" data-sei="'+i+'" data-f="showPrice" '+(it.showPrice!==false?'checked':'')+' style="width:auto"> اعرض سعر العنصر</label></div>'+
       '<div><label>صورة العنصر</label><div class="drop2" data-seiimg="'+i+'">'+(it.image?'<img src="/assets/img/banners/'+h(it.image)+'" alt="">':'دوس واختار صورة')+'</div></div></div>'+
+      '<div style="margin-top:8px"><label>الوصف (بيظهر في صفحة المنتج)</label><textarea data-sei="'+i+'" data-f="descAr" rows="3" maxlength="2000" style="width:100%">'+h(it.descAr||'')+'</textarea></div>'+
+      '<div style="margin-top:8px"><label>صور المنتج (أول صورة هي صورة الكارت)</label><div class="seimgs" data-seiimgs="'+i+'" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">'+
+        ((it.images||[]).map(function(f,k){return '<span style="position:relative;display:inline-block"><img src="/assets/img/banners/'+h(f)+'" alt="" style="width:76px;height:56px;object-fit:cover;border-radius:8px;display:block"><button type="button" data-seimgrm="'+i+':'+k+'" style="position:absolute;inset-inline-end:-6px;top:-6px;min-width:0;padding:2px 6px;border-radius:8px">×</button></span>';}).join(''))+
+        '<button type="button" class="ghost" data-seimgadd="'+i+'" style="min-height:40px">＋ صورة</button>'+
+      '</div></div>'+
       '<p class="muted" style="margin:6px 0 0;font-size:12px">صفحة العنصر: /'+(document.getElementById('seslug')&&document.getElementById('seslug').value||'…')+'/'+(it.slug||'…')+'</p>'+
       '<button class="ghost" data-seidel="'+i+'" type="button" style="margin-top:8px">شيل العنصر</button></div>';
   }).join('');
@@ -3180,6 +3185,23 @@ function paintSeItems(){
       SEI[i][f]=(inp.type==='checkbox')?inp.checked:inp.value;
     };
     inp.addEventListener('input',h2);inp.addEventListener('change',h2);});
+  [].forEach.call(l.querySelectorAll('[data-seimgrm]'),function(b){b.addEventListener('click',function(){
+    var p=b.getAttribute('data-seimgrm').split(':'),i=+p[0],k=+p[1];
+    SEI[i].images=(SEI[i].images||[]);SEI[i].images.splice(k,1);paintSeItems();});});
+  [].forEach.call(l.querySelectorAll('[data-seimgadd]'),function(b){b.addEventListener('click',function(){
+    var i=+b.getAttribute('data-seimgadd');
+    var f=document.createElement('input');f.type='file';f.accept='image/*';
+    f.addEventListener('change',async function(){
+      var file=f.files&&f.files[0];if(!file)return;
+      var busy=document.getElementById('sebusy');busy.textContent='برفع صورة المنتج…';
+      var r,j;try{r=await fetch('/api/admin/upload?dest=banner',{method:'POST',headers:{'x-inshield':'1','content-type':file.type||'image/png'},body:file});j=await r.json();}catch(e){j=null;}
+      busy.textContent='';
+      if(!j||!j.ok){document.getElementById('seerr').textContent=(j&&j.error)||'الرفع فشل';return;}
+      SEI[i].images=SEI[i].images||[];if(SEI[i].images.length>=5){document.getElementById('seerr').textContent='٥ صور كفاية للمنتج';return;}
+      SEI[i].images.push(j.file);if(!SEI[i].image)SEI[i].image=j.file;paintSeItems();
+    });
+    f.click();
+  });});
   [].forEach.call(l.querySelectorAll('[data-seidel]'),function(b){b.addEventListener('click',function(){
     SEI.splice(+b.getAttribute('data-seidel'),1);paintSeItems();});});
   [].forEach.call(l.querySelectorAll('[data-seiimg]'),function(b){b.addEventListener('click',function(){

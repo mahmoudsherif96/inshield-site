@@ -2485,12 +2485,21 @@ function itemPageBody(s, it, en, wa, origin) {
   const url = origin + '/' + s.slug + '/' + (it.slug || it.id);
   const msg = (s.waMsg || (en ? 'Hello, I want to ask about {item} from {section}' : 'السلام عليكم، عايز أسأل عن {item} من {section}'))
     .replace(/\{item\}/g, t || '').replace(/\{section\}/g, en ? (s.titleEn || s.titleAr) : (s.titleAr || ''));
-  const waHref = 'https://wa.me/' + e(wa || '') + '?text=' + encodeURIComponent(msg + '\n' + url);
-  const img = it.image ? '<img src="/assets/img/banners/' + e(it.image) + '" alt="" style="width:100%;max-width:520px;height:auto;border-radius:14px;display:block;margin:0 0 14px">' : '';
+  const shots = (Array.isArray(it.images) && it.images.length ? it.images : (it.image ? [it.image] : []));
+  const firstShot = shots.length ? origin + '/assets/img/banners/' + shots[0] : '';
+  /* رسالة الواتساب: اسم المنتج + اللينك + صورة المنتج، زي ما طلب صاحب الموقع. */
+  const waHref = 'https://wa.me/' + e(wa || '') + '?text=' + encodeURIComponent(msg + '\n' + url + (firstShot ? '\n' + firstShot : ''));
+  const desc = en ? (it.descEn || it.descAr) : (it.descAr || it.descEn);
+  const descHtml = String(desc || '').split(/\n{2,}/).map(function (p) { return p.trim(); }).filter(Boolean)
+    .map(function (p) { return '<p>' + e(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
+  const img = shots.length
+    ? '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 16px">' +
+      shots.map(function (f) { return '<img src="/assets/img/banners/' + e(f) + '" alt="" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block">'; }).join('') + '</div>'
+    : '';
   return '<article class="guide">' +
     '<p style="margin:0 0 6px"><a href="/' + e(s.slug) + '" style="color:#1f8b45;text-decoration:none;font-size:13.5px">' + e(en ? (s.titleEn || s.titleAr) : (s.titleAr || '')) + '</a></p>' +
     '<h1>' + e(t) + '</h1>' + img +
-    (line ? '<p>' + e(line) + '</p>' : '') +
+    (line ? '<p>' + e(line) + '</p>' : '') + descHtml +
     (price ? '<p style="font-weight:700;font-size:16px;margin:10px 0">' + (en ? 'Price: ' : 'السعر: ') + e(price) + '</p>' : '') +
     '<div class="ap-acts" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">' +
       '<a class="btn btn-wa" href="' + waHref + '" rel="noopener">' + (en ? 'Ask on WhatsApp' : 'اسأل على واتساب') + '</a>' +
@@ -2515,7 +2524,8 @@ function sectionBodyHtml(s, en, wa) {
     const t = en ? (it.titleEn || it.titleAr) : (it.titleAr || it.titleEn);
     const line = en ? (it.lineEn || it.lineAr) : (it.lineAr || it.lineEn);
     const price = (it.showPrice === false) ? '' : String(it.price || '').trim();
-    const img = it.image ? '<img src="/assets/img/banners/' + e(it.image) + '" alt="" loading="lazy" style="width:100%;height:190px;object-fit:cover;display:block">' : '';
+    const cardShot = (Array.isArray(it.images) && it.images.length) ? it.images[0] : it.image;
+    const img = cardShot ? '<img src="/assets/img/banners/' + e(cardShot) + '" alt="" loading="lazy" style="width:100%;height:190px;object-fit:cover;display:block">' : '';
     const waLink = 'https://wa.me/' + e(wa || '') + '?text=' + encodeURIComponent((en ? 'Hello, I want to ask about ' : 'السلام عليكم، عايز أسأل عن ') + (t || ''));
     return '<div style="border:1px solid #e3ece6;border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column">' +
       img +
@@ -4835,7 +4845,12 @@ async function apiInner(request, env, url, ctx) {
           image: String(x.image || ''),
           slug: String(x.slug || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || String(x.id || ('it' + k)),
           price: String(x.price || '').trim().slice(0, 60),
-          showPrice: x.showPrice !== false
+          showPrice: x.showPrice !== false,
+          /* المنتج: وصف طويل وصور (داخلية وخارجية). أول صورة هي صورة الكارت،
+             والباقي بيظهر في صفحة المنتج. */
+          descAr: String(x.descAr || '').slice(0, 2000),
+          descEn: String(x.descEn || '').slice(0, 2000),
+          images: (Array.isArray(x.images) ? x.images : []).map(String).filter(Boolean).slice(0, 5)
         };
       }).filter(function (x) { return x.titleAr || x.titleEn || x.image; }).slice(0, 40),
       body: {
