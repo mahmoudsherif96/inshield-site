@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { applyTextsHtml } from '../worker/texts.js';
+import { applyPageBlocks } from '../worker/pages.js';
 
 const ROOT = process.cwd();
 const OUT = process.argv[2] || 'dist';
@@ -193,7 +194,12 @@ async function main() {
         /* تعديلات النصوص المنشورة من اللوحة بتتطبق هنا على الملف النهائي.
            كانت بتتحط على الطلب في الوركر، لكن صفحات كتير بتتخدم كملفات جاهزة
            من الأصول فالوركر مش بيشوفها، فالتعديل ما كانش بيوصل للزائر. */
-        const withTexts = applyPageTexts(marked, TEXTS);
+        let withTexts = applyPageTexts(marked, TEXTS);
+        /* تعديلات محرر الصفحات (النصوص والصور جوه الصفحة) بتتطبق وقت البناء
+           كمان، بنفس الطريقة — الصفحة بتتخدم كملف جاهز والوركر مش بيشوفها. */
+        try {
+          withTexts = await applyPageBlocks({ CATALOGUE_KV: kvStub(), ASSETS: env.ASSETS }, new Request('https://inshieldprotection.com' + p), withTexts);
+        } catch (e) {}
         const dest = path.join(OUT, '_pages', 'live', key + (lang === 'en' ? '-en' : '') + '.html');
         fs.mkdirSync(path.dirname(dest), { recursive: true });
         fs.writeFileSync(dest, withTexts);
