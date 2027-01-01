@@ -2162,8 +2162,8 @@ function paintWarranty(){
   tb.innerHTML=list.map(function(x){
     var d=x.at?new Date(x.at).toLocaleDateString('ar-EG'):'—';
     var cert=x.cert||('/api/admin/warranty/cert?id='+encodeURIComponent(x.id));
-    return '<tr><td dir="ltr" style="font-weight:700">'+h(x.num||'')+'</td><td dir="ltr">'+h(d)+'</td><td>'+h(x.name||'')+'</td><td dir="ltr">'+h(x.phone||'')+'</td><td>'+h(x.plate||'')+'</td><td>'+h(x.model||'')+'</td><td class="muted">'+h(x.pieces||'')+'</td>'+
-      '<td style="white-space:nowrap"><a class="ghost" href="'+h(cert)+'" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px;border:1px solid var(--line2);border-radius:8px;font-size:12px">الشهادة</a>'
+    return '<tr><td data-l="رقم الضمان" dir="ltr" style="font-weight:700">'+h(x.num||'')+'</td><td data-l="التاريخ" dir="ltr">'+h(d)+'</td><td data-l="الاسم">'+h(x.name||'')+'</td><td data-l="التليفون" dir="ltr">'+h(x.phone||'')+'</td><td data-l="اللوحة">'+h(x.plate||'')+'</td><td data-l="العربية">'+h(x.model||'')+'</td><td data-l="القطع" class="muted">'+h(x.pieces||'')+'</td>'+
+      '<td data-l="" style="white-space:nowrap"><a class="ghost" href="'+h(cert)+'" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px;border:1px solid var(--line2);border-radius:8px;font-size:12px">الشهادة</a>'
       +(x.wa?' <a class="ghost" href="'+h(x.wa)+'" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px;border:1px solid #8CC63E;border-radius:8px;font-size:12px;font-weight:700">ابعت على واتساب</a>':'')
       +' <button class="ghost" data-wedit="'+h(x.id)+'" type="button">تعديل</button> <button class="ghost" data-wdel="'+h(x.id)+'" type="button">حذف</button></td></tr>';
   }).join('');
@@ -4215,6 +4215,23 @@ table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:600;position:sticky;top:0;background:#08170f}
 .tbox{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+/* الموبايل هو الأساس: أي جدول في البانل بيتحوّل كروت على الشاشات الضيقة،
+   وكل صف بيبقى كارت فيه اسم الحقل واسمه جنبه — مفيش عمود بيتقص ولا سكرول
+   أفقي مستخبي. الجداول اللي لسه جدول (مش متحوّلة) بيبان لها سكرول واضح. */
+@media (max-width:640px){
+  .tbox{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--green) transparent}
+  .tbox::-webkit-scrollbar{height:9px}
+  .tbox::-webkit-scrollbar-thumb{background:var(--green);border-radius:9px}
+  table.wtbl{font-size:13.5px}
+  table.wtbl thead{display:none}
+  table.wtbl,table.wtbl tbody{display:block;width:100%}
+  table.wtbl tr{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;background:#07160e}
+  table.wtbl td{display:flex;gap:10px;align-items:baseline;justify-content:space-between;border:0;padding:4px 0;text-align:start;white-space:normal!important;overflow-wrap:anywhere}
+  table.wtbl td::before{content:attr(data-l);color:var(--muted);font-size:12px;flex:0 0 78px}
+  table.wtbl td[data-l=""]{display:block;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
+  table.wtbl td[data-l=""]::before{display:none}
+  table.wtbl td[data-l=""] a,table.wtbl td[data-l=""] button{margin:0 0 6px}
+}
 .toast{position:fixed;inset-inline:0;bottom:18px;display:flex;justify-content:center;pointer-events:none;z-index:9}
 .toast div{background:#0e2a19;border:1px solid var(--green);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;max-width:92vw}
 .pub{display:none;margin-top:12px}
@@ -5203,7 +5220,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <input id="wsearch" maxlength="60" placeholder="دوّر برقم الضمان أو اللوحة أو التليفون أو الاسم" style="max-width:360px">
       <span class="muted" id="wfound"></span>
     </div>
-    <div class="tbox"><table><thead><tr><th>رقم الضمان</th><th>التاريخ</th><th>الاسم</th><th>التليفون</th><th>اللوحة</th><th>العربية</th><th>القطع</th><th></th></tr></thead><tbody id="wtb"></tbody></table></div>
+    <div class="tbox wtbox"><table class="wtbl"><thead><tr><th>رقم الضمان</th><th>التاريخ</th><th>الاسم</th><th>التليفون</th><th>اللوحة</th><th>العربية</th><th>القطع</th><th></th></tr></thead><tbody id="wtb"></tbody></table></div>
   </section>
   </div>
 
