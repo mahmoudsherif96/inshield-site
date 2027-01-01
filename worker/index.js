@@ -2572,8 +2572,8 @@ function screenItemBody(card, en, draw, photoFor, draws) {
   const brand = card.brandName || card.brand || '';
   const yrs = (card.years || []).map(function (s) { return Array.isArray(s) ? (s[0] === s[1] ? String(s[0]) : s[0] + '-' + s[1]) : s; }).join(' · ');
   const t = en
-    ? { back: 'Screens &amp; gauges', title: 'Screen & gauge protection', material: 'Material', materialV: 'Transparent TPU, self-healing', pieces: 'Pieces', piecesV: 'Pre-cut to the screen and the cluster of this model', warranty: 'Warranty', warrantyV: '5 years on the film', fit: 'Fitting', fitV: 'At our workshop or by a mobile fitter', wa: 'Ask on WhatsApp', ship: 'Shipping', fit2: 'Book fitting', kit: 'Interior kit for this model' }
-    : { back: 'الشاشات والعدادات', title: 'حماية الشاشة والعدادات', material: 'الماتريال', materialV: 'TPU شفاف بيلحم نفسه', pieces: 'القطع', piecesV: 'مقصوصة على شاشة وعدادات الموديل ده بالظبط', warranty: 'الضمان', warrantyV: '٥ سنين على الفيلم', fit: 'التركيب', fitV: 'في الورشة أو بفني بيجيلك', wa: 'اسأل على واتساب', ship: 'الشحن', fit2: 'احجز تركيب', kit: 'كيت الحماية الداخلي للموديل ده' };
+    ? { back: 'Screens &amp; gauges', title: 'Screen & gauge protection', material: 'Material', materialV: 'Transparent TPU, self-healing', pieces: 'Pieces', piecesV: 'Pre-cut to the screen and the cluster of this model', warranty: 'Warranty', warrantyV: '5 years on the film', fit: 'Fitting', fitV: 'Fitting at our branch, fitting at your home, or parts shipped', wa: 'Ask on WhatsApp', ship: 'Shipping', fit2: 'Book fitting', kit: 'Interior kit for this model' }
+    : { back: 'الشاشات والعدادات', title: 'حماية الشاشة والعدادات', material: 'الماتريال', materialV: 'TPU شفاف بيلحم نفسه', pieces: 'القطع', piecesV: 'مقصوصة على شاشة وعدادات الموديل ده بالظبط', warranty: 'الضمان', warrantyV: '٥ سنين على الفيلم', fit: 'التركيب', fitV: 'تركيب في الفرع أو تركيب عند المنزل أو شحن القطع', wa: 'اسأل على واتساب', ship: 'الشحن', fit2: 'احجز تركيب', kit: 'كيت الحماية الداخلي للموديل ده' };
   const wa = 'https://wa.me/201147020100?text=' + encodeURIComponent((en ? 'Hi, I want the screen protector for ' : 'أهلاً، عايز حماية الشاشة لـ') + brand + ' ' + card.model);
   let h = '<article class="guide screens-page screens-item">';
   h += '<p><a class="screens-back" href="/screens">&larr; ' + t.back + '</a></p>';
@@ -2594,15 +2594,14 @@ function screenItemBody(card, en, draw, photoFor, draws) {
   /* الترتيب (طلب محمود، ١ يناير): الاسم، صورة الصالون، الرسمة، المستطيلات،
      إتمام الطلب. الرسمة تتحط بس لما أصلها يوصل، والنسخة الشفافة هي اللي
      بتتعرض على الخلفية الغامقة. غير كده مكانها مخفي — مفيش بلوك فاضي. */
+  if (drawing) {
+    h += '<div class="screens-hero scr-hero-draw" data-draw-slot="' + esc(card.modelId || '') + '"><img src="' + drawing + '" alt="' + heroAlt + '" loading="eager" decoding="async"></div>';
+  }
   if (ph) {
     h += '<figure class="screens-interior" style="margin:0 0 14px">' +
       '<img src="' + ph + '" alt="' + esc(brand + ' ' + card.model + ' ' + (en ? 'interior' : 'الصالون')) + '" loading="eager" decoding="async" style="width:100%;height:auto;border-radius:14px;display:block">' +
       '<figcaption style="font-size:13px;color:#cfdcd4;margin-top:6px">' + (en ? 'The interior' : 'الداخلية') + '</figcaption></figure>';
-  }
-  if (drawing) {
-    h += '<div class="screens-hero scr-hero-draw" data-draw-slot="' + esc(card.modelId || '') + '"><img src="' + drawing + '" alt="' + heroAlt + '" loading="eager" decoding="async"></div>';
-  } else if (!ph) {
-    /* مفيش صالون ولا رسمة: زرار «اسألنا» بس، من غير أي مستطيل فاضي. */
+  } else if (!drawing) {
     h += '<div class="screens-hero" style="position:relative;min-height:0">' +
       '<span style="display:inline-block;background:#8CC63E;color:#06140a;font-weight:700;padding:8px 22px;border-radius:999px">' + (en ? 'Ask us' : 'اسألنا') + '</span>' +
       '</div>';
