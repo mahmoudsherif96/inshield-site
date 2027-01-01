@@ -2439,6 +2439,14 @@
    "screen"
   ]
  },
+ "hongqi-hs3-2024-2027": {
+  "file": "hongqi-hs3-2024-2027.png",
+  "parts": [
+   "screen",
+   "gauges"
+  ],
+  "src": "/assets/img/screens2/hongqi-hs3-2024-2027-screen.webp"
+ },
  "hongqi-hs5-2020": {
   "file": "hongqi-hs5-2020.png",
   "parts": [
