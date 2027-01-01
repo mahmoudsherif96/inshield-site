@@ -1446,3 +1446,6 @@ body.has-pagebg #view-app.guide-page .guide .btn *,
 body.has-pagebg #view-app.guide-page .guide a.btn{color:#04120b !important}
 body.has-pagebg #view-app.guide-page .guide .btn-wa,
 body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
+
+/* whatsapp button: readable label, colour only */
+.btn-wa,.btn-wa *{color:#f2f7f4 !important}
