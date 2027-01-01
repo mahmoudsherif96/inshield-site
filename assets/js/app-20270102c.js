@@ -6086,7 +6086,7 @@
       var label = LANG === 'en' ? t(s.en) : s.ar;
       return '<a class="cat-tile cat-tile--svc" href="' + s.href + '">' +
         '<span class="cat-photo">' +
-          '<img src="' + s.d + '" alt="" loading="lazy" decoding="async">' +
+          '<img src="' + s.d + '" alt="" decoding="async">' +
         '</span>' +
         '<span class="cat-name">' + esc(label) + '</span>' +
         '</a>';

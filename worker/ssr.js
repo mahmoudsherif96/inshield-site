@@ -607,7 +607,7 @@ export function homeBlocks(opts) {
   ];
   out.cats = CATS.map(([label, href, img]) =>
     '<a class="cat-tile cat-tile--svc" href="' + href + '">' +
-    '<span class="cat-photo"><img src="' + img + '" alt="' + esc(label) + '" loading="lazy" decoding="async"></span>' +
+    '<span class="cat-photo"><img src="' + img + '" alt="' + esc(label) + '" decoding="async"></span>' +
     '<span class="cat-name">' + esc(label) + '</span></a>').join('');
 
   /* الماركات: كلها، أبجدي عربي زي قايمة الصفحة */

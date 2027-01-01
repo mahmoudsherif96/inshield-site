@@ -825,12 +825,26 @@ body.has-pagebg .page-bg{background-color:#04120b !important}
    an empty cell at 1440. Flex lets the tiles share every row evenly
    at any width, so no hole can open up.
    ============================================================ */
-#catGrid{display:flex !important;flex-wrap:wrap !important;gap:10px !important;
-  align-items:stretch !important;justify-content:center !important}
-#catGrid > *{flex:1 1 180px !important;min-width:0 !important;max-width:none !important;
-  width:auto !important;margin:0 !important}
-@media (max-width:759px){
-  #catGrid > *{flex:1 1 140px !important}
+#catGrid{display:flex !important;flex-wrap:nowrap !important;gap:8px !important;
+  align-items:stretch !important;justify-content:flex-start !important;
+  overflow-x:auto !important;overflow-y:hidden !important;padding:0 !important;
+  background:transparent !important;border:0 !important;box-shadow:none !important;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+#catGrid > *{flex:0 0 calc((100% - 32px)/5) !important;width:calc((100% - 32px)/5) !important;
+  min-width:0 !important;max-width:none !important;margin:0 !important;aspect-ratio:1/1 !important;
+  height:auto !important;border-radius:12px !important;overflow:hidden !important;position:relative !important;
+  background:#14251b !important;border:0 !important;box-shadow:none !important;scroll-snap-align:start}
+#catGrid > * .cat-photo{position:absolute !important;inset:0 !important;display:block !important;
+  width:100% !important;height:100% !important}
+#catGrid > * .cat-photo img{position:absolute !important;inset:0 !important;width:100% !important;
+  height:100% !important;object-fit:cover !important;object-position:center !important;display:block !important}
+#catGrid > * .cat-name{position:absolute !important;inset:auto 0 0 0 !important;margin:0 !important;
+  padding:16px 4px 5px !important;font-size:10.5px !important;line-height:1.2 !important;color:#fff !important;
+  text-align:center !important;white-space:normal !important;overflow:hidden !important;
+  background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0)) !important}
+@media (max-width:760px){
+  #catGrid > *{flex-basis:calc((100% - 32px)/5) !important;width:calc((100% - 32px)/5) !important}
+  #catGrid > * .cat-name{font-size:9px !important;padding:12px 2px 4px !important}
 }
 
 /* ============================================================
@@ -1501,7 +1515,6 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
 
 /* ٢ يناير: كارت «عربيتك مش موجودة» وشريط الاختيار اللاصق مالهمش لازمة على صفحات الأقسام */
 #mEscapeBox { display: none !important; }
-body:not(.is-kit-page) .kp-bar { display: none !important; }
 
 /* ٢ يناير: شريط الأقسام — ٥ كروت صغيرة متساوية في صف واحد، على خلفية الصفحة، وصورة تغطي الكارت */
 #cats, #cats .wrap, #cats .sec-head{background:transparent !important;box-shadow:none !important;border:0 !important}
