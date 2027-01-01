@@ -1175,8 +1175,10 @@ async function bumpContentRev(env) {
     const cur = parseInt(raw, 10);
     const next = (Number.isFinite(cur) && cur > 0 ? cur : 0) + 1;
     await env.CATALOGUE_KV.put('content:rev', String(next));
-    /* النسخة دي من الوركر تشوف الرقم الجديد فورًا بدل ما تستنى الـ٥ ثواني. */
+    /* النسخة دي من الوركر تشوف الرقم الجديد فورًا، والمفتاح بيتشال من كاش
+       الحافة فكل زيارة بعده تاخد الرقم الجديد. */
     try { SITE_KVREV = { v: String(next), at: Date.now() }; } catch (e) {}
+    await dropRevCache();
     return next;
   } catch (e) { return null; }
 }
@@ -1216,16 +1218,36 @@ let SITE_REV = { v: '0', at: 0 };
    المولّدة بتتحفظ تحته، فالحفظ بيخلّي الصفحة تترندر من جديد بدل ما تخدم نسخة
    قديمة. بيتقرا بـcacheTtl 5 ثواني، فالزائر العادي صفر قراية. */
 let SITE_KVREV = { v: '1', at: 0 };
+/* المفتاح اللي بنخزّن فيه الرقم على كاش الحافة. مش مسار حقيقي: مجرد اسم مفتاح. */
+const REV_CACHE_URL = 'https://inshieldprotection.com/__rev';
 async function contentRev(env) {
-  const now = Date.now();
-  if (now - SITE_KVREV.at < 5000) return SITE_KVREV.v;
+  /* كاش الحافة الأول: صفر قراية من التخزين. الـcacheTtl في كلاودفلير حدها
+     الأدنى ٣٠ ثانية، فمش بتنفع لظهور التعديل في ثواني — الكاش ده بنتحكم في
+     مدته بنفسنا (٥ ثواني)، والبانل بيمسحه في نفس لحظة الحفظ. */
+  let cache = null;
+  try { cache = caches.default; } catch (e) { cache = null; }
+  const key = new Request(REV_CACHE_URL, { method: 'GET' });
+  if (cache) {
+    try {
+      const hit = await cache.match(key);
+      if (hit) { const t = (await hit.text()).trim(); if (t) return t; }
+    } catch (e) {}
+  }
   let v = SITE_KVREV.v;
   try {
-    const raw = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get('content:rev', { cacheTtl: 5 }) : null;
+    const raw = env.CATALOGUE_KV ? await env.CATALOGUE_KV.get('content:rev') : null;
     v = String(raw == null || raw === '' ? '1' : raw);
   } catch (e) { /* التخزين وقع: نكمّل بالرقم اللي في الذاكرة */ }
-  SITE_KVREV = { v: v, at: now };
+  SITE_KVREV = { v: v, at: Date.now() };
+  if (cache) {
+    try { await cache.put(key, new Response(v, { headers: { 'cache-control': 'public, max-age=5', 'content-type': 'text/plain' } })); } catch (e) {}
+  }
   return v;
+}
+/* بعد أي حفظ: الرقم الجديد في التخزين، والمفتاح بيتشال من كاش الحافة عشان
+   أول زيارة بعده تقرا الرقم الجديد على طول. */
+async function dropRevCache() {
+  try { await caches.default.delete(new Request(REV_CACHE_URL, { method: 'GET' })); } catch (e) {}
 }
 async function siteRev(env) {
   const now = Date.now();
