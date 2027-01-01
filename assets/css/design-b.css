@@ -1487,3 +1487,7 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
 .scr-book-row{margin:16px 0 0}
 .scr-book-row .scr-book{margin:0}
 @media(max-width:520px){.scr-book{display:block;width:100%;text-align:center;margin:10px 0 0}}
+
+/* رسمة الشاشات/العدادات في صفحة الكيت، فوق كارت الصالون */
+.km-draw{margin:12px 0 0;background:#0d1a13;border-radius:16px;overflow:hidden;line-height:0}
+.km-draw img{display:block;width:100%;height:auto}
