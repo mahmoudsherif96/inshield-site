@@ -116,6 +116,14 @@ function storageBanner(text){
   bar.setAttribute('role','status');
   bar.style.cssText='margin:12px 0;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,180,60,.45);background:rgba(255,180,60,.12);color:#ffd89b;font-size:14px;line-height:1.7';
   bar.textContent=text||'مش قادر أقرا البيانات دلوقتي، جرّب بعد شوية. الحفظ ممكن ينجح، بس القوايم والنشر مش هيشتغلوا غير لما القراءة ترجع.';
+  /* البانر بيفضل لحد ما الصفحة تتحدث — مبيتشالش أول طلب ناجح، عشان ما يختفيش
+     وهو لسه فيه حاجة قديمة على الشاشة. */
+  var again=document.createElement('button');
+  again.type='button';
+  again.textContent='جرّب تاني';
+  again.style.cssText='margin-inline-start:10px;padding:6px 12px;border-radius:8px;border:1px solid rgba(255,180,60,.55);background:transparent;color:#ffd89b;cursor:pointer;font-size:13px';
+  again.addEventListener('click',function(){location.reload();});
+  bar.appendChild(again);
   var host=document.querySelector('main')||document.body;
   host.insertBefore(bar, host.firstChild);
 }
@@ -131,7 +139,6 @@ function clearStorageBanner(){var old=document.getElementById('storedown');if(ol
     return real.apply(null,args).then(function(r){
       try{
         if(r&&r.status>=500)storageBanner('السيرفر مش رادّ دلوقتي ('+r.status+'). اللي على الشاشة ممكن يكون قديم — جرّب تحديث الصفحة.');
-        else if(r&&r.ok)clearStorageBanner();
       }catch(e){}
       return r;
     },function(err){
