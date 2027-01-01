@@ -29,7 +29,7 @@ import { shippedBrands, validateBrands, applyBrands, applyBrandMarks, validateMa
 import { FONT_FAMILIES, FONT_WEIGHTS, FONT_LINES, FONT_SCALE_MIN, FONT_SCALE_MAX, FONT_DEFAULT, normalizeFonts, fontsFromDoc, fontsCss } from './fonts.js';
 import { GUIDES, GUIDE_PATHS } from './guides.js';
 import { commitFiles, ghHeaders } from './commit.js';
-import { withTexts, textsApi } from './texts.js';
+import { withTexts, textsApi, readTextPreview } from './texts.js';
 import { pagesApi, rootInner as pgRootInner, PAGE_DEFS, pageMetaOverrides, readImageOverrides, guideMapFor } from './pages.js';
 import { siteApi, withSiteData, readSiteLive } from './sitedata.js';
 import { previewEnv, mintPreview } from './preview.js';
@@ -7975,6 +7975,13 @@ async function handleRequest(request, env, ctx) {
       return new Response(null, { status: 308, headers: { location: httpsUrl.toString(), 'cache-control': 'public, max-age=3600' } });
     }
     try {
+      /* معاينة النصوص: الصفحة بتطلب التعديلات بالتوكن بتاعها. التوكن سرّي
+         ومؤقت (٦ ساعات)، والرد مش بيتخزن. */
+      if (path.indexOf('/api/tx-preview/') === 0) {
+        const tok = path.slice('/api/tx-preview/'.length);
+        const doc = await readTextPreview(env, tok);
+        return jsonResp(doc && doc.items ? { ok: true, items: doc.items } : { ok: false, items: {} }, doc ? 200 : 404, { 'cache-control': 'no-store' });
+      }
       if (path === '/api/warranty/check') return await warrantyCheckApi(request, env);
       /* شهادة نموذجية بنفس شكل شهادة العميل، للعرض والاختبار من صفحة الفحص.
          مفيش أي لينك ليها في الموقع. */

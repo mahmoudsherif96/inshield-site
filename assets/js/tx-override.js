@@ -8,15 +8,34 @@
 (function () {
   var MEM = null;
   var busy = false;
+  /* لينك معاينة (?txpv=): التعديلات لسه ما اتنشرتش، فبنجيبها من اللوحة
+     بالتوكن ونطبقها هنا. الزائر العادي معندهوش توكن فمش بيشوف حاجة. */
+  var PVTOK = '';
+  try { PVTOK = new URL(location.href).searchParams.get('txpv') || ''; } catch (e) { PVTOK = ''; }
   function read() {
     if (MEM) return MEM;
+    if (PVTOK) return null;
     var el = document.getElementById('txov');
     if (!el) { MEM = {}; return MEM; }
     try { MEM = JSON.parse(el.textContent || '{}') || {}; } catch (e) { MEM = {}; }
     return MEM;
   }
+  var PVLOADED = false;
+  function loadPreview() {
+    if (!PVTOK || PVLOADED) return;
+    PVLOADED = true;
+    fetch('/api/tx-preview/' + encodeURIComponent(PVTOK), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.ok || !j.items) { MEM = {}; return; }
+        MEM = j.items;
+        run();
+      })
+      .catch(function () { MEM = {}; });
+  }
   function run() {
     var m = read();
+    if (!m) return;
     var keys = Object.keys(m);
     if (!keys.length) return;
     var root = document.body;
@@ -41,8 +60,8 @@
   }
   var timer = null;
   function later() { if (busy) return; clearTimeout(timer); timer = setTimeout(run, 100); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later);
-  else later();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { loadPreview(); later(); });
+  else { loadPreview(); later(); }
   window.addEventListener('load', later);
   /* الرسم بيتغيّر مع كل تنقّل ومع تبديل اللغة، فالمراقب ده هو اللي بيضمن إن
      التعديل بيرجع يطبق. بنتجاهل التغييرات اللي إحنا عملناها بنفسنا. */
