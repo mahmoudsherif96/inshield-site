@@ -1449,3 +1449,25 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
 
 /* whatsapp button: readable label, colour only */
 .btn-wa,.btn-wa *{color:#f2f7f4 !important}
+
+/* إتمام الطلب واختيار القطع على صفحة الكيت: البلوك أبيض على صفحة غامقة،
+   والنص جواه كان مش باين. بقى غامق زي باقي الصفحة، وكل نص جواه فاتح
+   (تباين فوق AA)، وزرار الواتساب أخضر بنص غامق. */
+.kp-order{background:rgba(6,14,9,.80) !important;color:#f2f7f4 !important;
+  border:1px solid rgba(255,255,255,.16) !important;border-radius:20px !important}
+.kp-order .kp-order-h,.kp-order .kp-order-head *,.kp-order label,.kp-order strong,
+.kp-order .bi-ar,.kp-order .bi-en,.kp-order .kp-gov-lab,.kp-order .kp-gov-val{color:#f2f7f4 !important}
+.kp-order .kp-order-sub{color:#cfdcd4 !important}
+.kp-order .kp-order-go{background:#31d465 !important;color:#06140a !important;border-radius:12px !important;font-weight:700 !important}
+.kp-order .kp-order-go,.kp-order .kp-order-go *{color:#06140a !important}
+.kp-order .kp-mode-btn{background:rgba(255,255,255,.06) !important;border-color:rgba(255,255,255,.22) !important}
+.kp-order .kp-mode-btn,.kp-order .kp-mode-btn *{color:#f2f7f4 !important}
+.kp-order .kp-mode-btn.is-on{background:#31d465 !important;border-color:#31d465 !important}
+.kp-order .kp-mode-btn.is-on,.kp-order .kp-mode-btn.is-on *{color:#06140a !important;font-weight:700 !important}
+.kp-order .kp-gov-sel,.kp-order .kp-gov-btn,.kp-order .kp-appt-in{background:rgba(255,255,255,.08) !important;color:#f2f7f4 !important;border-color:rgba(255,255,255,.22) !important}
+/* كارت الاختيار (الطقم الكامل) على الخلفية الغامقة */
+.kp-pick .kp-cell,.kp-pick .kp-chip{background:rgba(255,255,255,.06) !important;border-color:rgba(255,255,255,.22) !important}
+.kp-pick .kp-chip,.kp-pick .kp-chip *{color:#f2f7f4 !important}
+.kp-pick .kp-chip.is-on{background:#31d465 !important;border-color:#31d465 !important}
+.kp-pick .kp-chip.is-on,.kp-pick .kp-chip.is-on *{color:#06140a !important;font-weight:700 !important}
+.kp-pick .kp-all{background:rgba(255,255,255,.06) !important;color:#f2f7f4 !important;border-color:rgba(255,255,255,.22) !important}
