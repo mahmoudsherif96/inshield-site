@@ -21,6 +21,9 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
+    // من غير ده كلاودفلير بتحوّل أي مسار بينتهي بـ.html لـ307، فالوركر ما بيقدرش
+    // يقرا الصفحات المولّدة (كانت كلها بتقع على الرندر الحيّ).
+    "html_handling": "none",
     "run_worker_first": [
       "/",
       "/index.html",
