@@ -8624,7 +8624,7 @@ async function certPdfResponse(env, url, request) {
   }
   let img = null;
   try { img = await env.CATALOGUE_KV.get('certimg:v1:' + id, 'arrayBuffer'); } catch (e) {}
-  if (!img || !img.byteLength) return new Response('الملف مش جاهز دلوقتي. اضغط تاني بعد لحظة.', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8', 'retry-after': '2', 'cache-control': 'no-store' } });
+  if (!img || !img.byteLength) return new Response('الملف مش جاهز دلوقتي. اضغط تاني بعد لحظة.', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8', 'retry-after': '2', 'cache-control': 'no-store', 'x-cert-err': String(CERT_LAST_ERR || 'unknown').replace(/[^\x20-\x7e]/g, ' ').slice(0, 160) } });
   return new Response(buildPdfFromJpeg(new Uint8Array(img), 1240, 1754), { status: 200, headers: headers });
 }
 
@@ -8644,13 +8644,15 @@ function shortHash(str) {
 function certPdfKey(id, seal) {
   return 'certpdf:v1:' + String(id || '') + ':' + shortHash(seal);
 }
+let CERT_LAST_ERR = '';
 async function renderCertRetry(env, rec, num, tries) {
   const n = tries || 1;
   for (let attempt = 0; attempt < n; attempt++) {
     try {
       const out = await renderCertViaWorker(env, rec, num);
       if (out && out.byteLength > 1000) return out;
-    } catch (e) { /* المحاولة اللي بعدها */ }
+      CERT_LAST_ERR = 'empty:' + (out ? out.byteLength : 0);
+    } catch (e) { CERT_LAST_ERR = String((e && e.message) || e).slice(0, 160); }
     if (attempt < n - 1) await new Promise(function (r) { setTimeout(r, 200); });
   }
   return null;
