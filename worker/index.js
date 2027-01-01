@@ -3648,7 +3648,7 @@ async function logoOverride(env) {
     if (!buf || !buf.byteLength) return null;
     const ext = String(f).split('.').pop().toLowerCase();
     const type = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : ext === 'svg' ? 'image/svg+xml' : 'image/jpeg';
-    return new Response(buf, { headers: { 'content-type': type, 'cache-control': 'public, max-age=300', 'x-logo': 'custom' } });
+    return new Response(buf, { headers: { 'content-type': type, 'cache-control': 'public, max-age=0, must-revalidate', 'x-logo': 'custom' } });
   } catch (e) { return null; }
 }
 
