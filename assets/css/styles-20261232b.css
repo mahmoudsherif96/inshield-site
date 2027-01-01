@@ -4981,3 +4981,10 @@ html:not(.is-app-ready) .ap-art { visibility: hidden; }
 /* صفحة الشاشة: الرسمة هي الصورة الأساسية على أرض غامقة، زي كارت الكيت. */
 .screens-hero.scr-hero-draw{background:#0b110e;border-radius:14px;overflow:hidden}
 .screens-hero.scr-hero-draw img{background:#0b110e}
+
+/* ماركة ملهاش لوجو في أصول الموقع: اسمها مكتوب في نفس البلاطة بدل مستطيل فاضي */
+.bl.has-name { display: flex; align-items: center; justify-content: center; padding: 0 2px; }
+.bl.has-name .bl-name { font: 800 7px/1.05 system-ui, Tahoma, sans-serif; color: #16241c; text-align: center; letter-spacing: .02em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.brand-card .bl.has-name .bl-name { font-size: 7px; }
+.page-brands .brand-card .bl.has-name .bl-name { font-size: 8px; }
+.page-mark .bl.has-name .bl-name { font-size: 9px; }

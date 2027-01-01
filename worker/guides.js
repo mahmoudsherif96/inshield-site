@@ -31,14 +31,14 @@ export const GUIDES = {
 <p><span data-i18n="guide.protect.p6a">اختار ماركة عربيتك من</span> <a href="/brands" data-i18n="foot.catalogue">الكتالوج</a> <span data-i18n="guide.protect.p6b">وشوف القطع اللي بتتركب على موديلك بالظبط. ولو موديلك مش موجود، ابعتلنا على واتساب وإحنا نقولك.</span></p>
 <div class="guide-photos"><img src="/assets/img/rows/row-2.jpg" alt="كونسول وسطى بلمعة بيانو بلاك، الجزء اللي بيغطيه كيت إن شيلد" loading="lazy"><img src="/assets/img/rows/row-3.jpg" alt="مفاتيح نوافذ وبيانو بلاك في باب العربية" loading="lazy"></div>
 
-<p class="guide-cta"><a class="btn btn-primary" href="/models">شوف كيت عربيتك</a> <a class="btn btn-wa" href="https://wa.me/201147020100" rel="noopener" target="_blank">واتساب</a></p>
+<p class="guide-cta"><a class="btn btn-primary" href="/models" data-i18n="guide.protect.cta">شوف كيت عربيتك</a> <a class="btn btn-wa" href="https://wa.me/201147020100" rel="noopener" target="_blank">واتساب</a></p>
 
-<h2>أسئلة شائعة</h2>
-<p><strong>الكيت بيغطي إيه بالظبط؟</strong> الشاشات والعدادات والبيانو بلاك، وباقي القطع بتختلف من موديل لموديل.</p>
-<p><strong>الضمان؟</strong> الضمان خمس سنين، وبيغطي عيب في التركيب أو عيب في الخامة. والقطع التالفة بتتغير، واللي بتدفعه رسوم التركيب.</p>
-<p><strong>السعر كام؟</strong> مفيش أسعار على الموقع: اختار الكيت اللي محتاجه، وابعتلنا، ونرد عليك بالسعر على واتساب.</p>
+<h2 data-i18n="guide.protect.faqH2">أسئلة شائعة</h2>
+<p data-i18n-html="guide.protect.faq1"><strong>الكيت بيغطي إيه بالظبط؟</strong> الشاشات والعدادات والبيانو بلاك، وباقي القطع بتختلف من موديل لموديل.</p>
+<p data-i18n-html="guide.protect.faq2"><strong>الضمان؟</strong> الضمان خمس سنين، وبيغطي عيب في التركيب أو عيب في الخامة. والقطع التالفة بتتغير، واللي بتدفعه رسوم التركيب.</p>
+<p data-i18n-html="guide.protect.faq3"><strong>السعر كام؟</strong> مفيش أسعار على الموقع: اختار الكيت اللي محتاجه، وابعتلنا، ونرد عليك بالسعر على واتساب.</p>
 
-<p class="guide-links">صفحات الأجزاء: <a href="/guides/screens">الشاشة</a> · <a href="/guides/gauges-console">العدادات والكونسول والبيانو بلاك</a> · <a href="/guides/tpu-film">فيلم TPU</a></p>
+<p class="guide-links"><span data-i18n="guide.protect.parts">صفحات الأجزاء:</span> <a href="/guides/screens" data-i18n="guide.protect.partScreen">الشاشة</a> · <a href="/guides/gauges-console" data-i18n="guide.protect.partGauges">العدادات والكونسول والبيانو بلاك</a> · <a href="/guides/tpu-film" data-i18n="guide.protect.partFilm">فيلم TPU</a></p>
 
 <p class="guide-links"><span data-i18n="see.also">شوف كمان:</span> <a href="/brands/bmw/x3-2026-2027">BMW X3 2026-2027</a> · <a href="/brands/byd/yuan-up-2024">BYD Yuan Up 2024</a> · <a href="/electric" data-i18n="guide.linkElectric">العربيات الكهربائية</a> · <a href="/work" data-i18n="guide.linkWork">شغلنا</a></p>
 <h2 class="guide-en-h">In English</h2>

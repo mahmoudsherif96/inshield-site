@@ -464,6 +464,16 @@
     'isr.sub': ['تقييمات <span class="isr-listing">Inshield protection</span> على خرائط Google.', 'Reviews of <span class="isr-listing">Inshield protection</span> on Google Maps.'],
     'isr.cta': ['شوف كل التقييمات على جوجل', 'See all reviews on Google'],
     'isr.count': ['تقييم على جوجل', 'reviews on Google'],
+    'isr.foot': ['الأرقام والتقييمات مأخوذة من صفحة <span class="isr-listing">Inshield protection</span> على خرائط Google.', 'The rating and reviews are taken from the <span class="isr-listing">Inshield protection</span> page on Google Maps.'],
+    'guide.protect.cta': ['شوف كيت عربيتك', 'See the kit for your car'],
+    'guide.protect.faqH2': ['أسئلة شائعة', 'Frequently asked questions'],
+    'guide.protect.faq1': ['<strong>الكيت بيغطي إيه بالظبط؟</strong> الشاشات والعدادات والبيانو بلاك، وباقي القطع بتختلف من موديل لموديل.', '<strong>What exactly does the kit cover?</strong> The screens, the instrument cluster and the piano black; the rest of the pieces differ from model to model.'],
+    'guide.protect.faq2': ['<strong>الضمان؟</strong> الضمان خمس سنين، وبيغطي عيب في التركيب أو عيب في الخامة. والقطع التالفة بتتغير، واللي بتدفعه رسوم التركيب.', '<strong>And the warranty?</strong> Five years, covering a fitting defect or a material defect. Damaged pieces are replaced and you only pay the fitting fee.'],
+    'guide.protect.faq3': ['<strong>السعر كام؟</strong> مفيش أسعار على الموقع: اختار الكيت اللي محتاجه، وابعتلنا، ونرد عليك بالسعر على واتساب.', '<strong>How much does it cost?</strong> There are no prices on the site: pick the kit you need, send it to us, and we reply with the price on WhatsApp.'],
+    'guide.protect.parts': ['صفحات الأجزاء:', 'Part pages:'],
+    'guide.protect.partScreen': ['الشاشة', 'The screen'],
+    'guide.protect.partGauges': ['العدادات والكونسول والبيانو بلاك', 'Gauges, console and piano black'],
+    'guide.protect.partFilm': ['فيلم TPU', 'TPU film'],
     'cred.h1': ['حقوق الصور', 'حقوق الصور'],
     'cred.intro': ['', ''],
     'cred.kits.h': ['كروت الكيت والرسومات', 'Kit cards and drawings'],
@@ -2204,7 +2214,7 @@
         '<a class="contact-card cc-fb" data-fb href="#" rel="noopener" target="_blank">' +
         '<span class="cc-ico">' + ICON.fb + '</span><span class="cc-body">' +
         '<span class="cc-label">' + t('contact.fb.sub') + '</span>' +
-        '<span class="cc-value">' + esc(CFG.brand ? CFG.brand.nameAr : 'InShield') + '</span></span></a>' +
+        '<span class="cc-value">' + esc(CFG.brand ? (LANG === 'en' ? (CFG.brand.nameEn || CFG.brand.nameAr) : CFG.brand.nameAr) : 'InShield') + '</span></span></a>' +
         '<a class="contact-card cc-ig" href="https://www.instagram.com/inshield_auto/" rel="noopener" target="_blank">' +
         '<span class="cc-ico">' + ICON.ig + '</span><span class="cc-body">' +
         '<span class="cc-label">' + t('contact.ig.sub') + '</span>' +
@@ -2429,7 +2439,13 @@
      السطور تفضل مستوية. */
   function brandMark(id) {
     var L = BRAND_LOGOS[id];
-    if (!L || !L.file) return '<span class="bl is-empty" aria-hidden="true"></span>';
+    if (!L || !L.file) {
+      /* ماركة ملهاش لوجو في أصول الموقع: بنكتب اسمها في نفس البلاطة بدل مستطيل
+         فاضي. الإنجليزي بس — العربي سايبه زي ما هو. */
+      var nb = (LANG === 'en' && brandById[id]) ? brandName(brandById[id]) : '';
+      if (!nb) return '<span class="bl is-empty" aria-hidden="true"></span>';
+      return '<span class="bl is-empty has-name"><span class="bl-name" dir="ltr">' + esc(nb) + '</span></span>';
+    }
     return '<span class="bl' + (L.plate === 'dark' ? ' is-dark' : '') + '">' +
       '<img src="' + esc(L.file) + '" alt="" width="192" height="192" loading="lazy" decoding="async">' +
       '</span>';
@@ -3570,8 +3586,10 @@
       '<nav class="crumb"><a href="#/">' + t('crumb.home') + '</a><span>›</span>' +
       (t('crumb.brands') ? '<a href="#/brands">' + t('crumb.brands') + '</a><span>›</span>' : '') + '<span>' + esc(brandName(b)) + '</span></nav>' +
       /* 53 ماركة في التصدير اسمها العربي هو نفسه اللاتيني. لما يكونوا نفس الحاجة بنكتبه مرة واحدة. */
-      '<header class="page-head is-brand-page"><div class="page-mark">' + brandMark(b.id) + '</div><h1>' + esc(b.ar) + (b.ar === b.name ? ''
-        : ' <span style="color:#8ea79a;font-weight:700;font-size:.6em">' + esc(b.name) + '</span>') + '</h1>' +
+      '<header class="page-head is-brand-page"><div class="page-mark">' + brandMark(b.id) + '</div><h1>' + (LANG === 'en'
+        ? esc(b.name || b.ar)
+        : esc(b.ar) + (b.ar === b.name ? ''
+          : ' <span style="color:#8ea79a;font-weight:700;font-size:.6em">' + esc(b.name) + '</span>')) + '</h1>' +
       '<p class="sub">' + esc(sub) + '</p></header>' +
       '<div class="search-wrap"><svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg>' +
       '<input id="modelSearch" type="search" autocomplete="off" placeholder="' + esc(t('brand.modelSearch', { b: brandName(b) })) + '" aria-label="' + esc(t('brand.modelSearch', { b: brandName(b) })) + '"></div>' +
@@ -5030,6 +5048,16 @@
         el.className = t.className;
         el.innerHTML = t.innerHTML;
         if (t.getAttribute('data-i18n-html')) el.setAttribute('data-i18n-html', t.getAttribute('data-i18n-html'));
+        /* خصائص الشريحة لازم تتنقل مع الوسم: من غيرها العنوان بيفضل بلغة واحدة
+           بعد ما الـh2 يتحول لـh1، لأن applyLang بيدوّر على data-slide-h. */
+        ['data-ar', 'data-en', 'data-slide-h', 'data-slide-cta'].forEach(function (a) {
+          var av = t.getAttribute(a);
+          if (av !== null) el.setAttribute(a, av);
+        });
+        if (LANG === 'en') {
+          var en = el.getAttribute('data-en');
+          if (String(en == null ? '' : en).trim() !== '') el.textContent = en;
+        }
         t.parentNode.replaceChild(el, t);
       }
     });
