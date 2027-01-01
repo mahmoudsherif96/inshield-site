@@ -9061,6 +9061,18 @@ export default {
         return pth;
       } catch (e) { return null; }
     })();
+    /* مفتاح الصفحة المولّدة: نفس شروط كاش الحافة بس من غير استثناء الإنجليزي،
+       لأن النسخة الإنجليزية بتتولّد وقت النشر ولازم تتخدم من الأصول كمان. */
+    const preKey = (function () {
+      try {
+        if (request.method !== 'GET') return null;
+        if (reqUrl.searchParams.get('pv')) return null;
+        const pth = reqUrl.pathname;
+        if (/^\/(admin|api)(\/|$)/.test(pth)) return null;
+        if (/\.(png|jpe?g|webp|gif|svg|ico|css|js|mjs|json|xml|txt|pdf|woff2?|ttf|mp4|webm)$/i.test(pth)) return null;
+        return pth;
+      } catch (e) { return null; }
+    })();
     let edgePageCache = null;
     if (pageCacheKey) {
       try { edgePageCache = caches.default; } catch (e) { edgePageCache = null; }
@@ -9084,10 +9096,10 @@ export default {
        بيفضل هو اللي بيجاوب كل مسار صفحة (الملفات مش بتتلمس هنا)، فالمعاينة
        ?pv= بتروح للرندر زي ما هي. لو الملف مش موجود (صفحة جديدة لسه ما اتولّدتش)
        بنكمّل عادي على الرندر. */
-    if (pageCacheKey && request.method === 'GET' && !reqUrl.searchParams.get('pv')) {
+    if (preKey && request.method === 'GET' && !reqUrl.searchParams.get('pv')) {
       try {
         const cre = await contentRev(env);
-        const pk = pageCacheKey === '/' ? 'home' : pageCacheKey.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9._-]+/g, '__');
+        const pk = preKey === '/' ? 'home' : preKey.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9._-]+/g, '__');
         /* نسختين وقت النشر: عربي و(إنجليزي بلاحقة @en). الزائر بياخد نسخة
            لغته من أول بايت بدل ما الجافاسكريبت يترجم بعد التحميل. */
         /* الصفحات المولّدة في مجلد ثابت، وجوّه علامة برقم إصدار المحتوى اللي
