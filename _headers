@@ -1,8 +1,6 @@
 /*
   HTML ما يتخزنش على الحافة: أي تعديل في القالب لازم يوصل فورًا.
-  الأصول اللي اسمها متغيّر (app-<date>.js، design-b.css?v=) تتخزن سنة،
-  والصور شهر. من غير القواعد دي كلاودفلير بترجّع max-age=0 لكل أصل،
-  فالمتصفح بيسأل عن كل صورة في كل زيارة.
+  الملفات اللي اسمها فيه نسخة (app-<date>.js) هي اللي تتخزن طويل.
 */
 /*
   Cache-Control: no-store
@@ -11,18 +9,3 @@
 
 /brands
   Cache-Control: no-store
-
-/assets/img/*
-  Cache-Control: public, max-age=2592000, immutable
-
-/assets/js/app-*
-  Cache-Control: public, max-age=31536000, immutable
-
-/assets/css/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/assets/fonts/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/assets/media/*
-  Cache-Control: public, max-age=604800
