@@ -8237,12 +8237,14 @@ async function handleRequest(request, env, ctx) {
           /* عنوان قديم فيه سنين غلط: تحويل دائم للعنوان الصح، والكارت نفسه
              بيتجاب بالـmodelId الأصلي. */
           const canon = screenSlug(sb, sm);
+          const raw = screenRawId(sm);
+          one = (doc.cards || []).filter(function (c) { return c.brand === sb && (c.modelId === sm || c.modelId === raw); })[0] || null;
+          /* مفيش كارت للموديل: 404 زي الأول. التحويل بيحصل بس لما الصفحة
+             الصح موجودة فعلاً، عشان ما نعملش تحويل لصفحة مش موجودة. */
+          if (!one) return new Response('404', { status: 404, headers: { 'cache-control': 'no-store' } });
           if (canon !== sm) {
             return new Response(null, { status: 301, headers: { location: '/screens/' + encodeURIComponent(sb) + '/' + encodeURIComponent(canon), 'cache-control': 'public, max-age=86400' } });
           }
-          const raw = screenRawId(sm);
-          one = (doc.cards || []).filter(function (c) { return c.brand === sb && (c.modelId === sm || c.modelId === raw); })[0] || null;
-          if (!one) return new Response('404', { status: 404, headers: { 'cache-control': 'no-store' } });
         }
         /* كل موديل عنده رسمة منشورة تظهر على /screens: الربط بالـmodelId مش بالـhandle. */
         let drawFor = null;
