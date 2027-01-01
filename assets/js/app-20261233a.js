@@ -148,7 +148,7 @@
     'models.doc': ['', ''],
     'models.unc': ['', ''],
     'models.uncNote': ['', 'These models are listed, but we have no kit on record for them. Ask us on WhatsApp - the answer comes from us, not from the page.'],
-    'models.docNote': ['', 'Every model here has a kit on record with its pieces. Where we have drawn it, the card shows it; where we have not, ask us on WhatsApp.'],
+    'models.docNote': ['', 'Every model here has a kit on record with its pieces, drawn for that cabin and fitted piece by piece.'],
     'models.more': ['', ''],
     'models.none': ['', ''],
     'models.allYears': ['كل السنين', 'All years'],
