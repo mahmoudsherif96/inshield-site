@@ -2543,7 +2543,10 @@ function itemPageBody(s, it, en, wa, origin) {
     '<h1>' + e(t) + '</h1>' + img +
     (line ? '<p>' + e(line) + '</p>' : '') + descHtml +
     (price ? '<p style="font-weight:700;font-size:16px;margin:10px 0">' + (en ? 'Price: ' : 'السعر: ') + e(price) + '</p>' : '') +
-    '<div class="ap-acts" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">' +
+    /* اسم الكلاس مش ap-acts عن قصد: الـCSS بيخفي .ap-acts لحد ما تطبيق الموقع
+       يجهز (html:not(.is-app-ready))، والصفحة دي بتترندر من السيرفر والتطبيق
+       مش بيعلّم عليها جاهزة — فالزرار كان موجود بس مخفي تمامًا. */
+    '<div class="ip-acts" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">' +
       /* أزرار صفحة المنتج بتتحط على خلفية فاتحة، وأزرار الموقع في التصميم
          الغامق متظبطة على خلفية غامقة — فبتطلع باهتة ومش مقروءة. كل زرار هنا
          جايب لونه معاه عشان يبان على أي خلفية. */
