@@ -2428,7 +2428,7 @@ function screensBody(doc, en, drawFor) {
 
 /* صفحة شاشة لموديل واحد: كارت الشاشة + بيانات العربية + أزرار التواصل/الشحن/
    التركيب. مفيش أي ذكر للكيت الداخلي هنا — القسم ده للشاشات والعدادات بس. */
-function screenItemBody(card, en) {
+function screenItemBody(card, en, draw) {
   if (!card) return '';
   const brand = card.brandName || card.brand || '';
   const yrs = (card.years || []).map(function (s) { return Array.isArray(s) ? (s[0] === s[1] ? String(s[0]) : s[0] + '-' + s[1]) : s; }).join(' · ');
@@ -2441,10 +2441,19 @@ function screenItemBody(card, en) {
   h += '<h1>' + esc(brand + ' ' + card.model) + (yrs ? ' <span class="screens-years">' + esc(yrs) + '</span>' : '') + '</h1>';
   h += '<p class="muted">' + esc(t.title) + '</p>';
   const heroAlt = esc(brand + ' ' + card.model + ' ' + (en ? 'screen protector' : 'حماية الشاشة'));
-  if (card.image) {
-    h += '<div class="screens-hero"><img src="' + card.image + '" alt="' + heroAlt + '" loading="eager" decoding="async"></div>';
+  /* الصورة الأساسية في صفحة الشاشة هي الرسمة (زي القايمة وزي صفحة الموديل)،
+     وصورة الصالون تتحتها بلافتة «الداخلية». «اسألنا» تفضل بس للموديل اللي
+     فعلاً مفيش له رسمة منشورة. */
+  const ph = card.photo ? (card.photo.charAt(0) === '/' ? card.photo : '/' + card.photo) : '';
+  const drawing = draw || card.image || '';
+  if (drawing) {
+    h += '<div class="screens-hero scr-hero-draw"><img src="' + drawing + '" alt="' + heroAlt + '" loading="eager" decoding="async"></div>';
+    if (ph) {
+      h += '<figure class="screens-interior" style="margin:0 0 18px">' +
+        '<img src="' + ph + '" alt="' + esc(brand + ' ' + card.model + ' ' + (en ? 'interior' : 'الصالون')) + '" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:14px;display:block">' +
+        '<figcaption style="font-size:13px;color:#5d6b64;margin-top:6px">' + (en ? 'The interior' : 'الداخلية') + '</figcaption></figure>';
+    }
   } else {
-    const ph = card.photo ? (card.photo.charAt(0) === '/' ? card.photo : '/' + card.photo) : '';
     h += '<div class="screens-hero" style="position:relative">' +
       (ph ? '<img src="' + ph + '" alt="' + heroAlt + '" loading="eager" decoding="async">' : '') +
       '<span style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#8CC63E;color:#06140a;font-weight:700;padding:8px 22px;border-radius:999px">' + (en ? 'Ask us' : 'اسألنا') + '</span>' +
@@ -8109,7 +8118,7 @@ async function handleRequest(request, env, ctx) {
           for (const b of ((cat && cat.brands) || [])) for (const m of (b.models || [])) if (m.id && m.handle) byModel.set(m.id, m.handle);
           drawFor = function (mid) { const h = byModel.get(mid); return (h && cs.has(h)) ? '/assets/img/cards2/' + h + '.webp' : ''; };
         } catch (e) { drawFor = null; }
-        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + (one ? screenItemBody(one, wantsEn(request)) : '<div data-pg="screens">' + screensBody(doc, wantsEn(request), drawFor) + '</div>') + '</section>');
+        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + (one ? screenItemBody(one, wantsEn(request), drawFor ? drawFor(one.modelId) : '') : '<div data-pg="screens">' + screensBody(doc, wantsEn(request), drawFor) + '</div>') + '</section>');
         html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
         if (html === before) return new Response('screens shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
         html = html.replace('<html', '<html data-static-page="1"');

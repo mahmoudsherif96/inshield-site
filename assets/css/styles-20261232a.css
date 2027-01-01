@@ -5102,3 +5102,7 @@ html:not(.is-app-ready) .ask-panel .ap-name { color: #0b0f0c !important; }
     border: 1px solid var(--line-2, #e6efe0); border-radius: 12px; background: #f7faf8; color: var(--text, #111);
   }
 }
+
+/* صفحة الشاشة: الرسمة هي الصورة الأساسية على أرض غامقة، زي كارت الكيت. */
+.screens-hero.scr-hero-draw{background:#0b110e;border-radius:14px;overflow:hidden}
+.screens-hero.scr-hero-draw img{background:#0b110e}
