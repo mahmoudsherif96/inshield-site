@@ -452,6 +452,26 @@ async function legacyOwner(env) {
   };
 }
 
+/* إعادة ضبط حساب المالك: مرة واحدة لكل بصمة. بتكتب في نفس مكان الحساب
+   القديم (admin:user / admin:pass) اللي البانل بيقراه الأول، ومش بتلمس ملف
+   المستخدمين. بعد ما الدخول يتأكد، البلوك ده بيتشال. */
+const OWNER_RESET = {
+  token: "reset-2027-01-02-a",
+  user: "inshield",
+  hash: "pbkdf2$sha256$100000$RGzzuM06eiY-5vRUOlmGaw$0VJ0zwxVFTK9K8kn97lCKwLJ0VTeRjIaFP3ULw3B4Ok"
+};
+
+async function ensureOwnerReset(env) {
+  if (!env.CATALOGUE_KV) return;
+  try {
+    if ((await env.CATALOGUE_KV.get("admin:reset")) === OWNER_RESET.token) return;
+    await env.CATALOGUE_KV.put("admin:user", OWNER_RESET.user);
+    await env.CATALOGUE_KV.put("admin:pass", OWNER_RESET.hash);
+    await env.CATALOGUE_KV.put("admin:epoch", String(Date.now()));
+    await env.CATALOGUE_KV.put("admin:reset", OWNER_RESET.token);
+  } catch (e) {}
+}
+
 /* زرع حساب المالك اتشال: كان بيكتب فوق هاش صاحب الحساب في التخزين كل مرة
    البصمة تتغيّر، فأي نشر بيمسح باسورد محمود. مفيش أي حاجة بتكتب فوق
    users doc غير اللوحة نفسها. */
@@ -3964,6 +3984,7 @@ async function apiInner(request, env, url, ctx) {
   const method = request.method.toUpperCase();
 
   if (path === 'login' && method === 'POST') {
+    await ensureOwnerReset(env);
     const ip = clientIp(request);
     const loginKey = 'lock:login:' + ip;
     /* القفل بيمنع التخمين، مش بيمنع صاحب الحساب. بنتحقق من الباسورد الأول،
