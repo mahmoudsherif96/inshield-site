@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 194,
+ "count": 193,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2282,11 +2282,6 @@
    "bytes": 160773,
    "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
    "note": "real exterior photograph of the car from Wikimedia Commons (CC0), cropped to 3:2 and resized to 1200x800 for the model page and its card"
-  },
-  {
-   "model": "mg-cloud-2023-2027",
-   "file": "assets/img/interiors/mg-cloud-2023-2027.jpg",
-   "title": "MG Cloud (Windsor) 2023-2027"
   }
  ],
  "pulled": [
