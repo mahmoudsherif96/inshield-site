@@ -119,6 +119,23 @@ function grid(list) {
   return '<div class="model-grid ssr-grid">' + list.join('') + '</div>';
 }
 
+/* كارت واحد بشكل كارت /models اللي الجافاسكريبت بيرسمه: صورة الصالون،
+   الاسم عربي وإنجليزي، والسنين. الهدف إن الزائر يشوف ١٢ كارت من أول
+   ثانية قبل ما الجافاسكريبت يبني الشبكة الكاملة. (٢ يناير) */
+function photoCard(b, m) {
+  const yrs = yearsText(m);
+  const img = String(m.interior || '').trim();
+  const ar = nameAr(b, m), en = nameEn(b, m);
+  const alt = (ar + ' ' + en + ' — صالون').replace(/\s+/g, ' ').trim();
+  return '<div class="model-card">' +
+    '<a class="mc-hit" href="' + esc(pathFor(b.id, m.id)) + '" aria-label="' + esc(ar + ' ' + en) + '"></a>' +
+    (img ? '<span class="mc-photo"><img width="558" height="370" loading="eager" decoding="async" src="' + esc(img) + '" alt="' + esc(alt) + '"></span>' : '') +
+    '<span class="mc-body"><span class="mc-type">' +
+      '<span class="mt-name">' + esc(ar) + '<span class="mt-en" dir="ltr">' + esc(en) + '</span></span>' +
+      (yrs ? '<span class="mt-foot"><span class="mt-years"><bdi dir="ltr">' + esc(yrs) + '</bdi></span></span>' : '') +
+    '</span></span></div>';
+}
+
 function waButton(wa, text, label) {
   const href = waHref(wa, text);
   if (!href) return '';
@@ -383,6 +400,17 @@ function brandsBlock(cat) {
 }
 
 function modelsBlock(cat) {
+  /* أول ١٢ كارت بنفس ترتيب العميل (اسم الماركة + اسم الموديل، إنجليزي)
+     وفقط الموديلات اللي لها كيت. الباقي بيكمله الجافاسكريبت. */
+  const withKit = [];
+  (cat.brands || []).forEach((b) => {
+    visModels(b).forEach((m) => {
+      if (((m.kitRows || m.pieces || []) || []).length) withKit.push({ b: b, m: m });
+    });
+  });
+  withKit.sort((x, y) => (String(x.b.name || '') + ' ' + String(x.m.name || ''))
+    .localeCompare(String(y.b.name || '') + ' ' + String(y.m.name || ''), 'en'));
+  const firstCards = withKit.slice(0, 12).map((r) => photoCard(r.b, r.m)).join('');
   const out = [];
   (cat.brands || []).forEach((b) => {
     const list = visModels(b).map((m) => modelCard(b, m));
@@ -394,6 +422,7 @@ function modelsBlock(cat) {
     crumb([['/', 'الرئيسية'], [null, 'الموديلات']]) +
     '<div class="m-head"><h1>كل موديلات العربيات — كيتات حماية داخلية</h1>' +
     '<p>كل موديلات العربيات: حماية داخلية TPU مقصوصة على المقاس. دوّر بالعربية أو بالقطعة.</p></div>' +
+    (firstCards ? '<div class="model-grid" id="mDocGrid">' + firstCards + '</div>' : '') +
     out.join('')
   );
 }
