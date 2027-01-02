@@ -1610,6 +1610,4 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
 
 /* ٢ يناير: كروت الموديلات — المتصفح يتخطى رسم الكروت اللي بره الشاشة،
    فالصفحة تفتح بسرعة على الموبايل بدل ما ترسم ٦٧٧ كارت مرة واحدة. */
-/* content-visibility:auto اتشال (٢ يناير): مكنش بيوفّر حاجة والكروت كانت
-   بتتأخر في الظهور. لو لزم نرجّعه، ده مكانه. */
-.model-card{contain-intrinsic-size:auto 240px}
+.model-card{content-visibility:auto;contain-intrinsic-size:auto 240px}
