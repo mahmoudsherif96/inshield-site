@@ -2622,7 +2622,7 @@ function screenItemBody(card, en, draw, photoFor, draws) {
      إتمام الطلب. الرسمة تتحط بس لما أصلها يوصل، والنسخة الشفافة هي اللي
      بتتعرض على الخلفية الغامقة. غير كده مكانها مخفي — مفيش بلوك فاضي. */
   if (drawing) {
-    h += '<div class="screens-hero scr-hero-draw" data-draw-slot="' + esc(card.modelId || '') + '"><img src="' + drawing + '" alt="' + heroAlt + '" loading="eager" decoding="async"></div>';
+    h += '<div class="screens-hero scr-hero-draw" data-draw-slot="' + esc(card.modelId || '') + '"><img src="' + drawing + '" alt="' + heroAlt + '" loading="eager" decoding="async" onerror="this.closest(\'[data-draw-slot]\').style.display=\'none\'"></div>';
   }
   if (ph) {
     h += '<figure class="screens-interior" style="margin:0 0 14px">' +
