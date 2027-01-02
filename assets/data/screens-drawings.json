@@ -4728,6 +4728,38 @@
       "door trim"
     ]
   },
+  "soueast-s09-2025-2027": {
+    "file": "soueast-s09-2025-2027.png",
+    "parts": [
+      "screen",
+      "gauges",
+      "ac control",
+      "steering wheel button",
+      "center console",
+      "door trim"
+    ]
+  },
+  "jac-j7-2023-2024": {
+    "file": "jac-j7-2023-2024.png",
+    "parts": [
+      "screen",
+      "gauges",
+      "steering wheel button",
+      "dashboard trim",
+      "center console",
+      "door trim"
+    ]
+  },
+  "jac-js6-2020-2026": {
+    "file": "jac-js6-2020-2026.png",
+    "parts": [
+      "screen",
+      "dashboard trim",
+      "center console",
+      "door trim",
+      "door trim"
+    ]
+  },
   "land-rover-range-rover-sport-2018-2022": {
     "file": "land-rover-range-rover-sport-2018-2022.png",
     "parts": [

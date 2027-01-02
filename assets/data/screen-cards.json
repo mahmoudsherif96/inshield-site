@@ -17902,6 +17902,35 @@
       "cats": [
         "s"
       ]
+    },
+    {
+      "handle": "soueast-s09-2025-2027-interior-protection-kit",
+      "brand": "soueast",
+      "brandName": "Soueast",
+      "model": "S09",
+      "modelId": "soueast-s09-2025-2027",
+      "years": [
+        [
+          2025,
+          2027
+        ]
+      ],
+      "image": "",
+      "interior": "assets/img/interiors/soueast-s09-2025-2027.jpg?v=3",
+      "parts": [
+        "screen",
+        "gauges",
+        "ac control",
+        "steering wheel button",
+        "center console",
+        "door trim"
+      ],
+      "photo": "assets/img/interiors/soueast-s09-2025-2027.jpg?v=3",
+      "photoKind": "interior",
+      "piecesN": 7,
+      "cats": [
+        "s"
+      ]
     }
   ]
 }

@@ -2687,7 +2687,7 @@ function cardArtFn(doc) {
   return function (mid) { return map.get(mid) || ''; };
 }
 
-function screensBody(doc, en, drawFor, photoFor) {
+function screensBody(doc, en, drawFor, photoFor, draws) {
   const cards = (doc && Array.isArray(doc.cards)) ? doc.cards : [];
   const T = en
     ? { h1: 'Screens & gauges', p: 'Pre-cut TPU protectors for the touchscreen, the digital cluster and the piano-black surfaces. Pick your make to see its models.',
@@ -2708,7 +2708,9 @@ function screensBody(doc, en, drawFor, photoFor) {
     return { b: c.brand, bn: c.brandName || c.brand, m: c.model, id: c.modelId, y: ys,
              /* الرسمة بتتجاب من صفحة الموديل نفسها: كارت الشاشة اسمه في خط الإنتاج
                 `<handle>-screen` وده مش اسم كارت في الكتالوج، فالربط بيحصل بالـmodelId. */
-             img: (drawFor && drawFor(c.modelId)) || c.image || '', p: c.photo ? (c.photo.charAt(0) === '/' ? c.photo : '/' + c.photo) : ((photoFor && photoFor(c.modelId)) || ''), k: c.photoKind || 'none', n: c.piecesN || 1,
+             /* الرسمة هي المنتج: صورة الكارت بقت رسمة الموديل من المانيفست،
+                وصورة الصالون بترجع بس للموديل اللي لسه من غير رسمة (طلب محمود، ٢ يناير). */
+             img: (drawFor && drawFor(c.modelId)) || (draws && draws[c.modelId] ? (draws[c.modelId].src || (draws[c.modelId].file ? '/assets/img/screens/' + draws[c.modelId].file : '')) : '') || c.image || '', p: c.photo ? (c.photo.charAt(0) === '/' ? c.photo : '/' + c.photo) : ((photoFor && photoFor(c.modelId)) || ''), k: c.photoKind || 'none', n: c.piecesN || 1,
              cats: Array.isArray(c.cats) ? c.cats : [] };
   });
   /* نفس كارت الرئيسية بالحرف: مربع بحث فوق، وتحته صف واحد ماركة/موديل/فئة/سنة/زر. */
@@ -8904,7 +8906,7 @@ async function handleRequest(request, env, ctx) {
         if (screenDraws && scrOver && scrOver.draws) {
           for (const mid of Object.keys(scrOver.draws)) screenDraws[mid] = { src: '/assets/img/screens/' + scrOver.draws[mid].file };
         }
-        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + (one ? screenItemBody(one, wantsEn(request), drawFor ? drawFor(one.modelId) : '', photoFor, screenDraws) : '<div data-pg="screens">' + screensBody(doc, wantsEn(request), drawFor, photoFor) + '</div>') + '</section>');
+        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + (one ? screenItemBody(one, wantsEn(request), drawFor ? drawFor(one.modelId) : '', photoFor, screenDraws) : '<div data-pg="screens">' + screensBody(doc, wantsEn(request), drawFor, photoFor, screenDraws) + '</div>') + '</section>');
         html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
         if (html === before) return new Response('screens shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
         html = html.replace('<html', '<html data-static-page="1"');
