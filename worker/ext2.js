@@ -1296,6 +1296,9 @@ export async function ext2Api(request, env, path, method, url, session) {
        بيفضل فيه إشعارات لحجوزات مش موجودة. بنمسح بس لما نقرا الطلبات
        بنجاح — لو القراية وقعت منمسحش حاجة. */
     try {
+      /* التنضيف مش تلقائي: محمود عايز يشوف نص الإشعارات القديمة الأول،
+         فبيتنفذ بس لما البانل يطلبه بـ?prune=1 (زرار في الجرس). */
+      if (!(url && url.searchParams && url.searchParams.get('prune') === '1')) throw new Error('skip');
       const store = kv(env);
       let ordersDoc = null;
       if (store) ordersDoc = await store.get(K_ORDERS, { type: 'json' });
