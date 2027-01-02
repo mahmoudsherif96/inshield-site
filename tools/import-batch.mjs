@@ -20,6 +20,7 @@ const arg = (n) => { const i = args.indexOf(n); return i > -1 ? args[i + 1] : ''
 const DIR = arg('--dir');
 const BATCH = arg('--batch') || path.basename(DIR || 'batch');
 const APPLY = args.includes('--apply');
+const FORCE = args.includes('--force');
 if (!DIR) { console.error('لازم --dir مجلد الدفعة'); process.exit(2); }
 
 const ROOT = process.cwd();
@@ -74,7 +75,7 @@ const electric = readJson('assets/data/electric-models.json');
 const today = new Date().toISOString().slice(0, 10);
 
 const isScreen = (s) => /شاش|screen/i.test(s);
-const report = { interior: 0, screen: 0, images: 0, skipped: [], missing: [] };
+const report = { interior: 0, screen: 0, images: 0, skipped: [], missing: [], duplicates: [] };
 
 for (const r of rows) {
   const yt = isNaN(r.yt) ? r.yf : r.yt;
@@ -84,6 +85,12 @@ for (const r of rows) {
   const screen = isScreen(r.section);
   const id = screen ? base + '-screen' : base;
   const years = [[r.yf, yt]];
+
+  /* الصفوف المكررة بتتخطى (طلب محمود، ٢ يناير): لو نفس الموديل/الفئة/السنين
+     دخل قبل كده، مش بنلمس الصورة ولا المانيفست ولا بنعيد تسمية الدفعة. */
+  const dupModel = !screen && (cat.brands || []).some((b) => (b.models || []).some((m) => m && m.id === id));
+  const dupCard = screen && (cards.cards || []).some((c) => c && c.modelId === id);
+  if ((dupModel || dupCard) && !FORCE) { report.duplicates.push(id); continue; }
 
   const src = path.join(DIR, 'img', r.file);
   if (!fs.existsSync(src)) { report.missing.push(r.file); continue; }
@@ -187,6 +194,8 @@ console.log(JSON.stringify({
   interior: report.interior,
   screen: report.screen,
   images: report.images,
+  duplicates: report.duplicates.length,
+  duplicateSample: report.duplicates.slice(0, 5),
   missing: report.missing.slice(0, 10),
   skipped: report.skipped.slice(0, 10),
   catalogueModels: (cat.brands || []).reduce((n, b) => n + ((b.models || []).length), 0),
