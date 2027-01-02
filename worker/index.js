@@ -7544,7 +7544,7 @@ async function notFoundShell(env, request, url) {
       desc: wantsEn(request) ? 'This page does not exist. Go back to the homepage.' : 'الصفحة اللي بتدور عليها مش موجودة. ارجع للرئيسية.',
       image: url.origin + '/assets/img/og/inshield-share-1200x630.jpg'
     }, url.origin + '/404', true);
-    return new Response(out, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+    return new Response(out, { status: 404, headers: NOT_FOUND_HEADERS }));
   } catch (e) {
     return new Response(notFoundPage(), { status: 404, headers: NOT_FOUND_HEADERS });
   }
