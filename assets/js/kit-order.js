@@ -27,6 +27,7 @@
     var lines = [box.getAttribute('data-msg')];
     if (full.checked) lines.push('الطقم الكامل');
     else if (chosen.length) lines.push('القطع: ' + chosen.join('، '));
+    if (on('branch')) lines.push('تركيب في الفرع');
     if (on('ship')) lines.push('شحن' + (val('ship') ? ': ' + val('ship') : ''));
     if (on('home')) lines.push('تركيب عند البيت' + (val('home') ? ': ' + val('home') : ''));
     if (on('book')) lines.push('حجز معاد' + (val('book') ? ': ' + val('book') : ''));

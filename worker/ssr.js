@@ -320,14 +320,17 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs, draws) {
   const kitOrder = '<div class="ko" id="kitOrder" data-wa="' + esc(wa || '201147020100') + '" data-msg="' + esc('السلام عليكم، عايز كيت حماية داخلية\n' + ar + (yrs ? ' · ' + yrs : '') + (trim ? '\nكيت فئة ' + trim : '')) + '">' +
     '<h2>اختار القطع</h2><div class="ko-row">' + chip('data-full checked', 'الطقم الكامل') +
       partNames.map((pn) => chip('data-part checked', pn, pn)).join('') + '</div>' +
-    '<h2>إتمام الطلب</h2><div class="ko-row">' + chip('data-opt="ship"', 'شحن') + chip('data-opt="home"', 'تركيب عند البيت') + chip('data-opt="book"', 'حجز معاد') + '</div>' +
+    /* «تركيب في الفرع» أول اختيار زي كارت صفحة الشاشة (طلب محمود، ٢ يناير)،
+       و«حجز معاد» بقى لينك تحت زرار الواتساب بدل شريحة. */
+    '<h2>إتمام الطلب</h2><div class="ko-row">' + chip('data-opt="branch"', 'تركيب في الفرع') + chip('data-opt="ship"', 'شحن') + chip('data-opt="home"', 'تركيب عند البيت') + '</div>' +
     '<label class="ko-sub" data-sub="ship" hidden>محافظة الشحن<select data-val="ship">' + opt(govs) + '</select></label>' +
     '<label class="ko-sub" data-sub="home" hidden>التركيب عند البيت (القاهرة والجيزة بس)<select data-val="home">' + opt(['القاهرة', 'الجيزة']) + '</select></label>' +
     '<label class="ko-sub" data-sub="book" hidden>المعاد اللي يناسبك<input type="date" data-val="book" lang="ar-EG" dir="rtl"></label>' +
     '<a class="ko-send" data-send href="' + waHref(wa || '201147020100', waText) + '" target="_blank" rel="noopener">إتمام الطلب على واتساب</a>' +
+    '<a class="scr-book" href="/book?model=' + encodeURIComponent(ar + (yrs ? ' ' + yrs : '')) + '">احجز معاد</a>' +
     /* سطر «الرسمة مش مقياس» تحت زرار الواتساب بالحرف (طلب محمود، ٢ يناير). */
     '<p class="ap-scale-note">الرسمة دي مش مقياس. الفئات بتختلف في خامات العربية نفسها، فابعتلنا واعرف تفاصيل أكتر.</p>' +
-    '</div><script src="/assets/js/kit-order.js?v=4" defer></script>';
+    '</div><script src="/assets/js/kit-order.js?v=5" defer></script>';
 
   const sibs = siblings(brand, model, 12);
   /* العنوان الإنجليزي موجود في app.js من زمان، بس جوجل مش بيشوفه لأن التبديل
