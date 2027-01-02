@@ -6144,7 +6144,9 @@
 { ar: 'تركيب عند المنزل', en: 'hs4.h', href: '#/models',
       m: '/assets/img/hero/home-m.jpg', d: '/assets/img/hero/home-d.jpg' },
 { ar: 'شحن المحافظات', en: 'hs3.h', href: '#/models',
-      m: '/assets/img/hero/ship-m.jpg', d: '/assets/img/hero/ship-d.jpg' }
+      /* صورة الشحن القديمة كانت شبه سودة فالتايل بيبان فاضي. دي نفس صورة
+         سلايد الشحن الواضحة اللي في السلايدر. */
+      m: '/assets/img/hero/ship-m-2027-v4.webp', d: '/assets/img/hero/ship-m-2027-v4.webp' }
   ];
 
   function buildCats() {
