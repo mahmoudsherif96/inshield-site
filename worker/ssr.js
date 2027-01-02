@@ -306,8 +306,9 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs, draws) {
 
   /* خيارات الطلب (طلب محمود): الطقم كامل أو قطعة قطعة، شحن، تركيب عند البيت
      (القاهرة والجيزة بس)، حجز معاد. كلها بتتكتب في رسالة الواتساب. */
-  const partNames = (modelPieces && modelPieces.length ? modelPieces : KIT_PARTS).map((p3) => p3.ar)
-    .filter((v, i3, a3) => v && a3.indexOf(v) === i3);
+  /* قرار محمود (٢ يناير): «الطقم الكامل» هو الاختيار الوحيد على كل صفحة موديل.
+     القطع بتتعرض في الرسمة وفي سطر الصفحة، مش كاختيارات في بلوك الطلب. */
+  const partNames = [];
   const govs = (shipGovs && shipGovs.length ? shipGovs : ['القاهرة', 'الجيزة']);
   const opt = (list) => '<option value="">اختار المحافظة</option>' + list.map((g) => '<option>' + esc(g) + '</option>').join('');
   const chip = (attr, label, value) => '<label class="ko-chip"><input type="checkbox" ' + attr + (value ? ' value="' + esc(value) + '"' : '') + '><span>' + esc(label) + '</span></label>';

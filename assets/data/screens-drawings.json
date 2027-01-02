@@ -26,6 +26,12 @@
       "gauges"
     ]
   },
+  "acura-nsx-2022-2025": {
+    "file": "acura-nsx-2022-2025.png",
+    "parts": [
+      "screen"
+    ]
+  },
   "acura-rdx-2019-2024": {
     "file": "acura-rdx-2019-2024.png",
     "parts": [
@@ -1197,6 +1203,13 @@
       "gauges"
     ]
   },
+  "byd-song-l-2024-2025": {
+    "file": "byd-song-l-2024-2025.png",
+    "parts": [
+      "screen",
+      "gauges"
+    ]
+  },
   "byd-song-plus-interior-protection-kit-2020-2022": {
     "file": "byd-song-plus-interior-protection-kit-2020-2022.png",
     "parts": [
@@ -1574,6 +1587,13 @@
       "gauges"
     ]
   },
+  "chery-fulwin-a8-2024": {
+    "file": "chery-fulwin-a8-2024.png",
+    "parts": [
+      "screen",
+      "gauges"
+    ]
+  },
   "chery-fulwin-a8l-2025": {
     "file": "chery-fulwin-a8l-2025.png",
     "parts": [
@@ -1851,6 +1871,13 @@
       "screen"
     ]
   },
+  "citroen-c3-2020-2024": {
+    "file": "citroen-c3-2020-2024.png",
+    "parts": [
+      "screen",
+      "gauges"
+    ]
+  },
   "citroen-c3-2027": {
     "file": "citroen-c3-2027.png",
     "parts": [
@@ -1892,6 +1919,13 @@
       "screen",
       "gauges",
       "gauges",
+      "gauges"
+    ]
+  },
+  "cupra-leon-protection-kit-2021-2027": {
+    "file": "cupra-leon-protection-kit-2021-2027.png",
+    "parts": [
+      "screen",
       "gauges"
     ]
   },
@@ -2466,6 +2500,13 @@
       "screen"
     ]
   },
+  "honda-stepwgn-2022-2027": {
+    "file": "honda-stepwgn-2022-2027.png",
+    "parts": [
+      "screen",
+      "steering button"
+    ]
+  },
   "hongqi-e-hs9-2020": {
     "file": "hongqi-e-hs9-2020.png",
     "parts": [
@@ -2506,17 +2547,6 @@
     "parts": [
       "screen",
       "gauges"
-    ]
-  },
-  "hongqi-hs3-2024-2027": {
-    "file": "hongqi-hs3-2024-2027.png",
-    "parts": [
-      "screen",
-      "gauges",
-      "center console",
-      "door trim",
-      "door trim",
-      "steering wheel button"
     ]
   },
   "hongqi-hs5-2020": {
@@ -2593,6 +2623,13 @@
       "screen"
     ]
   },
+  "im-5-2025": {
+    "file": "im-5-2025.png",
+    "parts": [
+      "screen",
+      "console screen"
+    ]
+  },
   "im-l6-2024-2025": {
     "file": "im-l6-2024-2025.png",
     "parts": [
@@ -2653,6 +2690,13 @@
       "steering button"
     ]
   },
+  "jac-js4-2020-2025": {
+    "file": "jac-js4-2020-2025.png",
+    "parts": [
+      "screen",
+      "gauges"
+    ]
+  },
   "jaecoo-j7-2026-2027": {
     "file": "jaecoo-j7-2026-2027.png",
     "parts": [
@@ -2700,6 +2744,20 @@
     "file": "jeep-compass-2022-2024.png",
     "parts": [
       "screen"
+    ]
+  },
+  "jeep-grand-cherokee-2020-2024": {
+    "file": "jeep-grand-cherokee-2020-2024.png",
+    "parts": [
+      "screen",
+      "gauges"
+    ]
+  },
+  "jeep-grand-cherokee-4xe-2022-2024": {
+    "file": "jeep-grand-cherokee-4xe-2022-2024.png",
+    "parts": [
+      "screen",
+      "gauges"
     ]
   },
   "jetour-dashing-2023-2027": {
@@ -2779,6 +2837,12 @@
       "screen"
     ]
   },
+  "kia-carnival-2022-2024": {
+    "file": "kia-carnival-2022-2024.png",
+    "parts": [
+      "screen"
+    ]
+  },
   "kia-ceed-2019-2021": {
     "file": "kia-ceed-2019-2021.png",
     "parts": [
@@ -2854,16 +2918,6 @@
       "gauges"
     ]
   },
-  "kia-sportage-2022-2025": {
-    "file": "kia-sportage-2022-2025.png",
-    "parts": [
-      "screen",
-      "ac control",
-      "console",
-      "door trim",
-      "steering button"
-    ]
-  },
   "kia-sportage-2026-2027": {
     "file": "kia-sportage-2026-2027.png",
     "parts": [
@@ -2883,6 +2937,13 @@
   },
   "kia-stinger-gt-interior-protection-kit-2021-2023": {
     "file": "kia-stinger-gt-interior-protection-kit-2021-2023.png",
+    "parts": [
+      "screen",
+      "gauges"
+    ]
+  },
+  "kia-xceed-2021-2025": {
+    "file": "kia-xceed-2021-2025.png",
     "parts": [
       "screen",
       "gauges"
@@ -2954,13 +3015,6 @@
       "gauges"
     ]
   },
-  "land-rover-range-rover-sport-2018-2022": {
-    "file": "land-rover-range-rover-sport-2018-2022.png",
-    "parts": [
-      "screen",
-      "gauges"
-    ]
-  },
   "land-rover-range-rover-sport-2023-2027": {
     "file": "land-rover-range-rover-sport-2023-2027.png",
     "parts": [
@@ -3017,6 +3071,13 @@
     "file": "lexus-is-2021-2024.png",
     "parts": [
       "screen"
+    ]
+  },
+  "lexus-lc-2024": {
+    "file": "lexus-lc-2024.png",
+    "parts": [
+      "screen",
+      "gauges"
     ]
   },
   "lexus-ls-2022-2023": {
@@ -3339,12 +3400,6 @@
       "screen",
       "gauges",
       "gauges"
-    ]
-  },
-  "mercedes-benz-glc-class-electric-ev-hyperscreen-2027": {
-    "file": "mercedes-benz-glc-class-electric-ev-hyperscreen-2027.png",
-    "parts": [
-      "screen"
     ]
   },
   "mercedes-benz-gle-class-2021-2026": {
@@ -3699,6 +3754,20 @@
       "console"
     ]
   },
+  "opel-insignia-protection-kit-2019-2023": {
+    "file": "opel-insignia-protection-kit-2019-2023.png",
+    "parts": [
+      "screen"
+    ]
+  },
+  "opel-mokka-protection-kit-2022-2026": {
+    "file": "opel-mokka-protection-kit-2022-2026.png",
+    "parts": [
+      "screen",
+      "gauges",
+      "console"
+    ]
+  },
   "peugeot-3008-2019-2023": {
     "file": "peugeot-3008-2019-2023.png",
     "parts": [
@@ -3845,6 +3914,12 @@
       "steering button"
     ]
   },
+  "renault-kadjar-2020-2022": {
+    "file": "renault-kadjar-2020-2022.png",
+    "parts": [
+      "screen"
+    ]
+  },
   "renault-koleos-2020-2024": {
     "file": "renault-koleos-2020-2024.png",
     "parts": [
@@ -3954,6 +4029,15 @@
     "parts": [
       "screen",
       "gauges"
+    ]
+  },
+  "seat-ateca-2021-2024": {
+    "file": "seat-ateca-2021-2024.png",
+    "parts": [
+      "screen",
+      "gauges",
+      "console",
+      "door trim"
     ]
   },
   "seat-ibiza-2026-2027": {
@@ -4088,7 +4172,10 @@
   "soueast-s07-2024-2027": {
     "file": "soueast-s07-2024-2027.png",
     "parts": [
-      "screen"
+      "screen",
+      "ac control",
+      "steering wheel button",
+      "cabin light"
     ]
   },
   "ssangyong-torres-2023-2025": {
@@ -4546,124 +4633,6 @@
       "gauges"
     ]
   },
-  "cupra-leon-protection-kit-2021-2027": {
-    "file": "cupra-leon-protection-kit-2021-2027.png",
-    "parts": [
-      "screen",
-      "gauges"
-    ]
-  },
-  "kia-xceed-2021-2025": {
-    "file": "kia-xceed-2021-2025.png",
-    "parts": [
-      "screen",
-      "gauges"
-    ]
-  },
-  "jeep-grand-cherokee-2020-2024": {
-    "file": "jeep-grand-cherokee-2020-2024.png",
-    "parts": [
-      "screen",
-      "gauges"
-    ]
-  },
-  "jeep-grand-cherokee-4xe-2022-2024": {
-    "file": "jeep-grand-cherokee-4xe-2022-2024.png",
-    "parts": [
-      "screen",
-      "gauges"
-    ]
-  },
-  "chery-fulwin-a8-2024": {
-    "file": "chery-fulwin-a8-2024.png",
-    "parts": [
-      "screen",
-      "gauges"
-    ]
-  },
-  "byd-song-l-2024-2025": {
-    "file": "byd-song-l-2024-2025.png",
-    "parts": [
-      "screen",
-      "gauges"
-    ]
-  },
-  "kia-carnival-2022-2024": {
-    "file": "kia-carnival-2022-2024.png",
-    "parts": [
-      "screen"
-    ]
-  },
-  "lexus-lc-2024": {
-    "file": "lexus-lc-2024.png",
-    "parts": [
-      "screen",
-      "gauges"
-    ]
-  },
-  "acura-nsx-2022-2025": {
-    "file": "acura-nsx-2022-2025.png",
-    "parts": [
-      "screen"
-    ]
-  },
-  "citroen-c3-2020-2024": {
-    "file": "citroen-c3-2020-2024.png",
-    "parts": [
-      "screen",
-      "gauges"
-    ]
-  },
-  "honda-stepwgn-2022-2027": {
-    "file": "honda-stepwgn-2022-2027.png",
-    "parts": [
-      "screen",
-      "steering button"
-    ]
-  },
-  "im-5-2025": {
-    "file": "im-5-2025.png",
-    "parts": [
-      "screen",
-      "console screen"
-    ]
-  },
-  "jac-js4-2020-2025": {
-    "file": "jac-js4-2020-2025.png",
-    "parts": [
-      "screen",
-      "gauges"
-    ]
-  },
-  "opel-insignia-protection-kit-2019-2023": {
-    "file": "opel-insignia-protection-kit-2019-2023.png",
-    "parts": [
-      "screen"
-    ]
-  },
-  "opel-mokka-protection-kit-2022-2026": {
-    "file": "opel-mokka-protection-kit-2022-2026.png",
-    "parts": [
-      "screen",
-      "gauges",
-      "console"
-    ]
-  },
-  "renault-kadjar-2020-2022": {
-    "file": "renault-kadjar-2020-2022.png",
-    "parts": [
-      "screen"
-    ]
-  },
-  "seat-ateca-2021-2024": {
-    "file": "seat-ateca-2021-2024.png",
-    "parts": [
-      "screen",
-      "gauges",
-      "console",
-      "door trim"
-    ]
-  },
   "seat-tarraco-interior-protection-kit-2021-2023": {
     "file": "seat-tarraco-interior-protection-kit-2021-2023.png",
     "parts": [
@@ -4671,6 +4640,16 @@
       "gauges",
       "console",
       "ac control"
+    ]
+  },
+  "kia-sportage-2022-2025": {
+    "file": "kia-sportage-2022-2025.png",
+    "parts": [
+      "screen",
+      "ac control",
+      "console",
+      "door trim",
+      "steering button"
     ]
   },
   "renault-megane-series-5-4-facelift-2020-2027": {
@@ -4694,6 +4673,17 @@
       "screen"
     ]
   },
+  "hongqi-hs3-2024-2027": {
+    "file": "hongqi-hs3-2024-2027.png",
+    "parts": [
+      "screen",
+      "gauges",
+      "center console",
+      "door trim",
+      "door trim",
+      "steering wheel button"
+    ]
+  },
   "kaiyi-x3-pro-2023-2027": {
     "file": "kaiyi-x3-pro-2023-2027.png",
     "parts": [
@@ -4701,6 +4691,19 @@
       "gauges",
       "ac control",
       "steering wheel button"
+    ]
+  },
+  "land-rover-range-rover-sport-2018-2022": {
+    "file": "land-rover-range-rover-sport-2018-2022.png",
+    "parts": [
+      "screen",
+      "gauges"
+    ]
+  },
+  "mercedes-benz-glc-class-electric-ev-hyperscreen-2027": {
+    "file": "mercedes-benz-glc-class-electric-ev-hyperscreen-2027.png",
+    "parts": [
+      "screen"
     ]
   }
 }
