@@ -639,7 +639,11 @@ export function homeBlocks(opts) {
     const shot = m.interior ? '/' + String(m.interior).replace(/^\/+/, '')
       : (m.exterior ? '/' + String(m.exterior).replace(/^\/+/, '') : '');
     if (!shot) continue;
-    feat.push([b, m, shot]);
+    /* نفس مصغّرة /models (٤٠٠px webp). الكارت في الـSSR كان بياخد الصورة
+       الكاملة، والمتصفح بيبدأ ينزّلها قبل ما الـJS يعيد الرسم بالمصغّرة -
+       يعني ١٠ صور كاملة بتتحمّل على الفاضي في الرئيسية. (٢ يناير) */
+    const shotThumb = shot.replace(/^\/assets\/img\/interiors\/([^\/?]+)\.(?:jpe?g|png|webp)(\?|$)/i, '/assets/img/interiors/s/$1.webp$2');
+    feat.push([b, m, shotThumb]);
   }
   out.featured = feat.slice(0, 12).map(([b, m, shot]) => {
     const href = esc(pathFor(b.id, m.id));
