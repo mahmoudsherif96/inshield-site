@@ -273,7 +273,7 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs) {
     '<label class="ko-sub" data-sub="home" hidden>التركيب عند البيت (القاهرة والجيزة بس)<select data-val="home">' + opt(['القاهرة', 'الجيزة']) + '</select></label>' +
     '<label class="ko-sub" data-sub="book" hidden>المعاد اللي يناسبك<input type="date" data-val="book"></label>' +
     '<a class="ko-send" data-send href="' + waHref(wa || '201147020100', waText) + '" target="_blank" rel="noopener">إتمام الطلب على واتساب</a>' +
-    '</div><script src="/assets/js/kit-order.js?v=2" defer></script>';
+    '</div><script src="/assets/js/kit-order.js?v=3" defer></script>';
 
   const sibs = siblings(brand, model, 12);
   /* العنوان الإنجليزي موجود في app.js من زمان، بس جوجل مش بيشوفه لأن التبديل
