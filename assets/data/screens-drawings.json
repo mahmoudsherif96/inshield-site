@@ -813,13 +813,20 @@
  "bmw-4-series-2024-2027": {
   "file": "bmw-4-series-2024-2027.png",
   "parts": [
-   "screen"
+   "screen",
+   "center console",
+   "dashboard trim",
+   "door trim"
   ]
  },
  "bmw-4-series-m4-cs-2024-2025": {
   "file": "bmw-4-series-m4-cs-2024-2025.png",
   "parts": [
-   "screen"
+   "screen",
+   "ac control",
+   "center console",
+   "console frame",
+   "dashboard trim"
   ]
  },
  "bmw-5-series-2024-2027": {
@@ -846,13 +853,20 @@
  "bmw-i4-2022-2025": {
   "file": "bmw-i4-2022-2025.png",
   "parts": [
-   "screen"
+   "screen",
+   "center console",
+   "console frame",
+   "dashboard trim",
+   "door trim"
   ]
  },
  "bmw-i5-2024-2027": {
   "file": "bmw-i5-2024-2027.png",
   "parts": [
-   "screen"
+   "screen",
+   "center console",
+   "dashboard trim",
+   "door trim"
   ]
  },
  "bmw-i7-2023-2025": {
@@ -865,7 +879,11 @@
  "bmw-ix-2022-2025": {
   "file": "bmw-ix-2022-2025.png",
   "parts": [
-   "screen"
+   "screen",
+   "center console",
+   "steering wheel button",
+   "dashboard trim",
+   "door trim"
   ]
  },
  "bmw-ix1-2023-2027": {
