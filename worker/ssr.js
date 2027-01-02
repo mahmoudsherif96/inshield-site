@@ -323,7 +323,7 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs, draws) {
     '<h2>إتمام الطلب</h2><div class="ko-row">' + chip('data-opt="ship"', 'شحن') + chip('data-opt="home"', 'تركيب عند البيت') + chip('data-opt="book"', 'حجز معاد') + '</div>' +
     '<label class="ko-sub" data-sub="ship" hidden>محافظة الشحن<select data-val="ship">' + opt(govs) + '</select></label>' +
     '<label class="ko-sub" data-sub="home" hidden>التركيب عند البيت (القاهرة والجيزة بس)<select data-val="home">' + opt(['القاهرة', 'الجيزة']) + '</select></label>' +
-    '<label class="ko-sub" data-sub="book" hidden>المعاد اللي يناسبك<input type="date" data-val="book"></label>' +
+    '<label class="ko-sub" data-sub="book" hidden>المعاد اللي يناسبك<input type="date" data-val="book" lang="ar-EG" dir="rtl"></label>' +
     '<a class="ko-send" data-send href="' + waHref(wa || '201147020100', waText) + '" target="_blank" rel="noopener">إتمام الطلب على واتساب</a>' +
     /* سطر «الرسمة مش مقياس» تحت زرار الواتساب بالحرف (طلب محمود، ٢ يناير). */
     '<p class="ap-scale-note">الرسمة دي مش مقياس. الفئات بتختلف في خامات العربية نفسها، فابعتلنا واعرف تفاصيل أكتر.</p>' +

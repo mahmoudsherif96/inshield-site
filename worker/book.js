@@ -52,7 +52,7 @@ export function bookBody(en, extra) {
     + '<input id="bk-phone" placeholder="' + t.phone + '" inputmode="tel" autocomplete="tel" style="min-height:48px;padding:12px;border:1px solid #d8d8d8;border-radius:10px;font:inherit">'
     + '<input id="bk-model" placeholder="' + t.model + '" style="min-height:48px;padding:12px;border:1px solid #d8d8d8;border-radius:10px;font:inherit">'
     + '<select id="bk-svc" style="min-height:48px;padding:12px;border:1px solid #d8d8d8;border-radius:10px;font:inherit">' + opts + '</select>'
-    + '<input id="bk-date" type="date" aria-label="' + t.date + '" style="min-height:48px;padding:12px;border:1px solid #d8d8d8;border-radius:10px;font:inherit">'
+    + '<input id="bk-date" type="date" lang="ar-EG" dir="rtl" aria-label="' + t.date + '" style="min-height:48px;padding:12px;border:1px solid #d8d8d8;border-radius:10px;font:inherit">'
     + '<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#444"><span>' + t.pkg + '</span>'
     + '<select id="bk-pkg" style="min-height:48px;padding:12px;border:1px solid #d8d8d8;border-radius:10px;font:inherit">'
     + '<option value="">' + (en ? 'Choose' : 'اختار') + '</option>'

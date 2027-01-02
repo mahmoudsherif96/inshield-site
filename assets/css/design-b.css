@@ -1895,3 +1895,13 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
 .ss-brands .sel-rail button.is-on{background:#1f7a3f !important;color:#fff !important}
 .ss-brands .sel-rail button.is-off{opacity:.35 !important}
 .ss-brands .sel-none{grid-column:1/-1 !important;padding:14px !important;text-align:center !important;color:#5a6b60 !important}
+
+/* pass 17 — كارت «موديلات تانية»: الاسم الطويل (Toyota Highlander) كان بيتقص
+   من حد الكارت. الاسم بيلفّ سطرين، والكارت بيطول شوية عشان يستوعبهم. */
+@media (max-width:759px){
+  #view-app .m-card .m-name{white-space:normal !important;overflow:visible !important;
+    text-overflow:clip !important;line-height:1.25 !important;font-size:12.5px !important;
+    display:-webkit-box !important;-webkit-line-clamp:2 !important;-webkit-box-orient:vertical !important;
+    min-height:2.5em !important;word-break:break-word !important}
+  #view-app .m-card{min-width:0 !important}
+}
