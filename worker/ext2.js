@@ -975,6 +975,36 @@ export function ordersCsvExt(items) {
 /* ================= اللي الموقع بيقوله للفورم =================
    الفورم محتاج يعرف الأيام المتاحة والباقات وأماكن التركيب. بيرجع أسماء بس،
    مفيش سعر واحد — الأسعار مقفولة. */
+/* الباقات اللي الفورم بيعرضها. مصدرها الكتالوج نفسه، مش قايمة مكتوبة هنا:
+   ١) جدول الباقات في اللوحة (pkgs:v1) — الاسم والقطع والسعر المخزّن.
+   ٢) أسماء الباقات المسعّرة على كروت الموديلات (cardb) — دي الباقات اللي
+      المحل بيبيعها فعلًا لكل عربية، وبتفضل موجودة حتى لو جدول الباقات فاضي.
+   الأسماء بس، والأسعار بتفضل مقفولة إلا لو المحل فتحها. */
+function bookPackages(pk, card, showPrices) {
+  const out = [];
+  const seen = {};
+  function push(rec) {
+    const k = String(rec.ar || '').trim();
+    if (!k || seen[k]) return;
+    seen[k] = 1;
+    out.push(rec);
+  }
+  (pk && pk.items ? pk.items : []).forEach(function (p) {
+    if (!p || p.on === false) return;
+    push({ id: p.id, ar: p.ar, en: p.en || '', parts: p.parts || [], price: showPrices ? (p.price || '') : '' });
+  });
+  const handles = (card && card.handles) || {};
+  Object.keys(handles).forEach(function (h) {
+    const slot = handles[h] || {};
+    Object.keys(slot.pkgs || {}).forEach(function (name) {
+      const k = String(name || '').trim();
+      if (!k) return;
+      push({ id: 'cat-' + k.replace(/[^\w\u0600-\u06FF-]+/g, '-'), ar: k, en: '', parts: [], price: '' });
+    });
+  });
+  return out;
+}
+
 export async function bookOptions(env, days) {
   const s = await schedGet(env);
   const orders = await readJson(env, K_ORDERS, { items: [] });
@@ -990,9 +1020,7 @@ export async function bookOptions(env, days) {
     leadHours: s.leadHours,
     homeAreas: s.homeAreas,
     places: PLACES,
-    packages: (pk.items || []).filter(function (p) { return p.on !== false; }).map(function (p) {
-      return { id: p.id, ar: p.ar, en: p.en || '', parts: p.parts || [], price: showPrices ? (p.price || '') : '' };
-    }),
+    packages: bookPackages(pk, card, showPrices),
     days: availability(s, list, days || s.horizonDays)
   };
 }
