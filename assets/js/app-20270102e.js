@@ -2139,7 +2139,9 @@
           var lab = r.m ? (windowLabel(r.m) || yearsLabel(r.m)) : '';
           var nm = r.m ? (LANG === 'en' ? latLine(r.b, r.m) : arLine(r.b, r.m)) : (LANG === 'en' ? (r.b.name || '') : (r.b.ar || ''));
           var lat = r.m ? latLine(r.b, r.m) : (r.b.name || '');
-          var src = r.m ? modelPhoto(r.m) : '';
+          /* نفس مصغّرة /models: الكارت الكبير (٢٤٣ كيلو للعربية) كان بيتحمّل
+             في الرئيسية عشرين مرة. cardPhoto بترجّعه لنسخة ٤٠٠ بكسل webp. */
+          var src = r.m ? cardPhoto(modelPhoto(r.m)) : '';
           var ownDraw = !!(r.m && r.m.slots && r.m.slots.length);
           if (!src) {
             /* مفيش صورة متجر: الكارت بيعرض رسم الكيت نفسه، مش فاضي. */
@@ -6150,10 +6152,22 @@
     if (!host) return;
     host.innerHTML = SERVICES.map(function (s) {
       var label = LANG === 'en' ? t(s.en) : s.ar;
+      /* التايل كان بياخد ملف الديسكتوب على الموبايل كمان (home-d.jpg ٣١١ كيلو
+         بدل home-m.jpg). دلوقتي <picture> بتختار ملف الموبايل على الموبايل،
+         وwebp لللي بيدعمه، والـjpg بديل للمتصفحات القديمة. صيغة واحدة بس
+         بتتحمّل - دي وظيفة picture نفسها. */
+      var isWebp = /\.webp$/i.test(s.d);
+      var mWebp = s.m.replace(/\.jpe?g$/i, '.webp'), dWebp = s.d.replace(/\.jpe?g$/i, '.webp');
+      var pic = isWebp
+        ? '<img src="' + s.d + '" alt="" loading="lazy" decoding="async">'
+        : '<picture>' +
+            '<source media="(max-width:759px)" type="image/webp" srcset="' + mWebp + '">' +
+            '<source media="(max-width:759px)" srcset="' + s.m + '">' +
+            '<source type="image/webp" srcset="' + dWebp + '">' +
+            '<img src="' + s.d + '" alt="" loading="lazy" decoding="async">' +
+          '</picture>';
       return '<a class="cat-tile cat-tile--svc" href="' + s.href + '">' +
-        '<span class="cat-photo">' +
-          '<img src="' + s.d + '" alt="" decoding="async">' +
-        '</span>' +
+        '<span class="cat-photo">' + pic + '</span>' +
         '<span class="cat-name">' + esc(label) + '</span>' +
         '</a>';
     }).join('');
