@@ -3640,7 +3640,12 @@
           }).join('') + '</div>';
       })() +
       '<p class="grid-promise">' + t('grid.promise') + '</p>' +
-      '<div class="model-grid" id="modelGrid"></div>' +
+      /* أول ١٢ كارت بيترسموا مع نفس رسم الصفحة، مش بعد ما الداتا توصل:
+         الزائر بيشوف كروت وهو لسه بينزل، بدل صفحة فاضية ٦ ثواني. الباقي
+         بيتكمل بنفس الترتيب من growTiles. (٢ يناير) */
+      '<div class="model-grid" id="modelGrid">' +
+      b.models.slice(0, 12).map(function (m) { return modelTile({ b: b, m: m }, undefined, true); }).join('') +
+      '</div>' +
       '<div id="modelSentinel" aria-hidden="true"></div>' +
       /* مفيش باب زيادة على صفحة الماركة: كل كارت فيها بيوصل لبابه، والباب
          المتكرر على كل صفحة بيفقد معناه. */
@@ -3653,7 +3658,7 @@
     /* أبجدي زي ما طلب: b.models مرتبة مرة واحدة في buildIndex بمقارن عربي،
        والترتيب ده بيتحافظ عليه هنا. */
     var ordered = b.models.slice();
-    var shownTiles = 0, CHUNK = 24, io = null;
+    var shownTiles = Math.min(12, ordered.length), CHUNK = 24, io = null;
     function growTiles(all) {
       var grid = document.getElementById('modelGrid');
       if (!grid) return;
