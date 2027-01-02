@@ -686,6 +686,7 @@ export function schedDefault() {
     hours: { from: '10:00', to: '19:00' },
     holidays: [],
     capCenter: 4, capHome: 2,
+    slotMin: 60, slotCap: 1,
     horizonDays: 45, leadHours: 2,
     homeAreas: ['القاهرة', 'الجيزة'],
     notifyEmail: '', notifyOn: true
@@ -703,6 +704,8 @@ export async function schedGet(env) {
     holidays: (Array.isArray(d.holidays) ? d.holidays : []).filter(function (h) { return h && /^\d{4}-\d{2}-\d{2}$/.test(String(h.d)); }).map(function (h) { return { d: h.d, note: txt(h.note, 80) }; }).slice(0, 200),
     capCenter: Math.max(0, Math.min(50, Number(d.capCenter) || 0)),
     capHome: Math.max(0, Math.min(50, Number(d.capHome) || 0)),
+    slotMin: [15, 30, 45, 60, 90, 120].indexOf(Number(d.slotMin)) > -1 ? Number(d.slotMin) : def.slotMin,
+    slotCap: Math.max(1, Math.min(10, Number(d.slotCap) || 1)),
     horizonDays: Math.max(1, Math.min(120, Number(d.horizonDays) || def.horizonDays)),
     leadHours: Math.max(0, Math.min(72, Number(d.leadHours) || 0)),
     homeAreas: (Array.isArray(d.homeAreas) ? d.homeAreas : def.homeAreas).map(function (x) { return txt(x, 40); }).filter(Boolean).slice(0, 10),
@@ -727,6 +730,16 @@ export async function schedSave(env, item) {
     const bad = it.holidays.filter(function (h) { return !h || !/^\d{4}-\d{2}-\d{2}$/.test(String(h.d)); });
     if (bad.length) return { ok: false, error: 'في إجازة بتاريخ مش مفهوم: ' + String((bad[0] || {}).d || '') };
     doc.holidays = it.holidays.map(function (h) { return { d: h.d, note: txt(h.note, 80) }; }).slice(0, 200);
+  }
+  if (it.slotMin !== undefined) {
+    const m = Number(it.slotMin);
+    if ([15, 30, 45, 60, 90, 120].indexOf(m) < 0) return { ok: false, error: 'مدة الموعد لازم تكون ١٥ أو ٣٠ أو ٤٥ أو ٦٠ أو ٩٠ أو ١٢٠ دقيقة' };
+    doc.slotMin = m;
+  }
+  if (it.slotCap !== undefined) {
+    const c = Number(it.slotCap);
+    if (!Number.isFinite(c) || c < 1 || c > 10) return { ok: false, error: 'عدد السيارات في نفس الموعد من ١ لـ١٠' };
+    doc.slotCap = Math.floor(c);
   }
   ['capCenter', 'capHome', 'horizonDays', 'leadHours'].forEach(function (k) {
     if (it[k] !== undefined) {
@@ -759,6 +772,52 @@ export function usedOn(orders, date, place) {
   }).length;
 }
 
+/* مواعيد اليوم: بتتولّد من ساعات العمل ومدة الموعد. آخر موعد لازم يخلص
+   قبل القفل، مش يبدأ قبله وخلاص. */
+export function slotTimes(sched) {
+  const from = String((sched.hours || {}).from || '10:00').split(':');
+  const to = String((sched.hours || {}).to || '19:00').split(':');
+  const step = Number(sched.slotMin) || 60;
+  let cur = Number(from[0]) * 60 + Number(from[1] || 0);
+  const end = Number(to[0]) * 60 + Number(to[1] || 0);
+  const out = [];
+  while (cur + step <= end && out.length < 40) {
+    out.push(String(Math.floor(cur / 60)).padStart(2, '0') + ':' + String(cur % 60).padStart(2, '0'));
+    cur += step;
+  }
+  return out;
+}
+
+/* مواعيد يوم واحد: المتاح واللي اتاخد. السعة اليومية لو خلصت، كل المواعيد
+   بتتقفل — مفيش معنى لموعد متاح في يوم كامل. */
+export function slotsForDay(sched, orders, date, place, nowParts) {
+  const p = place === 'home' ? 'home' : 'center';
+  const cap = p === 'home' ? sched.capHome : sched.capCenter;
+  const used = usedOn(orders, date, p);
+  const dayFull = cap > 0 && used >= cap;
+  const slotCap = Number(sched.slotCap) || 1;
+  const taken = {};
+  (orders || []).forEach(function (o) {
+    if (String(o.date || '') !== String(date)) return;
+    if (ACTIVE_STATUSES.indexOf(String(o.status || 'new')) < 0) return;
+    const op = o.place === 'home' ? 'home' : 'center';
+    if (op !== p) return;
+    const t = String(o.time || '');
+    if (!t) return;
+    taken[t] = (taken[t] || 0) + 1;
+  });
+  const now = nowParts || cairoParts();
+  const isToday = String(date) === now.date;
+  const lead = Number(sched.leadHours) || 0;
+  const nowMin = Number(now.hhmm.slice(0, 2)) * 60 + Number(now.hhmm.slice(3, 5)) + lead * 60;
+  return slotTimes(sched).map(function (t) {
+    const mins = Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+    const past = isToday && mins <= nowMin;
+    const full = (taken[t] || 0) >= slotCap;
+    return { t: t, free: !dayFull && !full && !past, taken: taken[t] || 0, past: past };
+  });
+}
+
 export function availability(sched, orders, days, fromDate) {
   const start = fromDate || cairoToday();
   const n = Math.max(1, Math.min(120, Number(days) || 21));
@@ -775,7 +834,9 @@ export function availability(sched, orders, days, fromDate) {
     out.push({
       d: d, wd: wd, wdAr: WD_AR[wd], open: open, holiday: isHoliday, holidayNote: hol[d] || '',
       center: { cap: sched.capCenter, used: uc, left: Math.max(0, sched.capCenter - uc) },
-      home: { cap: sched.capHome, used: uh, left: Math.max(0, sched.capHome - uh) }
+      home: { cap: sched.capHome, used: uh, left: Math.max(0, sched.capHome - uh) },
+      /* المواعيد بالساعة لكل مكان: الفورم بيعرض المتاح بس. */
+      slots: { center: slotsForDay(sched, orders, d, 'center'), home: slotsForDay(sched, orders, d, 'home') }
     });
   }
   return out;
@@ -784,7 +845,7 @@ export function availability(sched, orders, days, fromDate) {
 /* فحص يوم قبل ما الطلب يتقبل. بيرجع {ok} أو {ok:false, reason}.
    ده الفحص الحقيقي: الفورم بيخفي الأيام المقفولة، والسيرفر بيرفضها كمان —
    إخفاء زرار في المتصفح مش منع. */
-export async function checkSlot(env, date, place) {
+export async function checkSlot(env, date, place, time) {
   const s = await schedGet(env);
   if (s.closed) return { ok: false, reason: 'الحجز مقفول دلوقتي. كلّمنا على واتساب.' };
   const want = /^\d{4}-\d{2}-\d{2}$/.test(String(date || '')) ? String(date) : '';
@@ -813,6 +874,16 @@ export async function checkSlot(env, date, place) {
   const cap = p === 'home' ? s.capHome : s.capCenter;
   if (cap > 0 && usedOn(list, want, p) >= cap) {
     return { ok: false, reason: p === 'home' ? 'الخدمة المنزلية كاملة اليوم ده. اختار يوم تاني.' : 'المركز كامل اليوم ده. اختار يوم تاني.' };
+  }
+  /* الوقت: لازم يكون من المواعيد المتاحة فعلًا، ومش متاخد. الفحص ده على
+     السيرفر، مش بس في الفورم. */
+  const wantTime = /^\d{2}:\d{2}$/.test(String(time || '')) ? String(time) : '';
+  if (wantTime) {
+    const slots = slotsForDay(s, list, want, p);
+    const hit = slots.filter(function (x) { return x.t === wantTime; })[0];
+    if (!hit) return { ok: false, reason: 'الموعد ' + wantTime + ' مش من مواعيد الشغل. اختار موعد من القايمة.' };
+    if (hit.past) return { ok: false, reason: 'الموعد ' + wantTime + ' عدّى. اختار موعد تاني.' };
+    if (!hit.free) return { ok: false, reason: 'الموعد ' + wantTime + ' محجوز. اختار موعد تاني.' };
   }
   return { ok: true };
 }
@@ -892,7 +963,7 @@ function orderLines(o) {
   if (o.service) L.push('الخدمة: ' + (SERVICE_AR[o.service] || o.service));
   if (o.pkg) L.push('الباقة: ' + o.pkg);
   if (o.place) L.push('المكان: ' + (PLACE_AR[o.place] || o.place));
-  if (o.date) L.push('اليوم: ' + o.date);
+  if (o.date) L.push('اليوم: ' + o.date + (o.time ? ' — الساعة ' + o.time : ''));
   if (o.coupon) L.push('كوبون: ' + o.coupon);
   if (o.note) L.push('ملاحظات: ' + o.note);
   return L.join('\n');
@@ -956,7 +1027,7 @@ function csvCell(v) {
   return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
 }
 export function ordersCsvExt(items) {
-  const head = ['التاريخ', 'الاسم', 'التليفون', 'العربية', 'الخدمة', 'الباقة', 'المكان', 'اليوم المطلوب', 'الكوبون', 'الحالة', 'ملاحظات', 'المصدر'];
+  const head = ['التاريخ', 'الاسم', 'التليفون', 'العربية', 'الخدمة', 'الباقة', 'المكان', 'اليوم المطلوب', 'الوقت', 'الكوبون', 'الحالة', 'ملاحظات', 'المصدر'];
   const st = function (id) { const f = STATUSES.filter(function (s) { return s.id === id; })[0]; return f ? f.ar : id; };
   const lines = [head.join(',')];
   (items || []).forEach(function (o) {
@@ -965,7 +1036,7 @@ export function ordersCsvExt(items) {
       csvCell(o.name), csvCell(o.phone), csvCell(o.model),
       csvCell(SERVICE_AR[o.service] || o.service || ''),
       csvCell(o.pkg || ''), csvCell(PLACE_AR[o.place] || ''),
-      csvCell(o.date || ''), csvCell(o.coupon || ''),
+      csvCell(o.date || ''), csvCell(o.time || ''), csvCell(o.coupon || ''),
       csvCell(st(o.status || 'new')), csvCell(o.note || ''), csvCell(o.source || '')
     ].join(','));
   });

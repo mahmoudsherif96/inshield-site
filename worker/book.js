@@ -146,12 +146,12 @@ export const BOOK_JS = String.raw`(function(){
     var lines=[EN?'I want to book a fitting':'عايز أحجز تركيب'];
     function lbl(id){var e=document.getElementById(id);return e&&e.options&&e.selectedIndex>-1?e.options[e.selectedIndex].text:'';}
     var md=q('bk-model'),sv=lbl('bk-svc'),pk=lbl('bk-pkg'),pl=lbl('bk-place'),dt=fmtDate(q('bk-date')),
-        nm=q('bk-name'),ph=q('bk-phone'),nt=q('bk-note');
+        tm=q('bk-time'),nm=q('bk-name'),ph=q('bk-phone'),nt=q('bk-note');
     if(md)lines.push((EN?'Car: ':'العربية: ')+md);
     if(sv)lines.push((EN?'Service: ':'الخدمة: ')+sv);
     if(pk)lines.push((EN?'Package: ':'الباقة: ')+pk);
     if(pl)lines.push((EN?'Place: ':'المكان: ')+pl);
-    if(dt)lines.push((EN?'Day: ':'اليوم: ')+dt);
+    if(dt)lines.push((EN?'Day: ':'اليوم: ')+dt+(tm?' — '+(EN?'at ':'الساعة ')+tm:''));
     if(nm)lines.push((EN?'Name: ':'الاسم: ')+nm);
     if(ph)lines.push((EN?'Phone: ':'التليفون: ')+ph);
     if(nt)lines.push((EN?'Note: ':'ملاحظات: ')+nt);
@@ -166,7 +166,7 @@ export const BOOK_JS = String.raw`(function(){
   }
   btn.onclick=function(){
     var body={name:q('bk-name'),phone:q('bk-phone'),model:q('bk-model'),service:q('bk-svc'),
-      date:q('bk-date'),place:q('bk-place'),pkg:q('bk-pkg'),note:q('bk-note'),hp:q('bk-hp'),source:'site'};
+      date:q('bk-date'),time:q('bk-time'),place:q('bk-place'),pkg:q('bk-pkg'),note:q('bk-note'),hp:q('bk-hp'),source:'site'};
     if(!body.name.trim()||!body.phone.trim()){
       msg.textContent=EN?'Name and phone are required.':'الاسم والتليفون مطلوبين';msg.className='err';return;
     }

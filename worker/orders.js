@@ -87,6 +87,9 @@ export function orderClean(x) {
   if (pkg) base.pkg = pkg;
   const coupon = String(r.coupon || '').toUpperCase().replace(/[^A-Z0-9_-]+/g, '').slice(0, 24);
   if (coupon) base.coupon = coupon;
+  /* الوقت اختياري في السجل، بس لو جه لازم يكون بصيغة ساعة:دقيقة. */
+  const tm = String(r.time || '').trim();
+  if (/^([01]\d|2[0-3]):[0-5]\d$/.test(tm)) base.time = tm;
   if (extras) base.extra = extras;
   return base;
 }
@@ -127,7 +130,7 @@ export async function publicOrder(request, env, ip, ctx) {
   /* اليوم المطلوب: الفحص الحقيقي هنا، مش في الفورم. الفورم بيخفي الأيام
      المقفولة، والسيرفر بيرفضها كمان — إخفاء زرار مش منع. */
   if (clean.date) {
-    const slot = await checkSlot(env, clean.date, clean.place || 'center');
+    const slot = await checkSlot(env, clean.date, clean.place || 'center', clean.time);
     if (!slot.ok) return bad(slot.reason || 'اليوم ده مش متاح');
   }
   /* الكوبون: لو الكود مش صالح الطلب بيترفض، مش بيتسجل بكود غلط. */

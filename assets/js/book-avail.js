@@ -51,6 +51,43 @@
       return '<option value="' + String(x.value).replace(/"/g, '&quot;') + '">' + String(x.label) + '</option>';
     }).join('');
   }
+  /* الوقت: اختيار من مواعيد متاحة بس. المواعيد بتيجي من /api/book-options
+     (ساعات الشغل ومدة الموعد ناقص المحجوز)، والسيرفر بيرفض أي وقت مش منها. */
+  function fillTimes() {
+    var d = open[dateEl.value];
+    var sel = el('bk-time');
+    if (!sel) {
+      var form = el('bkform');
+      if (!form) return;
+      var wrap = document.createElement('label');
+      wrap.style.cssText = 'display:flex;flex-direction:column;gap:6px;font-size:14px;color:#444';
+      var cap = document.createElement('span');
+      cap.textContent = EN ? 'Time' : 'الوقت';
+      sel = document.createElement('select');
+      sel.id = 'bk-time';
+      sel.style.cssText = 'min-height:48px;padding:12px;border:1px solid #d8d8d8;border-radius:10px;font:inherit';
+      wrap.appendChild(cap); wrap.appendChild(sel);
+      var send = el('bk-send');
+      if (send && send.parentNode === form) form.insertBefore(wrap, send); else form.appendChild(wrap);
+    }
+    function opts(list, first) {
+      return '<option value="">' + first + '</option>' + list.map(function (x) {
+        return '<option value="' + x.t + '">' + x.t + '</option>';
+      }).join('');
+    }
+    if (!dateEl.value) { sel.innerHTML = opts([], EN ? 'Pick a day first' : 'اختار اليوم الأول'); return; }
+    if (!d || !d.open) { sel.innerHTML = opts([], EN ? 'Closed that day' : 'مقفول اليوم ده'); return; }
+    var place = (el('bk-place') || {}).value || 'center';
+    var slots = (d.slots && d.slots[place]) || [];
+    var free = slots.filter(function (x) { return x.free; });
+    if (!free.length) {
+      sel.innerHTML = opts([], EN ? 'No free times' : 'مفيش مواعيد فاضية');
+      note(EN ? 'That day has no free times left. Pick another day.' : 'اليوم ده مفيش فيه مواعيد فاضية. اختار يوم تاني.');
+      return;
+    }
+    sel.innerHTML = opts(free, EN ? 'Choose a time' : 'اختار الوقت');
+    note((EN ? 'Free times: ' : 'المواعيد المتاحة: ') + free.map(function (x) { return x.t; }).join(' · '));
+  }
   function apply(opt) {
     var days = (opt && opt.days) || [];
     days.forEach(function (d) { open[d.d] = d; });
@@ -79,8 +116,11 @@
         dateEl.value = '';
         return;
       }
-      note('');
+      fillTimes();
     });
+    /* تغيير المكان بيغيّر المواعيد المتاحة (المركز والمنزلي ليهم سعة مختلفة). */
+    var placeSel = el('bk-place');
+    if (placeSel) placeSel.addEventListener('change', fillTimes);
     if (usable.length) {
       var txt = usable.slice(0, 5).map(function (d) { return d.d + ' (' + d.wdAr + ')'; }).join(' · ');
       note((EN ? 'Next available days: ' : 'أقرب أيام متاحة: ') + txt);
@@ -109,9 +149,10 @@
       try {
         if (String(u).indexOf('/api/order') > -1 && o && o.body && typeof o.body === 'string') {
           var b = JSON.parse(o.body);
-          var p = el('bk-place'), k = el('bk-pkg');
+          var p = el('bk-place'), k = el('bk-pkg'), tm = el('bk-time');
           if (p && p.value) b.place = p.value;
           if (k && k.value) b.pkg = k.value;
+          if (tm && tm.value) b.time = tm.value;
           o = Object.assign({}, o, { body: JSON.stringify(b) });
         }
       } catch (e) {}

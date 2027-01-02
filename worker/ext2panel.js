@@ -312,6 +312,12 @@ export const BOOK2_JS = String.raw`(function(){
       +'<input id="bk-capc" type="number" min="0" max="50" value="'+esc(String(s.capCenter||0))+'" style="width:120px;min-height:42px;padding:6px 10px;border:1px solid #d8d8d8;border-radius:8px;font:inherit"></div>'
       +'<div><label style="font-size:13px;color:#666;display:block;margin-bottom:6px">عدد السيارات في اليوم — الخدمة المنزلية</label>'
       +'<input id="bk-caph" type="number" min="0" max="50" value="'+esc(String(s.capHome||0))+'" style="width:120px;min-height:42px;padding:6px 10px;border:1px solid #d8d8d8;border-radius:8px;font:inherit"></div>'
+      +'<div><label style="font-size:13px;color:#666;display:block;margin-bottom:6px">مدة الموعد الواحد</label>'
+      +'<select id="bk-slotmin" style="min-height:42px;padding:6px 10px;border:1px solid #d8d8d8;border-radius:8px;font:inherit">'
+      +[15,30,45,60,90,120].map(function(m){return '<option value="'+m+'"'+(Number(s.slotMin||60)===m?' selected':'')+'>'+m+' دقيقة</option>';}).join('')
+      +'</select></div>'
+      +'<div><label style="font-size:13px;color:#666;display:block;margin-bottom:6px">عدد السيارات في نفس الموعد</label>'
+      +'<input id="bk-slotcap" type="number" min="1" max="10" value="'+esc(String(s.slotCap||1))+'" style="width:120px;min-height:42px;padding:6px 10px;border:1px solid #d8d8d8;border-radius:8px;font:inherit"></div>'
       +'<div><label style="font-size:13px;color:#666;display:block;margin-bottom:6px">الحجز متاح لحد كام يوم قدام</label>'
       +'<input id="bk-hor" type="number" min="1" max="120" value="'+esc(String(s.horizonDays||45))+'" style="width:120px;min-height:42px;padding:6px 10px;border:1px solid #d8d8d8;border-radius:8px;font:inherit"></div>'
       +'<div><label style="font-size:13px;color:#666;display:block;margin-bottom:6px">أقل مدة قبل الميعاد (ساعات)</label>'
@@ -340,6 +346,8 @@ export const BOOK2_JS = String.raw`(function(){
       hours:{from:($('bk-from')||{}).value||'10:00',to:($('bk-to')||{}).value||'19:00'},
       capCenter:Number(($('bk-capc')||{}).value||0),
       capHome:Number(($('bk-caph')||{}).value||0),
+      slotMin:Number(($('bk-slotmin')||{}).value||60),
+      slotCap:Number(($('bk-slotcap')||{}).value||1),
       horizonDays:Number(($('bk-hor')||{}).value||45),
       leadHours:Number(($('bk-lead')||{}).value||0),
       closed:!!($('bk-closed')||{}).checked,
@@ -360,7 +368,7 @@ export const BOOK2_JS = String.raw`(function(){
     rows.forEach(function(d){
       h+='<tr><td data-l="اليوم">'+esc(d.d)+' — '+esc(d.wdAr)+'</td>'
         +'<td data-l="الحالة">'+(d.open?'<span style="color:#2f8f4e">متاح</span>':'<span style="color:#b00">'+(d.holiday?'إجازة':'مقفول')+'</span>')+'</td>'
-        +'<td data-l="المركز">'+esc(String(d.center.left))+' متاح من '+esc(String(d.center.cap))+'</td>'
+        +'<td data-l="المركز">'+esc(String(d.center.left))+' متاح من '+esc(String(d.center.cap))+(d.slots&&d.slots.center?(' · مواعيد فاضية '+esc(String(d.slots.center.filter(function(x){return x.free;}).length))):'')+'</td>'
         +'<td data-l="المنزلي">'+esc(String(d.home.left))+' متاح من '+esc(String(d.home.cap))+'</td></tr>';
     });
     h+='</tbody></table></div>';
@@ -405,7 +413,7 @@ export const BOOK2_JS = String.raw`(function(){
         +(o.model?'<span>🚗 '+esc(o.model)+'</span>':'')
         +(o.pkg?'<span>📦 '+esc(o.pkg)+'</span>':'')
         +(o.place?'<span>📍 '+(o.place==='home'?'عند البيت':'الفرع')+'</span>':'')
-        +(o.date?'<span>📅 '+esc(o.date)+'</span>':'')
+        +(o.date?'<span>📅 '+esc(o.date)+(o.time?(' — '+esc(o.time)):'')+'</span>':(o.time?'<span>🕐 '+esc(o.time)+'</span>':''))
         +(o.coupon?'<span>🎟 '+esc(o.coupon)+'</span>':'')+'</div>'
         +(o.note?'<p class="muted" style="margin:8px 0 0;font-size:14px">'+esc(o.note)+'</p>':'')
         +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">'+btns+'</div></div>';
