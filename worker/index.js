@@ -7967,6 +7967,11 @@ async function serveRoute(env, request, url, memo) {
   const _price = (!pricesHidden(_pd) && _p && _p.show !== false && String(_p.v || '').trim()) ? ('السعر: ' + String(_p.v).trim()) : '';
   const block = buildSsr({ kind, cat, hit, cards: await cardSet(env, request, memo), wa: await waDigits(env, request), price: _price, trim: (url.searchParams.get('t') || '').trim() });
   if (block) {
+    /* صفحة العربية بتفضل نسخة السيرفر: بلوك الطلب بأسماء القطع، والرسمة،
+       والشريط اللاصق (kit-order.js) كلهم في الـHTML. قبل كده أبلكيشن
+       المتصفح كان بيمسح الصفحة ويبني نسخته، فالكارت كان بيطلع أبيض بتشيك
+       بوكس من غير أسماء والشريط مكنش بيظهر (طلب ٢ يناير). */
+    if (kind.kind === 'model') html = html.replace('<html', '<html data-static-page="1"');
     html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
     /* عنوان h1 واحد في الصفحة: عنوان العربية. عنوان الرئيسية في الهوم شل
        بيتحول لـdiv على مسارات المحتوى، عشان أول h1 اللي جوجل بيقراه في
