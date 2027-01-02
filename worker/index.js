@@ -1254,10 +1254,11 @@ const REV_CACHE_URL = 'https://inshieldprotection.com/__rev';
 function servePre(body, pre) {
   const ph = new Headers(pre.headers);
   ph.set('content-type', 'text/html; charset=utf-8');
-  /* s-maxage: كلاودفلير بتخدم الصفحة من الكاش ٥ دقايق من غير ما تشغّل الوركر
-     أصلاً — يعني الزيارة المتكررة على نفس الصفحة مش بتتحسب على الحد اليومي.
-     المتصفح لسه بيسأل كل مرة (max-age=0) فالتحديث بيوصل. */
-  ph.set('cache-control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400');
+  /* من غير s-maxage بالعمد: كاش الحافة هنا معناه إن أي نشر من البانل مش هيبان
+     لحد ما الكاش يخلص. إبطاله محتاج purge من كلاودفلير مع كل حفظ، ولحد ما ده
+     يتركّب: الصفحات بتتخدم من كاش الوركر الداخلي (مفتاحه site:rev وبيتبطّل
+     لحظة الحفظ) — الزيارة بتكلف طلب وكر واحد بس من غير أي قراية تخزين. */
+  ph.set('cache-control', 'public, max-age=0, must-revalidate');
   ph.set('x-edge-cache', 'prerendered');
   ph.set('x-kv-gets', '0');
   return withSecurityHeaders(new Response(body, { status: 200, headers: ph }));
