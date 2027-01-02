@@ -11,7 +11,7 @@ import { loginPage, panelPage, LOGIN_JS, PANEL_JS, ORDERS_JS, SEO_JS, OPS_JS, ST
 /* المرحلة هـ (الكتالوج) والمرحلة و (الحجوزات): شاشات البانل ومساراتها
    في ملفين مستقلين، عشان مسار الـCMS ما يعدّلش نفس السطور. */
 import { CAT_JS, BOOK2_JS } from './ext2panel.js';
-import { ext2Api, bookOptions, publicCoupon, wrapSectionBody } from './ext2.js';
+import { ext2Api, bookOptions, publicCoupon, wrapSectionBody, notifDropRef } from './ext2.js';
 import { certViewHtml, CERT_VIEW_CSS } from './certview.js';
 import { buildPdfFromJpeg } from './certpdf.js';
 import { certPdfData } from './certdata.js';
@@ -6376,9 +6376,14 @@ async function apiInner(request, env, url, ctx) {
     if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
     let body = {};
     try { body = await request.json(); } catch (e) {}
-    const gone = await ordersDelete(env, (body && body.id) || url.searchParams.get('id'));
+    const delId = (body && body.id) || url.searchParams.get('id');
+    const gone = await ordersDelete(env, delId);
     if (!gone) return jsonResp({ ok: false, error: 'الطلب مش موجود' }, 404);
-    return jsonResp({ ok: true });
+    /* إشعار الحجز بيتشال مع الطلب: الجرس كان بيفضل فيه إشعارات لحجوزات
+       ممسوحة، واللي بيفتح البانل بيدوّر على طلب مش موجود. */
+    let notifsGone = 0;
+    try { notifsGone = await notifDropRef(env, delId); } catch (e) {}
+    return jsonResp({ ok: true, notifs: notifsGone });
   }
   if (path === 'orders/export' && method === 'GET') {
     const items = await ordersList(env);
@@ -9949,7 +9954,7 @@ export default {
        HTML أو ملفات JS/CSS كان بيتخدم من الكاش القديم لحد ما وقته يخلص،
        والزائر يشوف النسخة القديمة بعد النشر. بتتزوّد مع كل ديبلوي بيلمس
        صفحات أو أصول. */
-    const PAGE_BUILD = '2027-01-02d';
+    const PAGE_BUILD = '2027-01-02e';
     let edgePageCache = null;
     if (pageCacheKey) {
       try { edgePageCache = caches.default; } catch (e) { edgePageCache = null; }

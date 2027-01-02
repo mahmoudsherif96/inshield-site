@@ -936,6 +936,19 @@ export async function notifAdd(env, rec) {
   await writeJson(env, K_NOTIF, doc);
   return item;
 }
+/* حجز اتمسح من «الطلبات»: إشعاره لازم يمشي معاه. قبل كده الإشعار كان بيفضل
+   في الجرس للأبد لأن الطلبات والإشعارات مستندين مختلفين في التخزين. */
+export async function notifDropRef(env, ref) {
+  const key = String(ref || '');
+  if (!key) return 0;
+  const doc = await notifList(env);
+  const before = (doc.items || []).length;
+  doc.items = (doc.items || []).filter(function (n) { return String(n.ref || '') !== key; });
+  const gone = before - doc.items.length;
+  if (gone) { doc.updatedAt = nowIso(); await writeJson(env, K_NOTIF, doc); }
+  return gone;
+}
+
 export async function notifMark(env, ids) {
   const doc = await notifList(env);
   const all = ids === 'all' || (Array.isArray(ids) && ids.indexOf('all') > -1);
