@@ -9,6 +9,14 @@
 //   node tools/prerender.mjs dist        write dist/<path>/index.html for every page
 //
 // The render is the worker's own fetch handler, imported here and called with a
+
+/* مسارات صفحات السيو: بتتقرا من ملف البيانات نفسه عشان تفضل متزامنة معاه. */
+const SEO_ROUTES = (() => {
+  try {
+    const doc = JSON.parse(fs.readFileSync('assets/data/seo-pages.json', 'utf8'));
+    return new Set(Object.keys(doc));
+  } catch (e) { return new Set(); }
+})();
 // stubbed env whose KV reads come from assets/data — the same files the deploy seeds
 // KV from, so the HTML matches what the live worker would have produced.
 import fs from 'node:fs';
@@ -189,6 +197,11 @@ async function main() {
     const p = u.pathname;
     if (/\.[a-z0-9]+$/i.test(p)) { skipped++; return; }         // a file, not a page
     if (p === '/credits') { skipped++; return; }               // served from credits.html already
+    /* صفحات القطع وصفحات السيو بيولّدها الوركر وقت الطلب من الكتالوج والنصوص،
+       مش ملفات جاهزة. الـprerender بيمشي على مسارات الـsitemap كلها، فلو
+       حطّها ملفات هنا هيبقى عنده نسخة قديمة. بيتخطاها ويسيبها للوركر. */
+    if (/^\/parts\//.test(p)) { skipped++; return; }
+    if (SEO_ROUTES.has(p)) { skipped++; return; }
     try {
       /* نسختين لكل صفحة: عربي (من غير كوكي) وإنجليزي (كوكي اللغة اللي
          الوركر بيقراها). الصفحة لازم تتقدم بلغة الزائر من السيرفر. */

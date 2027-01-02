@@ -8917,13 +8917,13 @@ async function handleRequest(request, env, ctx) {
       /* الرئيسية بتتبني من قايمة الأقسام، والفالباك جواها. */
       /* صفحات الأدلة والصفحات التعريفية: نفس الـshell، عنوان ووصف مكتوبين،
          وبودي ثابت. مفيش أي مسار موجود بيتغير. */
-      if (path.indexOf('/guides/') === 0 || path.indexOf('/parts/') === 0 || path === '/about' || path === '/privacy' || path === '/terms' || /^\/(en\/)?[a-z0-9-]+$/.test(path)) {
+      if (path.indexOf('/guides/') === 0 || path.indexOf('/parts/') === 0 || path === '/about' || path === '/privacy' || path === '/terms' || (SEO_PATHS && SEO_PATHS[path])) {
         const gm = await guideMapFor(env);
         const to = gm.redirects[path];
         if (to && to !== path) return Response.redirect(url.origin + to, 301);
         /* صفحات السيو ممكن تكون في الملف من غير ما يتحمّل في وقت البناء،
            فبنحاول على أي مسار بسيط — guidePage بترجّع 404 لو مش معروفة. */
-        if (gm.paths.indexOf(path) > -1 || path.indexOf('/parts/') === 0 || (SEO_PATHS && SEO_PATHS[path]) || /^\/(en\/)?[a-z0-9-]+$/.test(path)) {
+        if (gm.paths.indexOf(path) > -1 || path.indexOf('/parts/') === 0 || (SEO_PATHS && SEO_PATHS[path])) {
           const gres = await guidePage(env, request, url, path);
           if (gres && gres.status !== 404) return gres;
         }
