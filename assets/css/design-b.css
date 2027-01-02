@@ -1830,3 +1830,27 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
     white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;
     text-align:center !important;color:var(--b-ink) !important;background:none !important}
 }
+
+/* =====================================================================
+   pass 14 — «الأقسام» على الموبايل: الخمسة في صف واحد صغير بسحب أفقي
+   (بدل ٣ كبار وفوقيهم ٢)، والكارت أقصر. الصور بقت نسخ عرضية مخصوصة
+   للكارت (cat-cars / cat-ev) فيها الطابلوه والشاشة، مش صورة طولية مقصوصة.
+   ===================================================================== */
+@media (max-width:759px){
+  #catGrid{flex-wrap:nowrap !important;gap:6px !important;justify-content:flex-start !important;
+    overflow-x:auto !important;overflow-y:hidden !important;
+    scroll-snap-type:x proximity !important;-webkit-overflow-scrolling:touch !important;
+    padding:0 2px 2px !important}
+  #catGrid > *{flex:0 0 calc((100% - 24px)/5) !important;width:calc((100% - 24px)/5) !important;
+    min-width:0 !important;aspect-ratio:auto !important;height:auto !important;
+    scroll-snap-align:start !important;border-radius:10px !important;overflow:hidden !important}
+  #catGrid > * .cat-photo{position:relative !important;inset:auto !important;
+    width:100% !important;height:auto !important;aspect-ratio:1/1 !important;display:block !important}
+  #catGrid > * .cat-photo img{position:static !important;inset:auto !important;
+    width:100% !important;height:100% !important;object-fit:cover !important;
+    object-position:center !important;display:block !important}
+  #catGrid > * .cat-name{position:static !important;inset:auto !important;margin:0 !important;
+    padding:5px 2px !important;font-size:9.5px !important;line-height:1.2 !important;
+    white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;
+    text-align:center !important;color:var(--b-ink) !important;background:none !important}
+}

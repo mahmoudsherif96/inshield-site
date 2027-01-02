@@ -670,14 +670,14 @@ export function homeBlocks(opts) {
      والـjpg بديل. قبل كده الـSSR كان بيحط ملف الديسكتوب على كل المقاسات
      (home-d ٣١١ كيلو على الموبايل) والـJS بعدها يعيد الرسم بملف تاني. */
   const CATS = en ? [
-    ['Clear TPU film protecting a car screen and gauges', '/models', '/assets/img/hero/car-1.webp', '/assets/img/hero/car-1.webp'],
-    ['Interior protection for an electric car screen and console', '/electric', '/assets/img/hero/ev-m.webp', '/assets/img/hero/ev-d.webp'],
+    ['Clear TPU film protecting a car screen and gauges', '/models', '/assets/img/hero/cat-cars.webp', '/assets/img/hero/cat-cars.webp'],
+    ['Interior protection for an electric car screen and console', '/electric', '/assets/img/hero/cat-ev.webp', '/assets/img/hero/cat-ev.webp'],
     ['Map of InShield kit delivery to every governorate in Egypt', '/models', '/assets/img/hero/ship-m-2027-v4.webp', '/assets/img/hero/ship-m-2027-v4.webp'],
     ['InShield technician fitting a protection kit at the customer home', '/models', '/assets/img/hero/home-d.webp', '/assets/img/hero/home-d.webp'],
     ['Digital screens and gauges covered with clear TPU film', '/screens', '/assets/img/hero/screens-tile2.webp', '/assets/img/hero/screens-tile2.webp']
   ] : [
-    ['حماية داخلية بفيلم TPU شفاف على شاشة وعدادات عربية', '/models', '/assets/img/hero/car-1.webp', '/assets/img/hero/car-1.webp'],
-    ['حماية داخلية لعربية كهربائية — الشاشة والكونسول', '/electric', '/assets/img/hero/ev-m.webp', '/assets/img/hero/ev-d.webp'],
+    ['حماية داخلية بفيلم TPU شفاف على شاشة وعدادات عربية', '/models', '/assets/img/hero/cat-cars.webp', '/assets/img/hero/cat-cars.webp'],
+    ['حماية داخلية لعربية كهربائية — الشاشة والكونسول', '/electric', '/assets/img/hero/cat-ev.webp', '/assets/img/hero/cat-ev.webp'],
     ['خريطة شحن كيتات إن شيلد لكل محافظات مصر', '/models', '/assets/img/hero/ship-m-2027-v4.webp', '/assets/img/hero/ship-m-2027-v4.webp'],
     ['فني إن شيلد بيركّب كيت الحماية عند بيت العميل', '/models', '/assets/img/hero/home-d.webp', '/assets/img/hero/home-d.webp'],
     ['حماية الشاشات والعدادات الرقمية بفيلم TPU شفاف', '/screens', '/assets/img/hero/screens-tile2.webp', '/assets/img/hero/screens-tile2.webp']

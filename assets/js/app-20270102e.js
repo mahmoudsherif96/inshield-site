@@ -11,6 +11,11 @@
      بنشيل الأرقام بدل ما نطبع رقم غلط. */
   /* الكتالوج بقى تصدير المتجر نفسه (687 كيت في 80 ماركة)، فالعدد بيتقال زي ما هو */
   var CATALOGUE_STALE = false;
+  /* نسخة البيانات: أي JSON بيتجاب وقت التشغيل بيتطلب بـ?v= النسخة دي، عشان
+     المتصفح مايفضلش يخدم نسخة قديمة من الكاش بعد أي تغيير. بتتزوّد مع كل
+     ديبلوي بيلمس بيانات. */
+  var DATA_V = '20270102m';
+  function dataUrl(u) { return u + (u.indexOf('?') > -1 ? '&' : '?') + 'v=' + DATA_V; }
 
   var CFG = window.INSHIELD_CONFIG || {};
   var CAT = { brands: [], groups: [], material: [], yearWindow: [2020, 2027] };
@@ -1558,7 +1563,7 @@
       return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : { entries: [] }; })
         .catch(function () { return { entries: [] }; });
     }
-    return Promise.all([get('/assets/data/pages-manifest.json'), get('/assets/data/legends-index.json'), get('/assets/data/kit-cards.json')])
+    return Promise.all([get(dataUrl('/assets/data/pages-manifest.json')), get(dataUrl('/assets/data/legends-index.json')), get(dataUrl('/assets/data/kit-cards.json'))])
       .then(function (res) {
         PAGES = absAssets((res[0] && (res[0].pages || res[0].entries)) || []);
         CARD_SET = {};
@@ -1668,7 +1673,7 @@
   function loadGallery() {
     /* المصدر الوحيد: assets/data/gallery.json. اللوحة (/admin) هي اللي بتكتبه.
        الشيت اللي كان مسار تاني اتشال عشان ما يبقاش فيه كاتبين لملف واحد. */
-    return fetch('/assets/data/gallery.json', { cache: 'no-cache' })
+    return fetch(dataUrl('/assets/data/gallery.json'), { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : { items: [] }; })
       .then(function (j) { GALLERY.items = absAssets(foldDeep(dropPlaceholders((j.items || []).map(normItem).filter(Boolean)))); })
       .catch(function () { GALLERY.items = []; });
@@ -6136,10 +6141,10 @@
      القطع التلاتة (الشاشات/العدادات/البيانو بلاك) مكانها صفحة القطع زي ما هي. */
   var SERVICES = [
 { ar: 'سيارات', en: 'nav.brands', href: '#/models',
-      m: '/assets/img/hero/car-1.jpg', d: '/assets/img/hero/car-1.jpg',
+      m: '/assets/img/hero/cat-cars.webp', d: '/assets/img/hero/cat-cars.webp',
       altAr: 'حماية داخلية بفيلم TPU شفاف على شاشة وعدادات عربية', altEn: 'Clear TPU film protecting a car screen and gauges' },
 { ar: 'كهربائية', en: 'ev.h', href: '#/electric',
-      m: '/assets/img/hero/ev-m.jpg', d: '/assets/img/hero/ev-d.jpg',
+      m: '/assets/img/hero/cat-ev.webp', d: '/assets/img/hero/cat-ev.webp',
       altAr: 'حماية داخلية لعربية كهربائية — الشاشة والكونسول', altEn: 'Interior protection for an electric car screen and console' },
 { ar: 'شاشات وعدادات', en: 'hs6.h', href: '/screens',
       m: '/assets/img/hero/screens-tile2.webp', d: '/assets/img/hero/screens-tile2.webp',
@@ -6226,17 +6231,17 @@
     showBootState();
     cloneNavIntoPanel();
     loadGallery().then(function () { renderWorkStrip(); });
-    fetch('/assets/data/reviews.json', { cache: 'no-cache' })
+    fetch(dataUrl('/assets/data/reviews.json'), { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : {}; })
       .then(function (rv) { renderReviews(rv); })
       .catch(function () { renderReviews({}); });
-    var logosReady = fetch('/assets/data/brand-logos.json', { cache: 'no-cache' })
+    var logosReady = fetch(dataUrl('/assets/data/brand-logos.json'), { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : {}; })
       .then(function (j) { BRAND_LOGOS = absAssets((j && j.brands) || {}); })
       .catch(function () { BRAND_LOGOS = {}; });
     /* الكتالوج كان بيستنى اللوجوهات تخلص الأول، وده كان بيضيف دورة شبكة كاملة
        قبل ما أي صفحة داخلية ترسم. الاتنين مستقلين، فبيتبعتوا مع بعض. */
-    var catReady = fetch('/assets/data/catalogue.json', { cache: 'no-cache' })
+    var catReady = fetch(dataUrl('/assets/data/catalogue.json'), { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('catalogue ' + r.status); return r.json(); });
     Promise.all([logosReady, catReady])
       .then(function (both) { return both[1]; })
