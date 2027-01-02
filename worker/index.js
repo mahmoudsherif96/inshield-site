@@ -42,6 +42,7 @@ import { previewEnv, mintPreview } from './preview.js';
 import { validateItems, MAX_ITEMS } from './gallery.js';
 import { pathFor, brandPath, buildIndex, resolve as resolvePath, SECTIONS, SLUG_FIX, screenSlug, screenRawId } from './routes.js';
 import { buildSsr } from './ssr.js';
+import { SEO_PAGES } from './seo-pages.js';
 import { findModel, rowsForPicker, piecesOf, validatePieces, writePieces, photoEntry, readLedger, upsertLedger, removeFromLedger, PHOTO_LEDGER } from './cars.js';
 import { validateAggregate, validateCards, buildFiles } from './reviews.js';
 export { ViewCounter } from './views.js';
@@ -1976,17 +1977,10 @@ let TRACK_HOSTS = [];
    بـ301، عشان اللينك القديم ما يفضلش 404. الحتة دي بتتحوّل لصفحة الموديل
    الصح في خطوة واحدة، لأن المسار الصح هو نفسه المسار القانوني. */
 const BRAND_ALIASES = { avartr: 'avatr' };
-/* مسارات صفحات السيو: بتتحمّل مرة واحدة من ملف البيانات، عشان الراوتر
-   يعرفها قبل ما يبني الصفحة. */
-let SEO_PATHS = null;
-async function seoPaths(env, request) {
-  if (SEO_PATHS) return SEO_PATHS;
-  try {
-    const doc = await assetJson(env, request, '/assets/data/seo-pages.json');
-    SEO_PATHS = doc && typeof doc === 'object' ? doc : {};
-  } catch (e) { SEO_PATHS = {}; }
-  return SEO_PATHS;
-}
+/* صفحات السيو: الكائن جاي من worker/seo-pages.js (مولّد من ملف البيانات)،
+   فمفيش أي قراءة ملفات وقت الطلب ولا وقت البناء. */
+const SEO_PATHS = SEO_PAGES;
+
 const RESERVED_PATHS = ['brands', 'models', 'electric', 'material', 'work', 'search', 'credits', 'admin', 'api', 'assets', 'years', 'about', 'privacy', 'terms', 'guides', 'parts', 'fonts', 'theme', 'warranty', 'garage', 'favicon.ico', 'robots.txt', 'sitemap.xml'];
 let SECTIONS_FROM_MEMO = false;
 async function readSections(env) {
@@ -7870,7 +7864,6 @@ async function sitemapXml(env, request, url, memo) {
   try { const sd = await env.CATALOGUE_KV.get('sections:v1', { type: 'json' }); if (sd && Array.isArray(sd.items)) secDoc = sd; } catch (e) { secDoc = { items: [] }; }
   let guidePaths = GUIDE_PATHS;
   try { guidePaths = (await guideMapFor(env)).paths; } catch (e) {}
-  await seoPaths(env, request);
   const urls = sitemapRoutes(data, base, secDoc.items || [], guidePaths, screenCards);
   const body = '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -8585,11 +8578,8 @@ async function guidePage(env, request, url, path) {
   /* صفحات السيو (٢٢ صفحة): نص جاهز في assets/data/seo-pages.json بنفس قالب
      الأدلة — عنوان ووصف وh1 وجسم لكل صفحة. */
   if (!base) {
-    try {
-      const seo = await assetJson(env, request, '/assets/data/seo-pages.json');
-      const sp = seo && seo[path];
-      if (sp && sp.html) base = { title: sp.title, desc: sp.desc, body: '<article class="guide">' + sp.html + '</article>', titleEn: sp.title, descEn: sp.desc, bodyEn: '<article class="guide">' + sp.html + '</article>' };
-    } catch (e) {}
+    const sp = SEO_PAGES[path];
+    if (sp && sp.html) base = { title: sp.title, desc: sp.desc, body: '<article class="guide">' + sp.html + '</article>', titleEn: sp.title, descEn: sp.desc, bodyEn: '<article class="guide">' + sp.html + '</article>' };
   }
   if (!base && path.indexOf('/parts/') === 0) base = await partsGuide(env, request, path);
   if (!base) return new Response('Not found', { status: 404 });
@@ -8931,7 +8921,6 @@ async function handleRequest(request, env, ctx) {
         const gm = await guideMapFor(env);
         const to = gm.redirects[path];
         if (to && to !== path) return Response.redirect(url.origin + to, 301);
-        await seoPaths(env, request);
         /* صفحات السيو ممكن تكون في الملف من غير ما يتحمّل في وقت البناء،
            فبنحاول على أي مسار بسيط — guidePage بترجّع 404 لو مش معروفة. */
         if (gm.paths.indexOf(path) > -1 || path.indexOf('/parts/') === 0 || (SEO_PATHS && SEO_PATHS[path]) || /^\/(en\/)?[a-z0-9-]+$/.test(path)) {
