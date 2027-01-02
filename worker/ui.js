@@ -2943,7 +2943,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={zina:'شكل الموقع',prices:'الأسعار',stock:'المخزون',bookform:'خانات فورم الحجز',orders:'الطلبات',stats:'أرقام الموقع',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الصالون',gallery:'سابقة الأعمال',slides:'الشرائح اللي بتتقلب',banners:'الإعلانات في الصفحات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'كلام الموقع',texts2:'كلام الصفحات',warranty:'الضمان',seo:'ظهور الموقع في جوجل',users:'الناس اللي بتدخل البانل',settings:'أقسام الموقع',index:'فهرس الموقع',system:'إعدادات متقدمة',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'تليفونات ولينكات التواصل',chrome:'القائمة وروابط الفوتر',notlisted:'فورم «العربية مش موجودة»',popup:'بوب أب الخصم',occasions:'الزينة — المناسبات',beforeafter:'قبل/بعد',shape:'شكل الموقع',shipping:'محافظات الشحن',install:'مناطق التركيب'};
+var AREA_LABEL={catalogdb:'الكتالوج والباقات',bookings:'الحجوزات والمواعيد',zina:'شكل الموقع',prices:'الأسعار',stock:'المخزون',bookform:'خانات فورم الحجز',orders:'الطلبات',stats:'أرقام الموقع',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الصالون',gallery:'سابقة الأعمال',slides:'الشرائح اللي بتتقلب',banners:'الإعلانات في الصفحات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'كلام الموقع',texts2:'كلام الصفحات',warranty:'الضمان',seo:'ظهور الموقع في جوجل',users:'الناس اللي بتدخل البانل',settings:'أقسام الموقع',index:'فهرس الموقع',system:'إعدادات متقدمة',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'تليفونات ولينكات التواصل',chrome:'القائمة وروابط الفوتر',notlisted:'فورم «العربية مش موجودة»',popup:'بوب أب الخصم',occasions:'الزينة — المناسبات',beforeafter:'قبل/بعد',shape:'شكل الموقع',shipping:'محافظات الشحن',install:'مناطق التركيب'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -3573,9 +3573,9 @@ function showArea(id){
    بيفتح شاشة واحدة فيها صفوف كبيرة، وكل صف بيفتح شاشة تعديل واحدة. */
 var ROOMS=[
   {id:'stats',name:'الإحصائيات',desc:'الزيارات، ضغطات واتساب، مصادر الزيارات، والحد اليومي',areas:['stats']},
-  {id:'orders',name:'الطلبات',desc:'الطلبات والحجوزات وخانات فورم الحجز',areas:['orders','bookform']},
+  {id:'orders',name:'الطلبات',desc:'الطلبات والحجوزات والمواعيد والإشعارات وخانات فورم الحجز',areas:['orders','bookings','bookform']},
   {id:'stock',name:'المخزون',desc:'مخزون الرولات: الطول اللي جه، اللي اتصرف، والباقي',areas:['stock']},
-  {id:'cars',name:'العربيات والأسعار',desc:'الكتالوج والأسعار والماركات وقطع الكيت وصور الصالون، وفورم «العربية مش موجودة»',areas:['cars','prices','notlisted','brands','pieces','photos']},
+  {id:'cars',name:'العربيات والأسعار',desc:'الكتالوج والأسعار والماركات وقطع الكيت وصور الصالون، والباقات والكوبونات، واستيراد CSV',areas:['cars','catalogdb','prices','notlisted','brands','pieces','photos']},
   {id:'site',name:'كلام الموقع وصفحاته',desc:'أقسام الموقع، وكلام كل صفحة، والقائمة اللي فوق، وروابط الفوتر، وتليفونات ولينكات التواصل، وبوب أب الخصم',areas:['settings','texts','texts2','chrome','sitedata','home','index']},
   {id:'media',name:'الصور والشرائح',desc:'الشرائح اللي بتتقلب، والإعلانات، وسابقة الأعمال، والتقييمات',areas:['slides','banners','beforeafter','gallery','reviews','faq','featured']},
   {id:'look',name:'شكل الموقع',desc:'الألوان والخطوط والمسافات واستدارة الكروت وأحجام الخط',areas:['zina']},
@@ -5588,6 +5588,66 @@ border-radius:12px;padding:10px;background:var(--panel)}
     </section>
   </div>
 
+  <!-- ===== المرحلة هـ: الكتالوج ===== -->
+  <div class="area" data-area="catalogdb">
+    <section class="card" data-perm="sections.edit,sections.publish">
+      <h2>الأقسام الفرعية</h2>
+      <p class="muted" style="margin:0 0 10px">القسم الفرعي بيظهر كارت جوه صفحة القسم الأب، وليه صفحته ولينكه وعنوانه. عمق مستويين بس.</p>
+      <div id="catsect"><p class="muted">بقرا…</p></div>
+    </section>
+    <section class="card" data-perm="cars.edit,cars.pieces,cars.publish">
+      <h2>قاعدة السيارات والأسعار <span class="badge" id="catcount"></span></h2>
+      <p class="muted" style="margin:0 0 10px">كل موديل وقطعه وسعره. الأسعار مقفولة افتراضيًا: بتتسجل هنا ومش بتظهر على الموقع لحد ما تفتحها.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 8px">
+        <input id="catq" placeholder="دوّر بالماركة أو الموديل أو الـhandle" style="flex:1;min-width:200px">
+        <button class="ghost" id="catsearchbtn" type="button">ابحث</button>
+        <button id="catlock" type="button" style="min-height:40px;padding:0 14px;border-radius:10px;font:inherit;cursor:pointer">الأسعار مقفولة — افتحها</button>
+      </div>
+      <p class="muted" id="catlocknote" style="margin:0 0 8px"></p>
+      <div id="catcars"><p class="muted">بقرا…</p></div>
+    </section>
+    <section class="card" data-perm="cars.edit,cars.pieces,cars.publish">
+      <h2>استيراد CSV — تحديث مئات السيارات مرة واحدة</h2>
+      <p class="muted" style="margin:0 0 10px">أعمدة الملف: <b>handle</b> (المفتاح) أو <b>brand</b> و<b>model</b>، و<b>years</b>، و<b>parts</b> (القطع مفصولة بـ|)، و<b>prices</b> (الشاشة=450|العدادات=300)، و<b>price</b> (سعر الموديل). الأعمدة العربي مقبولة: المفتاح، الماركة، الموديل، السنوات، القطع، الأسعار، السعر. لازم تشوف المعاينة الأول، ومفيش حاجة بتتحفظ قبل ما تدوس «طبّق».</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px">
+        <input id="catfile" type="file" accept=".csv,text/csv" style="min-height:40px">
+        <button class="ghost" id="catprevbtn" type="button" style="min-height:40px">اعرض المعاينة</button>
+      </div>
+      <textarea id="cattext" rows="3" placeholder="أو الصق محتوى الملف هنا" style="width:100%;padding:10px;border:1px solid #d8d8d8;border-radius:10px;font:inherit"></textarea>
+      <div id="catprev" style="margin-top:12px"></div>
+    </section>
+    <section class="card" data-perm="cars.edit">
+      <h2>الباقات</h2>
+      <p class="muted" style="margin:0 0 10px">الباقة مجموعة قطع ليها اسم واحد (الطقم الكامل، الشاشة، العدادات، البيانو بلاك). سعر الباقة بيتسجل ومش بيظهر طول ما الأسعار مقفولة.</p>
+      <div id="catpkgs"></div>
+    </section>
+    <section class="card" data-perm="cars.edit">
+      <h2>الكوبونات</h2>
+      <p class="muted" style="margin:0 0 10px">نسبة أو مبلغ، بتاريخ انتهاء أو بعدد استخدامات. الكود بيتحقق منه عند الحجز.</p>
+      <div id="catcpn"></div>
+    </section>
+  </div>
+
+  <!-- ===== المرحلة و: الحجوزات ===== -->
+  <div class="area" data-area="bookings">
+    <section class="card" data-perm="orders.read,orders.manage">
+      <h2>مواعيد الحجز والسعة</h2>
+      <p class="muted" style="margin:0 0 12px">أيام العمل والساعات وعدد السيارات في اليوم، للمركز وللخدمة المنزلية كل واحد لوحده. الفورم بيوري الأيام المتاحة بس، والسيرفر بيرفض أي يوم مقفول أو كامل.</p>
+      <div id="bkform"><p class="muted">بقرا…</p></div>
+    </section>
+    <section class="card" data-perm="orders.read,orders.manage">
+      <h2>الأيام الجاية</h2>
+      <div id="bkdays"><p class="muted">بقرا…</p></div>
+    </section>
+    <section class="card" data-perm="orders.read,orders.manage">
+      <h2>طلبات الحجز</h2>
+      <div id="bkorders"><p class="muted">بقرا…</p></div>
+    </section>
+    <section class="card" data-perm="orders.read,orders.manage">
+      <h2>الإشعارات</h2>
+      <div id="bknotifs"><p class="muted">بقرا…</p></div>
+    </section>
+  </div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -5598,7 +5658,9 @@ border-radius:12px;padding:10px;background:var(--panel)}
 <script src="/admin-stats.js" defer></script>
 <script src="/admin-stock.js" defer></script>
 <script src="/admin-book.js" defer></script>
-<script src="/admin-parts.js" defer></script></body></html>`;
+<script src="/admin-parts.js" defer></script>
+<script src="/admin-cat.js" defer></script>
+<script src="/admin-book2.js" defer></script></body></html>`;
 }
 
 /* محرّر النصوص على الصفحة نفسها: بيتحمّل بس لو اللوحة فتحت الموقع بـ?edit=1،

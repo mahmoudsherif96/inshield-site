@@ -8,6 +8,10 @@
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
 import { loginPage, panelPage, LOGIN_JS, PANEL_JS, ORDERS_JS, SEO_JS, OPS_JS, STATS_JS, STOCK_JS, BOOKADMIN_JS, WARRANTY_JS, GARAGE_JS, INLINE_JS, PARTS_JS } from './ui.js';
+/* المرحلة هـ (الكتالوج) والمرحلة و (الحجوزات): شاشات البانل ومساراتها
+   في ملفين مستقلين، عشان مسار الـCMS ما يعدّلش نفس السطور. */
+import { CAT_JS, BOOK2_JS } from './ext2panel.js';
+import { ext2Api, bookOptions, publicCoupon, wrapSectionBody } from './ext2.js';
 import { certViewHtml, CERT_VIEW_CSS } from './certview.js';
 import { buildPdfFromJpeg } from './certpdf.js';
 import { certPdfData } from './certdata.js';
@@ -387,7 +391,31 @@ export const ROUTE_PERMS = {
   'POST users/owner': ['team.manage'],
   'POST users/unlock': ['team.manage'],
   'POST users/password': ['team.manage'],
-  'POST users/remove': ['team.manage']
+  'POST users/remove': ['team.manage'],
+  /* المرحلة هـ و و (ext2.js): الكتالوج والحجوزات. */
+  'GET ext2/overview': ['cars.edit', 'cars.publish', 'orders.read', 'orders.manage'],
+  'GET ext2/sections': ['sections.edit', 'sections.publish'],
+  'POST ext2/sections/parent': ['sections.edit'],
+  'GET ext2/cardb': ['cars.edit', 'cars.pieces', 'cars.publish'],
+  'POST ext2/cardb/price': ['cars.edit'],
+  'POST ext2/cardb/lock': ['cars.publish'],
+  'POST ext2/import/preview': ['cars.edit', 'cars.pieces'],
+  'POST ext2/import/apply': ['cars.publish'],
+  'GET ext2/pkgs': ['cars.edit', 'cars.publish'],
+  'POST ext2/pkgs/save': ['cars.edit'],
+  'POST ext2/pkgs/delete': ['cars.edit'],
+  'GET ext2/coupons': ['cars.edit', 'cars.publish'],
+  'POST ext2/coupons/save': ['cars.edit'],
+  'POST ext2/coupons/delete': ['cars.edit'],
+  'GET ext2/sched': ['orders.read', 'orders.manage'],
+  'POST ext2/sched/save': ['orders.manage'],
+  'GET ext2/avail': ['orders.read', 'orders.manage'],
+  'GET ext2/orders': ['orders.read', 'orders.manage'],
+  'POST ext2/orders/status': ['orders.read'],
+  'GET ext2/orders/export': ['orders.read', 'orders.manage'],
+  'GET ext2/notifs': ['orders.read', 'orders.manage'],
+  'POST ext2/notifs/read': ['orders.read', 'orders.manage'],
+  'POST ext2/mail/test': ['orders.manage']
 };
 
 /* المسارات اللي لازم تشتغل قبل ما الشخص يغيّر كلمة مروره المؤقتة. */
@@ -4042,6 +4070,10 @@ async function apiInner(request, env, url, ctx) {
   if (needPerm && needPerm.length && !hasPerm(session.user, needPerm)) {
     return jsonResp({ ok: false, code: 'no_perm', need: needPerm, error: 'القسم ده مش من صلاحياتك' }, 403);
   }
+
+  /* مسارات المرحلة هـ و و. بترجع null لو المسار مش بتاعها، فباقي الوركر بيكمّل. */
+  const ext2 = await ext2Api(request, env, path, method, url, session);
+  if (ext2) return ext2;
 
   /* معاينة: بنعمل توكن للجزء، والطلب اللي جاي بيه بيشوف المسودة */
   if (path === 'preview/mint' && method === 'POST') {
@@ -8003,7 +8035,8 @@ async function sectionPage(env, request, url, path, sec) {
   let html = await assetRes.text();
   const before = html;
   html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
-  let body = sectionBodyHtml(sec, en, await waDigits(env, request).catch(function () { return ''; }));
+  /* الأقسام الفرعية: كارت لكل قسم ابن + لينك رجوع للأب. */
+  let body = wrapSectionBody(sectionBodyHtml(sec, en, await waDigits(env, request).catch(function () { return ''; })), SECTION_DOC, sec, en);
   /* صفحة الفيلم فيها زرار واتساب للطلب، فبيتقف جنبه «احجز معاد» (طلب محمود،
      ١ يناير). الصفحة نصّها من اللوحة، فالزرار بيتحط هنا مش في النص. */
   if (path === '/material' && body.indexOf('</article>') > 0) {
@@ -8265,8 +8298,20 @@ async function handleRequest(request, env, ctx) {
         const pd = await readPrices(env);
         return new Response(JSON.stringify({ handles: pd.handles || {}, allOff: !!pd.allOff }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache' } });
       }
+      /* خيارات الحجز للفورم: الأيام المتاحة والباقات وأماكن التركيب. أسماء بس،
+         مفيش سعر واحد طول ما الأسعار مقفولة. */
+      if (path === '/api/book-options') {
+        const days = Number(url.searchParams.get('days')) || 0;
+        const opt = await bookOptions(env, days);
+        return new Response(JSON.stringify(opt), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+      }
+      /* التحقق من كود الكوبون قبل ما الطلب يتبعت. */
+      if (path === '/api/coupon') {
+        const r = await publicCoupon(env, url.searchParams.get('code') || '');
+        return new Response(JSON.stringify(r), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+      }
       if (path.startsWith('/api/admin/')) return await api(request, env, url, ctx);
-      if (path === '/api/order' && request.method === 'POST') return await publicOrder(request, env, clientIp(request));
+      if (path === '/api/order' && request.method === 'POST') return await publicOrder(request, env, clientIp(request), ctx);
       if (path === '/api/view' && request.method === 'POST') return await recordView(request, env, ctx);
       /* نقرة على واتساب. مفيش أي بيانات عن الشخص: ماركة وموديل الصفحة وبس،
          زي عدّاد الفتح بالظبط. وأي فشل هنا بيترجع 204 برضه — النقرة بتكمل. */
@@ -8298,6 +8343,11 @@ async function handleRequest(request, env, ctx) {
         });
       }
       /* سكربت اللوحة كملف، عشان سياسة المحتوى تفضل ضيقة على مسار الإدارة كمان. */
+      if (path === '/admin-cat.js' || path === '/admin-book2.js') {
+        return new Response(path === '/admin-cat.js' ? CAT_JS : BOOK2_JS, {
+          headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' }
+        });
+      }
       if (path === '/admin-inline.js') {
         return new Response(INLINE_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=600' } });
       }
@@ -8403,6 +8453,8 @@ async function handleRequest(request, env, ctx) {
         html = html.replace('<html', '<html data-static-page="1"');
         html = shellLang(html, wantsEn(request));
         if (html.indexOf('/book.js') < 0) html = html.replace('</body>', '<script src="/book.js" defer></script></body>');
+        /* الأيام المتاحة والباقات وأماكن التركيب على نفس الفورم (المرحلة و). */
+        if (html.indexOf('/assets/js/book-avail.js') < 0) html = html.replace('</body>', '<script src="/assets/js/book-avail.js" defer></script></body>');
         return new Response(injectHead(html, {
           title: wantsEn(request) ? 'Book a fitting - InShield' : 'احجز تركيب - InShield',
           desc: wantsEn(request) ? 'Send the car and your number and we call you back to confirm.' : 'اكتب عربيتك ورقمك وإحنا بنكلمك نأكد اليوم والسعر.',

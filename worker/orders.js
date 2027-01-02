@@ -4,6 +4,8 @@
    والحالات بتتغيّر من اللوحة، والشيت بينزّل CSV. */
 
 import { bookFieldsOn } from './bookfields.js';
+/* إشعار الحجز وفحص سعة اليوم: الاتنين في ext2.js (المرحلة و). */
+import { notifyOrder, checkSlot, couponCheck, cairoToday } from './ext2.js';
 
 const KEY = 'orders:v1';
 const MAX_ITEMS = 20000;
@@ -78,13 +80,20 @@ export function orderClean(x) {
     source: cut(r.source, 20) || 'site',
     status: statusOk(cut(r.status, 20))
   };
+  /* حقول الحجز الجديدة: المكان (فرع/منزلي)، الباقة، والكوبون. */
+  const place = String(r.place || '').trim();
+  if (place === 'home' || place === 'center') base.place = place;
+  const pkg = cut(r.pkg, 60);
+  if (pkg) base.pkg = pkg;
+  const coupon = String(r.coupon || '').toUpperCase().replace(/[^A-Z0-9_-]+/g, '').slice(0, 24);
+  if (coupon) base.coupon = coupon;
   if (extras) base.extra = extras;
   return base;
 }
 
 /* طلب جديد من الموقع. مفتوح للناس، فبنتحكم في اللي بيوصل:
    حد أقصى ٥ طلبات في الساعة من نفس الـIP، وحد أقصى ٢٠ ألف سجل في التخزين. */
-export async function publicOrder(request, env, ip) {
+export async function publicOrder(request, env, ip, ctx) {
   const headers = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
   const bad = function (msg, code) { return new Response(JSON.stringify({ ok: false, error: msg }), { status: code || 400, headers: headers }); };
   if (!env || !env.CATALOGUE_KV) return bad('الخدمة مش متاحة دلوقتي', 503);
@@ -114,6 +123,19 @@ export async function publicOrder(request, env, ip) {
   try { await env.CATALOGUE_KV.put(rlKey, String(n + 1), { expirationTtl: 3600 }); } catch (e) {}
 
   const items = await ordersList(env);
+
+  /* اليوم المطلوب: الفحص الحقيقي هنا، مش في الفورم. الفورم بيخفي الأيام
+     المقفولة، والسيرفر بيرفضها كمان — إخفاء زرار مش منع. */
+  if (clean.date) {
+    const slot = await checkSlot(env, clean.date, clean.place || 'center');
+    if (!slot.ok) return bad(slot.reason || 'اليوم ده مش متاح');
+  }
+  /* الكوبون: لو الكود مش صالح الطلب بيترفض، مش بيتسجل بكود غلط. */
+  if (clean.coupon) {
+    const c = await couponCheck(env, clean.coupon, items, cairoToday());
+    if (!c.ok) return bad('الكوبون: ' + (c.reason || 'مش صالح'));
+  }
+
   const rec = Object.assign({}, clean, {
     id: 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
     at: new Date().toISOString(),
@@ -121,6 +143,11 @@ export async function publicOrder(request, env, ip) {
   });
   items.push(rec);
   await ordersPut(env, items);
+  /* الإشعار بعد الرد: الإيميل مش لازم يخلي العميل يستنى. */
+  const notify = (async function () {
+    try { await notifyOrder(env, rec); } catch (e) {}
+  })();
+  if (ctx && ctx.waitUntil) ctx.waitUntil(notify); else await notify;
   return new Response(JSON.stringify({ ok: true, id: rec.id }), { status: 200, headers: headers });
 }
 
