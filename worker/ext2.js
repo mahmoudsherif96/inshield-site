@@ -1002,6 +1002,22 @@ function bookPackages(pk, card, showPrices) {
       push({ id: 'cat-' + k.replace(/[^\w\u0600-\u06FF-]+/g, '-'), ar: k, en: '', parts: [], price: '' });
     });
   });
+  /* لو مفيش باقات مسجلة ولا أسماء على الكروت، الفورم يعرض مجموعات القطع
+     الستة اللي الموقع بيبيعها فعلًا (أسماء من الكتالوج، من غير أي سعر).
+     أول ما pkgs:v1 يتملى من البانل، هو اللي يغلب. (٢ يناير) */
+  if (!out.length) {
+    const groups = [
+      { ar: 'الطقم الكامل', en: 'Full set' },
+      { ar: 'الشاشة', en: 'Screen' },
+      { ar: 'العدادات', en: 'Cluster' },
+      { ar: 'زراير الأبواب الأمامية', en: 'Front switches' },
+      { ar: 'زراير الأبواب الخلفية', en: 'Rear switches' },
+      { ar: 'الكونسول والفتيس', en: 'Console & gear shift' },
+    ];
+    groups.forEach(function (g) {
+      push({ id: 'grp-' + g.en.toLowerCase().replace(/[^a-z]+/g, '-'), ar: g.ar, en: g.en, parts: [], price: '' });
+    });
+  }
   return out;
 }
 

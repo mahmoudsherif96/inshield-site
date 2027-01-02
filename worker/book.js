@@ -36,7 +36,15 @@ export function bookBody(en, extra) {
     ? [['kit', 'Interior protection kit'], ['screen', 'Screen and gauges'], ['both', 'Both'], ['fitting', 'Fitting only'], ['other', 'A question']]
     : [['kit', 'كيت الحماية الداخلي'], ['screen', 'حماية الشاشة والعدادات'], ['both', 'الاتنين'], ['fitting', 'تركيب'], ['other', 'استفسار']];
   const opts = svc.map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('');
-  return '<div class="bookwrap" style="max-width:560px;margin:0 auto;padding:8px 0 40px">'
+  /* خانات الفورم كانت شفافة على خلفية الصفحة الغامقة، والـplaceholder كان
+     بيتقري بالعافية. الخلفية بقت بيضا والنص غامق، والـplaceholder بدرجة أفتح
+     من النص بس مقروء. (٢ يناير) */
+  const fix = '<style>'
+    + '#bkform input,#bkform select,#bkform textarea{background:#fff !important;color:#0d1a12 !important;border-color:#cfd8d2 !important}'
+    + '#bkform input::placeholder,#bkform textarea::placeholder{color:#5a6b60 !important;opacity:1}'
+    + '#bkform label span{color:#dfe9e3 !important}'
+    + '</style>';
+  return fix + '<div class="bookwrap" style="max-width:560px;margin:0 auto;padding:8px 0 40px">'
     + '<h1 style="margin:0 0 8px">' + t.h1 + '</h1>'
     + '<p class="muted" style="margin:0 0 18px">' + t.p + '</p>'
     + '<div class="bookform" id="bkform" style="display:flex;flex-direction:column;gap:12px">'
@@ -54,7 +62,7 @@ export function bookBody(en, extra) {
     + extraFields(en, extra)
     + '<input id="bk-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'
     + '<button id="bk-send" type="button" style="min-height:52px;border:0;border-radius:10px;background:#8CC63E;color:#111;font:inherit;font-size:17px;font-weight:700;cursor:pointer">' + t.send + '</button>'
-    + '<a id="bk-wa" href="' + WA_LINK + '" target="_blank" rel="noopener" style="min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #8CC63E;border-radius:10px;color:#111;text-decoration:none;font-weight:600">' + t.wa + '</a>'
+    + '<a id="bk-wa" href="' + WA_LINK + '" target="_blank" rel="noopener" style="min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #8CC63E;border-radius:10px;background:#8CC63E;color:#0b120e;text-decoration:none;font-weight:800">' + t.wa + '</a>'
     + '<p id="bk-msg" class="muted" style="margin:0;min-height:22px"></p>'
     + '</div></div>';
 }
