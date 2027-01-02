@@ -2152,7 +2152,7 @@
             '<a class="fc-img' + (ownDraw ? ' has-swap' : '') + '" href="' + href + '">' +
             '<img loading="lazy" decoding="async" src="' + esc(src) + '" alt="' + esc(nm) + '">' +
             (ownDraw ? '<span class="fc-draw" aria-hidden="true">' + kitTileArt(r.m) + '</span>' : '') +
-            '<span class="ph-mark" aria-hidden="true"><img src="' + MARK_SRC + '" alt=""></span>' +
+            '<span class="ph-mark" aria-hidden="true"><img src="' + MARK_SRC + '" alt="" loading="lazy" decoding="async"></span>' +
             '<span style="' + VH + '">' + esc(LANG === 'en'
               ? ('Interior protection kit for ' + ((r.b && r.b.name) || '') + ' ' + (r.m ? (r.m.name || '') : '')).replace(/\s+/g, ' ').trim()
               : ('حماية داخلية لسيارة ' + arLine(r.b, r.m))) + '</span>' +
@@ -3547,7 +3547,7 @@
     var art = cardSrc
       ? '<img width="558" height="370" ' + (eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" src="' + esc(cardSrc) + '" data-full="' + esc(src) + '" alt="' + esc(r.b.ar + ' ' + (r.m.nameAr || r.m.name)) + '">' +
         (own ? '<span class="mc-draw" aria-hidden="true">' + kitTileArt(r.m) + '</span>' : '') +
-        '<span class="ph-mark" aria-hidden="true"><img src="' + MARK_SRC + '" alt=""></span>'
+        '<span class="ph-mark" aria-hidden="true"><img src="' + MARK_SRC + '" alt="" loading="lazy" decoding="async"></span>'
       : (noBrand || !own ? '' : kitTileArt(r.m));
     /* مفيش صورة ومفيش رسم (المدير شال الموديل من الرسم): كارت فهرس، مش فراغ */
     if (!art) {
