@@ -627,8 +627,11 @@ export function homeBlocks(opts) {
   out.work = gallery.slice(0, 3).map((it) => {
     const shot = it.type === 'video' ? (it.poster || '') : (it.src || '');
     const cap = it.capAr || it.capEn || '';
+    /* النص البديل: اللي اتكتب في اللوحة الأول، وبعده الكابشن، وبعده وصف عام.
+       صورة بلا وصف أسوأ من وصف عام صحيح. */
+    const alt = it.altAr || it.altEn || cap || 'شغل إن شيلد — كيت حماية داخلي مركّب';
     const img = shot
-      ? '<img decoding="async" src="/' + esc(String(shot).replace(/^\/+/, '')) + '" alt="' + esc(cap) + '">'
+      ? '<img decoding="async" src="/' + esc(String(shot).replace(/^\/+/, '')) + '" alt="' + esc(alt) + '">'
       : '<span class="wt-noimg"></span>';
     return '<a class="work-tile is-photo" href="/work">' + img + (cap ? '<span class="wt-cap">' + esc(cap) + '</span>' : '') + '</a>';
   }).join('');

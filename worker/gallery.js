@@ -55,6 +55,12 @@ export function validateItems(list) {
     if (crop) item.crop = crop;
     item.capAr = capAr;
     item.capEn = capEn;
+    /* نص الصورة البديل: بيتكتب من اللوحة، ولو فاضي الموقع بيرجع للكابشن.
+       الاتنين ليهم نفس السقف (١٦٠) عشان ما يبقاش فيه خانة بتقبل أكتر من التانية. */
+    const altAr = String(raw.altAr || '').trim().slice(0, 160);
+    const altEn = String(raw.altEn || '').trim().slice(0, 160);
+    if (altAr) item.altAr = altAr;
+    if (altEn) item.altEn = altEn;
     if (model) item.model = model;
     out.push(item);
   }

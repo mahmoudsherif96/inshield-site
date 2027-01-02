@@ -332,6 +332,7 @@ export const ROUTE_PERMS = {
   'POST warranty/save': ['cars.edit'],
   'POST warranty/delete': ['cars.edit'],
   'GET warranty/export': ['cars.edit'],
+  'GET warranty/pdf': ['cars.edit'],
   'GET warranty/cert': ['cars.edit'],
   'GET cert-data': ['cars.edit'],
   'POST cert-image': ['cars.edit'],
@@ -1926,9 +1927,9 @@ function bannerHtml(b) {
      ولو المتصفح رفض التشغيل التلقائي بيفضل الـposter ظاهر - مفيش مربع أسود. */
   const img = isVid
     ? '<video src="/assets/img/banners/' + e(b.file) + '"' + (b.poster ? ' poster="/assets/img/banners/' + e(b.poster) + '"' : '') +
-      ' autoplay muted loop playsinline preload="metadata" aria-label="' + e(b.title || '') + '"' +
+      ' autoplay muted loop playsinline preload="metadata" aria-label="' + e(b.altAr || b.title || '') + '"' +
       ' style="width:100%;height:100%;object-fit:cover;object-position:' + x + '% ' + y + '%;display:block"></video>'
-    : '<img src="/assets/img/banners/' + e(b.file) + '" alt="' + e(b.title || '') + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:' + x + '% ' + y + '%;display:block">';
+    : '<img src="/assets/img/banners/' + e(b.file) + '" alt="' + e(b.altAr || b.title || '') + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:' + x + '% ' + y + '%;display:block">';
   const inner = b.link
     ? '<a href="' + e(b.link) + '" style="display:block;text-decoration:none">' + img + '</a>'
     : img;
@@ -5306,7 +5307,9 @@ async function apiInner(request, env, url, ctx) {
     const id = String(it.id || ('b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)));
     const prev = items.filter(function (x) { return x.id === id; })[0];
     const rec = {
-      id: id, title: String(it.title || '').slice(0, 80), file: file, poster: String(it.poster || '').replace(/[^A-Za-z0-9._-]/g, '').slice(0, 80), link: link, pos: pos, scope: scope, on: on,
+      id: id, title: String(it.title || '').slice(0, 80),
+      altAr: String(it.altAr || '').trim().slice(0, 160), altEn: String(it.altEn || '').trim().slice(0, 160),
+      file: file, poster: String(it.poster || '').replace(/[^A-Za-z0-9._-]/g, '').slice(0, 80), link: link, pos: pos, scope: scope, on: on,
       crop: { x: Math.max(0, Math.min(100, Number(it.crop && it.crop.x) || 50)), y: Math.max(0, Math.min(100, Number(it.crop && it.crop.y) || 50)) },
       at: (prev && prev.at) || new Date().toISOString(),
       onAt: on ? ((prev && prev.on) ? prev.onAt : new Date().toISOString()) : null
@@ -6231,7 +6234,21 @@ async function apiInner(request, env, url, ctx) {
     /* تسخين الملفات في الخلفية: اللي بيفتح اللوحة بيجهّز ملفات الشهادات
        مرة واحدة، فالتحميل بعد كده ما بيستناش الرسم. */
     if (ctx && ctx.waitUntil) { try { ctx.waitUntil(warmCerts(env, items)); } catch (e) {} }
-    return jsonResp({ ok: true, items: withPdf, count: withPdf.length, numbered: numbered });
+    /* مبيعات الشهر: تجميع أسعار السجلات على شهر التركيب. السجل اللي ملهوش
+       سعر مش بيتحسب في الإجمالي، وبيتعدّ لوحده عشان الرقم ما يبانش أكبر من
+       حقيقته. الشهر مأخوذ من تاريخ التركيب (at) بتوقيت القاهرة. */
+    const monthsMap = {};
+    for (const x of items) {
+      const price = Number(x && x.price) > 0 ? Number(x.price) : 0;
+      const day = String((x && x.at) || '').slice(0, 10);
+      const mk = day ? day.slice(0, 7) : 'غير محدد';
+      if (!monthsMap[mk]) monthsMap[mk] = { month: mk, count: 0, sold: 0, total: 0, noPrice: 0 };
+      monthsMap[mk].count += 1;
+      if (price) { monthsMap[mk].sold += 1; monthsMap[mk].total += price; }
+      else monthsMap[mk].noPrice += 1;
+    }
+    const months = Object.keys(monthsMap).sort().reverse().slice(0, 12).map(function (k) { return monthsMap[k]; });
+    return jsonResp({ ok: true, items: withPdf, count: withPdf.length, numbered: numbered, months: months });
   }
   /* شهادة ضمان لسجل واحد: صفحة جاهزة للطباعة/الحفظ PDF، فيها بيانات السجل
      ده بس - الاسم والتليفون واللوحة والعربية والقطع - ومفيش أي حاجة تانية:
@@ -6346,12 +6363,31 @@ async function apiInner(request, env, url, ctx) {
     const mirror = await warrantyMirror(env, items).catch(function () { return { ok: false }; });
     return jsonResp({ ok: true, count: items.length, mirror: mirror.ok ? mirror : null });
   }
+  /* شهادة PDF لسجل واحد من جوّه البانل: بنعمل توكن التحميل هنا ونمرر الطلب
+     لنفس المسار اللي الموقع بيستخدمه، فالكاش والتخزين والخطة البديلة كلهم
+     شغالين زي ما هما. مفيش نسخة تانية من كود الرسم. */
+  if (path === 'warranty/pdf' && method === 'GET') {
+    const wid = String(url.searchParams.get('id') || '');
+    if (!wid) return new Response('مفيش سجل', { status: 400, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+    const items = await warrantyList(env);
+    if (!items.some(function (x) { return String(x.id) === wid; })) {
+      return new Response('السجل مش موجود', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+    }
+    const tok = await certToken(env, wid);
+    const inner = new URL('/api/cert.pdf?id=' + encodeURIComponent(wid) + '&t=' + encodeURIComponent(tok), url.origin);
+    try {
+      return await certPdfResponse(env, inner, request);
+    } catch (e) {
+      return new Response('الشهادة مش جاهزة دلوقتي — جرّب تاني بعد لحظة', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8', 'retry-after': '2', 'cache-control': 'no-store' } });
+    }
+  }
+
   if (path === 'warranty/export' && method === 'GET') {
     const items = await warrantyList(env);
     const esc = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
-    const head = ['رقم الضمان', 'التاريخ', 'الاسم', 'التليفون', 'اللوحة', 'العربية', 'سنة الموديل', 'الشاسيه', 'الكيت', 'القطع', 'التركيب عند'].map(esc).join(',');
+    const head = ['رقم الضمان', 'التاريخ', 'الاسم', 'التليفون', 'اللوحة', 'العربية', 'سنة الموديل', 'الشاسيه', 'الكيت', 'القطع', 'التركيب عند', 'السعر'].map(esc).join(',');
     const rows = items.map(function (x) {
-      return [warrantyNum(x), x.at, x.name, x.phone, x.plate, x.model, x.year, x.vin, x.kit, x.pieces, x.installer].map(esc).join(',');
+      return [warrantyNum(x), x.at, x.name, x.phone, x.plate, x.model, x.year, x.vin, x.kit, x.pieces, x.installer, (Number(x.price) > 0 ? Number(x.price) : '')].map(esc).join(',');
     });
     const csv = '\ufeff' + [head].concat(rows).join('\r\n') + '\r\n';
     return new Response(csv, {
@@ -9263,7 +9299,10 @@ function warrantyClean(raw) {
     vin: s(src.vin, 40),
     kit: s(src.kit, 120),
     pieces: s(src.pieces, 300),
-    installer: s(src.installer, 80)
+    installer: s(src.installer, 80),
+    /* السعر اللي اتباع بيه: رقم صحيح بالجنيه، وبيتحفظ مع السجل للبانل والشيت
+       بس — الشهادة اللي بتطلع للعميل ما بتقراهوش. صفر = مش متسجل. */
+    price: (function () { const n = Number(String(src.price == null ? '' : src.price).replace(/[^0-9.]/g, '')); return isFinite(n) && n > 0 ? Math.round(n) : 0; })()
   };
 }
 const BACKUP_BRANCH = 'backup';

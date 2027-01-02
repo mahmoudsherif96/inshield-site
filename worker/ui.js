@@ -1531,6 +1531,8 @@ function gStartEdit(i){
   document.getElementById('gsrc').value=x.src||'';
   document.getElementById('gcapar').value=x.capAr||'';
   document.getElementById('gcapen').value=x.capEn||'';
+  var ga=document.getElementById('galtar');if(ga)ga.value=x.altAr||'';
+  var ge=document.getElementById('galten');if(ge)ge.value=x.altEn||'';
   document.getElementById('gmodel').value=x.model||'';
   document.getElementById('gformtitle').textContent='تعديل بند';
   document.getElementById('gaddbtn').textContent='احفظ التعديل';
@@ -1777,6 +1779,9 @@ document.getElementById('gform').addEventListener('submit',function(ev){
   if(type!=='photo'&&!src){e.textContent='اكتب مسار الفيديو أو اللينك';return;}
   if(type==='photo'&&!src){e.textContent='لازم ترفع صورة';return;}
   var x={type:type,src:src,capAr:document.getElementById('gcapar').value.trim(),capEn:document.getElementById('gcapen').value.trim()};
+  var gAltAr=(document.getElementById('galtar')||{}).value||'',gAltEn=(document.getElementById('galten')||{}).value||'';
+  if(gAltAr.trim())x.altAr=gAltAr.trim();
+  if(gAltEn.trim())x.altEn=gAltEn.trim();
   if(type==='video')x.poster=poster;
   var m=document.getElementById('gmodel').value.trim();if(m)x.model=m;
   var cr=GA.crop||gCropDefault();
@@ -2105,7 +2110,36 @@ async function loadWarranty(){
   var j=await api('warranty');
   if(!j||!j.ok)return;
   W.items=j.items||[];
+  W.months=j.months||[];
+  paintMonths();
   paintWarranty();
+}
+/* مبيعات الشهر: من أسعار السجلات نفسها. الشهر الحالي الأول، وفوقه إجماليه.
+   السجل اللي ملهوش سعر بيتعدّ في «من غير سعر» عشان الإجمالي ما يبانش أكبر. */
+function paintMonths(){
+  var box=document.getElementById('wmonths');if(!box)return;
+  var ms=W.months||[];
+  if(!ms.length){box.innerHTML='';return;}
+  var MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  function lbl(m){
+    var p=String(m||'').split('-');
+    if(p.length<2)return h(m||'غير محدد');
+    var i=Number(p[1])-1;
+    return (MN[i]||p[1])+' '+h(p[0]);
+  }
+  var top=ms[0]||{total:0,count:0,sold:0,noPrice:0};
+  var rows=ms.map(function(x){
+    return '<div style="display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line2);padding:6px 0;font-size:13px">'
+      +'<span>'+lbl(x.month)+'</span>'
+      +'<span dir="ltr">'+fmt(x.total)+' ج.م · '+fmt(x.sold)+' سجل بسعر'+(x.noPrice?(' · '+fmt(x.noPrice)+' من غير سعر'):'')+'</span></div>';
+  }).join('');
+  box.innerHTML='<div style="border:1px solid var(--line2);border-radius:12px;padding:12px">'
+    +'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">'
+    +'<b>مبيعات '+lbl(top.month)+'</b>'
+    +'<span dir="ltr" style="font-size:20px;font-weight:700">'+fmt(top.total)+' ج.م</span></div>'
+    +'<p class="muted" style="margin:4px 0 8px;font-size:12px">من '+fmt(top.sold)+' سجل مسجّل عليه سعر، من إجمالي '+fmt(top.count)+' سجل الشهر ده.</p>'
+    +'<details><summary class="muted" style="cursor:pointer;font-size:12px">كل الشهور</summary>'+rows+'</details>'
+    +'</div>';
 }
 
 /* أسعار الموديلات في شاشة العربيات: كل صف فيه خانة سعر ومفتاح عرض. السعر
@@ -2168,7 +2202,9 @@ function paintWarranty(){
     var d=x.at?new Date(x.at).toLocaleDateString('ar-EG'):'—';
     var cert=x.cert||('/api/admin/warranty/cert?id='+encodeURIComponent(x.id));
     return '<tr><td data-l="رقم الضمان" dir="ltr" style="font-weight:700">'+h(x.num||'')+'</td><td data-l="التاريخ" dir="ltr">'+h(d)+'</td><td data-l="الاسم">'+h(x.name||'')+'</td><td data-l="التليفون" dir="ltr">'+h(x.phone||'')+'</td><td data-l="اللوحة">'+h(x.plate||'')+'</td><td data-l="العربية">'+h(x.model||'')+'</td><td data-l="القطع" class="muted">'+h(x.pieces||'')+'</td>'+
+      '<td data-l="السعر" dir="ltr">'+(Number(x.price)>0?h(String(x.price))+' <span class="muted" style="font-size:11px">ج.م</span>':'<span class="muted">—</span>')+'</td>'+
       '<td data-l="" style="white-space:nowrap"><a class="ghost" href="'+h(cert)+'" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px;border:1px solid var(--line2);border-radius:8px;font-size:12px">الشهادة</a>'
+      +' <a class="ghost" href="/api/admin/warranty/pdf?id='+encodeURIComponent(x.id)+'" download style="text-decoration:none;padding:6px 10px;border:1px solid #8CC63E;border-radius:8px;font-size:12px;font-weight:700">PDF</a>'
       +(x.wa?' <a class="ghost" href="'+h(x.wa)+'" target="_blank" rel="noopener" style="text-decoration:none;padding:6px 10px;border:1px solid #8CC63E;border-radius:8px;font-size:12px;font-weight:700">ابعت على واتساب</a>':'')
       +' <button class="ghost" data-wedit="'+h(x.id)+'" type="button">تعديل</button> <button class="ghost" data-wdel="'+h(x.id)+'" type="button">حذف</button></td></tr>';
   }).join('');
@@ -2182,6 +2218,7 @@ function paintWarranty(){
     document.getElementById('wpieces').value=x.pieces||'';
     var setv=function(id,v){var el=document.getElementById(id);if(el)el.value=v||'';};
     setv('wyear',x.year);setv('wvin',x.vin);setv('wkit',x.kit);setv('winstaller',x.installer);
+    setv('wprice',x.price?String(x.price):'');
     /* تاريخ التركيب بيتعرض في التعديل زي ما هو متخزن: لو الخانة فضلت فاضية
        حد ممكن يفتكر السجل من غير تاريخ، ولو كتب تاريخ تاني لازم يتغير فعلاً. */
     if(x.at){var dd=new Date(x.at);if(!isNaN(dd.getTime()))setv('wat',dd.toISOString().slice(0,10));}
@@ -2209,7 +2246,8 @@ document.getElementById('wform').addEventListener('submit',async function(ev){
     year:((document.getElementById('wyear')||{}).value||'').trim(),
     vin:((document.getElementById('wvin')||{}).value||'').trim(),
     kit:((document.getElementById('wkit')||{}).value||'').trim(),
-    installer:((document.getElementById('winstaller')||{}).value||'').trim()
+    installer:((document.getElementById('winstaller')||{}).value||'').trim(),
+    price:((document.getElementById('wprice')||{}).value||'').trim()
   };
   var atEl=document.getElementById('wat');
   var atVal=atEl?atEl.value.trim():'';
@@ -3036,6 +3074,8 @@ function paintBanners(){
     B.edit=it;document.getElementById('bpos').value=it.pos;
     document.getElementById('blink').value=it.link||'';
     document.getElementById('btitle').value=it.title||'';
+    var ba=document.getElementById('balt');if(ba)ba.value=it.altAr||'';
+    var be=document.getElementById('balten');if(be)be.value=it.altEn||'';
     var sc=it.scope||{type:'all'};document.getElementById('bscope').value=sc.type;
     document.getElementById('bonepage').hidden=sc.type!=='one';
     document.getElementById('bsomepages').hidden=sc.type!=='some';
@@ -3120,6 +3160,8 @@ document.getElementById('bcrop').addEventListener('click',function(ev){
 document.getElementById('bcancel').addEventListener('click',function(){
   B.edit=null;B.file=null;B.crop={x:50,y:50};
   document.getElementById('blink').value='';document.getElementById('btitle').value='';
+  var ba2=document.getElementById('balt');if(ba2)ba2.value='';
+  var be2=document.getElementById('balten');if(be2)be2.value='';
   B.poster=null;B.isVideo=false;
   document.getElementById('bcrop').hidden=true;document.getElementById('bfile').value='';
   var vp0=document.getElementById('bvidprev');if(vp0){vp0.hidden=true;vp0.removeAttribute('src');vp0.removeAttribute('poster');}
@@ -3134,6 +3176,7 @@ document.getElementById('bsave').addEventListener('click',async function(){
   if(sc.type==='one')sc.page=document.getElementById('bpage').value;
   if(sc.type==='some')sc.pages=[].slice.call(document.querySelectorAll('[data-bpage]')).filter(function(c){return c.checked;}).map(function(c){return c.getAttribute('data-bpage');});
   var item={id:B.edit?B.edit.id:undefined,title:document.getElementById('btitle').value.trim(),
+    altAr:((document.getElementById('balt')||{}).value||'').trim(),altEn:((document.getElementById('balten')||{}).value||'').trim(),
     file:B.file,poster:B.poster||'',link:document.getElementById('blink').value.trim(),
     pos:document.getElementById('bpos').value,scope:sc,on:B.edit?!!B.edit.on:true,crop:B.crop};
   busy.textContent='بحفظ…';
@@ -5241,6 +5284,10 @@ border-radius:12px;padding:10px;background:var(--panel)}
         <div><label for="gcapen">الكلام الإنجليزي (اختياري)</label><input id="gcapen" dir="ltr" maxlength="140"></div>
         <div><label for="gmodel">الموديل (اختياري)</label><input id="gmodel" dir="ltr" maxlength="80"></div>
       </div>
+      <div class="row g2">
+        <div><label for="galtar">نص بديل للصورة (alt) بالعربي</label><input id="galtar" maxlength="160" placeholder="وصف الصورة للبحث وقارئ الشاشة"></div>
+        <div><label for="galten">Alt بالإنجليزي (اختياري)</label><input id="galten" dir="ltr" maxlength="160"></div>
+      </div>
       <div class="row g2" id="gfileRow">
         <div id="gimgWrap"><label id="gfileLabel">الصورة</label><div class="drop2" id="gdrop">دوس واختار صورة<input id="gfile" type="file" accept="image/*" hidden></div></div>
         <div><label for="gsrc">مسار أو لينك</label><input id="gsrc" dir="ltr" placeholder="assets/video/work-6.mp4 أو لينك فيسبوك"></div>
@@ -5367,6 +5414,10 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div class="row g2" style="margin-top:8px">
         <div><label for="blink">اللينك (اختياري)</label><input id="blink" dir="ltr" placeholder="https://… أو /brands"></div>
         <div><label for="btitle">اسم للبانر (بس عندك)</label><input id="btitle" maxlength="80"></div>
+      </div>
+      <div class="row g2" style="margin-top:8px">
+        <div><label for="balt">نص بديل للصورة (alt)</label><input id="balt" maxlength="160" placeholder="وصف البانر للبحث وقارئ الشاشة"></div>
+        <div><label for="balten">Alt بالإنجليزي (اختياري)</label><input id="balten" dir="ltr" maxlength="160"></div>
       </div>
       <div style="margin-top:8px">
         <label>الصورة</label>
@@ -5533,6 +5584,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <div class="row g2">
         <div><label for="wkit">نوع الكيت <span class="muted">(اختياري)</span></label><input id="wkit" maxlength="120" placeholder="كيت الحماية الداخلية — الطقم الكامل"></div>
         <div><label for="winstaller">التركيب عند <span class="muted">(اختياري)</span></label><input id="winstaller" maxlength="80"></div>
+        <div><label for="wprice">السعر اللي اتباع بيه <span class="muted">(اختياري — للبانل والشيت بس، مش على الشهادة)</span></label><input id="wprice" dir="ltr" inputmode="numeric" maxlength="9" placeholder="مثال: 2500"></div>
       </div>
       <p class="muted" id="wnumline" hidden style="margin:0 0 4px"></p>
       <p class="err" id="werr"></p>
@@ -5544,11 +5596,12 @@ border-radius:12px;padding:10px;background:var(--panel)}
       </div>
       <p class="muted" id="wmirror" style="margin:8px 0 0">السجل محفوظ هنا. نزّل الشيت عشان يبقى عندك نسخة على جهازك.</p>
     </form>
+    <div id="wmonths" style="margin:16px 0 0"></div>
     <div style="display:flex;gap:8px;align-items:center;margin:16px 0 8px;flex-wrap:wrap">
       <input id="wsearch" maxlength="60" placeholder="دوّر برقم الضمان أو اللوحة أو التليفون أو الاسم" style="max-width:360px">
       <span class="muted" id="wfound"></span>
     </div>
-    <div class="tbox wtbox"><table class="wtbl"><thead><tr><th>رقم الضمان</th><th>التاريخ</th><th>الاسم</th><th>التليفون</th><th>اللوحة</th><th>العربية</th><th>القطع</th><th></th></tr></thead><tbody id="wtb"></tbody></table></div>
+    <div class="tbox wtbox"><table class="wtbl"><thead><tr><th>رقم الضمان</th><th>التاريخ</th><th>الاسم</th><th>التليفون</th><th>اللوحة</th><th>العربية</th><th>القطع</th><th>السعر</th><th></th></tr></thead><tbody id="wtb"></tbody></table></div>
   </section>
   </div>
 

@@ -1715,12 +1715,12 @@
 
   function tileHTML(it, i) {
     if (it.type === 'fb') {
-      var capFb = bi(it.capAr || it.capEn || '', it.capEn || it.capAr || '');
+      var capFb = bi(it.altAr || it.altEn || it.capAr || it.capEn || '', it.capEn || it.capAr || '');
       return '<figure class="work-tile is-fb" data-i="' + i + '">' +
         '<div class="fb-video"><iframe src="' + esc(fbPluginSrc(it.src, 560, 315)) + '" ' +
         'loading="lazy" scrolling="no" frameborder="0" allowfullscreen ' +
         'allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" ' +
-        'title="' + esc(it.capAr || it.capEn || 'Facebook video') + '"></iframe></div>' +
+        'title="' + esc(it.altAr || it.altEn || it.capAr || it.capEn || 'Facebook video') + '"></iframe></div>' +
         (capFb ? '<figcaption class="wt-cap">' + capFb + '</figcaption>' : '') +
         '<a class="wt-fblink" href="' + esc(it.src) + '" target="_blank" rel="noopener">' + t('work.watchFb') + '</a>' +
         '</figure>';
@@ -1729,7 +1729,7 @@
     /* فيديو محلي: بيتعرض في مكانه بنفسه، بغلاف بس ومن غير أي تحميل
        (preload=none). مفيش تشغيل تلقائي ومفيش صوت لحد ما حد يدوس. */
     if (isVid && /\.mp4($|\?)/i.test(it.src || '')) {
-      var capV = bi(it.capAr || it.capEn || '', it.capEn || it.capAr || '');
+      var capV = bi(it.altAr || it.altEn || it.capAr || it.capEn || '', it.capEn || it.capAr || '');
       return '<figure class="work-tile is-vid">' +
         /* من غير controls بتاعة المتصفح: شريط التشغيل فيه قائمة تنزيل بتسلّم
            ملفاته لأي حد. بدالها غلاف وصورة، ودوسة واحدة تشغّل بالصوت. */
@@ -1737,19 +1737,19 @@
         /* preload=metadata على كروت الشغل بس: من غيره الميتاداتا ما بتحملش
            (readyState=0) فالطول والعرض بيفضلوا صفر، وكلاس is-vert عمره ما
            بيتحط، والفيديو الطولي بيتقص. باقي فيديوهات الموقع تفضل none. */
-        ' preload="metadata" playsinline' + (capV ? ' aria-label="' + esc(it.capAr || it.capEn || '') + '"' : '') + '></video>' +
+        ' preload="metadata" playsinline' + (capV ? ' aria-label="' + esc(it.altAr || it.altEn || it.capAr || it.capEn || '') + '"' : '') + '></video>' +
         '<span class="wt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>' +
         (capV ? '<figcaption class="wt-cap">' + capV + '</figcaption>' : '') +
         '</figure>';
     }
     // الفيديو بيبان بصورته الغلاف، والصورة العادية هي بنفسها الصورة
     var shot = isVid ? (it.poster || '') : (it.src || '');
-    var cap = bi(it.capAr || it.capEn || '', it.capEn || it.capAr || '');
+    var cap = bi(it.altAr || it.altEn || it.capAr || it.capEn || '', it.capEn || it.capAr || '');
     var inner = shot
-      ? '<img decoding="async" src="' + esc(shot) + '" alt="' + esc(it.capAr || it.capEn || '') + '">'
+      ? '<img decoding="async" src="' + esc(shot) + '" alt="' + esc(it.altAr || it.altEn || it.capAr || it.capEn || '') + '">'
       : '<span class="wt-noimg"></span>';
     return '<button type="button" class="work-tile ' + (isVid ? 'is-vid' : 'is-photo') + (it.fit === 'contain' ? ' is-contain' : '') + (it.crop ? ' has-crop' : '') + '" data-i="' + i + '"' + (it.crop ? cropStyle(it.crop) : '') + ' aria-label="' +
-      esc(isVid ? t('work.open') : (it.capAr || it.capEn || '')) + '">' + inner +
+      esc(isVid ? t('work.open') : (it.altAr || it.altEn || it.capAr || it.capEn || '')) + '">' + inner +
       (isVid ? '<span class="wt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>' : '') +
       (cap ? '<span class="wt-cap">' + cap + '</span>' : '') + '</button>';
   }
@@ -1785,7 +1785,7 @@
           (it.poster ? ' poster="' + esc(it.poster) + '"' : '') + '></video></div>';
       }
     } else {
-      body.innerHTML = '<img src="' + esc(it.src) + '" alt="' + esc(it.capAr || it.capEn || '') + '">';
+      body.innerHTML = '<img src="' + esc(it.src) + '" alt="' + esc(it.altAr || it.altEn || it.capAr || it.capEn || '') + '">';
     }
     lb.hidden = false;
     document.documentElement.style.overflow = 'hidden';
