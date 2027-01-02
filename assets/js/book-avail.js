@@ -88,7 +88,7 @@
       note(EN ? 'No open days in the next weeks. Message us on WhatsApp.' : 'مفيش أيام متاحة في الفترة الجاية. كلّمنا على واتساب.');
     }
     if (opt && opt.packages && opt.packages.length) {
-      fillSelect('bk-pkg', opt.packages.map(function (p) { return { value: p.ar, label: p.ar }; }),
+      fillSelect('bk-pkg', opt.packages.map(function (p) { return { value: p.ar, label: (EN && p.en) ? p.en : p.ar }; }),
         EN ? 'Choose a package' : 'اختار الباقة', EN ? 'Package' : 'الباقة');
     }
     fillSelect('bk-place', [

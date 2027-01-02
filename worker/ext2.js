@@ -980,7 +980,12 @@ export function ordersCsvExt(items) {
    ٢) أسماء الباقات المسعّرة على كروت الموديلات (cardb) — دي الباقات اللي
       المحل بيبيعها فعلًا لكل عربية، وبتفضل موجودة حتى لو جدول الباقات فاضي.
    الأسماء بس، والأسعار بتفضل مقفولة إلا لو المحل فتحها. */
-function bookPackages(pk, card, showPrices) {
+/* الباقات اللي الفورم بيعرضها، من غير أي قايمة مكتوبة بإيد:
+   ١) جدول الباقات في اللوحة (pkgs:v1) — أول ما يتملى هو اللي يغلب.
+   ٢) مجموعات الكتالوج نفسه (catalogue.json → groups): الطقم الكامل، الشاشة،
+      العدادات، زراير الأبواب الأمامية، زراير الأبواب الخلفية، الكونسول والفتيس.
+   الأسعار بتفضل مقفولة في الحالتين. (٢ يناير) */
+function bookPackages(pk, showPrices, cat) {
   const out = [];
   const seen = {};
   function push(rec) {
@@ -993,35 +998,16 @@ function bookPackages(pk, card, showPrices) {
     if (!p || p.on === false) return;
     push({ id: p.id, ar: p.ar, en: p.en || '', parts: p.parts || [], price: showPrices ? (p.price || '') : '' });
   });
-  const handles = (card && card.handles) || {};
-  Object.keys(handles).forEach(function (h) {
-    const slot = handles[h] || {};
-    Object.keys(slot.pkgs || {}).forEach(function (name) {
-      const k = String(name || '').trim();
-      if (!k) return;
-      push({ id: 'cat-' + k.replace(/[^\w\u0600-\u06FF-]+/g, '-'), ar: k, en: '', parts: [], price: '' });
-    });
+  if (out.length) return out;
+  const groups = (cat && Array.isArray(cat.groups)) ? cat.groups : [];
+  groups.forEach(function (g) {
+    if (!g || !g.ar) return;
+    push({ id: 'g-' + (g.id || ''), ar: g.ar, en: g.en || '', parts: [], price: '' });
   });
-  /* لو مفيش باقات مسجلة ولا أسماء على الكروت، الفورم يعرض مجموعات القطع
-     الستة اللي الموقع بيبيعها فعلًا (أسماء من الكتالوج، من غير أي سعر).
-     أول ما pkgs:v1 يتملى من البانل، هو اللي يغلب. (٢ يناير) */
-  if (!out.length) {
-    const groups = [
-      { ar: 'الطقم الكامل', en: 'Full set' },
-      { ar: 'الشاشة', en: 'Screen' },
-      { ar: 'العدادات', en: 'Cluster' },
-      { ar: 'زراير الأبواب الأمامية', en: 'Front switches' },
-      { ar: 'زراير الأبواب الخلفية', en: 'Rear switches' },
-      { ar: 'الكونسول والفتيس', en: 'Console & gear shift' },
-    ];
-    groups.forEach(function (g) {
-      push({ id: 'grp-' + g.en.toLowerCase().replace(/[^a-z]+/g, '-'), ar: g.ar, en: g.en, parts: [], price: '' });
-    });
-  }
   return out;
 }
 
-export async function bookOptions(env, days) {
+export async function bookOptions(env, days, request) {
   const s = await schedGet(env);
   const orders = await readJson(env, K_ORDERS, { items: [] });
   const list = (orders && orders.items) || [];
@@ -1036,7 +1022,7 @@ export async function bookOptions(env, days) {
     leadHours: s.leadHours,
     homeAreas: s.homeAreas,
     places: PLACES,
-    packages: bookPackages(pk, card, showPrices),
+    packages: bookPackages(pk, showPrices, await assetCatalogue(env, request)),
     days: availability(s, list, days || s.horizonDays)
   };
 }

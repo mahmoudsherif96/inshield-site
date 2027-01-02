@@ -8651,7 +8651,7 @@ async function handleRequest(request, env, ctx) {
          مفيش سعر واحد طول ما الأسعار مقفولة. */
       if (path === '/api/book-options') {
         const days = Number(url.searchParams.get('days')) || 0;
-        const opt = await bookOptions(env, days);
+        const opt = await bookOptions(env, days, request);
         return new Response(JSON.stringify(opt), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
       }
       /* التحقق من كود الكوبون قبل ما الطلب يتبعت. */
