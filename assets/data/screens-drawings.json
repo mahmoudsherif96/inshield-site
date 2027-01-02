@@ -595,6 +595,13 @@
    "gauges"
   ]
  },
+ "baic-beijing-bj40-2024": {
+  "file": "baic-beijing-bj40-2024.png",
+  "parts": [
+   "screen",
+   "gauges"
+  ]
+ },
  "baic-beijing-bj60-2022-2027": {
   "file": "baic-beijing-bj60-2022-2027.png",
   "parts": [
@@ -970,7 +977,11 @@
  "bmw-m5-2025": {
   "file": "bmw-m5-2025.png",
   "parts": [
-   "screen"
+   "screen",
+   "ac control",
+   "center console",
+   "dashboard trim",
+   "seats"
   ]
  },
  "bmw-m8-2020-2025": {
@@ -990,7 +1001,10 @@
  "bmw-x1-2023-2027": {
   "file": "bmw-x1-2023-2027.png",
   "parts": [
-   "screen"
+   "screen",
+   "center console",
+   "dashboard trim",
+   "door trim"
   ]
  },
  "bmw-x2-2018-2023": {
@@ -1003,7 +1017,13 @@
  "bmw-x2-2024-2027": {
   "file": "bmw-x2-2024-2027.png",
   "parts": [
-   "screen"
+   "screen",
+   "gauges",
+   "center console",
+   "console frame",
+   "dashboard trim",
+   "steering wheel button",
+   "door trim"
   ]
  },
  "bmw-x3-2018-2019": {
@@ -1026,13 +1046,23 @@
  "bmw-x3-2025": {
   "file": "bmw-x3-2025.png",
   "parts": [
-   "screen"
+   "screen",
+   "ac control",
+   "center console",
+   "dashboard trim",
+   "steering wheel button",
+   "cabin light",
+   "door trim"
   ]
  },
  "bmw-x3-2026-2027": {
   "file": "bmw-x3-2026-2027.png",
   "parts": [
-   "screen"
+   "screen",
+   "center console",
+   "dashboard trim",
+   "steering wheel button",
+   "door trim"
   ]
  },
  "bmw-x4-2022-2025": {
@@ -1045,25 +1075,45 @@
  "bmw-x5-2020-2023": {
   "file": "bmw-x5-2020-2023.png",
   "parts": [
-   "screen"
+   "screen",
+   "gauges",
+   "ac control",
+   "center console",
+   "dashboard trim",
+   "door trim"
   ]
  },
  "bmw-x5-2024-2025": {
   "file": "bmw-x5-2024-2025.png",
   "parts": [
-   "screen"
+   "screen",
+   "ac control",
+   "center console",
+   "dashboard trim",
+   "door trim"
   ]
  },
  "bmw-x6-2020-2023": {
   "file": "bmw-x6-2020-2023.png",
   "parts": [
-   "screen"
+   "screen",
+   "ac control",
+   "center console",
+   "console frame",
+   "dashboard trim",
+   "door trim",
+   "gauges"
   ]
  },
  "bmw-x6-2024-2027": {
   "file": "bmw-x6-2024-2027.png",
   "parts": [
-   "screen"
+   "screen",
+   "ac control",
+   "center console",
+   "console frame",
+   "dashboard trim",
+   "door trim"
   ]
  },
  "bmw-x7-2019-2022": {
@@ -1085,7 +1135,12 @@
  "bmw-xm-2023-2027": {
   "file": "bmw-xm-2023-2027.png",
   "parts": [
-   "screen"
+   "screen",
+   "ac control",
+   "center console",
+   "dashboard trim",
+   "seats",
+   "door trim"
   ]
  },
  "bmw-z4-2020-2025": {
@@ -1093,6 +1148,18 @@
   "parts": [
    "screen",
    "gauges"
+  ]
+ },
+ "bugatti-chiron-2020-2024": {
+  "file": "bugatti-chiron-2020-2024.png",
+  "parts": [
+   "door trim"
+  ]
+ },
+ "bugatti-chiron-interior-protection-kit-2020-2024": {
+  "file": "bugatti-chiron-2020-2024.png",
+  "parts": [
+   "door trim"
   ]
  },
  "buick-envision-2021-2023": {
@@ -1930,6 +1997,20 @@
    "gauges"
   ]
  },
+ "chevrolet-camaro-2023-2024": {
+  "file": "chevrolet-camaro-2023-2024.png",
+  "parts": [
+   "screen",
+   "center console"
+  ]
+ },
+ "chevrolet-camaro-interior-protection-kit-2023-2024": {
+  "file": "chevrolet-camaro-2023-2024.png",
+  "parts": [
+   "screen",
+   "center console"
+  ]
+ },
  "chevrolet-captiva-2019-2022": {
   "file": "chevrolet-captiva-2019-2022.png",
   "parts": [
@@ -2147,6 +2228,15 @@
   "parts": [
    "screen",
    "gauges"
+  ]
+ },
+ "dongfeng-box-2025-2027": {
+  "file": "dongfeng-box-2025-2027.png",
+  "parts": [
+   "gauges",
+   "center console",
+   "steering wheel button",
+   "screen"
   ]
  },
  "dongfeng-mage-2025-2027": {
@@ -2671,11 +2761,29 @@
    "gauges"
   ]
  },
+ "hongqi-hongqi-hs3-2024-2027": {
+  "file": "hongqi-hongqi-hs3-2024-2027.png",
+  "parts": [
+   "screen",
+   "gauges"
+  ]
+ },
  "hongqi-hq9-2022": {
   "file": "hongqi-hq9-2022.png",
   "parts": [
    "screen",
    "gauges"
+  ]
+ },
+ "hongqi-hs3-2024-2027": {
+  "file": "hongqi-hs3-2024-2027.png",
+  "parts": [
+   "screen",
+   "gauges",
+   "center console",
+   "door trim",
+   "steering wheel button",
+   "dashboard trim"
   ]
  },
  "hongqi-hs5-2020": {
@@ -2810,6 +2918,28 @@
    "gauges"
   ]
  },
+ "jac-j7-2023-2024": {
+  "file": "jac-j7-2023-2024.png",
+  "parts": [
+   "screen",
+   "gauges",
+   "steering wheel button",
+   "dashboard trim",
+   "center console",
+   "door trim"
+  ]
+ },
+ "jac-j7-2023-2024-interior-protection-kit-pre-cut-film": {
+  "file": "jac-j7-2023-2024.png",
+  "parts": [
+   "screen",
+   "gauges",
+   "steering wheel button",
+   "dashboard trim",
+   "center console",
+   "door trim"
+  ]
+ },
  "jac-j8-2024-interior-protection-kit-pre-cut-film": {
   "file": "jac-j8-2024-interior-protection-kit-pre-cut-film.png",
   "parts": [
@@ -2824,6 +2954,23 @@
   "file": "jac-js4-2020-2025.png",
   "parts": [
    "gauges",
+   "screen"
+  ]
+ },
+ "jac-js6-2020-2026": {
+  "file": "jac-js6-2020-2026.png",
+  "parts": [
+   "screen",
+   "dashboard trim",
+   "center console",
+   "door trim",
+   "door trim",
+   "cabin light"
+  ]
+ },
+ "jaecoo-5-2026-2027": {
+  "file": "jaecoo-5-2026-2027.png",
+  "parts": [
    "screen"
   ]
  },
@@ -2952,6 +3099,17 @@
    "screen"
   ]
  },
+ "kaiyi-x3-pro-2023-2027": {
+  "file": "kaiyi-x3-pro-2023-2027.png",
+  "parts": [
+   "screen",
+   "gauges",
+   "ac control",
+   "steering wheel button",
+   "center console",
+   "dashboard trim"
+  ]
+ },
  "kaiyi-x7-2025-2027": {
   "file": "kaiyi-x7-2025-2027.png",
   "parts": [
@@ -3048,6 +3206,17 @@
    "gauges"
   ]
  },
+ "kia-sportage-2022-2025": {
+  "file": "kia-sportage-2022-2025.png",
+  "parts": [
+   "screen",
+   "ac control",
+   "center console",
+   "door trim",
+   "steering wheel button",
+   "dashboard trim"
+  ]
+ },
  "kia-sportage-2026-2027": {
   "file": "kia-sportage-2026-2027.png",
   "parts": [
@@ -3140,6 +3309,13 @@
  },
  "land-rover-range-rover-sport-2013-2016": {
   "file": "land-rover-range-rover-sport-2013-2016.png",
+  "parts": [
+   "screen",
+   "gauges"
+  ]
+ },
+ "land-rover-range-rover-sport-2018-2022": {
+  "file": "land-rover-range-rover-sport-2018-2022.png",
   "parts": [
    "screen",
    "gauges"
@@ -3530,6 +3706,12 @@
    "screen",
    "gauges",
    "gauges"
+  ]
+ },
+ "mercedes-benz-glc-class-electric-ev-hyperscreen-2027": {
+  "file": "mercedes-benz-glc-class-electric-ev-hyperscreen-2027.png",
+  "parts": [
+   "screen"
   ]
  },
  "mercedes-benz-gle-class-2021-2026": {
@@ -4049,6 +4231,14 @@
    "cabin light"
   ]
  },
+ "renault-duster-2022-2027": {
+  "file": "renault-duster-2022-2027.png",
+  "parts": [
+   "screen",
+   "gauges",
+   "center console"
+  ]
+ },
  "renault-kadjar-2020-2022": {
   "file": "renault-kadjar-2020-2022.png",
   "parts": [
@@ -4070,6 +4260,13 @@
    "gauges"
   ]
  },
+ "renault-megane-series-5-4-facelift-2020-2027": {
+  "file": "renault-megane-series-5-4-facelift-2020-2027.png",
+  "parts": [
+   "screen",
+   "dashboard screen"
+  ]
+ },
  "rising-er6-2021": {
   "file": "rising-er6-2021.png",
   "parts": [
@@ -4088,6 +4285,18 @@
   "parts": [
    "screen",
    "gauges"
+  ]
+ },
+ "roewe-d5x-2024": {
+  "file": "roewe-d5x-2024.png",
+  "parts": [
+   "screen",
+   "ac control",
+   "dashboard trim",
+   "steering wheel button",
+   "door trim",
+   "center console",
+   "rear ac"
   ]
  },
  "roewe-d7-2023": {
@@ -4205,6 +4414,16 @@
    "gauges"
   ]
  },
+ "seat-tarraco-interior-protection-kit-2021-2023": {
+  "file": "seat-tarraco-interior-protection-kit-2021-2023.png",
+  "parts": [
+   "screen",
+   "gauges",
+   "center console",
+   "ac control",
+   "door trim"
+  ]
+ },
  "skoda-enyaq-iv-interior-protection-kit-2021-2026": {
   "file": "skoda-enyaq-iv-interior-protection-kit-2021-2026.png",
   "parts": [
@@ -4301,6 +4520,26 @@
    "gauges"
   ]
  },
+ "soueast-dx8s-2025-2023-interior-protection-kit": {
+  "file": "soueast-dx8s-2025-2023-interior-protection-kit.png",
+  "parts": [
+   "screen",
+   "ac control",
+   "console"
+  ]
+ },
+ "soueast-s05-2024-2027": {
+  "file": "soueast-s05-2024-2027.png",
+  "parts": [
+   "screen",
+   "ac control",
+   "dashboard trim",
+   "steering wheel button",
+   "center console",
+   "door trim",
+   "door trim"
+  ]
+ },
  "soueast-s06-2024-2027": {
   "file": "soueast-s06-2024-2027.png",
   "parts": [
@@ -4318,6 +4557,31 @@
    "door trim",
    "door trim",
    "center console"
+  ]
+ },
+ "soueast-s08-2026-2027": {
+  "file": "soueast-s08-2026-2027.png",
+  "parts": [
+   "screen",
+   "gauges",
+   "steering wheel button",
+   "center console",
+   "door trim",
+   "door trim",
+   "cabin light",
+   "rear ac"
+  ]
+ },
+ "soueast-s09-2025-2027": {
+  "file": "soueast-s09-2025-2027.png",
+  "parts": [
+   "screen",
+   "gauges",
+   "ac control",
+   "steering wheel button",
+   "center console",
+   "door trim",
+   "cabin light"
   ]
  },
  "ssangyong-torres-2023-2025": {
@@ -4338,6 +4602,28 @@
   "parts": [
    "screen",
    "gauges"
+  ]
+ },
+ "subaru-impreza-2020-2023": {
+  "file": "subaru-impreza-2020-2023.png",
+  "parts": [
+   "data screen",
+   "screen",
+   "gauges",
+   "dashboard trim",
+   "door trim",
+   "center console"
+  ]
+ },
+ "subaru-impreza-protection-kit-2020-2023": {
+  "file": "subaru-impreza-2020-2023.png",
+  "parts": [
+   "data screen",
+   "screen",
+   "gauges",
+   "dashboard trim",
+   "door trim",
+   "center console"
   ]
  },
  "subaru-outback-protection-kit-2020-2024": {
@@ -4778,244 +5064,6 @@
    "gauges",
    "gauges",
    "gauges"
-  ]
- },
- "seat-tarraco-interior-protection-kit-2021-2023": {
-  "file": "seat-tarraco-interior-protection-kit-2021-2023.png",
-  "parts": [
-   "screen",
-   "gauges",
-   "center console",
-   "ac control",
-   "door trim"
-  ]
- },
- "kia-sportage-2022-2025": {
-  "file": "kia-sportage-2022-2025.png",
-  "parts": [
-   "screen",
-   "ac control",
-   "center console",
-   "door trim",
-   "steering wheel button",
-   "dashboard trim"
-  ]
- },
- "renault-megane-series-5-4-facelift-2020-2027": {
-  "file": "renault-megane-series-5-4-facelift-2020-2027.png",
-  "parts": [
-   "screen",
-   "dashboard screen"
-  ]
- },
- "renault-duster-2022-2027": {
-  "file": "renault-duster-2022-2027.png",
-  "parts": [
-   "screen",
-   "gauges",
-   "center console"
-  ]
- },
- "jaecoo-5-2026-2027": {
-  "file": "jaecoo-5-2026-2027.png",
-  "parts": [
-   "screen"
-  ]
- },
- "hongqi-hs3-2024-2027": {
-  "file": "hongqi-hs3-2024-2027.png",
-  "parts": [
-   "screen",
-   "gauges",
-   "center console",
-   "door trim",
-   "steering wheel button",
-   "dashboard trim"
-  ]
- },
- "kaiyi-x3-pro-2023-2027": {
-  "file": "kaiyi-x3-pro-2023-2027.png",
-  "parts": [
-   "screen",
-   "gauges",
-   "ac control",
-   "steering wheel button",
-   "center console",
-   "dashboard trim"
-  ]
- },
- "dongfeng-box-2025-2027": {
-  "file": "dongfeng-box-2025-2027.png",
-  "parts": [
-   "gauges",
-   "center console",
-   "steering wheel button",
-   "screen"
-  ]
- },
- "soueast-s08-2026-2027": {
-  "file": "soueast-s08-2026-2027.png",
-  "parts": [
-   "screen",
-   "gauges",
-   "steering wheel button",
-   "center console",
-   "door trim",
-   "door trim",
-   "cabin light",
-   "rear ac"
-  ]
- },
- "soueast-s05-2024-2027": {
-  "file": "soueast-s05-2024-2027.png",
-  "parts": [
-   "screen",
-   "ac control",
-   "dashboard trim",
-   "steering wheel button",
-   "center console",
-   "door trim",
-   "door trim"
-  ]
- },
- "soueast-s09-2025-2027": {
-  "file": "soueast-s09-2025-2027.png",
-  "parts": [
-   "screen",
-   "gauges",
-   "ac control",
-   "steering wheel button",
-   "center console",
-   "door trim",
-   "cabin light"
-  ]
- },
- "jac-j7-2023-2024-interior-protection-kit-pre-cut-film": {
-  "file": "jac-j7-2023-2024.png",
-  "parts": [
-   "screen",
-   "gauges",
-   "steering wheel button",
-   "dashboard trim",
-   "center console",
-   "door trim"
-  ]
- },
- "jac-js6-2020-2026": {
-  "file": "jac-js6-2020-2026.png",
-  "parts": [
-   "screen",
-   "dashboard trim",
-   "center console",
-   "door trim",
-   "door trim",
-   "cabin light"
-  ]
- },
- "chevrolet-camaro-interior-protection-kit-2023-2024": {
-  "file": "chevrolet-camaro-2023-2024.png",
-  "parts": [
-   "screen",
-   "center console"
-  ]
- },
- "bugatti-chiron-interior-protection-kit-2020-2024": {
-  "file": "bugatti-chiron-2020-2024.png",
-  "parts": [
-   "door trim"
-  ]
- },
- "subaru-impreza-protection-kit-2020-2023": {
-  "file": "subaru-impreza-2020-2023.png",
-  "parts": [
-   "data screen",
-   "screen",
-   "gauges",
-   "dashboard trim",
-   "door trim",
-   "center console"
-  ]
- },
- "roewe-d5x-2024": {
-  "file": "roewe-d5x-2024.png",
-  "parts": [
-   "screen",
-   "ac control",
-   "dashboard trim",
-   "steering wheel button",
-   "door trim",
-   "center console",
-   "rear ac"
-  ]
- },
- "land-rover-range-rover-sport-2018-2022": {
-  "file": "land-rover-range-rover-sport-2018-2022.png",
-  "parts": [
-   "screen",
-   "gauges"
-  ]
- },
- "mercedes-benz-glc-class-electric-ev-hyperscreen-2027": {
-  "file": "mercedes-benz-glc-class-electric-ev-hyperscreen-2027.png",
-  "parts": [
-   "screen"
-  ]
- },
- "baic-beijing-bj40-2024": {
-  "file": "baic-beijing-bj40-2024.png",
-  "parts": [
-   "screen",
-   "gauges"
-  ]
- },
- "hongqi-hongqi-hs3-2024-2027": {
-  "file": "hongqi-hongqi-hs3-2024-2027.png",
-  "parts": [
-   "screen",
-   "gauges"
-  ]
- },
- "soueast-dx8s-2025-2023-interior-protection-kit": {
-  "file": "soueast-dx8s-2025-2023-interior-protection-kit.png",
-  "parts": [
-   "screen",
-   "ac control",
-   "console"
-  ]
- },
- "jac-j7-2023-2024": {
-  "file": "jac-j7-2023-2024.png",
-  "parts": [
-   "screen",
-   "gauges",
-   "steering wheel button",
-   "dashboard trim",
-   "center console",
-   "door trim"
-  ]
- },
- "chevrolet-camaro-2023-2024": {
-  "file": "chevrolet-camaro-2023-2024.png",
-  "parts": [
-   "screen",
-   "center console"
-  ]
- },
- "bugatti-chiron-2020-2024": {
-  "file": "bugatti-chiron-2020-2024.png",
-  "parts": [
-   "door trim"
-  ]
- },
- "subaru-impreza-2020-2023": {
-  "file": "subaru-impreza-2020-2023.png",
-  "parts": [
-   "data screen",
-   "screen",
-   "gauges",
-   "dashboard trim",
-   "door trim",
-   "center console"
   ]
  }
 }
