@@ -4727,6 +4727,28 @@
    "screen"
   ]
  },
+ "mercedes-benz-ml-ml550-2012": {
+  "file": "mercedes-benz-ml-ml550-2012.png",
+  "parts": []
+ },
+ "mercedes-benz-ml-ml550-2012-2013": {
+  "file": "mercedes-benz-ml-ml550-2012-2013.png",
+  "parts": []
+ },
+ "mercedes-benz-r-class-r320-2007": {
+  "file": "mercedes-benz-r-class-r320-2007.png",
+  "parts": []
+ },
+ "mercedes-benz-s-class-2019": {
+  "file": "mercedes-benz-s-class-2019.png",
+  "parts": []
+ },
+ "mercedes-benz-s-class-2019-screen": {
+  "file": "mercedes-benz-s-class-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "mercedes-benz-s-class-2021-2026": {
   "file": "mercedes-benz-s-class-2021-2026.png",
   "parts": [
@@ -4741,11 +4763,115 @@
    "screen"
   ]
  },
+ "mercedes-benz-s-class-580-2027": {
+  "file": "mercedes-benz-s-class-580-2027.png",
+  "parts": []
+ },
+ "mercedes-benz-s-class-amg-four-door-version-2014": {
+  "file": "mercedes-benz-s-class-amg-four-door-version-2014.png",
+  "parts": []
+ },
+ "mercedes-benz-s-class-amg-four-door-version-2019": {
+  "file": "mercedes-benz-s-class-amg-four-door-version-2019.png",
+  "parts": []
+ },
+ "mercedes-benz-s-class-amg-four-door-version-2019-screen": {
+  "file": "mercedes-benz-s-class-amg-four-door-version-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-s-class-amg-two-door-version-2014": {
+  "file": "mercedes-benz-s-class-amg-two-door-version-2014.png",
+  "parts": []
+ },
+ "mercedes-benz-s-class-four-door-version-2012": {
+  "file": "mercedes-benz-s-class-four-door-version-2012.png",
+  "parts": []
+ },
+ "mercedes-benz-s-class-four-door-version-2014": {
+  "file": "mercedes-benz-s-class-four-door-version-2014.png",
+  "parts": []
+ },
+ "mercedes-benz-s-class-four-door-version-2015": {
+  "file": "mercedes-benz-s-class-four-door-version-2015.png",
+  "parts": []
+ },
+ "mercedes-benz-s-class-four-door-version-2015-screen": {
+  "file": "mercedes-benz-s-class-four-door-version-2015-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-s-class-four-door-version-2018": {
+  "file": "mercedes-benz-s-class-four-door-version-2018.png",
+  "parts": []
+ },
+ "mercedes-benz-s-class-four-door-version-2018-screen": {
+  "file": "mercedes-benz-s-class-four-door-version-2018-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-s-class-four-door-version-2019": {
+  "file": "mercedes-benz-s-class-four-door-version-2019.png",
+  "parts": []
+ },
+ "mercedes-benz-s-class-four-door-version-2019-screen": {
+  "file": "mercedes-benz-s-class-four-door-version-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-s-class-four-door-version-2021": {
+  "file": "mercedes-benz-s-class-four-door-version-2021.png",
+  "parts": []
+ },
+ "mercedes-benz-s-class-four-door-version-2021-screen": {
+  "file": "mercedes-benz-s-class-four-door-version-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-s-class-two-door-version-coupe-2016": {
+  "file": "mercedes-benz-s-class-two-door-version-coupe-2016.png",
+  "parts": []
+ },
+ "mercedes-benz-s-class-two-door-version-coupe-2016-screen": {
+  "file": "mercedes-benz-s-class-two-door-version-coupe-2016-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-sl-2017": {
+  "file": "mercedes-benz-sl-2017.png",
+  "parts": []
+ },
+ "mercedes-benz-sl-2017-screen": {
+  "file": "mercedes-benz-sl-2017-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-sl-amg-2022": {
+  "file": "mercedes-benz-sl-amg-2022.png",
+  "parts": []
+ },
+ "mercedes-benz-sl-amg-2022-screen": {
+  "file": "mercedes-benz-sl-amg-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "mercedes-benz-sl-class-2022-2025": {
   "file": "mercedes-benz-sl-class-2022-2025.png",
   "parts": [
    "screen"
   ]
+ },
+ "mercedes-benz-slc-2017": {
+  "file": "mercedes-benz-slc-2017.png",
+  "parts": []
  },
  "mercedes-benz-sprinter-2022-2024": {
   "file": "mercedes-benz-sprinter-2022-2024.png",
@@ -4755,11 +4881,73 @@
    "steering wheel button"
   ]
  },
+ "mercedes-benz-v-class-2018": {
+  "file": "mercedes-benz-v-class-2018.png",
+  "parts": []
+ },
+ "mercedes-benz-v-class-2018-screen": {
+  "file": "mercedes-benz-v-class-2018-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "mercedes-benz-v-class-2024-2025": {
   "file": "mercedes-benz-v-class-2024-2025.png",
   "parts": [
    "screen"
   ]
+ },
+ "mercedes-benz-v-class-v260-2017": {
+  "file": "mercedes-benz-v-class-v260-2017.png",
+  "parts": []
+ },
+ "mercedes-benz-v-class-v260-2017-screen": {
+  "file": "mercedes-benz-v-class-v260-2017-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-v-class-v260-2021": {
+  "file": "mercedes-benz-v-class-v260-2021.png",
+  "parts": []
+ },
+ "mercedes-benz-v-class-v260-2021-screen": {
+  "file": "mercedes-benz-v-class-v260-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-v-class-v260l-2017": {
+  "file": "mercedes-benz-v-class-v260l-2017.png",
+  "parts": []
+ },
+ "mercedes-benz-v-class-v260l-2017-screen": {
+  "file": "mercedes-benz-v-class-v260l-2017-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-v-class-v300l-2024": {
+  "file": "mercedes-benz-v-class-v300l-2024.png",
+  "parts": []
+ },
+ "mercedes-benz-v-class-v300l-2024-screen": {
+  "file": "mercedes-benz-v-class-v300l-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-viano-2012": {
+  "file": "mercedes-benz-viano-2012.png",
+  "parts": []
+ },
+ "mercedes-benz-viano-2012-2013": {
+  "file": "mercedes-benz-viano-2012-2013.png",
+  "parts": []
+ },
+ "mercedes-benz-viano-2013": {
+  "file": "mercedes-benz-viano-2013.png",
+  "parts": []
  },
  "mercedes-benz-vito-2024-2025": {
   "file": "mercedes-benz-vito-2024-2025.png",
@@ -5705,12 +5893,172 @@
    "gauges"
   ]
  },
+ "volkswagen-amarok-panamericana-2025": {
+  "file": "volkswagen-amarok-panamericana-2025.png",
+  "parts": []
+ },
+ "volkswagen-amarok-panamericana-2025-screen": {
+  "file": "volkswagen-amarok-panamericana-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-amarok-pickup-2023": {
+  "file": "volkswagen-amarok-pickup-2023.png",
+  "parts": []
+ },
+ "volkswagen-amarok-pickup-2023-screen": {
+  "file": "volkswagen-amarok-pickup-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "volkswagen-arteon-2018-2020": {
   "file": "volkswagen-arteon-2018-2020.png",
   "parts": [
    "screen",
    "gauges"
   ]
+ },
+ "volkswagen-arteon-r-line-2020": {
+  "file": "volkswagen-arteon-r-line-2020.png",
+  "parts": []
+ },
+ "volkswagen-arteon-r-line-2020-screen": {
+  "file": "volkswagen-arteon-r-line-2020-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-atlas-cross-sport-2022": {
+  "file": "volkswagen-atlas-cross-sport-2022.png",
+  "parts": []
+ },
+ "volkswagen-atlas-cross-sport-2022-screen": {
+  "file": "volkswagen-atlas-cross-sport-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-atlas-cross-sport-2026": {
+  "file": "volkswagen-atlas-cross-sport-2026.png",
+  "parts": []
+ },
+ "volkswagen-atlas-cross-sport-2026-screen": {
+  "file": "volkswagen-atlas-cross-sport-2026-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-beetle-2017": {
+  "file": "volkswagen-beetle-2017.png",
+  "parts": []
+ },
+ "volkswagen-beetle-2019": {
+  "file": "volkswagen-beetle-2019.png",
+  "parts": []
+ },
+ "volkswagen-bora-2021": {
+  "file": "volkswagen-bora-2021.png",
+  "parts": []
+ },
+ "volkswagen-bora-2021-screen": {
+  "file": "volkswagen-bora-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-bora-2023": {
+  "file": "volkswagen-bora-2023.png",
+  "parts": []
+ },
+ "volkswagen-bora-2023-screen": {
+  "file": "volkswagen-bora-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-cc-2019": {
+  "file": "volkswagen-cc-2019.png",
+  "parts": []
+ },
+ "volkswagen-cc-2019-screen": {
+  "file": "volkswagen-cc-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-cc-2020": {
+  "file": "volkswagen-cc-2020.png",
+  "parts": []
+ },
+ "volkswagen-cc-2020-screen": {
+  "file": "volkswagen-cc-2020-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-cc-2021": {
+  "file": "volkswagen-cc-2021.png",
+  "parts": []
+ },
+ "volkswagen-cc-2021-screen": {
+  "file": "volkswagen-cc-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-golf-and-gti-2016": {
+  "file": "volkswagen-golf-and-gti-2016.png",
+  "parts": []
+ },
+ "volkswagen-golf-and-gti-2017": {
+  "file": "volkswagen-golf-and-gti-2017.png",
+  "parts": []
+ },
+ "volkswagen-golf-and-gti-2018": {
+  "file": "volkswagen-golf-and-gti-2018.png",
+  "parts": []
+ },
+ "volkswagen-golf-and-gti-2018-screen": {
+  "file": "volkswagen-golf-and-gti-2018-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-golf-and-gti-2021": {
+  "file": "volkswagen-golf-and-gti-2021.png",
+  "parts": []
+ },
+ "volkswagen-golf-and-gti-2021-screen": {
+  "file": "volkswagen-golf-and-gti-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-golf-and-gti-2023": {
+  "file": "volkswagen-golf-and-gti-2023.png",
+  "parts": []
+ },
+ "volkswagen-golf-and-gti-2023-screen": {
+  "file": "volkswagen-golf-and-gti-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-golf-and-gti-2025-2026": {
+  "file": "volkswagen-golf-and-gti-2025-2026.png",
+  "parts": []
+ },
+ "volkswagen-golf-and-gti-2025-2026-screen": {
+  "file": "volkswagen-golf-and-gti-2025-2026-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-golf-and-gti-touring-2017": {
+  "file": "volkswagen-golf-and-gti-touring-2017.png",
+  "parts": []
  },
  "volkswagen-golf-gti-type1-2021-2022": {
   "file": "volkswagen-golf-gti-type1-2021-2022.png",
@@ -5728,8 +6076,72 @@
    "gauges"
   ]
  },
+ "volkswagen-id-3-id-3-2021": {
+  "file": "volkswagen-id-3-id-3-2021.png",
+  "parts": []
+ },
+ "volkswagen-id-3-id-3-2021-screen": {
+  "file": "volkswagen-id-3-id-3-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-id-3-id-3-2025": {
+  "file": "volkswagen-id-3-id-3-2025.png",
+  "parts": []
+ },
+ "volkswagen-id-3-id-3-2025-screen": {
+  "file": "volkswagen-id-3-id-3-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "volkswagen-id-4-corzz-interior-protection-kit-2021-2024": {
   "file": "volkswagen-id-4-corzz-interior-protection-kit-2021-2024.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-id-4-id-4-crozz-2021": {
+  "file": "volkswagen-id-4-id-4-crozz-2021.png",
+  "parts": []
+ },
+ "volkswagen-id-4-id-4-x-id-4x-2021": {
+  "file": "volkswagen-id-4-id-4-x-id-4x-2021.png",
+  "parts": []
+ },
+ "volkswagen-id-4-id-4-x-id-4x-2021-screen": {
+  "file": "volkswagen-id-4-id-4-x-id-4x-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-id-4-id4-crozz-2021-2024": {
+  "file": "volkswagen-id-4-id4-crozz-2021-2024.png",
+  "parts": []
+ },
+ "volkswagen-id-4-id4-crozz-2021-2024-screen": {
+  "file": "volkswagen-id-4-id4-crozz-2021-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-id-4-id4-x-2022": {
+  "file": "volkswagen-id-4-id4-x-2022.png",
+  "parts": []
+ },
+ "volkswagen-id-4-id4-x-2022-screen": {
+  "file": "volkswagen-id-4-id4-x-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-id-4x-id-4x-2023": {
+  "file": "volkswagen-id-4x-id-4x-2023.png",
+  "parts": []
+ },
+ "volkswagen-id-4x-id-4x-2023-screen": {
+  "file": "volkswagen-id-4x-id-4x-2023-screen.png",
   "parts": [
    "screen"
   ]
@@ -5740,6 +6152,76 @@
    "screen",
    "gauges",
    "gauges"
+  ]
+ },
+ "volkswagen-id-5-id-5-2025": {
+  "file": "volkswagen-id-5-id-5-2025.png",
+  "parts": []
+ },
+ "volkswagen-id-5-id-5-2025-screen": {
+  "file": "volkswagen-id-5-id-5-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-id-6-id-6-crozz-2021": {
+  "file": "volkswagen-id-6-id-6-crozz-2021.png",
+  "parts": []
+ },
+ "volkswagen-id-6-id-6-crozz-2021-screen": {
+  "file": "volkswagen-id-6-id-6-crozz-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-id-6-id-6-x-id-6x-2021": {
+  "file": "volkswagen-id-6-id-6-x-id-6x-2021.png",
+  "parts": []
+ },
+ "volkswagen-id-6-id-6-x-id-6x-2021-screen": {
+  "file": "volkswagen-id-6-id-6-x-id-6x-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-id-6-id6-2022": {
+  "file": "volkswagen-id-6-id6-2022.png",
+  "parts": []
+ },
+ "volkswagen-id-6-id6-2022-screen": {
+  "file": "volkswagen-id-6-id6-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-id-7-id7-2024": {
+  "file": "volkswagen-id-7-id7-2024.png",
+  "parts": []
+ },
+ "volkswagen-id-7-id7-2024-screen": {
+  "file": "volkswagen-id-7-id7-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-id-buzz-id-buzz-pro-s-2025-screen": {
+  "file": "volkswagen-id-buzz-id-buzz-pro-s-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "volkswagen-id-era-id-era-5s-2026": {
+  "file": "volkswagen-id-era-id-era-5s-2026.png",
+  "parts": []
+ },
+ "volkswagen-id-era-id-era-9x-2026-2027": {
+  "file": "volkswagen-id-era-id-era-9x-2026-2027.png",
+  "parts": []
+ },
+ "volkswagen-id-era-id-era-9x-2026-2027-screen": {
+  "file": "volkswagen-id-era-id-era-9x-2026-2027-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "volkswagen-id6-interior-protection-kit-2021": {

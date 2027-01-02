@@ -2,7 +2,7 @@
   "version": 5,
   "updated": "2027-01-02",
   "note": "كروت الشاشات والعدادات. cats: s=شاشة، g=عدادات، s+g=الاتنين، p=بيانو بلاك. image = رسمة فيها قطع الشاشة/العدادات بس (لو الكيت كله شاشات وعدادات ومفيهوش نص ولا واترمارك). لو مفيش: صورة صالون الموديل نفسه + «اسألنا». | نسخة مستقلة: صورة الكارت (image) وصورة الصالون (photo/interior) والرسمة بقت جوه الكارت نفسه.",
-  "count": 758,
+  "count": 799,
   "cards": [
     {
       "handle": "acura-adx-2025-2027-screen",
@@ -20294,6 +20294,1142 @@
         "s"
       ],
       "trim": "S Class"
+    },
+    {
+      "handle": "mercedes-benz-s-class-four-door-version-2021-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "S-Class",
+      "modelId": "mercedes-benz-s-class-four-door-version-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version"
+    },
+    {
+      "handle": "mercedes-benz-s-class-amg-four-door-version-2019-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "S-Class",
+      "modelId": "mercedes-benz-s-class-amg-four-door-version-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "AMG Four door version"
+    },
+    {
+      "handle": "mercedes-benz-s-class-four-door-version-2019-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "S-Class",
+      "modelId": "mercedes-benz-s-class-four-door-version-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version"
+    },
+    {
+      "handle": "mercedes-benz-s-class-2019-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "S-Class",
+      "modelId": "mercedes-benz-s-class-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "mercedes-benz-s-class-four-door-version-2018-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "S-Class",
+      "modelId": "mercedes-benz-s-class-four-door-version-2018-screen",
+      "years": [
+        [
+          2018,
+          2018
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version"
+    },
+    {
+      "handle": "mercedes-benz-s-class-two-door-version-coupe-2016-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "S-Class",
+      "modelId": "mercedes-benz-s-class-two-door-version-coupe-2016-screen",
+      "years": [
+        [
+          2016,
+          2016
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Two door version Coupe"
+    },
+    {
+      "handle": "mercedes-benz-s-class-four-door-version-2015-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "S-Class",
+      "modelId": "mercedes-benz-s-class-four-door-version-2015-screen",
+      "years": [
+        [
+          2015,
+          2015
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version"
+    },
+    {
+      "handle": "mercedes-benz-sl-amg-2022-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "SL",
+      "modelId": "mercedes-benz-sl-amg-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "AMG"
+    },
+    {
+      "handle": "mercedes-benz-sl-2017-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "SL",
+      "modelId": "mercedes-benz-sl-2017-screen",
+      "years": [
+        [
+          2017,
+          2017
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "mercedes-benz-v-class-v300l-2024-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "V-Class",
+      "modelId": "mercedes-benz-v-class-v300l-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "V300L"
+    },
+    {
+      "handle": "mercedes-benz-v-class-v260-2021-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "V-Class",
+      "modelId": "mercedes-benz-v-class-v260-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "V260"
+    },
+    {
+      "handle": "mercedes-benz-v-class-2018-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "V-Class",
+      "modelId": "mercedes-benz-v-class-2018-screen",
+      "years": [
+        [
+          2018,
+          2018
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "mercedes-benz-v-class-v260-2017-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "V-Class",
+      "modelId": "mercedes-benz-v-class-v260-2017-screen",
+      "years": [
+        [
+          2017,
+          2017
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "V260"
+    },
+    {
+      "handle": "mercedes-benz-v-class-v260l-2017-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "V-Class",
+      "modelId": "mercedes-benz-v-class-v260l-2017-screen",
+      "years": [
+        [
+          2017,
+          2017
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "V260L"
+    },
+    {
+      "handle": "volkswagen-amarok-panamericana-2025-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "Amarok",
+      "modelId": "volkswagen-amarok-panamericana-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "PanAmericana"
+    },
+    {
+      "handle": "volkswagen-amarok-pickup-2023-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "Amarok",
+      "modelId": "volkswagen-amarok-pickup-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Pickup"
+    },
+    {
+      "handle": "volkswagen-arteon-r-line-2020-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "Arteon",
+      "modelId": "volkswagen-arteon-r-line-2020-screen",
+      "years": [
+        [
+          2020,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "R Line"
+    },
+    {
+      "handle": "volkswagen-atlas-cross-sport-2026-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "Atlas",
+      "modelId": "volkswagen-atlas-cross-sport-2026-screen",
+      "years": [
+        [
+          2026,
+          2026
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Cross sport"
+    },
+    {
+      "handle": "volkswagen-atlas-cross-sport-2022-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "Atlas",
+      "modelId": "volkswagen-atlas-cross-sport-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Cross sport"
+    },
+    {
+      "handle": "volkswagen-bora-2023-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "Bora",
+      "modelId": "volkswagen-bora-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "volkswagen-bora-2021-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "Bora",
+      "modelId": "volkswagen-bora-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "volkswagen-cc-2021-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "Cc",
+      "modelId": "volkswagen-cc-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "volkswagen-cc-2020-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "Cc",
+      "modelId": "volkswagen-cc-2020-screen",
+      "years": [
+        [
+          2020,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "volkswagen-cc-2019-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "Cc",
+      "modelId": "volkswagen-cc-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "volkswagen-golf-and-gti-2025-2026-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "Golf And GTI",
+      "modelId": "volkswagen-golf-and-gti-2025-2026-screen",
+      "years": [
+        [
+          2025,
+          2026
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "volkswagen-golf-and-gti-2023-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "Golf And GTI",
+      "modelId": "volkswagen-golf-and-gti-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "volkswagen-golf-and-gti-2021-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "Golf And GTI",
+      "modelId": "volkswagen-golf-and-gti-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "volkswagen-golf-and-gti-2018-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "Golf And GTI",
+      "modelId": "volkswagen-golf-and-gti-2018-screen",
+      "years": [
+        [
+          2018,
+          2018
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "volkswagen-id-3-id-3-2025-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "ID-3",
+      "modelId": "volkswagen-id-3-id-3-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "ID.3"
+    },
+    {
+      "handle": "volkswagen-id-3-id-3-2021-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "ID-3",
+      "modelId": "volkswagen-id-3-id-3-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "ID.3"
+    },
+    {
+      "handle": "volkswagen-id-4-id4-crozz-2021-2024-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "ID-4",
+      "modelId": "volkswagen-id-4-id4-crozz-2021-2024-screen",
+      "years": [
+        [
+          2021,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "ID4 Crozz"
+    },
+    {
+      "handle": "volkswagen-id-4-id4-x-2022-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "ID-4",
+      "modelId": "volkswagen-id-4-id4-x-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "ID4 X"
+    },
+    {
+      "handle": "volkswagen-id-4-id-4-x-id-4x-2021-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "ID-4",
+      "modelId": "volkswagen-id-4-id-4-x-id-4x-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "ID.4 X ID.4X"
+    },
+    {
+      "handle": "volkswagen-id-4x-id-4x-2023-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "ID-4x",
+      "modelId": "volkswagen-id-4x-id-4x-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "ID.4X"
+    },
+    {
+      "handle": "volkswagen-id-5-id-5-2025-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "ID-5",
+      "modelId": "volkswagen-id-5-id-5-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "ID.5"
+    },
+    {
+      "handle": "volkswagen-id-6-id6-2022-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "ID-6",
+      "modelId": "volkswagen-id-6-id6-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "ID6"
+    },
+    {
+      "handle": "volkswagen-id-6-id-6-crozz-2021-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "ID-6",
+      "modelId": "volkswagen-id-6-id-6-crozz-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "ID.6 Crozz"
+    },
+    {
+      "handle": "volkswagen-id-6-id-6-x-id-6x-2021-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "ID-6",
+      "modelId": "volkswagen-id-6-id-6-x-id-6x-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "ID.6 X ID.6X"
+    },
+    {
+      "handle": "volkswagen-id-7-id7-2024-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "ID-7",
+      "modelId": "volkswagen-id-7-id7-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "ID7"
+    },
+    {
+      "handle": "volkswagen-id-buzz-id-buzz-pro-s-2025-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "ID-Buzz",
+      "modelId": "volkswagen-id-buzz-id-buzz-pro-s-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "ID.Buzz Pro S"
+    },
+    {
+      "handle": "volkswagen-id-era-id-era-9x-2026-2027-screen",
+      "brand": "volkswagen",
+      "brandName": "Volkswagen",
+      "model": "ID-Era",
+      "modelId": "volkswagen-id-era-id-era-9x-2026-2027-screen",
+      "years": [
+        [
+          2026,
+          2027
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "ID.ERA 9X"
     }
   ]
 }

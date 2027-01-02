@@ -574,6 +574,114 @@
       2016
      ]
     ]
+   },
+   {
+    "id": "volkswagen-id-4-id4-crozz-2021-2024",
+    "brand": "volkswagen",
+    "name": "ID-4",
+    "trim": "ID4 Crozz",
+    "years": [
+     [
+      2021,
+      2024
+     ]
+    ]
+   },
+   {
+    "id": "volkswagen-id-4-id4-crozz-2021-2024-screen",
+    "brand": "volkswagen",
+    "name": "ID-4",
+    "trim": "ID4 Crozz",
+    "years": [
+     [
+      2021,
+      2024
+     ]
+    ]
+   },
+   {
+    "id": "volkswagen-id-4-id4-x-2022",
+    "brand": "volkswagen",
+    "name": "ID-4",
+    "trim": "ID4 X",
+    "years": [
+     [
+      2022,
+      2022
+     ]
+    ]
+   },
+   {
+    "id": "volkswagen-id-4-id4-x-2022-screen",
+    "brand": "volkswagen",
+    "name": "ID-4",
+    "trim": "ID4 X",
+    "years": [
+     [
+      2022,
+      2022
+     ]
+    ]
+   },
+   {
+    "id": "volkswagen-id-4-id-4-crozz-2021",
+    "brand": "volkswagen",
+    "name": "ID-4",
+    "trim": "ID.4 Crozz",
+    "years": [
+     [
+      2021,
+      2021
+     ]
+    ]
+   },
+   {
+    "id": "volkswagen-id-4-id-4-x-id-4x-2021",
+    "brand": "volkswagen",
+    "name": "ID-4",
+    "trim": "ID.4 X ID.4X",
+    "years": [
+     [
+      2021,
+      2021
+     ]
+    ]
+   },
+   {
+    "id": "volkswagen-id-4-id-4-x-id-4x-2021-screen",
+    "brand": "volkswagen",
+    "name": "ID-4",
+    "trim": "ID.4 X ID.4X",
+    "years": [
+     [
+      2021,
+      2021
+     ]
+    ]
+   },
+   {
+    "id": "volkswagen-id-4x-id-4x-2023",
+    "brand": "volkswagen",
+    "name": "ID-4x",
+    "trim": "ID.4X",
+    "years": [
+     [
+      2023,
+      2023
+     ]
+    ]
+   },
+   {
+    "id": "volkswagen-id-4x-id-4x-2023-screen",
+    "brand": "volkswagen",
+    "name": "ID-4x",
+    "trim": "ID.4X",
+    "years": [
+     [
+      2023,
+      2023
+     ]
+    ]
    }
   ]
  },
@@ -19426,6 +19534,564 @@
      "interiorKind": "none",
      "pieces": [],
      "batch": "b02"
+    },
+    {
+     "id": "mercedes-benz-ml-ml550-2012-2013",
+     "name": "ML",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز ML ML550 2012-2013",
+     "years": [
+      [
+       2012,
+       2013
+      ]
+     ],
+     "trims": [
+      "ML550"
+     ],
+     "handle": "mercedes-benz-ml-ml550-2012-2013-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-ml-ml550-2012",
+     "name": "ML",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز ML ML550 2012",
+     "years": [
+      [
+       2012,
+       2012
+      ]
+     ],
+     "trims": [
+      "ML550"
+     ],
+     "handle": "mercedes-benz-ml-ml550-2012-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-r-class-r320-2007",
+     "name": "R-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز R-Class R320 2007",
+     "years": [
+      [
+       2007,
+       2007
+      ]
+     ],
+     "trims": [
+      "R320"
+     ],
+     "handle": "mercedes-benz-r-class-r320-2007-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-s-class-580-2027",
+     "name": "S-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز S-Class 580 2027",
+     "years": [
+      [
+       2027,
+       2027
+      ]
+     ],
+     "trims": [
+      "580"
+     ],
+     "handle": "mercedes-benz-s-class-580-2027-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-s-class-four-door-version-2021",
+     "name": "S-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز S-Class Four door version 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "Four door version"
+     ],
+     "handle": "mercedes-benz-s-class-four-door-version-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-s-class-amg-four-door-version-2019",
+     "name": "S-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز S-Class AMG Four door version 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "AMG Four door version"
+     ],
+     "handle": "mercedes-benz-s-class-amg-four-door-version-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-s-class-four-door-version-2019",
+     "name": "S-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز S-Class Four door version 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "Four door version"
+     ],
+     "handle": "mercedes-benz-s-class-four-door-version-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-s-class-2019",
+     "name": "S-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز S-Class 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "mercedes-benz-s-class-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-s-class-four-door-version-2018",
+     "name": "S-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز S-Class Four door version 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [
+      "Four door version"
+     ],
+     "handle": "mercedes-benz-s-class-four-door-version-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-s-class-two-door-version-coupe-2016",
+     "name": "S-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز S-Class Two door version Coupe 2016",
+     "years": [
+      [
+       2016,
+       2016
+      ]
+     ],
+     "trims": [
+      "Two door version Coupe"
+     ],
+     "handle": "mercedes-benz-s-class-two-door-version-coupe-2016-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-s-class-four-door-version-2015",
+     "name": "S-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز S-Class Four door version 2015",
+     "years": [
+      [
+       2015,
+       2015
+      ]
+     ],
+     "trims": [
+      "Four door version"
+     ],
+     "handle": "mercedes-benz-s-class-four-door-version-2015-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-s-class-amg-four-door-version-2014",
+     "name": "S-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز S-Class AMG Four door version 2014",
+     "years": [
+      [
+       2014,
+       2014
+      ]
+     ],
+     "trims": [
+      "AMG Four door version"
+     ],
+     "handle": "mercedes-benz-s-class-amg-four-door-version-2014-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-s-class-amg-two-door-version-2014",
+     "name": "S-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز S-Class AMG Two door version 2014",
+     "years": [
+      [
+       2014,
+       2014
+      ]
+     ],
+     "trims": [
+      "AMG Two door version"
+     ],
+     "handle": "mercedes-benz-s-class-amg-two-door-version-2014-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-s-class-four-door-version-2014",
+     "name": "S-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز S-Class Four door version 2014",
+     "years": [
+      [
+       2014,
+       2014
+      ]
+     ],
+     "trims": [
+      "Four door version"
+     ],
+     "handle": "mercedes-benz-s-class-four-door-version-2014-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-s-class-four-door-version-2012",
+     "name": "S-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز S-Class Four door version 2012",
+     "years": [
+      [
+       2012,
+       2012
+      ]
+     ],
+     "trims": [
+      "Four door version"
+     ],
+     "handle": "mercedes-benz-s-class-four-door-version-2012-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-sl-amg-2022",
+     "name": "SL",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز SL AMG 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "AMG"
+     ],
+     "handle": "mercedes-benz-sl-amg-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-sl-2017",
+     "name": "SL",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز SL 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [],
+     "handle": "mercedes-benz-sl-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-slc-2017",
+     "name": "SLC",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز SLC 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [],
+     "handle": "mercedes-benz-slc-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-v-class-v300l-2024",
+     "name": "V-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز V-Class V300L 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "V300L"
+     ],
+     "handle": "mercedes-benz-v-class-v300l-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-v-class-v260-2021",
+     "name": "V-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز V-Class V260 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "V260"
+     ],
+     "handle": "mercedes-benz-v-class-v260-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-v-class-2018",
+     "name": "V-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز V-Class 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [],
+     "handle": "mercedes-benz-v-class-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-v-class-v260-2017",
+     "name": "V-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز V-Class V260 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [
+      "V260"
+     ],
+     "handle": "mercedes-benz-v-class-v260-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-v-class-v260l-2017",
+     "name": "V-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز V-Class V260L 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [
+      "V260L"
+     ],
+     "handle": "mercedes-benz-v-class-v260l-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-viano-2013",
+     "name": "Viano",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز Viano 2013",
+     "years": [
+      [
+       2013,
+       2013
+      ]
+     ],
+     "trims": [],
+     "handle": "mercedes-benz-viano-2013-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-viano-2012-2013",
+     "name": "Viano",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز Viano 2012-2013",
+     "years": [
+      [
+       2012,
+       2013
+      ]
+     ],
+     "trims": [],
+     "handle": "mercedes-benz-viano-2012-2013-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "mercedes-benz-viano-2012",
+     "name": "Viano",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز Viano 2012",
+     "years": [
+      [
+       2012,
+       2012
+      ]
+     ],
+     "trims": [],
+     "handle": "mercedes-benz-viano-2012-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
     }
    ]
   },
@@ -28478,6 +29144,706 @@
      "nameAr": "تيجوان",
      "interiorKind": "photo",
      "interiorCaption": ""
+    },
+    {
+     "id": "volkswagen-amarok-panamericana-2025",
+     "name": "Amarok",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Amarok PanAmericana 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "PanAmericana"
+     ],
+     "handle": "volkswagen-amarok-panamericana-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-amarok-pickup-2023",
+     "name": "Amarok",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Amarok Pickup 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [
+      "Pickup"
+     ],
+     "handle": "volkswagen-amarok-pickup-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-arteon-r-line-2020",
+     "name": "Arteon",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Arteon R Line 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [
+      "R Line"
+     ],
+     "handle": "volkswagen-arteon-r-line-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-atlas-cross-sport-2026",
+     "name": "Atlas",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Atlas Cross sport 2026",
+     "years": [
+      [
+       2026,
+       2026
+      ]
+     ],
+     "trims": [
+      "Cross sport"
+     ],
+     "handle": "volkswagen-atlas-cross-sport-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-atlas-cross-sport-2022",
+     "name": "Atlas",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Atlas Cross sport 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "Cross sport"
+     ],
+     "handle": "volkswagen-atlas-cross-sport-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-beetle-2019",
+     "name": "Beetle",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Beetle 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-beetle-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-beetle-2017",
+     "name": "Beetle",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Beetle 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-beetle-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-bora-2023",
+     "name": "Bora",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Bora 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-bora-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-bora-2021",
+     "name": "Bora",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Bora 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-bora-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-cc-2021",
+     "name": "Cc",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Cc 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-cc-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-cc-2020",
+     "name": "Cc",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Cc 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-cc-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-cc-2019",
+     "name": "Cc",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Cc 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-cc-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-golf-and-gti-2025-2026",
+     "name": "Golf And GTI",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Golf And GTI 2025-2026",
+     "years": [
+      [
+       2025,
+       2026
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-golf-and-gti-2025-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-golf-and-gti-2023",
+     "name": "Golf And GTI",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Golf And GTI 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-golf-and-gti-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-golf-and-gti-2021",
+     "name": "Golf And GTI",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Golf And GTI 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-golf-and-gti-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-golf-and-gti-2018",
+     "name": "Golf And GTI",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Golf And GTI 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-golf-and-gti-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-golf-and-gti-2017",
+     "name": "Golf And GTI",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Golf And GTI 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-golf-and-gti-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-golf-and-gti-touring-2017",
+     "name": "Golf And GTI",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Golf And GTI Touring 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [
+      "Touring"
+     ],
+     "handle": "volkswagen-golf-and-gti-touring-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-golf-and-gti-2016",
+     "name": "Golf And GTI",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Golf And GTI 2016",
+     "years": [
+      [
+       2016,
+       2016
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-golf-and-gti-2016-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-id-3-id-3-2025",
+     "name": "ID-3",
+     "ar": "طقم الحماية الداخلية فولكس فاجن ID-3 ID.3 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "ID.3"
+     ],
+     "handle": "volkswagen-id-3-id-3-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-id-3-id-3-2021",
+     "name": "ID-3",
+     "ar": "طقم الحماية الداخلية فولكس فاجن ID-3 ID.3 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "ID.3"
+     ],
+     "handle": "volkswagen-id-3-id-3-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-id-4-id4-crozz-2021-2024",
+     "name": "ID-4",
+     "ar": "طقم الحماية الداخلية فولكس فاجن ID-4 ID4 Crozz 2021-2024",
+     "years": [
+      [
+       2021,
+       2024
+      ]
+     ],
+     "trims": [
+      "ID4 Crozz"
+     ],
+     "handle": "volkswagen-id-4-id4-crozz-2021-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-id-4-id4-x-2022",
+     "name": "ID-4",
+     "ar": "طقم الحماية الداخلية فولكس فاجن ID-4 ID4 X 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "ID4 X"
+     ],
+     "handle": "volkswagen-id-4-id4-x-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-id-4-id-4-crozz-2021",
+     "name": "ID-4",
+     "ar": "طقم الحماية الداخلية فولكس فاجن ID-4 ID.4 Crozz 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "ID.4 Crozz"
+     ],
+     "handle": "volkswagen-id-4-id-4-crozz-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-id-4-id-4-x-id-4x-2021",
+     "name": "ID-4",
+     "ar": "طقم الحماية الداخلية فولكس فاجن ID-4 ID.4 X ID.4X 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "ID.4 X ID.4X"
+     ],
+     "handle": "volkswagen-id-4-id-4-x-id-4x-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-id-4x-id-4x-2023",
+     "name": "ID-4x",
+     "ar": "طقم الحماية الداخلية فولكس فاجن ID-4x ID.4X 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [
+      "ID.4X"
+     ],
+     "handle": "volkswagen-id-4x-id-4x-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-id-5-id-5-2025",
+     "name": "ID-5",
+     "ar": "طقم الحماية الداخلية فولكس فاجن ID-5 ID.5 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "ID.5"
+     ],
+     "handle": "volkswagen-id-5-id-5-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-id-6-id6-2022",
+     "name": "ID-6",
+     "ar": "طقم الحماية الداخلية فولكس فاجن ID-6 ID6 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "ID6"
+     ],
+     "handle": "volkswagen-id-6-id6-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-id-6-id-6-crozz-2021",
+     "name": "ID-6",
+     "ar": "طقم الحماية الداخلية فولكس فاجن ID-6 ID.6 Crozz 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "ID.6 Crozz"
+     ],
+     "handle": "volkswagen-id-6-id-6-crozz-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-id-6-id-6-x-id-6x-2021",
+     "name": "ID-6",
+     "ar": "طقم الحماية الداخلية فولكس فاجن ID-6 ID.6 X ID.6X 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "ID.6 X ID.6X"
+     ],
+     "handle": "volkswagen-id-6-id-6-x-id-6x-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-id-7-id7-2024",
+     "name": "ID-7",
+     "ar": "طقم الحماية الداخلية فولكس فاجن ID-7 ID7 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "ID7"
+     ],
+     "handle": "volkswagen-id-7-id7-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-id-era-id-era-9x-2026-2027",
+     "name": "ID-Era",
+     "ar": "طقم الحماية الداخلية فولكس فاجن ID-Era ID.ERA 9X 2026-2027",
+     "years": [
+      [
+       2026,
+       2027
+      ]
+     ],
+     "trims": [
+      "ID.ERA 9X"
+     ],
+     "handle": "volkswagen-id-era-id-era-9x-2026-2027-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
+    },
+    {
+     "id": "volkswagen-id-era-id-era-5s-2026",
+     "name": "ID-Era",
+     "ar": "طقم الحماية الداخلية فولكس فاجن ID-Era ID.ERA 5S 2026",
+     "years": [
+      [
+       2026,
+       2026
+      ]
+     ],
+     "trims": [
+      "ID.ERA 5S"
+     ],
+     "handle": "volkswagen-id-era-id-era-5s-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b03"
     }
    ]
   },
