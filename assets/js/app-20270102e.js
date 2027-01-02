@@ -6136,19 +6136,24 @@
      القطع التلاتة (الشاشات/العدادات/البيانو بلاك) مكانها صفحة القطع زي ما هي. */
   var SERVICES = [
 { ar: 'سيارات', en: 'nav.brands', href: '#/models',
-      m: '/assets/img/hero/car-1.jpg', d: '/assets/img/hero/car-1.jpg' },
+      m: '/assets/img/hero/car-1.jpg', d: '/assets/img/hero/car-1.jpg',
+      altAr: 'حماية داخلية بفيلم TPU شفاف على شاشة وعدادات عربية', altEn: 'Clear TPU film protecting a car screen and gauges' },
 { ar: 'كهربائية', en: 'ev.h', href: '#/electric',
-      m: '/assets/img/hero/ev-m.jpg', d: '/assets/img/hero/ev-d.jpg' },
+      m: '/assets/img/hero/ev-m.jpg', d: '/assets/img/hero/ev-d.jpg',
+      altAr: 'حماية داخلية لعربية كهربائية — الشاشة والكونسول', altEn: 'Interior protection for an electric car screen and console' },
 { ar: 'شاشات وعدادات', en: 'hs6.h', href: '/screens',
-      m: '/assets/img/hero/screens-tile2.webp', d: '/assets/img/hero/screens-tile2.webp' },
+      m: '/assets/img/hero/screens-tile2.webp', d: '/assets/img/hero/screens-tile2.webp',
+      altAr: 'حماية الشاشات والعدادات الرقمية بفيلم TPU شفاف', altEn: 'Digital screens and gauges covered with clear TPU film' },
 { ar: 'تركيب عند المنزل', en: 'hs4.h', href: '#/models',
       /* ملف الموبايل (home-m) كropsه غامق والتايل بيبان فاضي، فالتايل ده
          بياخد نسخة الديسكتوب الواضحة (١٢٣ كيلو webp) على كل المقاسات. */
-      m: '/assets/img/hero/home-d.webp', d: '/assets/img/hero/home-d.webp' },
+      m: '/assets/img/hero/home-d.webp', d: '/assets/img/hero/home-d.webp',
+      altAr: 'فني إن شيلد بيركّب كيت الحماية عند بيت العميل', altEn: 'InShield technician fitting a protection kit at the customer home' },
 { ar: 'شحن المحافظات', en: 'hs3.h', href: '#/models',
       /* صورة الشحن القديمة كانت شبه سودة فالتايل بيبان فاضي. دي نفس صورة
          سلايد الشحن الواضحة اللي في السلايدر. */
-      m: '/assets/img/hero/ship-m-2027-v4.webp', d: '/assets/img/hero/ship-m-2027-v4.webp' }
+      m: '/assets/img/hero/ship-m-2027-v4.webp', d: '/assets/img/hero/ship-m-2027-v4.webp',
+      altAr: 'خريطة شحن كيتات إن شيلد لكل محافظات مصر', altEn: 'Map of InShield kit delivery to every governorate in Egypt' }
   ];
 
   function buildCats() {
@@ -6162,13 +6167,16 @@
          بتتحمّل - دي وظيفة picture نفسها. */
       var isWebp = /\.webp$/i.test(s.d);
       var mWebp = s.m.replace(/\.jpe?g$/i, '.webp'), dWebp = s.d.replace(/\.jpe?g$/i, '.webp');
+      /* alt وصفي بلغة الصفحة: التايل صورة محتوى مش زخرفة، واللي بيقراه
+         جوجل وقارئ الشاشة لازم يعرف إيه اللي فيها. */
+      var altTxt = esc(LANG === 'en' ? (s.altEn || label) : (s.altAr || label));
       var pic = isWebp
-        ? '<img src="' + s.d + '" alt="" loading="lazy" decoding="async">'
+        ? '<img src="' + s.d + '" alt="' + altTxt + '" loading="lazy" decoding="async">'
         : '<picture>' +
             '<source media="(max-width:759px)" type="image/webp" srcset="' + mWebp + '">' +
             '<source media="(max-width:759px)" srcset="' + s.m + '">' +
             '<source type="image/webp" srcset="' + dWebp + '">' +
-            '<img src="' + s.d + '" alt="" loading="lazy" decoding="async">' +
+            '<img src="' + s.d + '" alt="' + altTxt + '" loading="lazy" decoding="async">' +
           '</picture>';
       return '<a class="cat-tile cat-tile--svc" href="' + s.href + '">' +
         '<span class="cat-photo">' + pic + '</span>' +

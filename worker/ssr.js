@@ -666,17 +666,17 @@ export function homeBlocks(opts) {
      والـjpg بديل. قبل كده الـSSR كان بيحط ملف الديسكتوب على كل المقاسات
      (home-d ٣١١ كيلو على الموبايل) والـJS بعدها يعيد الرسم بملف تاني. */
   const CATS = en ? [
-    ['Cars', '/models', '/assets/img/hero/car-1.webp', '/assets/img/hero/car-1.webp'],
-    ['EVs', '/electric', '/assets/img/hero/ev-m.webp', '/assets/img/hero/ev-d.webp'],
-    ['Shipping to every governorate', '/models', '/assets/img/hero/ship-m-2027-v4.webp', '/assets/img/hero/ship-m-2027-v4.webp'],
-    ['Fitted at home or at the workshop', '/models', '/assets/img/hero/home-d.webp', '/assets/img/hero/home-d.webp'],
-    ['Screens', '/screens', '/assets/img/hero/screens-tile2.webp', '/assets/img/hero/screens-tile2.webp']
+    ['Clear TPU film protecting a car screen and gauges', '/models', '/assets/img/hero/car-1.webp', '/assets/img/hero/car-1.webp'],
+    ['Interior protection for an electric car screen and console', '/electric', '/assets/img/hero/ev-m.webp', '/assets/img/hero/ev-d.webp'],
+    ['Map of InShield kit delivery to every governorate in Egypt', '/models', '/assets/img/hero/ship-m-2027-v4.webp', '/assets/img/hero/ship-m-2027-v4.webp'],
+    ['InShield technician fitting a protection kit at the customer home', '/models', '/assets/img/hero/home-d.webp', '/assets/img/hero/home-d.webp'],
+    ['Digital screens and gauges covered with clear TPU film', '/screens', '/assets/img/hero/screens-tile2.webp', '/assets/img/hero/screens-tile2.webp']
   ] : [
-    ['سيارات', '/models', '/assets/img/hero/car-1.webp', '/assets/img/hero/car-1.webp'],
-    ['كهربائية', '/electric', '/assets/img/hero/ev-m.webp', '/assets/img/hero/ev-d.webp'],
-    ['شحن المحافظات', '/models', '/assets/img/hero/ship-m-2027-v4.webp', '/assets/img/hero/ship-m-2027-v4.webp'],
-    ['تركيب عند المنزل', '/models', '/assets/img/hero/home-d.webp', '/assets/img/hero/home-d.webp'],
-    ['شاشات وعدادات', '/screens', '/assets/img/hero/screens-tile2.webp', '/assets/img/hero/screens-tile2.webp']
+    ['حماية داخلية بفيلم TPU شفاف على شاشة وعدادات عربية', '/models', '/assets/img/hero/car-1.webp', '/assets/img/hero/car-1.webp'],
+    ['حماية داخلية لعربية كهربائية — الشاشة والكونسول', '/electric', '/assets/img/hero/ev-m.webp', '/assets/img/hero/ev-d.webp'],
+    ['خريطة شحن كيتات إن شيلد لكل محافظات مصر', '/models', '/assets/img/hero/ship-m-2027-v4.webp', '/assets/img/hero/ship-m-2027-v4.webp'],
+    ['فني إن شيلد بيركّب كيت الحماية عند بيت العميل', '/models', '/assets/img/hero/home-d.webp', '/assets/img/hero/home-d.webp'],
+    ['حماية الشاشات والعدادات الرقمية بفيلم TPU شفاف', '/screens', '/assets/img/hero/screens-tile2.webp', '/assets/img/hero/screens-tile2.webp']
   ];
   out.cats = CATS.map(function (c) {
     var label = c[0], href = c[1], m = c[2], d = c[3];

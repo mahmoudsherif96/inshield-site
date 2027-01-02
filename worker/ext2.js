@@ -1295,10 +1295,13 @@ export async function ext2Api(request, env, path, method, url, session) {
     /* إشعارات حجوزات اتمسحت من «الطلبات» بتتنضف هنا لوحدها: الجرس كان
        بيفضل فيه إشعارات لحجوزات مش موجودة. بنمسح بس لما نقرا الطلبات
        بنجاح — لو القراية وقعت منمسحش حاجة. */
+    /* إشعار حجز اتمسح من «الطلبات» بيتشال من الجرس تلقائيًا (بموافقة صاحب
+       الموقع): الشرط إن الـref بتاعه مش موجود في orders:v1. أي إشعار مرجّعه
+       حجز لسه موجود بيتساب زي ما هو. بنمسح بس لما نقرا الطلبات بنجاح —
+       لو القراية وقعت منمسحش حاجة. واللي اتمسح بيرجع في الرد عشان يبان. */
+    let pruned = [];
+    let keptRefs = [];
     try {
-      /* التنضيف مش تلقائي: محمود عايز يشوف نص الإشعارات القديمة الأول،
-         فبيتنفذ بس لما البانل يطلبه بـ?prune=1 (زرار في الجرس). */
-      if (!(url && url.searchParams && url.searchParams.get('prune') === '1')) throw new Error('skip');
       const store = kv(env);
       let ordersDoc = null;
       if (store) ordersDoc = await store.get(K_ORDERS, { type: 'json' });
@@ -1308,12 +1311,16 @@ export async function ext2Api(request, env, path, method, url, session) {
         const before = (d.items || []).length;
         d.items = (d.items || []).filter(function (n) {
           if (!n || n.kind !== 'order') return true;
-          return live[String(n.ref || '')] === 1;
+          const ok = live[String(n.ref || '')] === 1;
+          if (!ok) pruned.push({ id: n.id, title: n.title, ref: n.ref });
+          else keptRefs.push(n.ref);
+          return ok;
         });
         if (d.items.length !== before) { d.updatedAt = nowIso(); await writeJson(env, K_NOTIF, d); }
       }
     } catch (e) { /* الفلترة محاولة زيادة: الجرس بيعرض زي ما هو */ }
-    return json({ ok: true, items: (d.items || []).slice(0, 100), unread: (d.items || []).filter(function (n) { return !n.read; }).length });
+    return json({ ok: true, items: (d.items || []).slice(0, 100), unread: (d.items || []).filter(function (n) { return !n.read; }).length,
+      pruned: pruned, keptRefs: keptRefs });
   }
   if (p === 'notifs/read' && M === 'POST') {
     const b = await bodyOf(request);
