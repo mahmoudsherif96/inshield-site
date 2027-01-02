@@ -1564,3 +1564,16 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
   .kp-sticky-n{font-size:12px}
   .kp-sticky-go{font-size:13px;padding:9px 13px}
 }
+
+/* ٢ يناير: بلوك «اختار القطع» في صفحة العربية كان كارت أبيض ونصه أبيض —
+   فالتشيك بوكس كانت بتطلع من غير أسماء قطع. البانل بقى زجاج غامق زي باقي الموقع. */
+.ask-panel{background:rgba(9,19,13,.82) !important;border:1px solid rgba(140,198,62,.25) !important;
+  border-radius:18px !important;color:#e8f2ea !important}
+.ask-panel h1,.ask-panel h2,.ask-panel h3,.ask-panel p,.ask-panel span,.ask-panel label,
+.ask-panel .ap-name,.ask-panel .ap-years,.ask-panel .ap-line,.ask-panel .muted,
+.ko,.ko h2,.ko-chip span,.ko-sub,.ko-sub label{color:#e8f2ea !important}
+.ask-panel .ap-back,.ask-panel .ap-back a{color:#a9c3b4 !important}
+.ko label.ko-chip{border-color:rgba(255,255,255,.18) !important;background:rgba(255,255,255,.06) !important}
+.ko a.ko-send{background:#8CC63E !important;color:#06140a !important}
+.ko-sub select,.ko-sub input{background:#12241a !important;color:#e8f2ea !important;
+  border-color:rgba(255,255,255,.2) !important}
