@@ -1306,11 +1306,123 @@
    "screen"
   ]
  },
+ "bmw-5-series-2018-screen": {
+  "file": "bmw-5-series-2018-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-5-series-2020": {
+  "file": "bmw-5-series-2020.png",
+  "parts": []
+ },
  "bmw-5-series-2024-2027": {
   "file": "bmw-5-series-2024-2027.png",
   "parts": [
    "screen",
    "gauges"
+  ]
+ },
+ "bmw-5-series-5l-2024": {
+  "file": "bmw-5-series-5l-2024.png",
+  "parts": []
+ },
+ "bmw-5-series-5l-2024-screen": {
+  "file": "bmw-5-series-5l-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-5-series-g30-g31-2018-2021": {
+  "file": "bmw-5-series-g30-g31-2018-2021.png",
+  "parts": []
+ },
+ "bmw-5-series-gt-2010": {
+  "file": "bmw-5-series-gt-2010.png",
+  "parts": []
+ },
+ "bmw-5-series-gt-2012": {
+  "file": "bmw-5-series-gt-2012.png",
+  "parts": []
+ },
+ "bmw-5-series-gt-2015": {
+  "file": "bmw-5-series-gt-2015.png",
+  "parts": []
+ },
+ "bmw-5-series-i-2017": {
+  "file": "bmw-5-series-i-2017.png",
+  "parts": []
+ },
+ "bmw-5-series-i-2019": {
+  "file": "bmw-5-series-i-2019.png",
+  "parts": []
+ },
+ "bmw-5-series-i-2019-screen": {
+  "file": "bmw-5-series-i-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-5-series-i-2021": {
+  "file": "bmw-5-series-i-2021.png",
+  "parts": []
+ },
+ "bmw-5-series-i-2021-screen": {
+  "file": "bmw-5-series-i-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-5-series-i-2024": {
+  "file": "bmw-5-series-i-2024.png",
+  "parts": []
+ },
+ "bmw-5-series-i-2024-screen": {
+  "file": "bmw-5-series-i-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-5-series-li-2012": {
+  "file": "bmw-5-series-li-2012.png",
+  "parts": []
+ },
+ "bmw-5-series-li-2012-screen": {
+  "file": "bmw-5-series-li-2012-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-5-series-li-2016": {
+  "file": "bmw-5-series-li-2016.png",
+  "parts": []
+ },
+ "bmw-5-series-li-2017": {
+  "file": "bmw-5-series-li-2017.png",
+  "parts": []
+ },
+ "bmw-5-series-li-2019": {
+  "file": "bmw-5-series-li-2019.png",
+  "parts": []
+ },
+ "bmw-5-series-li-2021": {
+  "file": "bmw-5-series-li-2021.png",
+  "parts": []
+ },
+ "bmw-5-series-li-2021-screen": {
+  "file": "bmw-5-series-li-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-5-series-li-2024": {
+  "file": "bmw-5-series-li-2024.png",
+  "parts": []
+ },
+ "bmw-5-series-li-2024-screen": {
+  "file": "bmw-5-series-li-2024-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "bmw-5-series-lwb-sport-2024-2025": {
@@ -1323,11 +1435,175 @@
    "screen"
   ]
  },
+ "bmw-6-series-2014": {
+  "file": "bmw-6-series-2014.png",
+  "parts": []
+ },
+ "bmw-6-series-2017": {
+  "file": "bmw-6-series-2017.png",
+  "parts": []
+ },
+ "bmw-6-series-gt-2017": {
+  "file": "bmw-6-series-gt-2017.png",
+  "parts": []
+ },
+ "bmw-6-series-gt-2018": {
+  "file": "bmw-6-series-gt-2018.png",
+  "parts": []
+ },
+ "bmw-6-series-gt-2019": {
+  "file": "bmw-6-series-gt-2019.png",
+  "parts": []
+ },
+ "bmw-6-series-gt-2019-screen": {
+  "file": "bmw-6-series-gt-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-6-series-gt-2021": {
+  "file": "bmw-6-series-gt-2021.png",
+  "parts": []
+ },
+ "bmw-6-series-gt-2021-screen": {
+  "file": "bmw-6-series-gt-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-7-series-2011": {
+  "file": "bmw-7-series-2011.png",
+  "parts": []
+ },
+ "bmw-7-series-2011-screen": {
+  "file": "bmw-7-series-2011-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-7-series-2012": {
+  "file": "bmw-7-series-2012.png",
+  "parts": []
+ },
+ "bmw-7-series-2014": {
+  "file": "bmw-7-series-2014.png",
+  "parts": []
+ },
+ "bmw-7-series-2016": {
+  "file": "bmw-7-series-2016.png",
+  "parts": []
+ },
+ "bmw-7-series-2016-screen": {
+  "file": "bmw-7-series-2016-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-7-series-2019": {
+  "file": "bmw-7-series-2019.png",
+  "parts": []
+ },
+ "bmw-7-series-2019-screen": {
+  "file": "bmw-7-series-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-7-series-2021": {
+  "file": "bmw-7-series-2021.png",
+  "parts": []
+ },
+ "bmw-7-series-2021-screen": {
+  "file": "bmw-7-series-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "bmw-7-series-2023-2025": {
   "file": "bmw-7-series-2023-2025.png",
   "parts": [
    "screen",
    "gauges"
+  ]
+ },
+ "bmw-7-series-m-sport-2017": {
+  "file": "bmw-7-series-m-sport-2017.png",
+  "parts": []
+ },
+ "bmw-7-series-m-sport-2017-screen": {
+  "file": "bmw-7-series-m-sport-2017-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-7-series-m-sport-2019": {
+  "file": "bmw-7-series-m-sport-2019.png",
+  "parts": []
+ },
+ "bmw-7-series-m-sport-2019-screen": {
+  "file": "bmw-7-series-m-sport-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-8-series-2019": {
+  "file": "bmw-8-series-2019.png",
+  "parts": []
+ },
+ "bmw-8-series-2019-screen": {
+  "file": "bmw-8-series-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-8-series-2024": {
+  "file": "bmw-8-series-2024.png",
+  "parts": []
+ },
+ "bmw-8-series-2024-screen": {
+  "file": "bmw-8-series-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-8-series-four-door-version-2020": {
+  "file": "bmw-8-series-four-door-version-2020.png",
+  "parts": []
+ },
+ "bmw-8-series-four-door-version-2020-screen": {
+  "file": "bmw-8-series-four-door-version-2020-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-8-series-four-door-version-2023": {
+  "file": "bmw-8-series-four-door-version-2023.png",
+  "parts": []
+ },
+ "bmw-8-series-four-door-version-2023-screen": {
+  "file": "bmw-8-series-four-door-version-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-8-series-two-door-version-2020": {
+  "file": "bmw-8-series-two-door-version-2020.png",
+  "parts": []
+ },
+ "bmw-8-series-two-door-version-2020-screen": {
+  "file": "bmw-8-series-two-door-version-2020-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-i3-2022": {
+  "file": "bmw-i3-2022.png",
+  "parts": []
+ },
+ "bmw-i3-2022-screen": {
+  "file": "bmw-i3-2022-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "bmw-i3-2023-2025": {
@@ -1363,6 +1639,26 @@
    "gauges"
   ]
  },
+ "bmw-i7-2023-2026": {
+  "file": "bmw-i7-2023-2026.png",
+  "parts": []
+ },
+ "bmw-i7-2023-2026-screen": {
+  "file": "bmw-i7-2023-2026-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-i8-2020": {
+  "file": "bmw-i8-2020.png",
+  "parts": []
+ },
+ "bmw-i8-2020-screen": {
+  "file": "bmw-i8-2020-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "bmw-ix-2022-2025": {
   "file": "bmw-ix-2022-2025.png",
   "parts": [
@@ -1386,12 +1682,50 @@
    "screen"
   ]
  },
+ "bmw-ix3-2021": {
+  "file": "bmw-ix3-2021.png",
+  "parts": []
+ },
+ "bmw-ix3-2021-screen": {
+  "file": "bmw-ix3-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "bmw-ix3-2022-2024": {
   "file": "bmw-ix3-2022-2024.png",
   "parts": [
    "screen",
    "gauges"
   ]
+ },
+ "bmw-ix3-2022-2025": {
+  "file": "bmw-ix3-2022-2025.png",
+  "parts": []
+ },
+ "bmw-ix3-2022-2025-screen": {
+  "file": "bmw-ix3-2022-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-ix3-2026-screen": {
+  "file": "bmw-ix3-2026-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-m1-2020": {
+  "file": "bmw-m1-2020.png",
+  "parts": []
+ },
+ "bmw-m2-2018": {
+  "file": "bmw-m2-2018.png",
+  "parts": []
+ },
+ "bmw-m2-2019": {
+  "file": "bmw-m2-2019.png",
+  "parts": []
  },
  "bmw-m2-2023-2025": {
   "file": "bmw-m2-2023-2025.png",
@@ -1401,6 +1735,16 @@
    "center console",
    "dashboard trim",
    "door trim"
+  ]
+ },
+ "bmw-m3-2021": {
+  "file": "bmw-m3-2021.png",
+  "parts": []
+ },
+ "bmw-m3-2021-screen": {
+  "file": "bmw-m3-2021-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "bmw-m3-2023-2024": {
@@ -1414,6 +1758,16 @@
    "door trim"
   ]
  },
+ "bmw-m3-2025": {
+  "file": "bmw-m3-2025.png",
+  "parts": []
+ },
+ "bmw-m3-2025-screen": {
+  "file": "bmw-m3-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "bmw-m3-cs-2023-2024": {
   "file": "bmw-m3-cs-2023-2024.png",
   "parts": [
@@ -1423,6 +1777,24 @@
    "console frame",
    "dashboard trim",
    "door trim"
+  ]
+ },
+ "bmw-m4-2014": {
+  "file": "bmw-m4-2014.png",
+  "parts": []
+ },
+ "bmw-m4-2019": {
+  "file": "bmw-m4-2019.png",
+  "parts": []
+ },
+ "bmw-m4-2020-2022": {
+  "file": "bmw-m4-2020-2022.png",
+  "parts": []
+ },
+ "bmw-m4-2020-2022-screen": {
+  "file": "bmw-m4-2020-2022-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "bmw-m4-2021-2024": {
@@ -1444,6 +1816,10 @@
    "dashboard trim"
   ]
  },
+ "bmw-m4-convertible-coupe-cs-2016": {
+  "file": "bmw-m4-convertible-coupe-cs-2016.png",
+  "parts": []
+ },
  "bmw-m4-cs-2025": {
   "file": "bmw-m4-cs-2025.png",
   "parts": [
@@ -1464,11 +1840,31 @@
    "seats"
   ]
  },
+ "bmw-m5-cs-2022": {
+  "file": "bmw-m5-cs-2022.png",
+  "parts": []
+ },
+ "bmw-m5-cs-2022-screen": {
+  "file": "bmw-m5-cs-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "bmw-m8-2020-2025": {
   "file": "bmw-m8-2020-2025.png",
   "parts": [
    "screen",
    "gauges"
+  ]
+ },
+ "bmw-x1-2016": {
+  "file": "bmw-x1-2016.png",
+  "parts": []
+ },
+ "bmw-x1-2016-screen": {
+  "file": "bmw-x1-2016-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "bmw-x1-2019-2022": {
@@ -1485,6 +1881,16 @@
    "center console",
    "dashboard trim",
    "door trim"
+  ]
+ },
+ "bmw-x2-2016": {
+  "file": "bmw-x2-2016.png",
+  "parts": []
+ },
+ "bmw-x2-2016-screen": {
+  "file": "bmw-x2-2016-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "bmw-x2-2018-2023": {
@@ -1505,6 +1911,18 @@
    "steering wheel button",
    "door trim"
   ]
+ },
+ "bmw-x3-2014": {
+  "file": "bmw-x3-2014.png",
+  "parts": []
+ },
+ "bmw-x3-2016": {
+  "file": "bmw-x3-2016.png",
+  "parts": []
+ },
+ "bmw-x3-2017": {
+  "file": "bmw-x3-2017.png",
+  "parts": []
  },
  "bmw-x3-2018-2019": {
   "file": "bmw-x3-2018-2019.png",
@@ -1545,6 +1963,44 @@
    "door trim"
   ]
  },
+ "bmw-x3-x4-2020-2024": {
+  "file": "bmw-x3-x4-2020-2024.png",
+  "parts": []
+ },
+ "bmw-x3-x4-2020-2024-screen": {
+  "file": "bmw-x3-x4-2020-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-x4-2016": {
+  "file": "bmw-x4-2016.png",
+  "parts": []
+ },
+ "bmw-x4-2018": {
+  "file": "bmw-x4-2018.png",
+  "parts": []
+ },
+ "bmw-x4-2018-screen": {
+  "file": "bmw-x4-2018-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-x4-2019": {
+  "file": "bmw-x4-2019.png",
+  "parts": []
+ },
+ "bmw-x4-2019-screen": {
+  "file": "bmw-x4-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-x4-2021": {
+  "file": "bmw-x4-2021.png",
+  "parts": []
+ },
  "bmw-x4-2022-2025": {
   "file": "bmw-x4-2022-2025.png",
   "parts": [
@@ -1563,6 +2019,10 @@
    "door trim"
   ]
  },
+ "bmw-x5-2023-2026": {
+  "file": "bmw-x5-2023-2026.png",
+  "parts": []
+ },
  "bmw-x5-2024-2025": {
   "file": "bmw-x5-2024-2025.png",
   "parts": [
@@ -1571,6 +2031,16 @@
    "center console",
    "dashboard trim",
    "door trim"
+  ]
+ },
+ "bmw-x5-m-sport-2020-2023": {
+  "file": "bmw-x5-m-sport-2020-2023.png",
+  "parts": []
+ },
+ "bmw-x5-m-sport-2020-2023-screen": {
+  "file": "bmw-x5-m-sport-2020-2023-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "bmw-x6-2020-2023": {

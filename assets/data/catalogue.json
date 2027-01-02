@@ -277,7 +277,7 @@
  ],
  "electric": {
   "note": "battery-electric rows only. A row is here when the nameplate itself is electric, or when the row name marks the EV version (\"Seal EV\", \"SeaLion 06 EV\"). Nameplates that also sell a petrol or range-extender engine under the same name (BYD DM-i, Seal U, Han L, Tang L, Song L, Leopard 8, Shark, Yangwang U8; Deepal; AITO; IM; Avatr 06/07; Zeekr 9X/8X; iCar; Exeed ET; Lynk 08/900/07/06; Dongfeng 008) are left out on purpose: a petrol car on this page is worse than a missing electric one. Reviewed row by row on 16 Dec 2026.",
-  "count": 92,
+  "count": 123,
   "models": [
    "tesla/tesla-model-s-plaid-protection-kit-2021-2023",
    "tesla/tesla-model-s-protection-kit-2016-2021",
@@ -682,7 +682,12 @@
       2023
      ]
     ]
-   }
+   },
+   "bmw/bmw-i3-2022-interior-protection-kit",
+   "bmw/bmw-i7-2023-2026-interior-protection-kit",
+   "bmw/bmw-i8-2020-interior-protection-kit",
+   "bmw/bmw-ix3-2022-2025-interior-protection-kit",
+   "bmw/bmw-ix3-2021-interior-protection-kit"
   ]
  },
  "featuredNote": "قايمة مختارة بإيد العميل، بالترتيب اللي كتبها بيه، 15 ديسمبر. سطر واحد لكل عربية بشكل brand/model. Jolione و Reev مستنيين تأكيد الاسم منه، فمكانهم فاضي دلوقتي. مفيش سعر على الكارت، والتواصل أيقونات بس.",
@@ -6100,6 +6105,1302 @@
      "interiorKind": "none",
      "pieces": [],
      "batch": "b05"
+    },
+    {
+     "id": "bmw-5-series-i-2024",
+     "name": "5 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 5 Series i 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "i"
+     ],
+     "handle": "bmw-5-series-i-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-5-series-li-2024",
+     "name": "5 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 5 Series Li 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "Li"
+     ],
+     "handle": "bmw-5-series-li-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-5-series-5l-2024",
+     "name": "5 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 5 Series 5L 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "5L"
+     ],
+     "handle": "bmw-5-series-5l-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-5-series-g30-g31-2018-2021",
+     "name": "5 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 5 Series G30, G31 2018-2021",
+     "years": [
+      [
+       2018,
+       2021
+      ]
+     ],
+     "trims": [
+      "G30, G31"
+     ],
+     "handle": "bmw-5-series-g30-g31-2018-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-5-series-i-2021",
+     "name": "5 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 5 Series i 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "i"
+     ],
+     "handle": "bmw-5-series-i-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-5-series-li-2021",
+     "name": "5 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 5 Series Li 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "Li"
+     ],
+     "handle": "bmw-5-series-li-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-5-series-2020",
+     "name": "5 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 5 Series 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-5-series-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-5-series-i-2019",
+     "name": "5 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 5 Series i 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "i"
+     ],
+     "handle": "bmw-5-series-i-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-5-series-li-2019",
+     "name": "5 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 5 Series Li 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "Li"
+     ],
+     "handle": "bmw-5-series-li-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-5-series-i-2017",
+     "name": "5 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 5 Series i 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [
+      "i"
+     ],
+     "handle": "bmw-5-series-i-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-5-series-li-2017",
+     "name": "5 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 5 Series Li 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [
+      "Li"
+     ],
+     "handle": "bmw-5-series-li-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-5-series-li-2016",
+     "name": "5 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 5 Series Li 2016",
+     "years": [
+      [
+       2016,
+       2016
+      ]
+     ],
+     "trims": [
+      "Li"
+     ],
+     "handle": "bmw-5-series-li-2016-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-5-series-gt-2015",
+     "name": "5 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 5 Series GT 2015",
+     "years": [
+      [
+       2015,
+       2015
+      ]
+     ],
+     "trims": [
+      "GT"
+     ],
+     "handle": "bmw-5-series-gt-2015-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-5-series-gt-2012",
+     "name": "5 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 5 Series GT 2012",
+     "years": [
+      [
+       2012,
+       2012
+      ]
+     ],
+     "trims": [
+      "GT"
+     ],
+     "handle": "bmw-5-series-gt-2012-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-5-series-li-2012",
+     "name": "5 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 5 Series Li 2012",
+     "years": [
+      [
+       2012,
+       2012
+      ]
+     ],
+     "trims": [
+      "Li"
+     ],
+     "handle": "bmw-5-series-li-2012-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-5-series-gt-2010",
+     "name": "5 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 5 Series GT 2010",
+     "years": [
+      [
+       2010,
+       2010
+      ]
+     ],
+     "trims": [
+      "GT"
+     ],
+     "handle": "bmw-5-series-gt-2010-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-6-series-gt-2021",
+     "name": "6 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 6 Series GT 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "GT"
+     ],
+     "handle": "bmw-6-series-gt-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-6-series-gt-2019",
+     "name": "6 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 6 Series GT 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "GT"
+     ],
+     "handle": "bmw-6-series-gt-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-6-series-gt-2018",
+     "name": "6 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 6 Series GT 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [
+      "GT"
+     ],
+     "handle": "bmw-6-series-gt-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-6-series-2017",
+     "name": "6 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 6 Series 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-6-series-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-6-series-gt-2017",
+     "name": "6 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 6 Series GT 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [
+      "GT"
+     ],
+     "handle": "bmw-6-series-gt-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-6-series-2014",
+     "name": "6 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 6 Series 2014",
+     "years": [
+      [
+       2014,
+       2014
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-6-series-2014-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-7-series-2021",
+     "name": "7 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 7 Series 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-7-series-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-7-series-m-sport-2019",
+     "name": "7 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 7 Series M Sport 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "M Sport"
+     ],
+     "handle": "bmw-7-series-m-sport-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-7-series-2019",
+     "name": "7 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 7 Series 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-7-series-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-7-series-m-sport-2017",
+     "name": "7 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 7 Series M Sport 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [
+      "M Sport"
+     ],
+     "handle": "bmw-7-series-m-sport-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-7-series-2016",
+     "name": "7 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 7 Series 2016",
+     "years": [
+      [
+       2016,
+       2016
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-7-series-2016-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-7-series-2014",
+     "name": "7 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 7 Series 2014",
+     "years": [
+      [
+       2014,
+       2014
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-7-series-2014-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-7-series-2012",
+     "name": "7 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 7 Series 2012",
+     "years": [
+      [
+       2012,
+       2012
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-7-series-2012-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-7-series-2011",
+     "name": "7 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 7 Series 2011",
+     "years": [
+      [
+       2011,
+       2011
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-7-series-2011-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-8-series-2024",
+     "name": "8 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 8 Series 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-8-series-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-8-series-four-door-version-2023",
+     "name": "8 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 8 Series Four door version 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [
+      "Four door version"
+     ],
+     "handle": "bmw-8-series-four-door-version-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-8-series-four-door-version-2020",
+     "name": "8 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 8 Series Four door version 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [
+      "Four door version"
+     ],
+     "handle": "bmw-8-series-four-door-version-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-8-series-two-door-version-2020",
+     "name": "8 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 8 Series Two door version 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [
+      "Two door version"
+     ],
+     "handle": "bmw-8-series-two-door-version-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-8-series-2019",
+     "name": "8 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 8 Series 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-8-series-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-i3-2022",
+     "name": "I3",
+     "ar": "طقم الحماية الداخلية بي إم دبليو I3 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-i3-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-i7-2023-2026",
+     "name": "I7",
+     "ar": "طقم الحماية الداخلية بي إم دبليو I7 2023-2026",
+     "years": [
+      [
+       2023,
+       2026
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-i7-2023-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-i8-2020",
+     "name": "I8",
+     "ar": "طقم الحماية الداخلية بي إم دبليو I8 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-i8-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-ix3-2022-2025",
+     "name": "IX3",
+     "ar": "طقم الحماية الداخلية بي إم دبليو IX3 2022-2025",
+     "years": [
+      [
+       2022,
+       2025
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-ix3-2022-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-ix3-2021",
+     "name": "IX3",
+     "ar": "طقم الحماية الداخلية بي إم دبليو IX3 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-ix3-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-m1-2020",
+     "name": "M1",
+     "ar": "طقم الحماية الداخلية بي إم دبليو M1 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-m1-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-m2-2019",
+     "name": "M2",
+     "ar": "طقم الحماية الداخلية بي إم دبليو M2 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-m2-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-m2-2018",
+     "name": "M2",
+     "ar": "طقم الحماية الداخلية بي إم دبليو M2 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-m2-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-m3-2025",
+     "name": "M3",
+     "ar": "طقم الحماية الداخلية بي إم دبليو M3 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-m3-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-m3-2021",
+     "name": "M3",
+     "ar": "طقم الحماية الداخلية بي إم دبليو M3 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-m3-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-m4-2020-2022",
+     "name": "M4",
+     "ar": "طقم الحماية الداخلية بي إم دبليو M4 2020-2022",
+     "years": [
+      [
+       2020,
+       2022
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-m4-2020-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-m4-2019",
+     "name": "M4",
+     "ar": "طقم الحماية الداخلية بي إم دبليو M4 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-m4-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-m4-convertible-coupe-cs-2016",
+     "name": "M4",
+     "ar": "طقم الحماية الداخلية بي إم دبليو M4 Convertible, Coupe, CS 2016",
+     "years": [
+      [
+       2016,
+       2016
+      ]
+     ],
+     "trims": [
+      "Convertible, Coupe, CS"
+     ],
+     "handle": "bmw-m4-convertible-coupe-cs-2016-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-m4-2014",
+     "name": "M4",
+     "ar": "طقم الحماية الداخلية بي إم دبليو M4 2014",
+     "years": [
+      [
+       2014,
+       2014
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-m4-2014-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-m5-cs-2022",
+     "name": "M5",
+     "ar": "طقم الحماية الداخلية بي إم دبليو M5 CS 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "CS"
+     ],
+     "handle": "bmw-m5-cs-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-x1-2016",
+     "name": "X1",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X1 2016",
+     "years": [
+      [
+       2016,
+       2016
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-x1-2016-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-x2-2016",
+     "name": "X2",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X2 2016",
+     "years": [
+      [
+       2016,
+       2016
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-x2-2016-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-x3-x4-2020-2024",
+     "name": "X3",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X3 X4 2020-2024",
+     "years": [
+      [
+       2020,
+       2024
+      ]
+     ],
+     "trims": [
+      "X4"
+     ],
+     "handle": "bmw-x3-x4-2020-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-x3-2017",
+     "name": "X3",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X3 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-x3-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-x3-2016",
+     "name": "X3",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X3 2016",
+     "years": [
+      [
+       2016,
+       2016
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-x3-2016-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-x3-2014",
+     "name": "X3",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X3 2014",
+     "years": [
+      [
+       2014,
+       2014
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-x3-2014-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-x4-2021",
+     "name": "X4",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X4 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-x4-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-x4-2019",
+     "name": "X4",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X4 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-x4-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-x4-2018",
+     "name": "X4",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X4 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-x4-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-x4-2016",
+     "name": "X4",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X4 2016",
+     "years": [
+      [
+       2016,
+       2016
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-x4-2016-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-x5-2023-2026",
+     "name": "X5",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X5 2023-2026",
+     "years": [
+      [
+       2023,
+       2026
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-x5-2023-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
+    },
+    {
+     "id": "bmw-x5-m-sport-2020-2023",
+     "name": "X5",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X5 M Sport 2020-2023",
+     "years": [
+      [
+       2020,
+       2023
+      ]
+     ],
+     "trims": [
+      "M Sport"
+     ],
+     "handle": "bmw-x5-m-sport-2020-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b06"
     }
    ]
   },
