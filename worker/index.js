@@ -2528,18 +2528,21 @@ const SCREENS_JS = String.raw`(function(){
     /* كارت الماركة في البانل ده لازم يبقى نفس كارت بانل الرئيسية بالحرف:
        لوجو + اسم لاتيني + اسم عربي + عدد الموديلات. اللوجوهات والأسماء
        بتتجاب من نفس ملفات الموقع، وبتتحمّل مرة واحدة أول ما البانل يتفتح. */
-    var LOGOS=null, BNAMES=null, metaAsked=false, metaWait=[];
+    var LOGOS=null, BNAMES=null, ARNAMES=null, metaAsked=false, metaWait=[];
     function meta(cb){
-      if(LOGOS!==null&&BNAMES!==null){cb();return;}
+      if(LOGOS!==null&&BNAMES!==null&&ARNAMES!==null){cb();return;}
       metaWait.push(cb);
       if(metaAsked) return;
       metaAsked=true;
-      var left=2;
+      var left=3;
       function done(){ if(--left>0) return; var q=metaWait; metaWait=[]; q.forEach(function(f){try{f();}catch(e){}}); }
       fetch('/assets/data/brand-logos.json').then(function(r){return r.json()})
         .then(function(j){LOGOS=(j&&j.brands)||{};}).catch(function(){LOGOS={};}).then(done);
       fetch('/assets/data/brand-names.json').then(function(r){return r.json()})
         .then(function(j){BNAMES=(j&&j.names)||{};}).catch(function(){BNAMES={};}).then(done);
+      /* الأسماء العربية من الكتالوج نفسه (brand-names.json لاتيني بس). */
+      fetch('/assets/data/brand-names-ar.json').then(function(r){return r.json()})
+        .then(function(j){ARNAMES=(j&&j.names)||{};}).catch(function(){ARNAMES={};}).then(done);
     }
     var BRANDCOUNT=null;
     function brandCount(id){
@@ -2561,10 +2564,11 @@ const SCREENS_JS = String.raw`(function(){
         ? '<span class="bl'+(L.plate==='dark'?' is-dark':'')+'"><img src="/'+String(L.file).replace(/^\//,'')+'" alt="" loading="lazy" decoding="async"></span>'
         : '<span class="bl is-empty'+(latin?' has-name':'')+'">'+(latin?'<span class="bl-name" dir="ltr">'+esc(latin)+'</span>':'')+'</span>';
       var n=brandCount(o.v);
+      var arName=(ARNAMES&&ARNAMES[o.v])||'';
       return '<li role="option" data-b="'+esc(o.v)+'"'+(o.v===SB.value?' class="is-on" aria-selected="true"':'')+'>'+
         mark+'<span class="t-txt">'+
           (latin?'<span class="t-en" dir="ltr">'+esc(latin)+'</span>':'')+
-          '<span class="t-ar">'+esc(o.n)+'</span>'+
+          '<span class="t-ar">'+esc(arName||o.n)+'</span>'+
           (n?'<span class="t-n">'+n+' '+(en?'models':'موديل')+'</span>':'')+
         '</span></li>';
     }
@@ -2573,7 +2577,7 @@ const SCREENS_JS = String.raw`(function(){
       var box=document.getElementById('scrBrandList');
       if(!box) return;
       if(!list.length){ box.innerHTML='<li class="is-empty" aria-disabled="true">'+(en?'No make here':'مفيش ماركة بالحرف ده')+'</li>'; return; }
-      if(LOGOS===null||BNAMES===null){
+      if(LOGOS===null||BNAMES===null||ARNAMES===null){
         meta(paintList);
         box.innerHTML=list.map(function(o){ return '<li role="option" data-b="'+esc(o.v)+'"><span class="t-ar">'+esc(o.n)+'</span></li>'; }).join('');
         return;
