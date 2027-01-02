@@ -45,6 +45,7 @@ import { buildSsr } from './ssr.js';
 import { SEO_PAGES } from './seo-pages.js';
 import { findModel, rowsForPicker, piecesOf, validatePieces, writePieces, photoEntry, readLedger, upsertLedger, removeFromLedger, PHOTO_LEDGER } from './cars.js';
 import { validateAggregate, validateCards, buildFiles } from './reviews.js';
+import { DRAWINGS_ON } from './drawings.js';
 export { ViewCounter } from './views.js';
 
 const COOKIE = 'inshield_admin';

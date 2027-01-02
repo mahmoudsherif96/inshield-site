@@ -9,6 +9,7 @@
 
 import { pathFor, brandPath } from './routes.js';
 import { pianoCompareHtml } from './beforeafter.js';
+import { DRAWINGS_ON } from './drawings.js';
 
 const esc = (x) => String(x == null ? '' : x)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
