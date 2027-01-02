@@ -8857,7 +8857,7 @@ async function handleRequest(request, env, ctx) {
         const gm = await guideMapFor(env);
         const to = gm.redirects[path];
         if (to && to !== path) return Response.redirect(url.origin + to, 301);
-        if (gm.paths.indexOf(path) > -1) return await guidePage(env, request, url, path);
+        if (gm.paths.indexOf(path) > -1 || path.indexOf('/parts/') === 0) return await guidePage(env, request, url, path);
       }
       if (path === '/' || path === '/index.html') return await withSeoStatic(env, request, await homePage(env, request, path, memo));
       /* صفحة فحص الضمان: صفحة عامة، بنفس الهيدر والفوتر. السكربت بتاعها ملف
