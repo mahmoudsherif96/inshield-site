@@ -2558,8 +2558,10 @@ const SCREENS_JS = String.raw`(function(){
     }
     function cardHTML(o){
       var L=(LOGOS&&LOGOS[o.v])||null;
-      var nm=(BNAMES&&BNAMES[o.v])||{};
-      var latin=nm.en||nm.latin||nm.name||'';
+      /* brand-names.json بيرجع نص واحد لكل ماركة (مش كائن) — لو كائن بناخد
+         منه الحقل، ولو نص بنستخدمه زي ما هو، ولو مفيش بنقع على نص الاختيار. */
+      var nm=(BNAMES&&BNAMES[o.v]);
+      var latin=(typeof nm==='string'?nm:(nm&&(nm.en||nm.latin||nm.name)))||o.n||'';
       var mark=L&&L.file
         ? '<span class="bl'+(L.plate==='dark'?' is-dark':'')+'"><img src="/'+String(L.file).replace(/^\//,'')+'" alt="" loading="lazy" decoding="async"></span>'
         : '<span class="bl is-empty'+(latin?' has-name':'')+'">'+(latin?'<span class="bl-name" dir="ltr">'+esc(latin)+'</span>':'')+'</span>';
