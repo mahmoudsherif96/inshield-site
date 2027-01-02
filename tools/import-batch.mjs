@@ -147,10 +147,14 @@ for (const r of rows) {
     report.interior++;
   }
 
-  if (r.electric) {
+  /* قسم الكهربا: قايمة معرّفات على شكل <brand>/<handle> للموديل نفسه (مش كارت
+     مستقل)، فبنضيف نفس معرّف الموديل اللي فوق. */
+  if (r.electric && !screen) {
     cat.electric = cat.electric || {};
     const list = cat.electric.models = cat.electric.models || [];
-    if (!list.some((m) => m && m.id === id)) list.push({ id, brand: slug(r.brand), name: r.model, trim: r.trim, years });
+    const ref = slug(r.brand) + '/' + id + '-interior-protection-kit';
+    if (list.indexOf(ref) < 0) list.push(ref);
+    cat.electric.count = list.length;
   }
 }
 

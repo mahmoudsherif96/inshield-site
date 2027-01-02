@@ -2,7 +2,7 @@
   "version": 5,
   "updated": "2027-01-02",
   "note": "كروت الشاشات والعدادات. cats: s=شاشة، g=عدادات، s+g=الاتنين، p=بيانو بلاك. image = رسمة فيها قطع الشاشة/العدادات بس (لو الكيت كله شاشات وعدادات ومفيهوش نص ولا واترمارك). لو مفيش: صورة صالون الموديل نفسه + «اسألنا». | نسخة مستقلة: صورة الكارت (image) وصورة الصالون (photo/interior) والرسمة بقت جوه الكارت نفسه.",
-  "count": 843,
+  "count": 883,
   "cards": [
     {
       "handle": "acura-adx-2025-2027-screen",
@@ -22636,6 +22636,1116 @@
       "cats": [
         "s"
       ]
+    },
+    {
+      "handle": "audi-rs4-2022-screen",
+      "brand": "audi",
+      "brandName": "Audi",
+      "model": "Rs4",
+      "modelId": "audi-rs4-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "audi-rs5-four-door-version-2021-screen",
+      "brand": "audi",
+      "brandName": "Audi",
+      "model": "Rs5",
+      "modelId": "audi-rs5-four-door-version-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version"
+    },
+    {
+      "handle": "audi-rs5-two-door-version-2021-screen",
+      "brand": "audi",
+      "brandName": "Audi",
+      "model": "Rs5",
+      "modelId": "audi-rs5-two-door-version-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Two door version"
+    },
+    {
+      "handle": "audi-rs6-2019-screen",
+      "brand": "audi",
+      "brandName": "Audi",
+      "model": "Rs6",
+      "modelId": "audi-rs6-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "audi-rs6-2013-screen",
+      "brand": "audi",
+      "brandName": "Audi",
+      "model": "Rs6",
+      "modelId": "audi-rs6-2013-screen",
+      "years": [
+        [
+          2013,
+          2013
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "audi-s3-2021-screen",
+      "brand": "audi",
+      "brandName": "Audi",
+      "model": "S3",
+      "modelId": "audi-s3-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "audi-s3-2019-screen",
+      "brand": "audi",
+      "brandName": "Audi",
+      "model": "S3",
+      "modelId": "audi-s3-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "audi-s4-2016-screen",
+      "brand": "audi",
+      "brandName": "Audi",
+      "model": "S4",
+      "modelId": "audi-s4-2016-screen",
+      "years": [
+        [
+          2016,
+          2016
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "audi-s5-four-door-version-2025-screen",
+      "brand": "audi",
+      "brandName": "Audi",
+      "model": "S5",
+      "modelId": "audi-s5-four-door-version-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version"
+    },
+    {
+      "handle": "audi-s5-four-door-version-2021-screen",
+      "brand": "audi",
+      "brandName": "Audi",
+      "model": "S5",
+      "modelId": "audi-s5-four-door-version-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version"
+    },
+    {
+      "handle": "audi-s5-two-door-version-2021-screen",
+      "brand": "audi",
+      "brandName": "Audi",
+      "model": "S5",
+      "modelId": "audi-s5-two-door-version-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Two door version"
+    },
+    {
+      "handle": "audi-s5-coupe-2020-screen",
+      "brand": "audi",
+      "brandName": "Audi",
+      "model": "S5",
+      "modelId": "audi-s5-coupe-2020-screen",
+      "years": [
+        [
+          2020,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Coupe"
+    },
+    {
+      "handle": "audi-s5-two-door-version-2020-screen",
+      "brand": "audi",
+      "brandName": "Audi",
+      "model": "S5",
+      "modelId": "audi-s5-two-door-version-2020-screen",
+      "years": [
+        [
+          2020,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Two door version"
+    },
+    {
+      "handle": "audi-s5-four-door-version-2017-screen",
+      "brand": "audi",
+      "brandName": "Audi",
+      "model": "S5",
+      "modelId": "audi-s5-four-door-version-2017-screen",
+      "years": [
+        [
+          2017,
+          2017
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version"
+    },
+    {
+      "handle": "audi-s6-2021-screen",
+      "brand": "audi",
+      "brandName": "Audi",
+      "model": "S6",
+      "modelId": "audi-s6-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "audi-s7-2021-screen",
+      "brand": "audi",
+      "brandName": "Audi",
+      "model": "S7",
+      "modelId": "audi-s7-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "audi-s7-2018-screen",
+      "brand": "audi",
+      "brandName": "Audi",
+      "model": "S7",
+      "modelId": "audi-s7-2018-screen",
+      "years": [
+        [
+          2018,
+          2018
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "bmw-2-series-230i-2025-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "2 Series",
+      "modelId": "bmw-2-series-230i-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "230i"
+    },
+    {
+      "handle": "bmw-2-series-four-door-version-2025-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "2 Series",
+      "modelId": "bmw-2-series-four-door-version-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version"
+    },
+    {
+      "handle": "bmw-2-series-lwb-225l-2025-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "2 Series",
+      "modelId": "bmw-2-series-lwb-225l-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "LWB 225L"
+    },
+    {
+      "handle": "bmw-2-series-two-door-version-2025-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "2 Series",
+      "modelId": "bmw-2-series-two-door-version-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Two door version"
+    },
+    {
+      "handle": "bmw-2-series-two-door-version-2023-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "2 Series",
+      "modelId": "bmw-2-series-two-door-version-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Two door version"
+    },
+    {
+      "handle": "bmw-2-series-two-door-version-2022-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "2 Series",
+      "modelId": "bmw-2-series-two-door-version-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Two door version"
+    },
+    {
+      "handle": "bmw-3-series-i-2025-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "3 Series",
+      "modelId": "bmw-3-series-i-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "i"
+    },
+    {
+      "handle": "bmw-3-series-li-2025-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "3 Series",
+      "modelId": "bmw-3-series-li-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Li"
+    },
+    {
+      "handle": "bmw-3-series-lwb-sport-2025-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "3 Series",
+      "modelId": "bmw-3-series-lwb-sport-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "LWB Sport"
+    },
+    {
+      "handle": "bmw-3-series-3l-2025-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "3 Series",
+      "modelId": "bmw-3-series-3l-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "3L"
+    },
+    {
+      "handle": "bmw-3-series-i-2023-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "3 Series",
+      "modelId": "bmw-3-series-i-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "i"
+    },
+    {
+      "handle": "bmw-3-series-li-2023-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "3 Series",
+      "modelId": "bmw-3-series-li-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Li"
+    },
+    {
+      "handle": "bmw-3-series-m340-4-doors-2023-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "3 Series",
+      "modelId": "bmw-3-series-m340-4-doors-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "M340 4 Doors"
+    },
+    {
+      "handle": "bmw-3-series-i-2020-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "3 Series",
+      "modelId": "bmw-3-series-i-2020-screen",
+      "years": [
+        [
+          2020,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "i"
+    },
+    {
+      "handle": "bmw-3-series-li-2020-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "3 Series",
+      "modelId": "bmw-3-series-li-2020-screen",
+      "years": [
+        [
+          2020,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Li"
+    },
+    {
+      "handle": "bmw-3-series-li-2016-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "3 Series",
+      "modelId": "bmw-3-series-li-2016-screen",
+      "years": [
+        [
+          2016,
+          2016
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Li"
+    },
+    {
+      "handle": "bmw-4-series-two-door-version-2024-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "4 Series",
+      "modelId": "bmw-4-series-two-door-version-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Two door version"
+    },
+    {
+      "handle": "bmw-4-series-four-door-version-2023-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "4 Series",
+      "modelId": "bmw-4-series-four-door-version-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version"
+    },
+    {
+      "handle": "bmw-4-series-two-door-version-2023-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "4 Series",
+      "modelId": "bmw-4-series-two-door-version-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Two door version"
+    },
+    {
+      "handle": "bmw-4-series-2021-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "4 Series",
+      "modelId": "bmw-4-series-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "bmw-4-series-two-door-version-2019-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "4 Series",
+      "modelId": "bmw-4-series-two-door-version-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Two door version"
+    },
+    {
+      "handle": "bmw-4-series-two-door-version-2013-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "4 Series",
+      "modelId": "bmw-4-series-two-door-version-2013-screen",
+      "years": [
+        [
+          2013,
+          2013
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Two door version"
+    },
+    {
+      "handle": "bmw-5-series-lwb-sport-2024-2025-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "5 Series",
+      "modelId": "bmw-5-series-lwb-sport-2024-2025-screen",
+      "years": [
+        [
+          2024,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "LWB Sport"
     }
   ]
 }

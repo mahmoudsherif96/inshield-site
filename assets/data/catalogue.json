@@ -5338,6 +5338,768 @@
      "exteriorNote": "BMW Group PressClub media assets for the new BMW X7, 04/2022 launch of the G07 LCI - the car sold 2023-2027. Blue car, front three-quarter, driving; split headlights and illuminated X7 dash lettering identify the LCI rather than the pre-facelift X7.",
      "plateBandStatus": "band_exact",
      "plateSource": "redrawn for this row (batch B)"
+    },
+    {
+     "id": "bmw-1-series-2019",
+     "name": "1 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 1 Series 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-1-series-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-1-series-5door-2018",
+     "name": "1 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 1 Series 5door 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [
+      "5door"
+     ],
+     "handle": "bmw-1-series-5door-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-1-series-sedan-2018",
+     "name": "1 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 1 Series Sedan 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [
+      "Sedan"
+     ],
+     "handle": "bmw-1-series-sedan-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-1-series-2017",
+     "name": "1 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 1 Series 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-1-series-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-1-series-2006",
+     "name": "1 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 1 Series 2006",
+     "years": [
+      [
+       2006,
+       2006
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-1-series-2006-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-2-series-230i-2025",
+     "name": "2 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 2 Series 230i 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "230i"
+     ],
+     "handle": "bmw-2-series-230i-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-2-series-four-door-version-2025",
+     "name": "2 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 2 Series Four door version 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "Four door version"
+     ],
+     "handle": "bmw-2-series-four-door-version-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-2-series-lwb-225l-2025",
+     "name": "2 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 2 Series LWB 225L 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "LWB 225L"
+     ],
+     "handle": "bmw-2-series-lwb-225l-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-2-series-two-door-version-2025",
+     "name": "2 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 2 Series Two door version 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "Two door version"
+     ],
+     "handle": "bmw-2-series-two-door-version-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-2-series-two-door-version-2023",
+     "name": "2 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 2 Series Two door version 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [
+      "Two door version"
+     ],
+     "handle": "bmw-2-series-two-door-version-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-2-series-two-door-version-2022",
+     "name": "2 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 2 Series Two door version 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "Two door version"
+     ],
+     "handle": "bmw-2-series-two-door-version-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-2-series-touring-2019",
+     "name": "2 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 2 Series Touring 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "Touring"
+     ],
+     "handle": "bmw-2-series-touring-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-2-series-two-door-version-2019",
+     "name": "2 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 2 Series Two door version 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "Two door version"
+     ],
+     "handle": "bmw-2-series-two-door-version-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-2-series-two-door-version-2018",
+     "name": "2 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 2 Series Two door version 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [
+      "Two door version"
+     ],
+     "handle": "bmw-2-series-two-door-version-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-2-series-touring-2016",
+     "name": "2 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 2 Series Touring 2016",
+     "years": [
+      [
+       2016,
+       2016
+      ]
+     ],
+     "trims": [
+      "Touring"
+     ],
+     "handle": "bmw-2-series-touring-2016-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-3-series-i-2025",
+     "name": "3 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 3 Series i 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "i"
+     ],
+     "handle": "bmw-3-series-i-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-3-series-li-2025",
+     "name": "3 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 3 Series Li 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "Li"
+     ],
+     "handle": "bmw-3-series-li-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-3-series-lwb-sport-2025",
+     "name": "3 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 3 Series LWB Sport 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "LWB Sport"
+     ],
+     "handle": "bmw-3-series-lwb-sport-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-3-series-3l-2025",
+     "name": "3 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 3 Series 3L 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "3L"
+     ],
+     "handle": "bmw-3-series-3l-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-3-series-i-2023",
+     "name": "3 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 3 Series i 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [
+      "i"
+     ],
+     "handle": "bmw-3-series-i-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-3-series-li-2023",
+     "name": "3 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 3 Series Li 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [
+      "Li"
+     ],
+     "handle": "bmw-3-series-li-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-3-series-m340-4-doors-2023",
+     "name": "3 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 3 Series M340 4 Doors 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [
+      "M340 4 Doors"
+     ],
+     "handle": "bmw-3-series-m340-4-doors-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-3-series-touring-2022",
+     "name": "3 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 3 Series Touring 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "Touring"
+     ],
+     "handle": "bmw-3-series-touring-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-3-series-i-2020",
+     "name": "3 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 3 Series i 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [
+      "i"
+     ],
+     "handle": "bmw-3-series-i-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-3-series-li-2020",
+     "name": "3 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 3 Series Li 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [
+      "Li"
+     ],
+     "handle": "bmw-3-series-li-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-3-series-li-2016",
+     "name": "3 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 3 Series Li 2016",
+     "years": [
+      [
+       2016,
+       2016
+      ]
+     ],
+     "trims": [
+      "Li"
+     ],
+     "handle": "bmw-3-series-li-2016-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-4-series-two-door-version-2024",
+     "name": "4 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 4 Series Two door version 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "Two door version"
+     ],
+     "handle": "bmw-4-series-two-door-version-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-4-series-four-door-version-2023",
+     "name": "4 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 4 Series Four door version 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [
+      "Four door version"
+     ],
+     "handle": "bmw-4-series-four-door-version-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-4-series-two-door-version-2023",
+     "name": "4 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 4 Series Two door version 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [
+      "Two door version"
+     ],
+     "handle": "bmw-4-series-two-door-version-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-4-series-2021",
+     "name": "4 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 4 Series 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-4-series-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-4-series-four-door-version-2019",
+     "name": "4 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 4 Series Four door version 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "Four door version"
+     ],
+     "handle": "bmw-4-series-four-door-version-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-4-series-two-door-version-2019",
+     "name": "4 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 4 Series Two door version 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "Two door version"
+     ],
+     "handle": "bmw-4-series-two-door-version-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-4-series-four-door-version-2013",
+     "name": "4 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 4 Series Four door version 2013",
+     "years": [
+      [
+       2013,
+       2013
+      ]
+     ],
+     "trims": [
+      "Four door version"
+     ],
+     "handle": "bmw-4-series-four-door-version-2013-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-4-series-two-door-version-2013",
+     "name": "4 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 4 Series Two door version 2013",
+     "years": [
+      [
+       2013,
+       2013
+      ]
+     ],
+     "trims": [
+      "Two door version"
+     ],
+     "handle": "bmw-4-series-two-door-version-2013-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "bmw-5-series-lwb-sport-2024-2025",
+     "name": "5 Series",
+     "ar": "طقم الحماية الداخلية بي إم دبليو 5 Series LWB Sport 2024-2025",
+     "years": [
+      [
+       2024,
+       2025
+      ]
+     ],
+     "trims": [
+      "LWB Sport"
+     ],
+     "handle": "bmw-5-series-lwb-sport-2024-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
     }
    ]
   },
@@ -23215,6 +23977,522 @@
      "exteriorNote": "Audi AG photo detail (audi.com photos, id audi-s8-108007) for the S8 D5 facelift. Blue car on Ingolstadt S-plate IN S 8518, front three-quarter, driving. Row spans 2020-2027; this is the 2022 facelift, the later and longer part of the range.",
      "plateBandStatus": "band_exact",
      "plateSource": "redrawn for this row (batch A)"
+    },
+    {
+     "id": "audi-rs3-2017",
+     "name": "Rs3",
+     "ar": "طقم الحماية الداخلية اودي Rs3 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [],
+     "handle": "audi-rs3-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-rs4-2022",
+     "name": "Rs4",
+     "ar": "طقم الحماية الداخلية اودي Rs4 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [],
+     "handle": "audi-rs4-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-rs4-2017",
+     "name": "Rs4",
+     "ar": "طقم الحماية الداخلية اودي Rs4 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [],
+     "handle": "audi-rs4-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-rs5-four-door-version-2021",
+     "name": "Rs5",
+     "ar": "طقم الحماية الداخلية اودي Rs5 Four door version 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "Four door version"
+     ],
+     "handle": "audi-rs5-four-door-version-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-rs5-two-door-version-2021",
+     "name": "Rs5",
+     "ar": "طقم الحماية الداخلية اودي Rs5 Two door version 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "Two door version"
+     ],
+     "handle": "audi-rs5-two-door-version-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-rs6-2019",
+     "name": "Rs6",
+     "ar": "طقم الحماية الداخلية اودي Rs6 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "audi-rs6-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-rs6-2013",
+     "name": "Rs6",
+     "ar": "طقم الحماية الداخلية اودي Rs6 2013",
+     "years": [
+      [
+       2013,
+       2013
+      ]
+     ],
+     "trims": [],
+     "handle": "audi-rs6-2013-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-s3-2021",
+     "name": "S3",
+     "ar": "طقم الحماية الداخلية اودي S3 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "audi-s3-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-s3-2019",
+     "name": "S3",
+     "ar": "طقم الحماية الداخلية اودي S3 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "audi-s3-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-s3-2017",
+     "name": "S3",
+     "ar": "طقم الحماية الداخلية اودي S3 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [],
+     "handle": "audi-s3-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-s4-2017",
+     "name": "S4",
+     "ar": "طقم الحماية الداخلية اودي S4 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [],
+     "handle": "audi-s4-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-s4-2016",
+     "name": "S4",
+     "ar": "طقم الحماية الداخلية اودي S4 2016",
+     "years": [
+      [
+       2016,
+       2016
+      ]
+     ],
+     "trims": [],
+     "handle": "audi-s4-2016-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-s5-four-door-version-2025",
+     "name": "S5",
+     "ar": "طقم الحماية الداخلية اودي S5 Four door version 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "Four door version"
+     ],
+     "handle": "audi-s5-four-door-version-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-s5-four-door-version-2021",
+     "name": "S5",
+     "ar": "طقم الحماية الداخلية اودي S5 Four door version 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "Four door version"
+     ],
+     "handle": "audi-s5-four-door-version-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-s5-two-door-version-2021",
+     "name": "S5",
+     "ar": "طقم الحماية الداخلية اودي S5 Two door version 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "Two door version"
+     ],
+     "handle": "audi-s5-two-door-version-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-s5-coupe-2020",
+     "name": "S5",
+     "ar": "طقم الحماية الداخلية اودي S5 Coupe 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [
+      "Coupe"
+     ],
+     "handle": "audi-s5-coupe-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-s5-two-door-version-2020",
+     "name": "S5",
+     "ar": "طقم الحماية الداخلية اودي S5 Two door version 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [
+      "Two door version"
+     ],
+     "handle": "audi-s5-two-door-version-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-s5-four-door-version-2017",
+     "name": "S5",
+     "ar": "طقم الحماية الداخلية اودي S5 Four door version 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [
+      "Four door version"
+     ],
+     "handle": "audi-s5-four-door-version-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-s6-2021",
+     "name": "S6",
+     "ar": "طقم الحماية الداخلية اودي S6 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "audi-s6-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-s6-2018",
+     "name": "S6",
+     "ar": "طقم الحماية الداخلية اودي S6 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [],
+     "handle": "audi-s6-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-s6-2016",
+     "name": "S6",
+     "ar": "طقم الحماية الداخلية اودي S6 2016",
+     "years": [
+      [
+       2016,
+       2016
+      ]
+     ],
+     "trims": [],
+     "handle": "audi-s6-2016-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-s7-2021",
+     "name": "S7",
+     "ar": "طقم الحماية الداخلية اودي S7 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "audi-s7-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-s7-2018",
+     "name": "S7",
+     "ar": "طقم الحماية الداخلية اودي S7 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [],
+     "handle": "audi-s7-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-s8-2016",
+     "name": "S8",
+     "ar": "طقم الحماية الداخلية اودي S8 2016",
+     "years": [
+      [
+       2016,
+       2016
+      ]
+     ],
+     "trims": [],
+     "handle": "audi-s8-2016-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
+    },
+    {
+     "id": "audi-tt-2019",
+     "name": "TT",
+     "ar": "طقم الحماية الداخلية اودي TT 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "audi-tt-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b05"
     }
    ]
   },

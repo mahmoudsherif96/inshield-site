@@ -413,11 +413,39 @@
    "gauges"
   ]
  },
+ "audi-rs3-2017": {
+  "file": "audi-rs3-2017.png",
+  "parts": []
+ },
  "audi-rs3-interior-protection-kit-2022-2024": {
   "file": "audi-rs3-interior-protection-kit-2022-2024.png",
   "parts": [
    "screen",
    "gauges"
+  ]
+ },
+ "audi-rs4-2017": {
+  "file": "audi-rs4-2017.png",
+  "parts": []
+ },
+ "audi-rs4-2022": {
+  "file": "audi-rs4-2022.png",
+  "parts": []
+ },
+ "audi-rs4-2022-screen": {
+  "file": "audi-rs4-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "audi-rs5-four-door-version-2021": {
+  "file": "audi-rs5-four-door-version-2021.png",
+  "parts": []
+ },
+ "audi-rs5-four-door-version-2021-screen": {
+  "file": "audi-rs5-four-door-version-2021-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "audi-rs5-interior-protection-kit-2021-2024": {
@@ -436,6 +464,36 @@
    "gauges"
   ]
  },
+ "audi-rs5-two-door-version-2021": {
+  "file": "audi-rs5-two-door-version-2021.png",
+  "parts": []
+ },
+ "audi-rs5-two-door-version-2021-screen": {
+  "file": "audi-rs5-two-door-version-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "audi-rs6-2013": {
+  "file": "audi-rs6-2013.png",
+  "parts": []
+ },
+ "audi-rs6-2013-screen": {
+  "file": "audi-rs6-2013-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "audi-rs6-2019": {
+  "file": "audi-rs6-2019.png",
+  "parts": []
+ },
+ "audi-rs6-2019-screen": {
+  "file": "audi-rs6-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "audi-rs6-interior-protection-kit-2020-2025": {
   "file": "audi-rs6-interior-protection-kit-2020-2025.png",
   "parts": [
@@ -452,12 +510,50 @@
    "gauges"
   ]
  },
+ "audi-s3-2017": {
+  "file": "audi-s3-2017.png",
+  "parts": []
+ },
+ "audi-s3-2019": {
+  "file": "audi-s3-2019.png",
+  "parts": []
+ },
+ "audi-s3-2019-screen": {
+  "file": "audi-s3-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "audi-s3-2021": {
+  "file": "audi-s3-2021.png",
+  "parts": []
+ },
+ "audi-s3-2021-screen": {
+  "file": "audi-s3-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "audi-s3-2022-2025": {
   "file": "audi-s3-2022-2025.png",
   "parts": [
    "screen",
    "gauges"
   ]
+ },
+ "audi-s4-2016": {
+  "file": "audi-s4-2016.png",
+  "parts": []
+ },
+ "audi-s4-2016-screen": {
+  "file": "audi-s4-2016-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "audi-s4-2017": {
+  "file": "audi-s4-2017.png",
+  "parts": []
  },
  "audi-s4-2020-2024": {
   "file": "audi-s4-2020-2024.png",
@@ -474,6 +570,84 @@
    "gauges"
   ]
  },
+ "audi-s5-coupe-2020": {
+  "file": "audi-s5-coupe-2020.png",
+  "parts": []
+ },
+ "audi-s5-coupe-2020-screen": {
+  "file": "audi-s5-coupe-2020-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "audi-s5-four-door-version-2017": {
+  "file": "audi-s5-four-door-version-2017.png",
+  "parts": []
+ },
+ "audi-s5-four-door-version-2017-screen": {
+  "file": "audi-s5-four-door-version-2017-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "audi-s5-four-door-version-2021": {
+  "file": "audi-s5-four-door-version-2021.png",
+  "parts": []
+ },
+ "audi-s5-four-door-version-2021-screen": {
+  "file": "audi-s5-four-door-version-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "audi-s5-four-door-version-2025": {
+  "file": "audi-s5-four-door-version-2025.png",
+  "parts": []
+ },
+ "audi-s5-four-door-version-2025-screen": {
+  "file": "audi-s5-four-door-version-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "audi-s5-two-door-version-2020": {
+  "file": "audi-s5-two-door-version-2020.png",
+  "parts": []
+ },
+ "audi-s5-two-door-version-2020-screen": {
+  "file": "audi-s5-two-door-version-2020-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "audi-s5-two-door-version-2021": {
+  "file": "audi-s5-two-door-version-2021.png",
+  "parts": []
+ },
+ "audi-s5-two-door-version-2021-screen": {
+  "file": "audi-s5-two-door-version-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "audi-s6-2016": {
+  "file": "audi-s6-2016.png",
+  "parts": []
+ },
+ "audi-s6-2018": {
+  "file": "audi-s6-2018.png",
+  "parts": []
+ },
+ "audi-s6-2021": {
+  "file": "audi-s6-2021.png",
+  "parts": []
+ },
+ "audi-s6-2021-screen": {
+  "file": "audi-s6-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "audi-s6-2025": {
   "file": "audi-s6-2025.png",
   "parts": [
@@ -488,12 +662,36 @@
    "gauges"
   ]
  },
+ "audi-s7-2018": {
+  "file": "audi-s7-2018.png",
+  "parts": []
+ },
+ "audi-s7-2018-screen": {
+  "file": "audi-s7-2018-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "audi-s7-2021": {
+  "file": "audi-s7-2021.png",
+  "parts": []
+ },
+ "audi-s7-2021-screen": {
+  "file": "audi-s7-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "audi-s7-2025": {
   "file": "audi-s7-2025.png",
   "parts": [
    "screen",
    "screen"
   ]
+ },
+ "audi-s8-2016": {
+  "file": "audi-s8-2016.png",
+  "parts": []
  },
  "audi-s8-2020-2027": {
   "file": "audi-s8-2020-2027.png",
@@ -548,6 +746,10 @@
    "screen",
    "gauges"
   ]
+ },
+ "audi-tt-2019": {
+  "file": "audi-tt-2019.png",
+  "parts": []
  },
  "avatr-06-2025": {
   "file": "avatr-06-2025.png",
@@ -769,6 +971,18 @@
    "gauges"
   ]
  },
+ "bmw-1-series-2006": {
+  "file": "bmw-1-series-2006.png",
+  "parts": []
+ },
+ "bmw-1-series-2017": {
+  "file": "bmw-1-series-2017.png",
+  "parts": []
+ },
+ "bmw-1-series-2019": {
+  "file": "bmw-1-series-2019.png",
+  "parts": []
+ },
  "bmw-1-series-2020-2024": {
   "file": "bmw-1-series-2020-2024.png",
   "parts": [
@@ -776,6 +990,14 @@
    "ac control",
    "center console"
   ]
+ },
+ "bmw-1-series-5door-2018": {
+  "file": "bmw-1-series-5door-2018.png",
+  "parts": []
+ },
+ "bmw-1-series-sedan-2018": {
+  "file": "bmw-1-series-sedan-2018.png",
+  "parts": []
  },
  "bmw-2-series-2019-2023": {
   "file": "bmw-2-series-2019-2023.png",
@@ -793,6 +1015,82 @@
    "console frame",
    "dashboard trim",
    "door trim"
+  ]
+ },
+ "bmw-2-series-230i-2025": {
+  "file": "bmw-2-series-230i-2025.png",
+  "parts": []
+ },
+ "bmw-2-series-230i-2025-screen": {
+  "file": "bmw-2-series-230i-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-2-series-four-door-version-2025": {
+  "file": "bmw-2-series-four-door-version-2025.png",
+  "parts": []
+ },
+ "bmw-2-series-four-door-version-2025-screen": {
+  "file": "bmw-2-series-four-door-version-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-2-series-lwb-225l-2025": {
+  "file": "bmw-2-series-lwb-225l-2025.png",
+  "parts": []
+ },
+ "bmw-2-series-lwb-225l-2025-screen": {
+  "file": "bmw-2-series-lwb-225l-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-2-series-touring-2016": {
+  "file": "bmw-2-series-touring-2016.png",
+  "parts": []
+ },
+ "bmw-2-series-touring-2019": {
+  "file": "bmw-2-series-touring-2019.png",
+  "parts": []
+ },
+ "bmw-2-series-two-door-version-2018": {
+  "file": "bmw-2-series-two-door-version-2018.png",
+  "parts": []
+ },
+ "bmw-2-series-two-door-version-2019": {
+  "file": "bmw-2-series-two-door-version-2019.png",
+  "parts": []
+ },
+ "bmw-2-series-two-door-version-2022": {
+  "file": "bmw-2-series-two-door-version-2022.png",
+  "parts": []
+ },
+ "bmw-2-series-two-door-version-2022-screen": {
+  "file": "bmw-2-series-two-door-version-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-2-series-two-door-version-2023": {
+  "file": "bmw-2-series-two-door-version-2023.png",
+  "parts": []
+ },
+ "bmw-2-series-two-door-version-2023-screen": {
+  "file": "bmw-2-series-two-door-version-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-2-series-two-door-version-2025": {
+  "file": "bmw-2-series-two-door-version-2025.png",
+  "parts": []
+ },
+ "bmw-2-series-two-door-version-2025-screen": {
+  "file": "bmw-2-series-two-door-version-2025-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "bmw-3-series-2017-2018": {
@@ -817,6 +1115,120 @@
    "gauges"
   ]
  },
+ "bmw-3-series-3l-2025": {
+  "file": "bmw-3-series-3l-2025.png",
+  "parts": []
+ },
+ "bmw-3-series-3l-2025-screen": {
+  "file": "bmw-3-series-3l-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-3-series-i-2020": {
+  "file": "bmw-3-series-i-2020.png",
+  "parts": []
+ },
+ "bmw-3-series-i-2020-screen": {
+  "file": "bmw-3-series-i-2020-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-3-series-i-2023": {
+  "file": "bmw-3-series-i-2023.png",
+  "parts": []
+ },
+ "bmw-3-series-i-2023-screen": {
+  "file": "bmw-3-series-i-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-3-series-i-2025": {
+  "file": "bmw-3-series-i-2025.png",
+  "parts": []
+ },
+ "bmw-3-series-i-2025-screen": {
+  "file": "bmw-3-series-i-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-3-series-li-2016": {
+  "file": "bmw-3-series-li-2016.png",
+  "parts": []
+ },
+ "bmw-3-series-li-2016-screen": {
+  "file": "bmw-3-series-li-2016-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-3-series-li-2020": {
+  "file": "bmw-3-series-li-2020.png",
+  "parts": []
+ },
+ "bmw-3-series-li-2020-screen": {
+  "file": "bmw-3-series-li-2020-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-3-series-li-2023": {
+  "file": "bmw-3-series-li-2023.png",
+  "parts": []
+ },
+ "bmw-3-series-li-2023-screen": {
+  "file": "bmw-3-series-li-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-3-series-li-2025": {
+  "file": "bmw-3-series-li-2025.png",
+  "parts": []
+ },
+ "bmw-3-series-li-2025-screen": {
+  "file": "bmw-3-series-li-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-3-series-lwb-sport-2025": {
+  "file": "bmw-3-series-lwb-sport-2025.png",
+  "parts": []
+ },
+ "bmw-3-series-lwb-sport-2025-screen": {
+  "file": "bmw-3-series-lwb-sport-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-3-series-m340-4-doors-2023": {
+  "file": "bmw-3-series-m340-4-doors-2023.png",
+  "parts": []
+ },
+ "bmw-3-series-m340-4-doors-2023-screen": {
+  "file": "bmw-3-series-m340-4-doors-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-3-series-touring-2022": {
+  "file": "bmw-3-series-touring-2022.png",
+  "parts": []
+ },
+ "bmw-4-series-2021": {
+  "file": "bmw-4-series-2021.png",
+  "parts": []
+ },
+ "bmw-4-series-2021-screen": {
+  "file": "bmw-4-series-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "bmw-4-series-2024-2027": {
   "file": "bmw-4-series-2024-2027.png",
   "parts": [
@@ -824,6 +1236,24 @@
    "center console",
    "dashboard trim",
    "door trim"
+  ]
+ },
+ "bmw-4-series-four-door-version-2013": {
+  "file": "bmw-4-series-four-door-version-2013.png",
+  "parts": []
+ },
+ "bmw-4-series-four-door-version-2019": {
+  "file": "bmw-4-series-four-door-version-2019.png",
+  "parts": []
+ },
+ "bmw-4-series-four-door-version-2023": {
+  "file": "bmw-4-series-four-door-version-2023.png",
+  "parts": []
+ },
+ "bmw-4-series-four-door-version-2023-screen": {
+  "file": "bmw-4-series-four-door-version-2023-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "bmw-4-series-m4-cs-2024-2025": {
@@ -836,11 +1266,61 @@
    "dashboard trim"
   ]
  },
+ "bmw-4-series-two-door-version-2013": {
+  "file": "bmw-4-series-two-door-version-2013.png",
+  "parts": []
+ },
+ "bmw-4-series-two-door-version-2013-screen": {
+  "file": "bmw-4-series-two-door-version-2013-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-4-series-two-door-version-2019": {
+  "file": "bmw-4-series-two-door-version-2019.png",
+  "parts": []
+ },
+ "bmw-4-series-two-door-version-2019-screen": {
+  "file": "bmw-4-series-two-door-version-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-4-series-two-door-version-2023": {
+  "file": "bmw-4-series-two-door-version-2023.png",
+  "parts": []
+ },
+ "bmw-4-series-two-door-version-2023-screen": {
+  "file": "bmw-4-series-two-door-version-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-4-series-two-door-version-2024": {
+  "file": "bmw-4-series-two-door-version-2024.png",
+  "parts": []
+ },
+ "bmw-4-series-two-door-version-2024-screen": {
+  "file": "bmw-4-series-two-door-version-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "bmw-5-series-2024-2027": {
   "file": "bmw-5-series-2024-2027.png",
   "parts": [
    "screen",
    "gauges"
+  ]
+ },
+ "bmw-5-series-lwb-sport-2024-2025": {
+  "file": "bmw-5-series-lwb-sport-2024-2025.png",
+  "parts": []
+ },
+ "bmw-5-series-lwb-sport-2024-2025-screen": {
+  "file": "bmw-5-series-lwb-sport-2024-2025-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "bmw-7-series-2023-2025": {
