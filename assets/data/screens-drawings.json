@@ -909,37 +909,62 @@
  "bmw-m2-2023-2025": {
   "file": "bmw-m2-2023-2025.png",
   "parts": [
-   "screen"
+   "screen",
+   "ac control",
+   "center console",
+   "dashboard trim",
+   "door trim"
   ]
  },
  "bmw-m3-2023-2024": {
   "file": "bmw-m3-2023-2024.png",
   "parts": [
-   "screen"
+   "screen",
+   "ac control",
+   "center console",
+   "dashboard trim",
+   "cabin light",
+   "door trim"
   ]
  },
  "bmw-m3-cs-2023-2024": {
   "file": "bmw-m3-cs-2023-2024.png",
   "parts": [
-   "screen"
+   "screen",
+   "ac control",
+   "center console",
+   "console frame",
+   "dashboard trim",
+   "door trim"
   ]
  },
  "bmw-m4-2021-2024": {
   "file": "bmw-m4-2021-2024.png",
   "parts": [
-   "screen"
+   "screen",
+   "ac control",
+   "center console",
+   "dashboard trim",
+   "cabin light",
+   "door trim"
   ]
  },
  "bmw-m4-2025": {
   "file": "bmw-m4-2025.png",
   "parts": [
-   "screen"
+   "screen",
+   "center console",
+   "dashboard trim"
   ]
  },
  "bmw-m4-cs-2025": {
   "file": "bmw-m4-cs-2025.png",
   "parts": [
-   "screen"
+   "screen",
+   "ac control",
+   "center console",
+   "console frame",
+   "dashboard trim"
   ]
  },
  "bmw-m5-2025": {
