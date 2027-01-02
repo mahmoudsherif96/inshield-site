@@ -1254,7 +1254,10 @@ const REV_CACHE_URL = 'https://inshieldprotection.com/__rev';
 function servePre(body, pre) {
   const ph = new Headers(pre.headers);
   ph.set('content-type', 'text/html; charset=utf-8');
-  ph.set('cache-control', 'public, max-age=0, must-revalidate');
+  /* s-maxage: كلاودفلير بتخدم الصفحة من الكاش ٥ دقايق من غير ما تشغّل الوركر
+     أصلاً — يعني الزيارة المتكررة على نفس الصفحة مش بتتحسب على الحد اليومي.
+     المتصفح لسه بيسأل كل مرة (max-age=0) فالتحديث بيوصل. */
+  ph.set('cache-control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400');
   ph.set('x-edge-cache', 'prerendered');
   ph.set('x-kv-gets', '0');
   return withSecurityHeaders(new Response(body, { status: 200, headers: ph }));
@@ -3913,7 +3916,9 @@ async function serveKit(env, request, path) {
     : ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg'
     : ext === 'mp4' ? 'video/mp4' : ext === 'webm' ? 'video/webm' : 'application/octet-stream';
   return new Response(hit, {
-    headers: { 'content-type': type, 'cache-control': 'public, max-age=300', 'access-control-allow-origin': '*' }
+    /* صور البانل اسمها فيه جزء عشوائي، فمفيش خطر إن نسخة قديمة تفضل معروضة:
+       كاش سنة في المتصفح = مش طلب الوركر ولا قراية تخزين في الزيارة الجاية. */
+    headers: { 'content-type': type, 'cache-control': 'public, max-age=31536000, immutable', 'access-control-allow-origin': '*' }
   });
 }
 
@@ -7466,7 +7471,10 @@ async function notFoundShell(env, request, url) {
 
 const NOT_FOUND_HEADERS = {
   'content-type': 'text/html; charset=utf-8',
-  'cache-control': 'no-store',
+  /* 404 كاش على الحافة ساعة: طلبات البوتات بترجع نفس المسار آلاف المرات،
+     ومن غير كاش كل واحدة بتشغّل الوركر. ساعة كفاية، وأي صفحة جديدة بتظهر
+     بعد كده عادي. */
+  'cache-control': 'public, max-age=300, s-maxage=3600',
   'x-robots-tag': 'noindex'
 };
 
