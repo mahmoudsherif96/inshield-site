@@ -3383,7 +3383,7 @@
     var fb = c.facebook ? '<a class="mc-c" href="' + esc(c.facebook) + '" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>' : '';
     if (!wa && !tel && !fb) return '';
     return '<span class="mc-contacts">' +
-      '<img class="mc-logo" src="' + MARK_SRC + '" alt="" aria-hidden="true">' +
+      '<img class="mc-logo" loading="lazy" decoding="async" src="' + MARK_SRC + '" alt="" aria-hidden="true">' +
       wa + fb + tel + '</span>';
   }
 

@@ -7462,10 +7462,6 @@ a.primary{background:linear-gradient(160deg,var(--green),#2fb45a);color:#04120b;
   <a class="btn" href="/search">الكيتات</a>
   <a class="btn" href="https://wa.me/201147020100">واتساب</a>
   <a class="btn" href="tel:+201147020100">اتصال</a>
-  <div class="en">
-    <strong>Page not found</strong><br>
-    The page you are looking for does not exist. <a href="/" style="color:#95CB73">Go to the homepage</a>.
-  </div>
 </div></body></html>`;
 }
 
