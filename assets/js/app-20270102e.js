@@ -3488,7 +3488,9 @@
        وإلا الكارت بيرجع للصورة الكبيرة وبيتقل. */
     var q = '', base = src, qi = src.indexOf('?');
     if (qi > -1) { q = src.slice(qi); base = src.slice(0, qi); }
-    var m = /^assets\/img\/interiors\/([^\/]+)\.(?:jpe?g|png|webp)$/i.exec(base);
+    /* المسار ممكن ييجي بالشرطة أو من غيرها — من غير التحمل ده الـregex
+       كان بيفشل، والكارت بيفضل على صورة الكابينة الكاملة (jpg). (٢ يناير) */
+    var m = /^\/?assets\/img\/interiors\/([^\/]+)\.(?:jpe?g|png|webp)$/i.exec(base);
     if (!m) return src;
     return '/assets/img/interiors/s/' + m[1] + '.webp' + q;
   }
