@@ -2589,7 +2589,19 @@ const SCREENS_JS = String.raw`(function(){
         '<button type="button" class="sr-all'+(railLetter?'':' is-on')+'" data-letter="">'+(en?'ALL':'كل')+'</button>'+
         letters.map(function(L){ return '<button type="button" class="sr-l'+(railLetter===L?' is-on':'')+'" data-letter="'+L+'">'+L+'</button>'; }).join('');
     }
-    function open(){ pop.hidden=false; btn.setAttribute('aria-expanded','true'); paintRail(); paintList(); }
+    /* على الموبايل البانل شيت من تحت؛ مكانه بيتحسب من الخانة نفسها عشان
+       ما يغطّيش صف الفلاتر ولا زرار الماركة (كان بيبدأ قبل نهاية الخانة
+       بـ٢٨ بكسل على ٣٩٠). (٢ يناير) */
+    function place(){
+      if(window.innerWidth>760){ pop.style.top=''; pop.style.bottom=''; pop.style.maxHeight=''; return; }
+      var r=btn.getBoundingClientRect();
+      var top=Math.round(r.bottom+8);
+      var room=window.innerHeight-top-70;
+      if(room<220){ top=Math.max(8,Math.round(window.innerHeight-220-70)); room=window.innerHeight-top-70; }
+      pop.style.top=top+'px'; pop.style.bottom='auto'; pop.style.maxHeight=room+'px';
+    }
+    function open(){ pop.hidden=false; btn.setAttribute('aria-expanded','true'); place(); paintRail(); paintList(); }
+    window.addEventListener('resize',function(){ if(!pop.hidden) place(); });
     function close(){ pop.hidden=true; btn.setAttribute('aria-expanded','false'); }
     btn.addEventListener('click',function(e){ e.stopPropagation(); pop.hidden?open():close(); });
     pop.addEventListener('click',function(e){
