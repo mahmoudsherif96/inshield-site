@@ -29844,6 +29844,1178 @@
      "interiorKind": "none",
      "pieces": [],
      "batch": "b03"
+    },
+    {
+     "id": "volkswagen-id-unyx-id-unyx-07-pure-2026-2027",
+     "name": "ID-Unyx",
+     "ar": "طقم الحماية الداخلية فولكس فاجن ID-Unyx ID.UNYX 07 Pure 2026-2027",
+     "years": [
+      [
+       2026,
+       2027
+      ]
+     ],
+     "trims": [
+      "ID.UNYX 07 Pure"
+     ],
+     "handle": "volkswagen-id-unyx-id-unyx-07-pure-2026-2027-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-id-unyx-id-unyx-06-2025",
+     "name": "ID-Unyx",
+     "ar": "طقم الحماية الداخلية فولكس فاجن ID-Unyx ID.UNYX 06 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "ID.UNYX 06"
+     ],
+     "handle": "volkswagen-id-unyx-id-unyx-06-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-jetta-gli-2025-2026",
+     "name": "Jetta",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Jetta GLI 2025-2026",
+     "years": [
+      [
+       2025,
+       2026
+      ]
+     ],
+     "trims": [
+      "GLI"
+     ],
+     "handle": "volkswagen-jetta-gli-2025-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-jetta-vs8-2025-2026",
+     "name": "Jetta",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Jetta VS8 2025-2026",
+     "years": [
+      [
+       2025,
+       2026
+      ]
+     ],
+     "trims": [
+      "VS8"
+     ],
+     "handle": "volkswagen-jetta-vs8-2025-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-jetta-vs7-2023",
+     "name": "Jetta",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Jetta VS7 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [
+      "VS7"
+     ],
+     "handle": "volkswagen-jetta-vs7-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-jetta-vs5-2021",
+     "name": "Jetta",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Jetta VS5 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "VS5"
+     ],
+     "handle": "volkswagen-jetta-vs5-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-jetta-2019",
+     "name": "Jetta",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Jetta 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-jetta-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-jetta-2017",
+     "name": "Jetta",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Jetta 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-jetta-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-jetta-2015",
+     "name": "Jetta",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Jetta 2015",
+     "years": [
+      [
+       2015,
+       2015
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-jetta-2015-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-lamando-l-2025-2026",
+     "name": "Lamando",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Lamando L 2025-2026",
+     "years": [
+      [
+       2025,
+       2026
+      ]
+     ],
+     "trims": [
+      "L"
+     ],
+     "handle": "volkswagen-lamando-l-2025-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-lamando-2022",
+     "name": "Lamando",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Lamando 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-lamando-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-lamando-2018",
+     "name": "Lamando",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Lamando 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-lamando-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-lavida-2025-2026",
+     "name": "Lavida",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Lavida 2025-2026",
+     "years": [
+      [
+       2025,
+       2026
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-lavida-2025-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-lavida-2023",
+     "name": "Lavida",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Lavida 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-lavida-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-lavida-2022",
+     "name": "Lavida",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Lavida 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-lavida-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-lavida-2020",
+     "name": "Lavida",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Lavida 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-lavida-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-lavida-deluxe-edition-2018",
+     "name": "Lavida",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Lavida Deluxe Edition 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [
+      "Deluxe Edition"
+     ],
+     "handle": "volkswagen-lavida-deluxe-edition-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-magotan-2018-2019",
+     "name": "Magotan",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Magotan 2018-2019",
+     "years": [
+      [
+       2018,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-magotan-2018-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-magotan-deluxe-edition-2017",
+     "name": "Magotan",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Magotan Deluxe Edition 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [
+      "Deluxe Edition"
+     ],
+     "handle": "volkswagen-magotan-deluxe-edition-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-passat-pro-dragon-2026-2027",
+     "name": "Passat",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Passat Pro Dragon 2026-2027",
+     "years": [
+      [
+       2026,
+       2027
+      ]
+     ],
+     "trims": [
+      "Pro Dragon"
+     ],
+     "handle": "volkswagen-passat-pro-dragon-2026-2027-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-passat-pro-r-line-2026-2027",
+     "name": "Passat",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Passat Pro R Line 2026-2027",
+     "years": [
+      [
+       2026,
+       2027
+      ]
+     ],
+     "trims": [
+      "Pro R Line"
+     ],
+     "handle": "volkswagen-passat-pro-r-line-2026-2027-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-passat-china-pro-china-2025",
+     "name": "Passat",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Passat China Pro China 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "China Pro China"
+     ],
+     "handle": "volkswagen-passat-china-pro-china-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-passat-pro-dragon-2025",
+     "name": "Passat",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Passat Pro Dragon 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "Pro Dragon"
+     ],
+     "handle": "volkswagen-passat-pro-dragon-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-passat-pro-luxury-2025",
+     "name": "Passat",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Passat Pro Luxury 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "Pro Luxury"
+     ],
+     "handle": "volkswagen-passat-pro-luxury-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-passat-china-2022",
+     "name": "Passat",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Passat China 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "China"
+     ],
+     "handle": "volkswagen-passat-china-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-passat-china-2020",
+     "name": "Passat",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Passat China 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [
+      "China"
+     ],
+     "handle": "volkswagen-passat-china-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-passat-china-2019",
+     "name": "Passat",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Passat China 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "China"
+     ],
+     "handle": "volkswagen-passat-china-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-passat-2019",
+     "name": "Passat",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Passat 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-passat-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-passat-2018",
+     "name": "Passat",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Passat 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-passat-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-passat-china-2017",
+     "name": "Passat",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Passat China 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [
+      "China"
+     ],
+     "handle": "volkswagen-passat-china-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-passat-2017",
+     "name": "Passat",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Passat 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-passat-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-passat-china-2012",
+     "name": "Passat",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Passat China 2012",
+     "years": [
+      [
+       2012,
+       2012
+      ]
+     ],
+     "trims": [
+      "China"
+     ],
+     "handle": "volkswagen-passat-china-2012-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-phideon-2021",
+     "name": "Phideon",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Phideon 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-phideon-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-phideon-2017",
+     "name": "Phideon",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Phideon 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-phideon-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-polo-2023",
+     "name": "Polo",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Polo 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-polo-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-sagitar-s-2026-2027",
+     "name": "Sagitar",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Sagitar S 2026-2027",
+     "years": [
+      [
+       2026,
+       2027
+      ]
+     ],
+     "trims": [
+      "S"
+     ],
+     "handle": "volkswagen-sagitar-s-2026-2027-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-sagitar-l-2026",
+     "name": "Sagitar",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Sagitar L 2026",
+     "years": [
+      [
+       2026,
+       2026
+      ]
+     ],
+     "trims": [
+      "L"
+     ],
+     "handle": "volkswagen-sagitar-l-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-sagitar-2023",
+     "name": "Sagitar",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Sagitar 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-sagitar-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-sagitar-2020",
+     "name": "Sagitar",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Sagitar 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-sagitar-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-sagitar-2019",
+     "name": "Sagitar",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Sagitar 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-sagitar-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-sagitar-premium-edition-2019",
+     "name": "Sagitar",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Sagitar Premium Edition 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "Premium Edition"
+     ],
+     "handle": "volkswagen-sagitar-premium-edition-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-sagitar-2017-2018",
+     "name": "Sagitar",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Sagitar 2017-2018",
+     "years": [
+      [
+       2017,
+       2018
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-sagitar-2017-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-sharan-2018",
+     "name": "Sharan",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Sharan 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-sharan-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-sharan-2012",
+     "name": "Sharan",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Sharan 2012",
+     "years": [
+      [
+       2012,
+       2012
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-sharan-2012-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-t-cross-r-line-2024",
+     "name": "T-Cross",
+     "ar": "طقم الحماية الداخلية فولكس فاجن T-Cross R Line 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "R Line"
+     ],
+     "handle": "volkswagen-t-cross-r-line-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-t-cross-2023",
+     "name": "T-Cross",
+     "ar": "طقم الحماية الداخلية فولكس فاجن T-Cross 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-t-cross-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-t-roc-deluxe-edition-base-comfort-2019",
+     "name": "T-Roc",
+     "ar": "طقم الحماية الداخلية فولكس فاجن T-Roc Deluxe Edition, Base, Comfort 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "Deluxe Edition, Base, Comfort"
+     ],
+     "handle": "volkswagen-t-roc-deluxe-edition-base-comfort-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-tacqua-2023",
+     "name": "Tacqua",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Tacqua 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-tacqua-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-talagon-2026",
+     "name": "Talagon",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Talagon 2026",
+     "years": [
+      [
+       2026,
+       2026
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-talagon-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-talagon-2021-2025",
+     "name": "Talagon",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Talagon 2021-2025",
+     "years": [
+      [
+       2021,
+       2025
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-talagon-2021-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-tavendor-2026",
+     "name": "Tavendor",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Tavendor 2026",
+     "years": [
+      [
+       2026,
+       2026
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-tavendor-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-tavendor-2023",
+     "name": "Tavendor",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Tavendor 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-tavendor-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-tavendor-2022",
+     "name": "Tavendor",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Tavendor 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-tavendor-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-tayron-euro-2026",
+     "name": "Tayron",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Tayron Euro 2026",
+     "years": [
+      [
+       2026,
+       2026
+      ]
+     ],
+     "trims": [
+      "Euro"
+     ],
+     "handle": "volkswagen-tayron-euro-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-tayron-l-2025",
+     "name": "Tayron",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Tayron L 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "L"
+     ],
+     "handle": "volkswagen-tayron-l-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
+    },
+    {
+     "id": "volkswagen-tayron-2023",
+     "name": "Tayron",
+     "ar": "طقم الحماية الداخلية فولكس فاجن Tayron 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "volkswagen-tayron-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b04"
     }
    ]
   },
