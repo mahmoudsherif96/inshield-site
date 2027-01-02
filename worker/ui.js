@@ -849,6 +849,8 @@ function startEdit(i){
   document.getElementById('senh').value=x.enH||'';
   document.getElementById('sarcta').value=x.arCta;
   document.getElementById('sencta').value=x.enCta||'';
+  var sa=document.getElementById('salt');if(sa)sa.value=x.alt||'';
+
   document.getElementById('sformtitle').textContent='تعديل شريحة';
   document.getElementById('saddbtn').textContent='احفظ التعديل';
   document.getElementById('scancel').hidden=false;
@@ -956,7 +958,10 @@ function slideFromForm(){
     id:prev?prev.id:('s'+Date.now().toString(36)),
     kind:kind,
     img:SL.imgM,imgD:(kind==='plain'?'':SL.imgD),
-    alt:(prev&&prev.alt)?prev.alt:'',
+    /* نص الصورة البديل: من الفورم. لو الفورم مالوش الخانة (نسخة قديمة من
+       البانل) بنرجع للي كان محفوظ، عشان تعديل عنوان ما يمسحش الـalt. */
+    alt:(document.getElementById('salt')?document.getElementById('salt').value.trim():((prev&&prev.alt)||'')),
+
     w:SL.wM||1080,h:SL.hM||1920,
     href:document.getElementById('shref').value.trim(),
     arH:arh,
@@ -2943,7 +2948,7 @@ function permLabel(id){
   for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i].ar;
   return id;
 }
-var AREA_LABEL={catalogdb:'الكتالوج والباقات',bookings:'الحجوزات والمواعيد',zina:'شكل الموقع',prices:'الأسعار',stock:'المخزون',bookform:'خانات فورم الحجز',orders:'الطلبات',stats:'أرقام الموقع',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الصالون',gallery:'سابقة الأعمال',slides:'الشرائح اللي بتتقلب',banners:'الإعلانات في الصفحات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'كلام الموقع',texts2:'كلام الصفحات',warranty:'الضمان',seo:'ظهور الموقع في جوجل',users:'الناس اللي بتدخل البانل',settings:'أقسام الموقع',index:'فهرس الموقع',system:'إعدادات متقدمة',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'تليفونات ولينكات التواصل',chrome:'القائمة وروابط الفوتر',notlisted:'فورم «العربية مش موجودة»',popup:'بوب أب الخصم',occasions:'الزينة — المناسبات',beforeafter:'قبل/بعد',shape:'شكل الموقع',shipping:'محافظات الشحن',install:'مناطق التركيب'};
+var AREA_LABEL={catalogdb:'الكتالوج والباقات',bookings:'الحجوزات والمواعيد',zina:'شكل الموقع',prices:'الأسعار',stock:'المخزون',bookform:'خانات فورم الحجز',orders:'الطلبات',stats:'أرقام الموقع',cars:'الكتالوج',brands:'الماركات',pieces:'قطع الكيت',photos:'صور الصالون',gallery:'سابقة الأعمال',slides:'الشرائح اللي بتتقلب',banners:'الإعلانات في الصفحات',reviews:'التقييمات',faq:'الأسئلة الشائعة',texts:'كلام الموقع',texts2:'كلام الصفحات',warranty:'الضمان',seo:'ظهور الموقع في جوجل',users:'الناس اللي بتدخل البانل',settings:'أقسام الموقع',index:'فهرس الموقع',system:'إعدادات متقدمة',home:'الصفحة الرئيسية',featured:'الأكثر مبيعاً',theme:'الألوان',fonts:'الخطوط',sitedata:'تليفونات ولينكات التواصل',chrome:'القائمة وروابط الفوتر',notlisted:'فورم «العربية مش موجودة»',popup:'بوب أب الخصم',occasions:'الزينة — المناسبات',beforeafter:'قبل/بعد',screens:'قسم الشاشات والعدادات',shape:'شكل الموقع',shipping:'محافظات الشحن',install:'مناطق التركيب'};
 
 /* صفحة الأرقام: نداء واحد بيجيب كل حاجة، وكل رقم بيتحط في مكانه. */
 var NUMBERS_LOADED=false;
@@ -3547,10 +3552,108 @@ document.getElementById('basave').addEventListener('click',async function(){
   loadBa();
 });
 
+/* ---------- قسم الشاشات والعدادات ---------- */
+var SC={items:[],counts:null,q:'',target:''};
+async function loadScreensAdmin(){
+  var l=document.getElementById('sclist');
+  var j;try{j=await api('screens');}catch(e){j=null;}
+  if(!j||!j.ok){if(l)l.innerHTML='<p class="muted">مش قادر أقرا قسم الشاشات دلوقتي</p>';return;}
+  SC.items=j.items||[];SC.counts=j.counts||null;
+  paintScreens();
+}
+function scPaintNum(){
+  var n=document.getElementById('scnum');if(!n||!SC.counts)return;
+  n.textContent=SC.counts.total+' موديل — '+SC.counts.withDraw+' عندهم رسمة، '+SC.counts.withoutDraw+' من غيرها'+(SC.counts.hidden?(' — '+SC.counts.hidden+' مخفي'):'');
+}
+function paintScreens(){
+  scPaintNum();
+  var l=document.getElementById('sclist');if(!l)return;
+  var q=String((document.getElementById('scq')||{}).value||'').trim().toLowerCase();
+  var rows=SC.items.filter(function(x){
+    if(!q)return true;
+    return ((x.brandName||'')+' '+(x.brand||'')+' '+(x.model||'')+' '+x.modelId).toLowerCase().indexOf(q)>-1;
+  });
+  if(!rows.length){l.innerHTML='<p class="muted">مفيش نتايج.</p>';return;}
+  var cap=120, shown=rows.slice(0,cap);
+  l.innerHTML=shown.map(function(x,i){
+    var thumb=x.drawing?'<img src="'+h(x.drawing)+'" alt="" style="width:64px;height:44px;object-fit:contain;background:#0d1a15;border-radius:6px">':'<span class="muted" style="display:inline-block;width:64px;text-align:center;font-size:11px">مفيش رسمة</span>';
+    var srcTxt=x.source==='panel'?'رسمة من اللوحة':(x.source==='repo'?'رسمة الريبو':'');
+    return '<div class="srow" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line2)">'+
+      '<div style="display:flex;gap:10px;align-items:center;min-width:0">'+thumb+
+      '<div style="min-width:0"><b style="display:block">'+h((x.brandName||'')+' '+(x.model||''))+'</b>'+
+      '<span class="muted" style="font-size:12px">'+h(x.years||'')+(srcTxt?(' · '+h(srcTxt)):'')+(x.hidden?' · مخفي':'')+'</span></div></div>'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
+      '<button class="ghost" data-scup="'+i+'" type="button">ارفع رسمة</button>'+
+      (x.source==='panel'?'<button class="ghost" data-scrm="'+i+'" type="button">رجّع رسمة الريبو</button>':'')+
+      '<button class="ghost" data-sctog="'+i+'" type="button">'+(x.hidden?'رجّعه':'اخفيه')+'</button>'+
+      '</div></div>';
+  }).join('')+(rows.length>cap?'<p class="muted">بيبان أول '+cap+' من '+rows.length+' — ضيّق البحث.</p>':'');
+  [].forEach.call(l.querySelectorAll('[data-scup]'),function(b){b.addEventListener('click',function(){
+    SC.target=rows[+b.getAttribute('data-scup')].modelId;
+    document.getElementById('scrowfile').value='';
+    document.getElementById('scrowfile').click();
+  });});
+  [].forEach.call(l.querySelectorAll('[data-scrm]'),function(b){b.addEventListener('click',async function(){
+    var x=rows[+b.getAttribute('data-scrm')];if(!x)return;
+    var j;try{j=await api('screens/draw/remove',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({modelId:x.modelId})});}catch(e){j=null;}
+    if(!j||!j.ok){toast((j&&j.error)||'مش عارف أرجّع رسمة الريبو');return;}
+    toast('رجعت رسمة الريبو');loadScreensAdmin();
+  });});
+  [].forEach.call(l.querySelectorAll('[data-sctog]'),function(b){b.addEventListener('click',async function(){
+    var x=rows[+b.getAttribute('data-sctog')];if(!x)return;
+    var j;try{j=await api('screens/hide',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({modelId:x.modelId,hidden:!x.hidden})});}catch(e){j=null;}
+    if(!j||!j.ok){toast((j&&j.error)||'مش عارف أغيّر الحالة');return;}
+    loadScreensAdmin();
+  });});
+}
+async function scUploadOne(f){
+  var r=await fetch('/api/admin/upload?dest=screens',{method:'POST',headers:{'x-inshield':'1','content-type':f.type||'image/png'},body:f});
+  var j=await r.json();
+  if(!j||!j.ok)throw new Error((j&&j.error)||'الرفع فشل');
+  return j.file;
+}
+document.getElementById('scdrop').addEventListener('click',function(){document.getElementById('scfiles').click();});
+document.getElementById('scfiles').addEventListener('change',async function(){
+  var files=[].slice.call(this.files||[]);
+  if(!files.length)return;
+  var busy=document.getElementById('scbusy'),err=document.getElementById('scerr'),imp=document.getElementById('scimp');
+  err.textContent='';imp.innerHTML='';
+  var payload=[];
+  for(var i=0;i<files.length;i++){
+    busy.textContent='برفع '+(i+1)+' من '+files.length+'…';
+    try{var file=await scUploadOne(files[i]);payload.push({name:files[i].name,file:file});}
+    catch(e){err.textContent='الصورة '+(files[i].name||'')+': '+((e&&e.message)||'الرفع فشل');}
+  }
+  busy.textContent='بستورد…';
+  var j;try{j=await api('screens/import',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({files:payload})});}catch(e){j=null;}
+  busy.textContent='';
+  if(!j||!j.ok){err.textContent=(j&&j.error)||'الاستيراد فشل';return;}
+  var okN=(j.saved||[]).length,badN=(j.skipped||[]).length;
+  imp.innerHTML='<p class="muted" style="margin:8px 0 0">اتحفظ '+okN+' رسمة'+(badN?(', و'+badN+' ملف ما اتطابقش مع أي موديل:'):'.')+'</p>'+
+    (badN?'<ul class="muted" style="margin:4px 0 0;font-size:12.5px">'+j.skipped.slice(0,12).map(function(s){return '<li>'+h(s.name)+' — '+h(s.why)+'</li>';}).join('')+'</ul>':'');
+  this.value='';
+  loadScreensAdmin();
+});
+document.getElementById('scrowfile').addEventListener('change',async function(){
+  var f=this.files&&this.files[0];if(!f||!SC.target)return;
+  var busy=document.getElementById('scbusy'),err=document.getElementById('scerr');
+  err.textContent='';busy.textContent='برفع الرسمة…';
+  var file=null;
+  try{file=await scUploadOne(f);}catch(e){busy.textContent='';err.textContent=(e&&e.message)||'الرفع فشل';return;}
+  var j;try{j=await api('screens/draw',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({modelId:SC.target,file:file})});}catch(e){j=null;}
+  busy.textContent='';
+  if(!j||!j.ok){err.textContent=(j&&j.error)||'الحفظ فشل';return;}
+  toast('الرسمة اترفعت — انشر عشان تظهر');
+  SC.target='';
+  loadScreensAdmin();
+});
+document.getElementById('scq').addEventListener('input',paintScreens);
+
 function showArea(id){
   if(id==='numbers'||id==='stats')loadNumbers();
   if(id==='banners')loadBanners();
   if(id==='beforeafter')loadBa();
+  if(id==='screens')loadScreensAdmin();
   if(id==='sections')loadSections();
   if(id==='pagetext'&&!PT.loaded)loadPageText('privacy');
   if(id==='cars'){loadPrices();loadCatalogue();}
@@ -3577,7 +3680,7 @@ var ROOMS=[
   {id:'stock',name:'المخزون',desc:'مخزون الرولات: الطول اللي جه، اللي اتصرف، والباقي',areas:['stock']},
   {id:'cars',name:'العربيات والأسعار',desc:'الكتالوج والأسعار والماركات وقطع الكيت وصور الصالون، والباقات والكوبونات، واستيراد CSV',areas:['cars','catalogdb','prices','notlisted','brands','pieces','photos']},
   {id:'site',name:'كلام الموقع وصفحاته',desc:'أقسام الموقع، وكلام كل صفحة، والقائمة اللي فوق، وروابط الفوتر، وتليفونات ولينكات التواصل، وبوب أب الخصم',areas:['settings','texts','texts2','chrome','sitedata','home','index']},
-  {id:'media',name:'الصور والشرائح',desc:'الشرائح اللي بتتقلب، والإعلانات، وسابقة الأعمال، والتقييمات',areas:['slides','banners','beforeafter','gallery','reviews','faq','featured']},
+  {id:'media',name:'الصور والشرائح',desc:'الشرائح اللي بتتقلب، والإعلانات، وسابقة الأعمال، والتقييمات',areas:['slides','banners','beforeafter','screens','gallery','reviews','faq','featured']},
   {id:'look',name:'شكل الموقع',desc:'الألوان والخطوط والمسافات واستدارة الكروت وأحجام الخط',areas:['zina']},
   {id:'occ',name:'الزينة والمناسبات',desc:'تزين الموقع لمناسبة بتاريخها، وبوب أب الخصم',areas:['occasions','popup']},
   {id:'ship',name:'الشحن والتركيب',desc:'محافظات الشحن، ومناطق التركيب عند البيت',areas:['shipping','install']},
@@ -5073,6 +5176,9 @@ border-radius:12px;padding:10px;background:var(--panel)}
         <div><label for="senh">العنوان بالإنجليزي</label><input id="senh" dir="ltr" maxlength="120"></div>
       </div>
       <div class="row g2">
+        <div><label for="salt">نص بديل للصورة (alt)</label><input id="salt" maxlength="160" placeholder="وصف قصير للصورة — بيقراه البحث وقارئ الشاشة"></div>
+      </div>
+      <div class="row g2">
         <div><label for="sarcta">نص الزرار بالعربي</label><input id="sarcta" maxlength="60"></div>
         <div><label for="sencta">نص الزرار بالإنجليزي</label><input id="sencta" dir="ltr" maxlength="60"></div>
       </div>
@@ -5306,6 +5412,21 @@ border-radius:12px;padding:10px;background:var(--panel)}
       </div>
       <p class="err" id="baerr"></p>
       <div class="list" id="balist" style="margin-top:14px"></div>
+    </section>
+  </div>
+  <div class="area" data-area="screens">
+    <section class="card" data-perm="screens.edit,screens.publish">
+      <h2>قسم الشاشات والعدادات</h2>
+      <p class="muted" style="margin:0 0 10px">القسم فيه <b id="scnum">—</b>. من هنا ترفع رسمة لموديل، تستورد صور كتير مرة واحدة (اسم الملف = اسم الموديل، زي <span dir="ltr">acura-adx-2025-2027.png</span>)، أو تخفي موديل من القسم. الرسمة اللي ترفعها هنا بترجّح على رسمة الريبو، وإخفاء موديل بيشيل كارتّه وصفحته.</p>
+      <div class="row g2">
+        <div><label>استيراد بالجملة</label><div class="drop2" id="scdrop">دوس واختار صور الرسمات (تقدر تختار كتير مرة واحدة)<input id="scfiles" type="file" accept="image/*" multiple hidden></div></div>
+        <div><label for="scq">بحث</label><input id="scq" placeholder="ماركة أو موديل"></div>
+      </div>
+      <div class="muted" id="scbusy" style="margin-top:8px"></div>
+      <div id="scimp"></div>
+      <p class="err" id="scerr"></p>
+      <div class="list" id="sclist" style="margin-top:14px"></div>
+      <input id="scrowfile" type="file" accept="image/*" hidden>
     </section>
   </div>
   <div class="area" data-area="system">
@@ -6499,6 +6620,7 @@ export const PARTS_JS = String.raw`(function(){
     {id:'sections',label:'الأقسام',area:'settings',path:'/',pub:'sections/publish'},
     {id:'banners',label:'البانرات',area:'banners',path:'/',pub:'banners/publish'},
     {id:'beforeafter',label:'قبل/بعد',area:'beforeafter',path:'/material',pub:'beforeafter/publish'},
+    {id:'screens',label:'قسم الشاشات والعدادات',area:'screens',path:'/screens',pub:'screens/publish'},
     {id:'seo',label:'السيو (عناوين وأوصاف الصفحات)',area:'seo',path:'/',pub:'seo/publish'},
     {id:'cars',label:'الكتالوج والموديلات',area:'cars',path:'/models',pub:''},
     {id:'shipping',label:'محافظات الشحن',area:'shipping',path:'/book',pub:'shipping/publish'},
@@ -6578,7 +6700,7 @@ export const PARTS_JS = String.raw`(function(){
      قبل كده كان في ٣ شاشات بس، والزرار كان مدفون تحت الفورم في الباقي. */
   var BARS=[['slides','slides','/'],['faq','faq','/#faq'],['gallery','gallery','/work'],['brands','brands','/brands'],
     ['reviews','reviews','/#reviews'],['featured','featured','/electric'],
-    ['texts','texts','/'],['sitedata','sitedata','/'],['settings','sections','/'],['banners','banners','/'],['beforeafter','beforeafter','/material'],['seo','seo','/'],['prices','prices','/models'],['shipping','shipping','/book'],['install','install','/book'],['chrome','chrome','/'],['notlisted','notlisted','/search'],['popup','popup','/'],['occasions','occasions','/']];
+    ['texts','texts','/'],['sitedata','sitedata','/'],['settings','sections','/'],['banners','banners','/'],['beforeafter','beforeafter','/material'],['screens','screens','/screens'],['seo','seo','/'],['prices','prices','/models'],['shipping','shipping','/book'],['install','install','/book'],['chrome','chrome','/'],['notlisted','notlisted','/search'],['popup','popup','/'],['occasions','occasions','/']];
   BARS.forEach(function(b){
     var area=document.querySelector('.area[data-area="'+b[0]+'"]');
     if(!area)return;

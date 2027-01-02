@@ -34,6 +34,7 @@ import { FONT_FAMILIES, FONT_WEIGHTS, FONT_LINES, FONT_SCALE_MIN, FONT_SCALE_MAX
 import { GUIDES, GUIDE_PATHS } from './guides.js';
 import { commitFiles, ghHeaders } from './commit.js';
 import { BA_SERVICES, baClean, injectBeforeAfter } from './beforeafter.js';
+import { screensClean, screensList, screensCounts, applyOverlay, drawingFor, modelIdFromName, SCREENS_PARTS } from './screens.js';
 import { withTexts, textsApi, readTextPreview } from './texts.js';
 import { pagesApi, rootInner as pgRootInner, PAGE_DEFS, pageMetaOverrides, readImageOverrides, guideMapFor } from './pages.js';
 import { siteApi, withSiteData, readSiteLive } from './sitedata.js';
@@ -153,6 +154,8 @@ export const PERMS = [
   { id: 'banners.publish', ar: 'نشر البانرات', desc: 'ينشر البانرات على الموقع، والمفتاح الواحد اللي بيطفي كل البانرات مرة واحدة.', ownerOnly: true },
   { id: 'beforeafter.edit', ar: 'قبل/بعد', desc: 'يرفع صور قبل وبعد لنفس العربية، ويربطها بصفحة العربية أو بصفحة الفيلم، ويكتب الكابشن بالعربي والإنجليزي.' },
   { id: 'beforeafter.publish', ar: 'نشر قبل/بعد', desc: 'ينشر صور قبل/بعد على الموقع، ويشيل أي واحدة منها.', ownerOnly: true },
+  { id: 'screens.edit', ar: 'قسم الشاشات والعدادات', desc: 'يرفع رسمة لموديل، ويخفي موديل من القسم، ويستورد صور كتير مرة واحدة.' },
+  { id: 'screens.publish', ar: 'نشر قسم الشاشات', desc: 'ينشر تعديلات قسم الشاشات على الموقع.', ownerOnly: true },
   { id: 'cars.add', ar: 'إضافة عربية أو ماركة', desc: 'يضيف عربية جديدة أو ماركة جديدة، وتفضل مسودة لحد ما حد ينشرها.' },
   { id: 'cars.edit', ar: 'تعديل بيانات عربية أو ماركة', desc: 'يغيّر اسم عربية موجودة أو ماركة موجودة، وعنوانها وسنينها وفئاتها.' },
   { id: 'cars.remove', ar: 'شيل عربية أو ماركة', desc: 'يشيل عربية أو ماركة من الموقع. الشيل بيفضل في المسودة الأول، والرجوع عنه دوسة واحدة.' },
@@ -212,7 +215,7 @@ export const ROUTE_PERMS = {
   'POST brands/add': ['cars.add'],
   'POST models/delete': ['cars.remove'],
   'POST models': ['cars.add'],
-  'POST upload': ['cars.add', 'cars.media', 'cars.pieces', 'slider.edit', 'gallery.edit', 'brands.edit', 'theme.edit', 'beforeafter.edit'],
+  'POST upload': ['cars.add', 'cars.media', 'cars.pieces', 'slider.edit', 'gallery.edit', 'brands.edit', 'theme.edit', 'beforeafter.edit', 'screens.edit'],
   'GET logo': ['theme.edit', 'theme.publish'],
   'POST logo': ['theme.edit'],
   'POST logo/reset': ['theme.edit'],
@@ -280,7 +283,7 @@ export const ROUTE_PERMS = {
   'POST texts/preview': ['texts.edit'],
   'POST texts/discard': ['texts.edit'],
   /* معاينة قبل النشر: توكن مؤقت بيعرض المسودة لصاحب الموقع بس */
-  'POST preview/mint': ['slides.edit', 'faq.edit', 'gallery.edit', 'brands.edit', 'reviews.edit', 'featured.edit', 'theme.edit', 'fonts.edit', 'sections.edit', 'banners.edit', 'seo.edit', 'beforeafter.edit'],
+  'POST preview/mint': ['slides.edit', 'faq.edit', 'gallery.edit', 'brands.edit', 'reviews.edit', 'featured.edit', 'theme.edit', 'fonts.edit', 'sections.edit', 'banners.edit', 'seo.edit', 'beforeafter.edit', 'screens.edit'],
   /* شاشة أجزاء الموقع: حالة كل جزء (فيه مسودة ولا لأ) */
   'GET parts': [],
   /* بيانات الموقع: الأرقام والروابط واللوجو */
@@ -356,6 +359,13 @@ export const ROUTE_PERMS = {
   'POST beforeafter/delete': ['beforeafter.edit'],
   'POST beforeafter/publish': ['beforeafter.publish'],
   'POST beforeafter/discard': ['beforeafter.edit'],
+  'GET screens': ['screens.edit', 'screens.publish'],
+  'POST screens/draw': ['screens.edit'],
+  'POST screens/draw/remove': ['screens.edit'],
+  'POST screens/hide': ['screens.edit'],
+  'POST screens/import': ['screens.edit'],
+  'POST screens/publish': ['screens.publish'],
+  'POST screens/discard': ['screens.edit'],
   'GET sheet': ['cars.pieces', 'cars.edit'],
   'POST sheet': ['cars.pieces', 'cars.edit'],
   'GET gallery': ['gallery.edit', 'gallery.publish'],
@@ -1871,6 +1881,10 @@ async function partPublishDoc(env, part, doc) {
   return doc;
 }
 
+async function readScreensOver(env) {
+  try { return screensClean(await kvJson(env, 'screens:v1')); }
+  catch (e) { return screensClean(null); }
+}
 async function readBeforeAfter(env) {
   try { const d = await kvJson(env, 'beforeafter:v1'); return d && Array.isArray(d.items) ? d : { version: 1, items: [] }; }
   catch (e) { return { version: 1, items: [] }; }
@@ -3941,7 +3955,9 @@ async function defaultPageInner(env, request, key) {
       const jr = await env.ASSETS.fetch(new Request(new URL('/assets/data/screen-cards.json', request.url).toString()));
       if (jr.ok) doc = await jr.json();
     } catch (e) { doc = { cards: [] }; }
-    /* القسم مستقل: صورة الكارت من الكارت نفسه، مفيش قراءة من الكتالوج. */
+    /* القسم مستقل: صورة الكارت من الكارت نفسه، مفيش قراءة من الكتالوج.
+       تعديلات اللوحة (إخفاء موديل) بتتطبق هنا كمان. */
+    doc = applyOverlay(doc, await readScreensOver(env));
     return screensBody(doc, false, cardArtFn(doc));
   }
   if (key === 'material' || key === 'credits') {
@@ -4393,14 +4409,14 @@ async function apiInner(request, env, url, ctx) {
       if (!(ext === 'webm' ? okWebm : okMp4)) return jsonResp({ ok: false, error: 'ملف الفيديو مش صالح' }, 415);
     } else if (!(okPng || okJpg || okWebp || okSvg)) return jsonResp({ ok: false, error: 'الملف مش صورة صالحة' }, 415);
     const destParam = url.searchParams.get('dest');
-    const dest = destParam === 'hero' ? 'hero' : destParam === 'gallery' ? 'gallery' : destParam === 'interior' ? 'interior' : destParam === 'brand' ? 'brand' : destParam === 'banner' ? 'banner' : 'pages';
+    const dest = destParam === 'hero' ? 'hero' : destParam === 'gallery' ? 'gallery' : destParam === 'interior' ? 'interior' : destParam === 'brand' ? 'brand' : destParam === 'banner' ? 'banner' : destParam === 'screens' ? 'screens' : 'pages';
     const stamp = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
     const file = (toR2 ? 'v-' : 'admin-') + stamp + '.' + ext;
     await env.CATALOGUE_KV.put('img:' + file, buf);
     return jsonResp({
       ok: true, file: file, bytes: buf.byteLength, storage: toR2 ? 'r2' : 'kv',
-      url: dest === 'hero' ? '/assets/img/hero/' + file : dest === 'gallery' ? '/assets/media/' + file : dest === 'interior' ? '/assets/img/interiors/' + file : dest === 'brand' ? '/assets/img/brands/' + file : dest === 'banner' ? '/assets/img/banners/' + file : '/assets/img/drawings/' + file,
-      path: dest === 'hero' ? 'assets/img/hero/' + file : dest === 'gallery' ? 'assets/media/' + file : dest === 'interior' ? 'assets/img/interiors/' + file : dest === 'brand' ? 'assets/img/brands/' + file : dest === 'banner' ? 'assets/img/banners/' + file : 'assets/img/drawings/' + file
+      url: dest === 'hero' ? '/assets/img/hero/' + file : dest === 'gallery' ? '/assets/media/' + file : dest === 'interior' ? '/assets/img/interiors/' + file : dest === 'brand' ? '/assets/img/brands/' + file : dest === 'banner' ? '/assets/img/banners/' + file : dest === 'screens' ? '/assets/img/screens/' + file : '/assets/img/drawings/' + file,
+      path: dest === 'hero' ? 'assets/img/hero/' + file : dest === 'gallery' ? 'assets/media/' + file : dest === 'interior' ? 'assets/img/interiors/' + file : dest === 'brand' ? 'assets/img/brands/' + file : dest === 'banner' ? 'assets/img/banners/' + file : dest === 'screens' ? 'assets/img/screens/' + file : 'assets/img/drawings/' + file
     });
   }
 
@@ -5394,6 +5410,100 @@ async function apiInner(request, env, url, ctx) {
     return jsonResp({ ok: true, items: live.items || [], hasDraft: false });
   }
 
+  /* ---- قسم الشاشات والعدادات ----
+     القسم بيتولد من ملفين في الريبو، واللوحة بتحط طبقة فوقهم: رسمة لموديل،
+     إخفاء موديل، واستيراد صور بالجملة. الملفين ما بيتلمسوش. */
+  if (path === 'screens' && method === 'GET') {
+    let cardsDoc = { cards: [] }, manifest = {};
+    try { cardsDoc = await assetJson(env, request, '/assets/data/screen-cards.json'); } catch (e) {}
+    try { manifest = await assetJson(env, request, '/assets/data/screens-drawings.json'); } catch (e) { manifest = {}; }
+    const liveDoc = await readScreensOver(env);
+    const draft = await kvJson(env, partDraftKey('screens'));
+    const hasDraft = !!(draft && (draft.draws || draft.hidden));
+    const doc = hasDraft ? screensClean(draft) : liveDoc;
+    const list = screensList(cardsDoc, manifest, doc);
+    return jsonResp({
+      ok: true, items: list, counts: screensCounts(list), parts: SCREENS_PARTS,
+      hasDraft: hasDraft, draftUpdatedAt: (draft && draft.updatedAt) || null
+    });
+  }
+  if (path === 'screens/draw' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const modelId = modelIdFromName((body && body.modelId) || '');
+    const file = String((body && body.file) || '').replace(/[^A-Za-z0-9._-]/g, '').slice(0, 90);
+    if (!modelId) return jsonResp({ ok: false, error: 'اختار الموديل الأول' }, 400);
+    if (!file) return jsonResp({ ok: false, error: 'ارفع صورة الرسمة الأول' }, 400);
+    const doc = await partDraftDoc(env, 'screens', screensClean(await readScreensOver(env)));
+    const clean = screensClean(doc);
+    clean.draws[modelId] = { file: file, at: new Date().toISOString() };
+    await partDraftSave(env, 'screens', clean);
+    return jsonResp({ ok: true, modelId: modelId, file: file, hasDraft: true });
+  }
+  if (path === 'screens/draw/remove' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    const modelId = modelIdFromName((body && body.modelId) || '');
+    const doc = screensClean(await partDraftDoc(env, 'screens', screensClean(await readScreensOver(env))));
+    delete doc.draws[modelId];
+    await partDraftSave(env, 'screens', doc);
+    return jsonResp({ ok: true, modelId: modelId, hasDraft: true });
+  }
+  if (path === 'screens/hide' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) {}
+    const modelId = modelIdFromName((body && body.modelId) || '');
+    if (!modelId) return jsonResp({ ok: false, error: 'اختار الموديل' }, 400);
+    const doc = screensClean(await partDraftDoc(env, 'screens', screensClean(await readScreensOver(env))));
+    const want = !!(body && body.hidden);
+    const at = doc.hidden.indexOf(modelId);
+    if (want && at < 0) doc.hidden.push(modelId);
+    if (!want && at > -1) doc.hidden.splice(at, 1);
+    await partDraftSave(env, 'screens', doc);
+    return jsonResp({ ok: true, modelId: modelId, hidden: want, hasDraft: true });
+  }
+  if (path === 'screens/import' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    let body = {};
+    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
+    const rows = (body && Array.isArray(body.files)) ? body.files : [];
+    if (!rows.length) return jsonResp({ ok: false, error: 'مفيش صور في الاستيراد' }, 400);
+    if (rows.length > 400) return jsonResp({ ok: false, error: 'الاستيراد الواحد ٤٠٠ صورة بالكتير — قسّمهم على دفعتين' }, 400);
+    let cardsDoc = { cards: [] };
+    try { cardsDoc = await assetJson(env, request, '/assets/data/screen-cards.json'); } catch (e) {}
+    const known = {};
+    for (const c of (cardsDoc.cards || [])) if (c && c.modelId) known[c.modelId] = 1;
+    const doc = screensClean(await partDraftDoc(env, 'screens', screensClean(await readScreensOver(env))));
+    const saved = [], skipped = [];
+    for (const r of rows) {
+      const file = String((r && r.file) || '').replace(/[^A-Za-z0-9._-]/g, '').slice(0, 90);
+      const name = String((r && r.name) || '');
+      const id = modelIdFromName(name || file);
+      if (!file) { skipped.push({ name: name, why: 'الملف مش مرفوع' }); continue; }
+      if (!id || !known[id]) { skipped.push({ name: name || file, why: 'مفيش موديل بالاسم ده في قسم الشاشات' }); continue; }
+      doc.draws[id] = { file: file, at: new Date().toISOString() };
+      saved.push({ modelId: id, name: name || file });
+    }
+    await partDraftSave(env, 'screens', doc);
+    return jsonResp({ ok: true, saved: saved, skipped: skipped, hasDraft: true });
+  }
+  if (path === 'screens/publish' && method === 'POST') {
+    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
+    const draft = await kvJson(env, partDraftKey('screens'));
+    if (!draft) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة تنشرها' }, 400);
+    const live = await partPublishDoc(env, 'screens', screensClean(draft));
+    auditAdd(env, 'screens/publish', 'نشر قسم الشاشات من اللوحة');
+    return jsonResp({ ok: true, draws: Object.keys(live.draws || {}).length, hidden: (live.hidden || []).length, publishedAt: new Date().toISOString() });
+  }
+  if (path === 'screens/discard' && method === 'POST') {
+    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete(partDraftKey('screens'));
+    const live = await readScreensOver(env);
+    return jsonResp({ ok: true, draws: Object.keys(live.draws || {}).length, hidden: (live.hidden || []).length, hasDraft: false });
+  }
+
   if (path === 'numbers' && method === 'GET') {
     const cat = await assetJson(env, request, '/assets/data/catalogue.json').catch(function () { return null; });
     const manDoc = await assetJson(env, request, '/assets/data/pages-manifest.json').catch(function () { return null; });
@@ -5895,6 +6005,7 @@ async function apiInner(request, env, url, ctx) {
       { id: 'sections', label: 'الأقسام', area: 'settings', path: '/', pub: 'sections/publish', draft: 'sections:draft' },
       { id: 'banners', label: 'البانرات', area: 'banners', path: '/', pub: 'banners/publish', draft: 'banners:draft' },
       { id: 'beforeafter', label: 'قبل/بعد', area: 'beforeafter', path: '/material', pub: 'beforeafter/publish', draft: 'beforeafter:draft' },
+      { id: 'screens', label: 'قسم الشاشات والعدادات', area: 'screens', path: '/screens', pub: 'screens/publish', draft: 'screens:draft' },
       { id: 'seo', label: 'السيو', area: 'seo', path: '/', pub: 'seo/publish', draft: 'seo:draft' },
       { id: 'cars', label: 'الكتالوج والموديلات', area: 'cars', path: '/models', pub: 'publish', draft: 'draft:v1' },
       { id: 'prices', label: 'الأسعار', area: 'prices', path: '/models', pub: 'prices/publish', draft: 'prices:draft' }
@@ -7440,6 +7551,12 @@ async function sitemapXml(env, request, url, memo) {
     const sr = await env.ASSETS.fetch(new Request(new URL('/assets/data/screen-cards.json', request.url).toString()));
     if (sr.ok) { const sd = await sr.json(); screenCards = Array.isArray(sd.cards) ? sd.cards : []; }
   } catch (e) { screenCards = []; }
+  /* الموديل المخفي من اللوحة مش بيتحط في الـsitemap: صفحته بترجع 404،
+     وروابط 404 في الخريطة بتضر أكتر ما بتنفع. */
+  try {
+    const scrHide = await readScreensOver(env);
+    if (scrHide && scrHide.hidden && scrHide.hidden.length) screenCards = screenCards.filter(function (c) { return scrHide.hidden.indexOf(c.modelId) < 0; });
+  } catch (e) {}
   /* lastmod لكل صفحة على حدة، من ملف مولّد من تاريخ الـgit (tools/lastmod.mjs).
      تاريخ النهاردة لكل الصفحات كان بيخلّي جوجل يتجاهل الإشارة كلها، لأن
      lastmod اللي بيتغيّر كل يوم ما بيقولش إن الصفحة اتغيّرت. الفالباك تاريخ
@@ -8517,6 +8634,10 @@ async function handleRequest(request, env, ctx) {
           const jr = await env.ASSETS.fetch(new Request(new URL('/assets/data/screen-cards.json', request.url).toString()));
           if (jr.ok) doc = await jr.json();
         } catch (e) { doc = { cards: [] }; }
+        /* تعديلات اللوحة على القسم: موديل مخفي بيطلع 404 لصفحته وبيختفي من
+           القايمة، والرسمة المرفوعة بترجّح على مانيفست الريبو. */
+        const scrOver = await readScreensOver(env);
+        doc = applyOverlay(doc, scrOver);
         let one = null;
         if (screenMatch) {
           const sb = decodeURIComponent(screenMatch[1]);
@@ -8540,6 +8661,9 @@ async function handleRequest(request, env, ctx) {
         /* مانيفست رسمات الشاشة/العدادات (مولّد الكروت). */
         let screenDraws = null;
         try { screenDraws = await assetJson(env, request, '/assets/data/screens-drawings.json'); } catch (e) { screenDraws = null; }
+        if (screenDraws && scrOver && scrOver.draws) {
+          for (const mid of Object.keys(scrOver.draws)) screenDraws[mid] = { src: '/assets/img/screens/' + scrOver.draws[mid].file };
+        }
         html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + (one ? screenItemBody(one, wantsEn(request), drawFor ? drawFor(one.modelId) : '', photoFor, screenDraws) : '<div data-pg="screens">' + screensBody(doc, wantsEn(request), drawFor, photoFor) + '</div>') + '</section>');
         html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
         if (html === before) return new Response('screens shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
@@ -8640,6 +8764,8 @@ async function handleRequest(request, env, ctx) {
       if (path.startsWith('/assets/img/brands/admin-')) return await serveKit(env, request, path);
       /* بانرات رفعها من اللوحة: نفس التخزين، بادئة لوحدها. */
       if (path.startsWith('/assets/img/banners/admin-')) return await serveKit(env, request, path);
+      /* رسمات قسم الشاشات المرفوعة من اللوحة: نفس التخزين. */
+      if (path.startsWith('/assets/img/screens/admin-')) return await serveKit(env, request, path);
       /* لوجو مرفوع من اللوحة: بيتخدم مكان اللوجو الأصلي على نفس مساره. */
       if (LOGO_PATHS.indexOf(path) > -1) { const lo = await logoOverride(env); if (lo) return lo; }
       /* فيديوهات اللوحة (mp4/mov/webm) في R2 ببادئة v- — بتتخدم بنفس الدالة
