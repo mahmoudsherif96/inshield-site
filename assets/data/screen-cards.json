@@ -19631,7 +19631,8 @@
       "cats": [
         "s"
       ],
-      "trim": "Suv"
+      "trim": "Suv",
+      "electric": true
     },
     {
       "handle": "mercedes-benz-eqe-2022-screen",
@@ -19658,7 +19659,8 @@
       "piecesN": 1,
       "cats": [
         "s"
-      ]
+      ],
+      "electric": true
     },
     {
       "handle": "mercedes-benz-eqs-2022-screen",
@@ -19685,7 +19687,8 @@
       "piecesN": 1,
       "cats": [
         "s"
-      ]
+      ],
+      "electric": true
     },
     {
       "handle": "mercedes-benz-eqs-2021-screen",
@@ -19712,7 +19715,8 @@
       "piecesN": 1,
       "cats": [
         "s"
-      ]
+      ],
+      "electric": true
     },
     {
       "handle": "mercedes-benz-g-class-amg-g63-2025-screen",
@@ -19906,7 +19910,8 @@
       "cats": [
         "s"
       ],
-      "trim": "Coupe"
+      "trim": "Coupe",
+      "electric": true
     },
     {
       "handle": "mercedes-benz-glc-amg-2023-screen",
@@ -19934,7 +19939,8 @@
       "cats": [
         "s"
       ],
-      "trim": "AMG"
+      "trim": "AMG",
+      "electric": true
     },
     {
       "handle": "mercedes-benz-glc-amg-2019-screen",
@@ -19962,7 +19968,8 @@
       "cats": [
         "s"
       ],
-      "trim": "AMG"
+      "trim": "AMG",
+      "electric": true
     },
     {
       "handle": "mercedes-benz-glc-amg-63-2018-screen",
@@ -19990,7 +19997,8 @@
       "cats": [
         "s"
       ],
-      "trim": "AMG 63"
+      "trim": "AMG 63",
+      "electric": true
     },
     {
       "handle": "mercedes-benz-gle-350-base-2023-screen",
@@ -21149,7 +21157,8 @@
       "cats": [
         "s"
       ],
-      "trim": "ID4 Crozz"
+      "trim": "ID4 Crozz",
+      "electric": true
     },
     {
       "handle": "volkswagen-id-4-id4-x-2022-screen",
@@ -21177,7 +21186,8 @@
       "cats": [
         "s"
       ],
-      "trim": "ID4 X"
+      "trim": "ID4 X",
+      "electric": true
     },
     {
       "handle": "volkswagen-id-4-id-4-x-id-4x-2021-screen",
@@ -21205,7 +21215,8 @@
       "cats": [
         "s"
       ],
-      "trim": "ID.4 X ID.4X"
+      "trim": "ID.4 X ID.4X",
+      "electric": true
     },
     {
       "handle": "volkswagen-id-4x-id-4x-2023-screen",
@@ -21233,7 +21244,8 @@
       "cats": [
         "s"
       ],
-      "trim": "ID.4X"
+      "trim": "ID.4X",
+      "electric": true
     },
     {
       "handle": "volkswagen-id-5-id-5-2025-screen",
@@ -24353,7 +24365,8 @@
       "piecesN": 1,
       "cats": [
         "s"
-      ]
+      ],
+      "electric": true
     },
     {
       "handle": "bmw-i7-2023-2026-screen",
@@ -24380,7 +24393,8 @@
       "piecesN": 1,
       "cats": [
         "s"
-      ]
+      ],
+      "electric": true
     },
     {
       "handle": "bmw-i8-2020-screen",
@@ -24407,7 +24421,8 @@
       "piecesN": 1,
       "cats": [
         "s"
-      ]
+      ],
+      "electric": true
     },
     {
       "handle": "bmw-ix3-2026-screen",
@@ -24434,7 +24449,8 @@
       "piecesN": 1,
       "cats": [
         "s"
-      ]
+      ],
+      "electric": true
     },
     {
       "handle": "bmw-ix3-2022-2025-screen",
@@ -24461,7 +24477,8 @@
       "piecesN": 1,
       "cats": [
         "s"
-      ]
+      ],
+      "electric": true
     },
     {
       "handle": "bmw-ix3-2021-screen",
@@ -24488,7 +24505,8 @@
       "piecesN": 1,
       "cats": [
         "s"
-      ]
+      ],
+      "electric": true
     },
     {
       "handle": "bmw-m3-2025-screen",
@@ -25870,7 +25888,8 @@
       "cats": [
         "s"
       ],
-      "trim": "A PRO"
+      "trim": "A PRO",
+      "electric": true
     },
     {
       "handle": "geely-geometry-e-2024-screen",
@@ -25898,7 +25917,8 @@
       "cats": [
         "s"
       ],
-      "trim": "E"
+      "trim": "E",
+      "electric": true
     },
     {
       "handle": "geely-geometry-e-2023-screen",
@@ -25926,7 +25946,8 @@
       "cats": [
         "s"
       ],
-      "trim": "E"
+      "trim": "E",
+      "electric": true
     },
     {
       "handle": "geely-geometry-m6-2023-screen",
@@ -25954,7 +25975,8 @@
       "cats": [
         "s"
       ],
-      "trim": "M6"
+      "trim": "M6",
+      "electric": true
     },
     {
       "handle": "geely-geometry-ex3-2022-screen",
@@ -25982,7 +26004,8 @@
       "cats": [
         "s"
       ],
-      "trim": "EX3"
+      "trim": "EX3",
+      "electric": true
     },
     {
       "handle": "geely-global-pro-2020-screen",
@@ -26612,7 +26635,8 @@
       "cats": [
         "s"
       ],
-      "trim": "3"
+      "trim": "3",
+      "electric": true
     },
     {
       "handle": "byd-atto-2-yuan-up-ev-2025-screen",
@@ -26640,7 +26664,8 @@
       "cats": [
         "s"
       ],
-      "trim": "2 Yuan UP EV"
+      "trim": "2 Yuan UP EV",
+      "electric": true
     },
     {
       "handle": "byd-atto-3-yuan-plus-ev-2025-screen",
@@ -26668,7 +26693,8 @@
       "cats": [
         "s"
       ],
-      "trim": "3 Yuan Plus EV"
+      "trim": "3 Yuan Plus EV",
+      "electric": true
     },
     {
       "handle": "byd-atto-8-tang-l-sealion-8-2025-screen",
@@ -26696,7 +26722,8 @@
       "cats": [
         "s"
       ],
-      "trim": "8 Tang L Sealion 8"
+      "trim": "8 Tang L Sealion 8",
+      "electric": true
     },
     {
       "handle": "byd-atto-2-yuan-up-ev-2024-screen",
@@ -26724,7 +26751,8 @@
       "cats": [
         "s"
       ],
-      "trim": "2 Yuan UP EV"
+      "trim": "2 Yuan UP EV",
+      "electric": true
     },
     {
       "handle": "byd-atto-3-yuan-plus-ev-2024-screen",
@@ -26752,7 +26780,8 @@
       "cats": [
         "s"
       ],
-      "trim": "3 Yuan Plus EV"
+      "trim": "3 Yuan Plus EV",
+      "electric": true
     },
     {
       "handle": "byd-atto-3-2022-screen",
@@ -26780,7 +26809,8 @@
       "cats": [
         "s"
       ],
-      "trim": "3"
+      "trim": "3",
+      "electric": true
     },
     {
       "handle": "byd-datang-2026-screen",
@@ -26834,7 +26864,8 @@
       "piecesN": 1,
       "cats": [
         "s"
-      ]
+      ],
+      "electric": true
     },
     {
       "handle": "byd-e2-2021-screen",
@@ -26861,7 +26892,8 @@
       "piecesN": 1,
       "cats": [
         "s"
-      ]
+      ],
+      "electric": true
     },
     {
       "handle": "byd-e9-2022-screen",
@@ -26888,7 +26920,8 @@
       "piecesN": 1,
       "cats": [
         "s"
-      ]
+      ],
+      "electric": true
     },
     {
       "handle": "byd-han-2026-screen",
@@ -26915,7 +26948,8 @@
       "piecesN": 1,
       "cats": [
         "s"
-      ]
+      ],
+      "electric": true
     },
     {
       "handle": "byd-han-2020-2022-screen",
@@ -26942,7 +26976,8 @@
       "piecesN": 1,
       "cats": [
         "s"
-      ]
+      ],
+      "electric": true
     },
     {
       "handle": "byd-m6-2024-screen",
@@ -27081,7 +27116,8 @@
       "cats": [
         "s"
       ],
-      "trim": "Dolphin Mini"
+      "trim": "Dolphin Mini",
+      "electric": true
     },
     {
       "handle": "byd-seagull-dolphin-mini-2023-screen",
@@ -27109,7 +27145,8 @@
       "cats": [
         "s"
       ],
-      "trim": "Dolphin Mini"
+      "trim": "Dolphin Mini",
+      "electric": true
     },
     {
       "handle": "byd-seal-07-2024-screen",
@@ -27137,7 +27174,8 @@
       "cats": [
         "s"
       ],
-      "trim": "07"
+      "trim": "07",
+      "electric": true
     },
     {
       "handle": "byd-seal-dm-i-2023-screen",
@@ -27192,7 +27230,8 @@
       "piecesN": 1,
       "cats": [
         "s"
-      ]
+      ],
+      "electric": true
     },
     {
       "handle": "byd-seal-06-china-ev-2025-screen",
@@ -27220,7 +27259,8 @@
       "cats": [
         "s"
       ],
-      "trim": "China EV"
+      "trim": "China EV",
+      "electric": true
     },
     {
       "handle": "byd-seal-06-gt-2025-screen",
@@ -27388,7 +27428,8 @@
       "cats": [
         "s"
       ],
-      "trim": "07 EV"
+      "trim": "07 EV",
+      "electric": true
     },
     {
       "handle": "byd-song-l-dm-i-2026-screen",
@@ -27584,7 +27625,8 @@
       "cats": [
         "s"
       ],
-      "trim": "L EV"
+      "trim": "L EV",
+      "electric": true
     },
     {
       "handle": "byd-song-pro-2021-2023-screen",
@@ -27668,7 +27710,8 @@
       "cats": [
         "s"
       ],
-      "trim": "Pro EV"
+      "trim": "Pro EV",
+      "electric": true
     },
     {
       "handle": "byd-song-max-2021-screen",
@@ -27780,7 +27823,8 @@
       "cats": [
         "s"
       ],
-      "trim": "New Energy"
+      "trim": "New Energy",
+      "electric": true
     },
     {
       "handle": "byd-tang-new-energy-2024-screen",
@@ -27808,7 +27852,8 @@
       "cats": [
         "s"
       ],
-      "trim": "New Energy"
+      "trim": "New Energy",
+      "electric": true
     },
     {
       "handle": "byd-tang-fuel-2021-screen",
@@ -27836,7 +27881,8 @@
       "cats": [
         "s"
       ],
-      "trim": "Fuel"
+      "trim": "Fuel",
+      "electric": true
     },
     {
       "handle": "byd-tang-gasoline-2021-screen",
@@ -27864,7 +27910,8 @@
       "cats": [
         "s"
       ],
-      "trim": "Gasoline"
+      "trim": "Gasoline",
+      "electric": true
     },
     {
       "handle": "byd-tang-new-energy-2021-screen",
@@ -27892,7 +27939,8 @@
       "cats": [
         "s"
       ],
-      "trim": "New Energy"
+      "trim": "New Energy",
+      "electric": true
     },
     {
       "handle": "byd-tang-new-energy-base-luxury-2018-2020-screen",
@@ -27920,7 +27968,8 @@
       "cats": [
         "s"
       ],
-      "trim": "New Energy Base, Luxury"
+      "trim": "New Energy Base, Luxury",
+      "electric": true
     },
     {
       "handle": "byd-tang-new-energy-2020-screen",
@@ -27948,7 +27997,8 @@
       "cats": [
         "s"
       ],
-      "trim": "New Energy"
+      "trim": "New Energy",
+      "electric": true
     },
     {
       "handle": "byd-tang-new-energy-2018-screen",
@@ -27976,7 +28026,8 @@
       "cats": [
         "s"
       ],
-      "trim": "New Energy"
+      "trim": "New Energy",
+      "electric": true
     },
     {
       "handle": "byd-u8-2023-2025-screen",
@@ -28057,7 +28108,8 @@
       "piecesN": 1,
       "cats": [
         "s"
-      ]
+      ],
+      "electric": true
     },
     {
       "handle": "byd-xia-dm-i-2025-screen",
@@ -28113,7 +28165,8 @@
       "cats": [
         "s"
       ],
-      "trim": "Plus"
+      "trim": "Plus",
+      "electric": true
     },
     {
       "handle": "byd-yuan-pro-2021-screen",
@@ -28141,7 +28194,8 @@
       "cats": [
         "s"
       ],
-      "trim": "Pro"
+      "trim": "Pro",
+      "electric": true
     },
     {
       "handle": "honda-accord-2023-screen",

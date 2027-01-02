@@ -45,6 +45,8 @@ const KIT_PARTS = KIT_OPTIONS.filter((p) => p.id !== 'full-set');
    الصفحة نفسها بتفضل شغالة، اللي بيتشال هو الكارت من القوايم. */
 function visibleModel(m) {
   if (!m) return false;
+  /* الكهربا في قسم الكهربا بس (طلب محمود، ٢ يناير). */
+  if (m.electric) return false;
   const hasPhoto = !!((m.interior && String(m.interior).trim()) || (m.exterior && String(m.exterior).trim()));
   const hasKit = m.status === 'has_diagram' || (m.kitRows && m.kitRows.length) || !!m.card;
   /* موديلات دفعات الرسومات الجديدة (٢ يناير): ملهاش صورة داخلية، والرسمة هي

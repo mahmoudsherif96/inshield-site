@@ -6910,7 +6910,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b06"
+     "batch": "b06",
+     "electric": true
     },
     {
      "id": "bmw-i7-2023-2026",
@@ -6930,7 +6931,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b06"
+     "batch": "b06",
+     "electric": true
     },
     {
      "id": "bmw-i8-2020",
@@ -6950,7 +6952,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b06"
+     "batch": "b06",
+     "electric": true
     },
     {
      "id": "bmw-ix3-2022-2025",
@@ -6970,7 +6973,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b06"
+     "batch": "b06",
+     "electric": true
     },
     {
      "id": "bmw-ix3-2021",
@@ -6990,7 +6994,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b06"
+     "batch": "b06",
+     "electric": true
     },
     {
      "id": "bmw-m1-2020",
@@ -11770,7 +11775,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b08"
+     "batch": "b08",
+     "electric": true
     },
     {
      "id": "byd-atto-2-yuan-up-ev-2025",
@@ -11792,7 +11798,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b08"
+     "batch": "b08",
+     "electric": true
     },
     {
      "id": "byd-atto-3-yuan-plus-ev-2025",
@@ -11814,7 +11821,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b08"
+     "batch": "b08",
+     "electric": true
     },
     {
      "id": "byd-atto-8-tang-l-sealion-8-2025",
@@ -11836,7 +11844,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b08"
+     "batch": "b08",
+     "electric": true
     },
     {
      "id": "byd-atto-2-yuan-up-ev-2024",
@@ -11858,7 +11867,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b08"
+     "batch": "b08",
+     "electric": true
     },
     {
      "id": "byd-atto-3-yuan-plus-ev-2024",
@@ -11880,7 +11890,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b08"
+     "batch": "b08",
+     "electric": true
     },
     {
      "id": "byd-atto-3-2022",
@@ -11902,7 +11913,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b08"
+     "batch": "b08",
+     "electric": true
     },
     {
      "id": "byd-datang-2026",
@@ -11942,7 +11954,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b08"
+     "batch": "b08",
+     "electric": true
     },
     {
      "id": "byd-e2-2021",
@@ -11962,7 +11975,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b08"
+     "batch": "b08",
+     "electric": true
     },
     {
      "id": "byd-e9-2022",
@@ -11982,7 +11996,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b08"
+     "batch": "b08",
+     "electric": true
     },
     {
      "id": "byd-f3-2021",
@@ -12022,7 +12037,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b08"
+     "batch": "b08",
+     "electric": true
     },
     {
      "id": "byd-han-2020-2025",
@@ -12042,7 +12058,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b08"
+     "batch": "b08",
+     "electric": true
     },
     {
      "id": "byd-m6-2024",
@@ -12148,7 +12165,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b08"
+     "batch": "b08",
+     "electric": true
     },
     {
      "id": "byd-seagull-dolphin-mini-2025",
@@ -12170,7 +12188,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b08"
+     "batch": "b08",
+     "electric": true
     },
     {
      "id": "byd-seagull-dolphin-mini-2023",
@@ -12192,7 +12211,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b08"
+     "batch": "b08",
+     "electric": true
     },
     {
      "id": "byd-seal-07-2024",
@@ -12214,7 +12234,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b08"
+     "batch": "b08",
+     "electric": true
     },
     {
      "id": "byd-seal-dm-i-2023",
@@ -12256,7 +12277,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b08"
+     "batch": "b08",
+     "electric": true
     },
     {
      "id": "byd-seal-06-sealion-2027",
@@ -12300,7 +12322,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b08"
+     "batch": "b08",
+     "electric": true
     },
     {
      "id": "byd-seal-06-gt-2025",
@@ -12432,7 +12455,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b09"
+     "batch": "b09",
+     "electric": true
     },
     {
      "id": "byd-song-l-dm-i-2026",
@@ -12498,7 +12522,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b09"
+     "batch": "b09",
+     "electric": true
     },
     {
      "id": "byd-song-pro-dmi-2025",
@@ -12586,7 +12611,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b09"
+     "batch": "b09",
+     "electric": true
     },
     {
      "id": "byd-song-pro-2021-2023",
@@ -12652,7 +12678,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b09"
+     "batch": "b09",
+     "electric": true
     },
     {
      "id": "byd-song-max-2021",
@@ -12784,7 +12811,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b09"
+     "batch": "b09",
+     "electric": true
     },
     {
      "id": "byd-tang-new-energy-2024",
@@ -12806,7 +12834,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b09"
+     "batch": "b09",
+     "electric": true
     },
     {
      "id": "byd-tang-fuel-2021",
@@ -12828,7 +12857,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b09"
+     "batch": "b09",
+     "electric": true
     },
     {
      "id": "byd-tang-gasoline-2021",
@@ -12850,7 +12880,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b09"
+     "batch": "b09",
+     "electric": true
     },
     {
      "id": "byd-tang-new-energy-2021",
@@ -12872,7 +12903,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b09"
+     "batch": "b09",
+     "electric": true
     },
     {
      "id": "byd-tang-new-energy-base-luxury-2018-2020",
@@ -12894,7 +12926,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b09"
+     "batch": "b09",
+     "electric": true
     },
     {
      "id": "byd-tang-new-energy-2020",
@@ -12916,7 +12949,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b09"
+     "batch": "b09",
+     "electric": true
     },
     {
      "id": "byd-tang-new-energy-2018",
@@ -12938,7 +12972,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b09"
+     "batch": "b09",
+     "electric": true
     },
     {
      "id": "byd-u8-2023-2026",
@@ -12998,7 +13033,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b09"
+     "batch": "b09",
+     "electric": true
     },
     {
      "id": "byd-xia-dm-i-2025",
@@ -13042,7 +13078,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b09"
+     "batch": "b09",
+     "electric": true
     },
     {
      "id": "byd-yuan-pro-2021",
@@ -13064,7 +13101,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b09"
+     "batch": "b09",
+     "electric": true
     }
    ]
   },
@@ -22370,7 +22408,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b02"
+     "batch": "b02",
+     "electric": true
     },
     {
      "id": "mercedes-benz-eqe-2022",
@@ -22390,7 +22429,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b02"
+     "batch": "b02",
+     "electric": true
     },
     {
      "id": "mercedes-benz-eqs-2022",
@@ -22410,7 +22450,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b02"
+     "batch": "b02",
+     "electric": true
     },
     {
      "id": "mercedes-benz-eqs-2021",
@@ -22430,7 +22471,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b02"
+     "batch": "b02",
+     "electric": true
     },
     {
      "id": "mercedes-benz-g-class-amg-g63-2025",
@@ -22814,7 +22856,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b02"
+     "batch": "b02",
+     "electric": true
     },
     {
      "id": "mercedes-benz-glc-amg-2023",
@@ -22836,7 +22879,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b02"
+     "batch": "b02",
+     "electric": true
     },
     {
      "id": "mercedes-benz-glc-amg-2019",
@@ -22858,7 +22902,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b02"
+     "batch": "b02",
+     "electric": true
     },
     {
      "id": "mercedes-benz-glc-amg-63-2018",
@@ -22880,7 +22925,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b02"
+     "batch": "b02",
+     "electric": true
     },
     {
      "id": "mercedes-benz-glc-2016",
@@ -22900,7 +22946,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b02"
+     "batch": "b02",
+     "electric": true
     },
     {
      "id": "mercedes-benz-gle-suv-l-2027",
@@ -33800,7 +33847,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b03"
+     "batch": "b03",
+     "electric": true
     },
     {
      "id": "volkswagen-id-4-id4-x-2022",
@@ -33822,7 +33870,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b03"
+     "batch": "b03",
+     "electric": true
     },
     {
      "id": "volkswagen-id-4-id-4-crozz-2021",
@@ -33844,7 +33893,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b03"
+     "batch": "b03",
+     "electric": true
     },
     {
      "id": "volkswagen-id-4-id-4-x-id-4x-2021",
@@ -33866,7 +33916,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b03"
+     "batch": "b03",
+     "electric": true
     },
     {
      "id": "volkswagen-id-4x-id-4x-2023",
@@ -33888,7 +33939,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b03"
+     "batch": "b03",
+     "electric": true
     },
     {
      "id": "volkswagen-id-5-id-5-2025",
@@ -42121,7 +42173,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b07"
+     "batch": "b07",
+     "electric": true
     },
     {
      "id": "geely-geometry-e-2023",
@@ -42143,7 +42196,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b07"
+     "batch": "b07",
+     "electric": true
     },
     {
      "id": "geely-geometry-m6-2023",
@@ -42165,7 +42219,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b07"
+     "batch": "b07",
+     "electric": true
     },
     {
      "id": "geely-geometry-ex3-2022",
@@ -42187,7 +42242,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b07"
+     "batch": "b07",
+     "electric": true
     },
     {
      "id": "geely-geometry-a-c-2019",
@@ -42209,7 +42265,8 @@
      "interior": "",
      "interiorKind": "none",
      "pieces": [],
-     "batch": "b07"
+     "batch": "b07",
+     "electric": true
     },
     {
      "id": "geely-global-2020",

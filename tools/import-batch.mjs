@@ -70,6 +70,7 @@ if (!rows.length) { console.error('مفيش صفوف في data.csv'); process.ex
 const cat = readJson('assets/data/catalogue.json');
 const cards = readJson('assets/data/screen-cards.json');
 const draws = readJson('assets/data/screens-drawings.json');
+const electric = readJson('assets/data/electric-models.json');
 const today = new Date().toISOString().slice(0, 10);
 
 const isScreen = (s) => /شاش|screen/i.test(s);
@@ -112,6 +113,7 @@ for (const r of rows) {
       cats: ['s']
     };
     if (r.trim) card.trim = r.trim;
+    if (r.electric) card.electric = true;
     const at = cards.cards.findIndex((c) => c && c.modelId === id);
     if (at > -1) cards.cards[at] = Object.assign({}, cards.cards[at], card);
     else cards.cards.push(card);
@@ -149,12 +151,19 @@ for (const r of rows) {
 
   /* قسم الكهربا: قايمة معرّفات على شكل <brand>/<handle> للموديل نفسه (مش كارت
      مستقل)، فبنضيف نفس معرّف الموديل اللي فوق. */
-  if (r.electric && !screen) {
-    cat.electric = cat.electric || {};
-    const list = cat.electric.models = cat.electric.models || [];
-    const ref = slug(r.brand) + '/' + id + '-interior-protection-kit';
-    if (list.indexOf(ref) < 0) list.push(ref);
-    cat.electric.count = list.length;
+  /* الكهربا في قسم الكهربا بس (طلب محمود، ٢ يناير): الموديل والكارت بيتعلّموا
+     electric، والموديل بيتضاف لقايمة electric-models.json، وبيتشالوا من قوايم
+     الماركات و/screens وقت العرض. */
+  if (r.electric) {
+    const brandId = slug(r.brand);
+    const ref = brandId + '/' + base + '-interior-protection-kit';
+    if (electric.models.indexOf(ref) < 0) electric.models.push(ref);
+    electric.count = electric.models.length;
+    if (!screen) {
+      const brand = (cat.brands || []).find((b) => b && b.id === brandId);
+      const m = brand && (brand.models || []).find((x) => x && x.id === id);
+      if (m) m.electric = true;
+    }
   }
 }
 
@@ -169,6 +178,8 @@ if (APPLY) {
   const sorted = {};
   Object.keys(draws).sort().forEach((k) => { sorted[k] = draws[k]; });
   writeJson('assets/data/screens-drawings.json', sorted, 1);
+  electric.updated = today;
+  writeJson('assets/data/electric-models.json', electric, 2);
 }
 
 console.log(JSON.stringify({
@@ -181,5 +192,6 @@ console.log(JSON.stringify({
   catalogueModels: (cat.brands || []).reduce((n, b) => n + ((b.models || []).length), 0),
   screenCards: cards.cards.length,
   draws: Object.keys(draws).length,
+  electric: electric.models.length,
   applied: APPLY
 }, null, 2));

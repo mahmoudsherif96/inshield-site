@@ -2698,7 +2698,8 @@ function cardArtFn(doc) {
 }
 
 function screensBody(doc, en, drawFor, photoFor, draws) {
-  const cards = (doc && Array.isArray(doc.cards)) ? doc.cards : [];
+  /* كروت الكهربائي مش بتظهر في /screens — مكانها قسم الكهربا (طلب محمود، ٢ يناير). */
+  const cards = ((doc && Array.isArray(doc.cards)) ? doc.cards : []).filter(function (c) { return !(c && c.electric); });
   const T = en
     ? { h1: 'Screens & gauges', p: 'Pre-cut TPU protectors for the touchscreen, the digital cluster and the piano-black surfaces. Pick your make to see its models.',
         ph: 'Search by make or model', empty: 'Screen cards are being added now. Check back shortly.',
@@ -3133,6 +3134,19 @@ async function mergedCatalogue(env, request, memo) {
     const ev = await assetJson(env, request, '/assets/data/electric-models.json');
     if (ev && Array.isArray(ev.models)) {
       data.electric = Object.assign({}, data.electric || {}, { models: ev.models.slice(), count: ev.models.length });
+    }
+  } catch (e) {}
+  /* الكهربا في قسم الكهربا بس: أي موديل في قايمة القسم بيتعلّم electric،
+     وبيتشال من قوايم الماركات و/screens (طلب محمود، ٢ يناير). */
+  try {
+    const evKeys = new Set();
+    for (const k of ((data.electric && data.electric.models) || [])) {
+      const str = String(k == null ? '' : k);
+      const parts = str.split('/');
+      evKeys.add(parts.length > 1 ? parts[1] : str);
+    }
+    for (const b of (data.brands || [])) {
+      for (const m of (b.models || [])) if (m && m.id && evKeys.has(m.id)) m.electric = true;
     }
   } catch (e) {}
   /* محافظات الشحن المنشورة من اللوحة بتغلب اللي في الملف، والملف بيفضل زي ما هو.
@@ -9956,7 +9970,7 @@ export default {
        HTML أو ملفات JS/CSS كان بيتخدم من الكاش القديم لحد ما وقته يخلص،
        والزائر يشوف النسخة القديمة بعد النشر. بتتزوّد مع كل ديبلوي بيلمس
        صفحات أو أصول. */
-    const PAGE_BUILD = '2027-01-03k';
+    const PAGE_BUILD = '2027-01-03m';
     let edgePageCache = null;
     if (pageCacheKey) {
       try { edgePageCache = caches.default; } catch (e) { edgePageCache = null; }
