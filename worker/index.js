@@ -8311,7 +8311,8 @@ async function serveRoute(env, request, url, memo) {
   const _pk = hit && hit.model ? (hit.model.handle || hit.model.id) : '';
   const _p = _pk ? (_pd.handles || {})[_pk] : null;
   const _price = (!pricesHidden(_pd) && _p && _p.show !== false && String(_p.v || '').trim()) ? ('السعر: ' + String(_p.v).trim()) : '';
-  const block = buildSsr({ kind, cat, hit, cards: await cardSet(env, request, memo), wa: await waDigits(env, request), price: _price, trim: (url.searchParams.get('t') || '').trim() });
+  const block = buildSsr({ kind, cat, hit, cards: await cardSet(env, request, memo), wa: await waDigits(env, request), price: _price, trim: (url.searchParams.get('t') || '').trim(),
+    draws: await assetJson(env, request, '/assets/data/screens-drawings.json').catch(function () { return null; }) });
   if (block) {
     /* صفحة العربية بتفضل نسخة السيرفر: بلوك الطلب بأسماء القطع، والرسمة،
        والشريط اللاصق (kit-order.js) كلهم في الـHTML. قبل كده أبلكيشن

@@ -196,7 +196,7 @@ export function piecesPhrase(n) {
   return k + ' قطعة مقصوصة';
 }
 
-function modelBlock(brand, model, cards, wa, price, trim, shipGovs) {
+function modelBlock(brand, model, cards, wa, price, trim, shipGovs, draws) {
   const yrs = yearsText(model);
   /* المدى «2022-2027» كان بيتكسر بعد الشرطة على 390، فالعنوان كان بيقرا
      «T5 2022-» وسطر تاني «2027». الشرطة غير القابلة للكسر بتخلي المدى وحدة
@@ -243,6 +243,17 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs) {
      الكارت بيتعرض بس لو الـhandle بتاعه موجود في assets/data/kit-cards.json،
      فموديل من غير كارت جديد بيفضل على صورته أو على «اسألنا» زي ما هو. */
   const card = (cards && handle && cards.has(handle)) ? '/assets/img/cards2/' + handle + '.webp' : '';
+  /* رسمة الشاشات/العدادات من مانيفست screens-drawings.json، بمفتاح الكتالوج
+     (model.id). كانت بتظهر في صفحة /screens بس، وصفحة الموديل مكانت بتعرضها
+     خالص — ١٢٧ مفتاح في المانيفست ملهاش صفحة، وصفحات الموديلات كلها من غير
+     رسمة. (٢ يناير) */
+  const dEntry = (draws && model.id) ? draws[model.id] : null;
+  const drawSrc = dEntry ? (dEntry.src || (dEntry.file ? '/assets/img/screens/' + dEntry.file : '')) : '';
+  const drawFig = drawSrc
+    ? '<figure class="ap-draw" data-draw="' + esc(model.id) + '">' +
+      '<img src="' + esc(drawSrc) + '" alt="' + esc('رسمة قطع الحماية لـ ' + ar + (yrs ? ' ' + yrs : '')) + '" width="1400" height="900" loading="lazy" decoding="async" onerror="this.closest(\'figure\').style.display=\'none\'">' +
+      '<figcaption>القطع المرقّمة على موديلك</figcaption></figure>'
+    : '';
   const photo = model.interior ? '/' + String(model.interior).replace(/^\/+/, '') : '';
   /* عربية من غير صورة صالون: صورتها من برّه هي اللي بتقف في المكان، ومكتوب
      تحتها «العربية» مش «الصالون»، عشان حد ما يقراهاش على إنها الكابينة. */
@@ -349,6 +360,7 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs) {
         (yrs ? '<p class="ap-years">' + esc(yrs) + '</p>' : '') +
         '<p class="ap-line">' + esc(line) + '</p>' +
         (price ? '<p class="ap-price" style="margin:10px 0 0;font-weight:700;font-size:16px">' + esc(price) + '</p>' : '') +
+        drawFig +
         kitOrder +
         '<p class="ap-back">' + (yearsLinks(model) ? 'موديلات: ' + yearsLinks(model) + ' · ' : '') +
         '<a href="/models" data-i18n="work.allModels">كل الموديلات</a></p>' +
@@ -575,7 +587,8 @@ export function buildSsr(opts) {
   const trim = String(opts.trim || '').trim();
   try {
     if (kind.kind === 'model' && hit && hit.brand && hit.model) return modelBlock(hit.brand, hit.model, cards, wa, price, trim,
-      ((cat.shipping && cat.shipping.governorates) || []).map((g) => (g && g.ar) || g).filter((g) => typeof g === 'string'));
+      ((cat.shipping && cat.shipping.governorates) || []).map((g) => (g && g.ar) || g).filter((g) => typeof g === 'string'),
+      opts.draws || null);
     if (kind.kind === 'brand' && hit && hit.brand) return brandBlock(hit.brand, wa);
     if (kind.kind === 'year') return yearBlock(cat, kind.year, wa);
     if (kind.kind === 'section') {

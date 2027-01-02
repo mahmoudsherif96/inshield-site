@@ -1694,3 +1694,14 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
 .sel-pop.is-brand[hidden],
 .scr-pick .sel-pop.is-brand[hidden],
 #chooserBar .sel-pop.is-brand[hidden]{display:none !important}
+
+/* ============================================================
+   PASS 36 — رسمة القطع في صفحة الموديل (٢ يناير). الرسمة كانت بتظهر في
+   /screens بس؛ دلوقتي بتتحط فوق «إتمام الطلب» في صفحة الموديل كمان، من
+   مانيفست screens-drawings.json بمفتاح model.id. الصورة الأصلية 1400px،
+   فلازم قاعدة عرض وإلا هتتقص من الناحيتين.
+   ============================================================ */
+.ap-draw{margin:14px 0 16px !important}
+.ap-draw img{width:100% !important;height:auto !important;max-width:100% !important;
+  border-radius:14px !important;display:block !important;background:#0a1410}
+.ap-draw figcaption{font-size:13px;color:#cfdcd4;margin-top:6px}
