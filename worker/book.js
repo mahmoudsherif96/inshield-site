@@ -144,7 +144,7 @@ export const BOOK_JS = String.raw`(function(){
     if(!wa)return;
     var base=String(wa.getAttribute('href')||'').split('?')[0];
     var lines=[EN?'I want to book a fitting':'عايز أحجز تركيب'];
-    function lbl(id){var e=document.getElementById(id);return e&&e.options&&e.selectedIndex>-1?e.options[e.selectedIndex].text:'';}
+    function lbl(id){var e=document.getElementById(id);if(!e||!e.options||e.selectedIndex<0)return '';var o=e.options[e.selectedIndex];if(!o||!o.value)return '';return String(o.text||'').trim();}
     var md=q('bk-model'),sv=lbl('bk-svc'),pk=lbl('bk-pkg'),pl=lbl('bk-place'),dt=fmtDate(q('bk-date')),
         tm=q('bk-time'),nm=q('bk-name'),ph=q('bk-phone'),nt=q('bk-note');
     if(md)lines.push((EN?'Car: ':'العربية: ')+md);
