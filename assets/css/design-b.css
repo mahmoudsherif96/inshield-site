@@ -1654,3 +1654,18 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
 @media (max-width:430px){
   .scr-pick .sel-pop .sel-list{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
 }
+
+/* شريط الحروف في بانل ماركة الرئيسية: فوق القايمة، سطر واحد بيسكرول
+   أفقيًا — نفس شكل بانل /screens بالظبط. (٢ يناير) */
+@media (max-width:760px){
+  #chooserBar .sel-pop.is-brand{display:flex !important;flex-direction:column !important}
+  #chooserBar .sel-pop.is-brand .sel-rail{
+    order:-1 !important;display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;
+    direction:ltr !important;width:100% !important;height:auto !important;max-height:none !important;
+    justify-content:flex-start !important;align-items:center !important;gap:4px !important;
+    padding:8px !important;overflow-x:auto !important;overflow-y:hidden !important;
+    -webkit-overflow-scrolling:touch !important;scrollbar-width:none !important;
+    border-bottom:1px solid rgba(13,26,19,.08) !important;background:#f4f6f3 !important}
+  #chooserBar .sel-pop.is-brand .sel-rail::-webkit-scrollbar{display:none !important}
+  #chooserBar .sel-pop.is-brand .sel-rail button{flex:0 0 auto !important}
+}
