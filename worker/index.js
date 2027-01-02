@@ -8,10 +8,6 @@
    Storage: KV namespace bound as CATALOGUE_KV (keys: live:v1, draft:v1, img:<file>).
 */
 import { loginPage, panelPage, LOGIN_JS, PANEL_JS, ORDERS_JS, SEO_JS, OPS_JS, STATS_JS, STOCK_JS, BOOKADMIN_JS, WARRANTY_JS, GARAGE_JS, INLINE_JS, PARTS_JS } from './ui.js';
-/* المرحلة هـ (الكتالوج) والمرحلة و (الحجوزات): شاشات البانل ومساراتها
-   في ملفين مستقلين، عشان مسار الـCMS ما يعدّلش نفس السطور. */
-import { CAT_JS, BOOK2_JS } from './ext2panel.js';
-import { ext2Api, bookOptions, publicCoupon, wrapSectionBody } from './ext2.js';
 import { certViewHtml, CERT_VIEW_CSS } from './certview.js';
 import { buildPdfFromJpeg } from './certpdf.js';
 import { certPdfData } from './certdata.js';
@@ -33,14 +29,12 @@ import { shippedBrands, validateBrands, applyBrands, applyBrandMarks, validateMa
 import { FONT_FAMILIES, FONT_WEIGHTS, FONT_LINES, FONT_SCALE_MIN, FONT_SCALE_MAX, FONT_DEFAULT, normalizeFonts, fontsFromDoc, fontsCss } from './fonts.js';
 import { GUIDES, GUIDE_PATHS } from './guides.js';
 import { commitFiles, ghHeaders } from './commit.js';
-import { BA_SERVICES, baClean, injectBeforeAfter } from './beforeafter.js';
-import { screensClean, screensList, screensCounts, applyOverlay, drawingFor, modelIdFromName, SCREENS_PARTS } from './screens.js';
 import { withTexts, textsApi, readTextPreview } from './texts.js';
 import { pagesApi, rootInner as pgRootInner, PAGE_DEFS, pageMetaOverrides, readImageOverrides, guideMapFor } from './pages.js';
 import { siteApi, withSiteData, readSiteLive } from './sitedata.js';
 import { previewEnv, mintPreview } from './preview.js';
 import { validateItems, MAX_ITEMS } from './gallery.js';
-import { pathFor, brandPath, buildIndex, resolve as resolvePath, SECTIONS, SLUG_FIX, screenSlug, screenRawId } from './routes.js';
+import { pathFor, brandPath, buildIndex, resolve as resolvePath, SECTIONS, screenSlug, screenRawId } from './routes.js';
 import { buildSsr } from './ssr.js';
 import { findModel, rowsForPicker, piecesOf, validatePieces, writePieces, photoEntry, readLedger, upsertLedger, removeFromLedger, PHOTO_LEDGER } from './cars.js';
 import { validateAggregate, validateCards, buildFiles } from './reviews.js';
@@ -152,10 +146,6 @@ export const PERMS = [
   { id: 'sections.publish', ar: 'نشر الأقسام', desc: 'ينشر تعديلات الأقسام على الموقع.', ownerOnly: true },
   { id: 'banners.edit', ar: 'البانرات', desc: 'يضيف بانر، ويغيّر صورته ولينكه ومكانه ونطاقه، ويشغّله أو يوقفه.' },
   { id: 'banners.publish', ar: 'نشر البانرات', desc: 'ينشر البانرات على الموقع، والمفتاح الواحد اللي بيطفي كل البانرات مرة واحدة.', ownerOnly: true },
-  { id: 'beforeafter.edit', ar: 'قبل/بعد', desc: 'يرفع صور قبل وبعد لنفس العربية، ويربطها بصفحة العربية أو بصفحة الفيلم، ويكتب الكابشن بالعربي والإنجليزي.' },
-  { id: 'beforeafter.publish', ar: 'نشر قبل/بعد', desc: 'ينشر صور قبل/بعد على الموقع، ويشيل أي واحدة منها.', ownerOnly: true },
-  { id: 'screens.edit', ar: 'قسم الشاشات والعدادات', desc: 'يرفع رسمة لموديل، ويخفي موديل من القسم، ويستورد صور كتير مرة واحدة.' },
-  { id: 'screens.publish', ar: 'نشر قسم الشاشات', desc: 'ينشر تعديلات قسم الشاشات على الموقع.', ownerOnly: true },
   { id: 'cars.add', ar: 'إضافة عربية أو ماركة', desc: 'يضيف عربية جديدة أو ماركة جديدة، وتفضل مسودة لحد ما حد ينشرها.' },
   { id: 'cars.edit', ar: 'تعديل بيانات عربية أو ماركة', desc: 'يغيّر اسم عربية موجودة أو ماركة موجودة، وعنوانها وسنينها وفئاتها.' },
   { id: 'cars.remove', ar: 'شيل عربية أو ماركة', desc: 'يشيل عربية أو ماركة من الموقع. الشيل بيفضل في المسودة الأول، والرجوع عنه دوسة واحدة.' },
@@ -215,7 +205,7 @@ export const ROUTE_PERMS = {
   'POST brands/add': ['cars.add'],
   'POST models/delete': ['cars.remove'],
   'POST models': ['cars.add'],
-  'POST upload': ['cars.add', 'cars.media', 'cars.pieces', 'slider.edit', 'gallery.edit', 'brands.edit', 'theme.edit', 'beforeafter.edit', 'screens.edit'],
+  'POST upload': ['cars.add', 'cars.media', 'cars.pieces', 'slider.edit', 'gallery.edit', 'brands.edit', 'theme.edit'],
   'GET logo': ['theme.edit', 'theme.publish'],
   'POST logo': ['theme.edit'],
   'POST logo/reset': ['theme.edit'],
@@ -283,7 +273,7 @@ export const ROUTE_PERMS = {
   'POST texts/preview': ['texts.edit'],
   'POST texts/discard': ['texts.edit'],
   /* معاينة قبل النشر: توكن مؤقت بيعرض المسودة لصاحب الموقع بس */
-  'POST preview/mint': ['slides.edit', 'faq.edit', 'gallery.edit', 'brands.edit', 'reviews.edit', 'featured.edit', 'theme.edit', 'fonts.edit', 'sections.edit', 'banners.edit', 'seo.edit', 'beforeafter.edit', 'screens.edit'],
+  'POST preview/mint': ['slides.edit', 'faq.edit', 'gallery.edit', 'brands.edit', 'reviews.edit', 'featured.edit', 'theme.edit', 'fonts.edit', 'sections.edit', 'banners.edit', 'seo.edit'],
   /* شاشة أجزاء الموقع: حالة كل جزء (فيه مسودة ولا لأ) */
   'GET parts': [],
   /* بيانات الموقع: الأرقام والروابط واللوجو */
@@ -354,18 +344,6 @@ export const ROUTE_PERMS = {
   'POST banners/off': ['banners.publish'],
   'POST banners/publish': ['banners.publish'],
   'POST banners/discard': ['banners.edit'],
-  'GET beforeafter': ['beforeafter.edit', 'beforeafter.publish'],
-  'POST beforeafter/save': ['beforeafter.edit'],
-  'POST beforeafter/delete': ['beforeafter.edit'],
-  'POST beforeafter/publish': ['beforeafter.publish'],
-  'POST beforeafter/discard': ['beforeafter.edit'],
-  'GET screens': ['screens.edit', 'screens.publish'],
-  'POST screens/draw': ['screens.edit'],
-  'POST screens/draw/remove': ['screens.edit'],
-  'POST screens/hide': ['screens.edit'],
-  'POST screens/import': ['screens.edit'],
-  'POST screens/publish': ['screens.publish'],
-  'POST screens/discard': ['screens.edit'],
   'GET sheet': ['cars.pieces', 'cars.edit'],
   'POST sheet': ['cars.pieces', 'cars.edit'],
   'GET gallery': ['gallery.edit', 'gallery.publish'],
@@ -401,31 +379,7 @@ export const ROUTE_PERMS = {
   'POST users/owner': ['team.manage'],
   'POST users/unlock': ['team.manage'],
   'POST users/password': ['team.manage'],
-  'POST users/remove': ['team.manage'],
-  /* المرحلة هـ و و (ext2.js): الكتالوج والحجوزات. */
-  'GET ext2/overview': ['cars.edit', 'cars.publish', 'orders.read', 'orders.manage'],
-  'GET ext2/sections': ['sections.edit', 'sections.publish'],
-  'POST ext2/sections/parent': ['sections.edit'],
-  'GET ext2/cardb': ['cars.edit', 'cars.pieces', 'cars.publish'],
-  'POST ext2/cardb/price': ['cars.edit'],
-  'POST ext2/cardb/lock': ['cars.publish'],
-  'POST ext2/import/preview': ['cars.edit', 'cars.pieces'],
-  'POST ext2/import/apply': ['cars.publish'],
-  'GET ext2/pkgs': ['cars.edit', 'cars.publish'],
-  'POST ext2/pkgs/save': ['cars.edit'],
-  'POST ext2/pkgs/delete': ['cars.edit'],
-  'GET ext2/coupons': ['cars.edit', 'cars.publish'],
-  'POST ext2/coupons/save': ['cars.edit'],
-  'POST ext2/coupons/delete': ['cars.edit'],
-  'GET ext2/sched': ['orders.read', 'orders.manage'],
-  'POST ext2/sched/save': ['orders.manage'],
-  'GET ext2/avail': ['orders.read', 'orders.manage'],
-  'GET ext2/orders': ['orders.read', 'orders.manage'],
-  'POST ext2/orders/status': ['orders.read'],
-  'GET ext2/orders/export': ['orders.read', 'orders.manage'],
-  'GET ext2/notifs': ['orders.read', 'orders.manage'],
-  'POST ext2/notifs/read': ['orders.read', 'orders.manage'],
-  'POST ext2/mail/test': ['orders.manage']
+  'POST users/remove': ['team.manage']
 };
 
 /* المسارات اللي لازم تشتغل قبل ما الشخص يغيّر كلمة مروره المؤقتة. */
@@ -490,22 +444,54 @@ async function legacyOwner(env) {
   };
 }
 
-/* زرع حساب المالك اتشال: كان بيكتب فوق هاش صاحب الحساب في التخزين كل مرة
-   البصمة تتغيّر، فأي نشر بيمسح باسورد محمود. مفيش أي حاجة بتكتب فوق
-   users doc غير اللوحة نفسها. */
+/* ===== زرع حساب المالك (مؤقت) =====
+   التخزين ماكانش فيه ملف مستخدمين أصلاً، والباسورد القديم مرفوض، ومفيش وصول
+   للتخزين من بره الوركر. البلوك ده بيزرع/يعدّل الحسابات مرة واحدة لكل بصمة
+   (token)، وبعدها مايشتغلش تاني. بيتشال بعد ما الدخول يتأكد. */
+const ADMIN_SEED = {
+  token: "seed-2026-12-31-b",
+  upsert: [
+    { user: "admin", hash: "pbkdf2$sha256$100000$iG5B6fTA_1ByEZxZJgjvcg$PxENhbyvpNHLfwsnlBFBWOSEkfgVJ5E9zGXtCRt0WMA" },
+  ],
+  remove: ["admin2"]
+};
+
+async function ensureAdminSeed(env) {
+  if (!env.CATALOGUE_KV) return;
+  try {
+    if ((await env.CATALOGUE_KV.get("admin:seed")) === ADMIN_SEED.token) return;
+    const doc = await readUsersDoc(env);
+    const users = doc ? doc.users.slice() : [];
+    ADMIN_SEED.upsert.forEach(function (s) {
+      const found = users.filter(function (u) { return String(u.user || "").toLowerCase() === s.user.toLowerCase(); })[0];
+      if (found) {
+        found.hash = s.hash; found.perms = [OWNER]; found.owner = true;
+        found.mustChange = false; found.epoch = Date.now();
+      } else {
+        users.push({
+          id: "u" + (users.length + 1) + "-" + s.user, user: s.user, hash: s.hash,
+          perms: [OWNER], owner: true, mustChange: false, epoch: Date.now(),
+          createdAt: new Date().toISOString()
+        });
+      }
+    });
+    ADMIN_SEED.remove.forEach(function (n) {
+      for (let i = users.length - 1; i >= 0; i--) if (String(users[i].user || "").toLowerCase() === n.toLowerCase()) users.splice(i, 1);
+    });
+    if (!users.length) return;
+    await writeUsersDoc(env, users);
+    await env.CATALOGUE_KV.put("admin:seed", ADMIN_SEED.token);
+  } catch (e) {}
+}
 
 async function listUsers(env) {
-  /* حساب المالك القديم (اسم + هاش في KV) بيتقرا الأول: الباسورد اللي بيتغيّر
-     من اللوحة بيتكتب في admin:pass، فأي احتياطي قبله بيلغي باسورد صاحب الحساب.
-     ملف المستخدمين بعده، وحساب الكود آخر حل لما التخزين مايتقراش. */
-  const legacy = await legacyOwner(env);
-  if (legacy) return [legacy];
   const doc = await readUsersDoc(env);
   if (doc) return doc.users;
   if (CODE_OWNER.hash) {
     return [{ id: "u1", user: CODE_OWNER.user, hash: CODE_OWNER.hash, perms: [OWNER], epoch: 0, owner: true, mustChange: false, createdAt: null }];
   }
-  return [];
+  const owner = await legacyOwner(env);
+  return owner ? [owner] : [];
 }
 
 async function writeUsersDoc(env, users) {
@@ -1254,7 +1240,10 @@ const REV_CACHE_URL = 'https://inshieldprotection.com/__rev';
 function servePre(body, pre) {
   const ph = new Headers(pre.headers);
   ph.set('content-type', 'text/html; charset=utf-8');
-  ph.set('cache-control', 'public, max-age=0, must-revalidate');
+  /* s-maxage: كلاودفلير بتخدم الصفحة من الكاش ٥ دقايق من غير ما تشغّل الوركر
+     أصلاً — يعني الزيارة المتكررة على نفس الصفحة مش بتتحسب على الحد اليومي.
+     المتصفح لسه بيسأل كل مرة (max-age=0) فالتحديث بيوصل. */
+  ph.set('cache-control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400');
   ph.set('x-edge-cache', 'prerendered');
   ph.set('x-kv-gets', '0');
   return withSecurityHeaders(new Response(body, { status: 200, headers: ph }));
@@ -1748,7 +1737,6 @@ const BANNER_PAGES = [
   ['/guides/which-kit-fits', 'دليل: كيت عربيتك'], ['/privacy', 'سياسة الخصوصية'], ['/terms', 'الشروط والأحكام']
 ];
 let BANNER_DOC = null;
-let BA_DOC = null;
 let CHROME_DOC = null;
   /* ---------- فحص الضمان للعميل ----------
      العميل بيكتب رقم لوحته أو تليفونه، وبيشوف سجله هو بس. الشروط:
@@ -1881,14 +1869,6 @@ async function partPublishDoc(env, part, doc) {
   return doc;
 }
 
-async function readScreensOver(env) {
-  try { return screensClean(await kvJson(env, 'screens:v1')); }
-  catch (e) { return screensClean(null); }
-}
-async function readBeforeAfter(env) {
-  try { const d = await kvJson(env, 'beforeafter:v1'); return d && Array.isArray(d.items) ? d : { version: 1, items: [] }; }
-  catch (e) { return { version: 1, items: [] }; }
-}
 async function readBanners(env) {
   try { const d = await kvJson(env, 'banners:v1'); return d && Array.isArray(d.items) ? d : { version: 1, allOff: false, items: [] }; }
   catch (e) { return { version: 1, allOff: false, items: [] }; }
@@ -2063,23 +2043,6 @@ const SCREENS_CSS = `
 .screens-page .scr-qres{margin:6px -12px 0;padding:8px 12px 4px;max-height:420px;overflow:auto}
 .scr-qres[hidden]{display:none}
 .screens-page .sr-item{background:#fff}
-.screens-page .scr-order{margin:18px 0 8px;background:rgba(6,14,9,.78);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px}
-.screens-page .scr-order h2{margin:0 0 4px;font-size:1.05rem;color:#f2f7f4}
-.screens-page .scr-order p{margin:0 0 12px;color:#cfdcd4;font-size:13px}
-.screens-page .scr-modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.screens-page .scr-mode{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;color:#f2f7f4;cursor:pointer}
-.screens-page .scr-mode.is-on{background:#31d465;border-color:#31d465;color:#06140a;font-weight:700}
-.scr-book{display:inline-block;background:transparent !important;color:#8CC63E !important;font-weight:700 !important;border:1.5px solid #8CC63E !important;border-radius:12px;padding:12px 22px;text-decoration:none !important;font-size:15px;margin:10px 0 0 10px}
-.scr-book:hover,.scr-book:focus-visible{background:rgba(140,198,62,.16) !important;color:#a6dc5c !important}
-.scr-book-row{margin:14px 0 0}
-.scr-book-row .scr-book{margin:0}
-@media(max-width:520px){.scr-order .scr-book{display:block;width:100%;text-align:center;margin:10px 0 0}}
-.screens-page .scr-order a.scr-go,.screens-page a.scr-go{display:inline-block;background:#31d465 !important;color:#06140a !important;font-weight:700 !important;border-radius:12px;padding:13px 22px;text-decoration:none !important;font-size:15px;border:0}
-/* قاعدة الموقع العامة بتلوّن أي لينك جوه .guide بالأخضر الفاتح بـ!important
-   وبمحدد فيه id، فده المحدد اللي بيكسبها عشان الزرار يبقى مقروء. */
-body.has-pagebg #view-app.guide-page .guide .scr-order a.scr-go{background:#31d465 !important;color:#06140a !important}
-.screens-page .scr-order a.scr-go:hover,.screens-page .scr-order a.scr-go:focus-visible,.screens-page a.scr-go:hover{background:#3fe073 !important;color:#06140a !important}
-
 .scr-sub .scr-chips{scrollbar-width:none;-ms-overflow-style:none}
 .scr-sub .scr-chips::-webkit-scrollbar{display:none}
 @media(min-width:900px){.screens-page{max-width:1180px;margin-inline:auto}.screens-page .scr-pick{max-width:none}}
@@ -2099,11 +2062,8 @@ body.has-pagebg #view-app.guide-page .guide .scr-order a.scr-go{background:#31d4
 .scr-badge{position:absolute;inset-inline-start:6px;top:6px;background:rgba(6,33,15,.78);color:#8ef0b0;font-size:11px;padding:3px 8px;border-radius:999px}
 .screens-card{display:flex;flex-direction:column;gap:6px;border:1px solid #dbe7df;border-radius:14px;padding:8px;text-decoration:none;background:#fff;color:inherit}
 .screens-card img{width:100%;height:auto;border-radius:10px;display:block;background:#0b0b0b}
-.screens-name{font-weight:600;font-size:.95rem;color:#0f1b14 !important}
-.screens-years{font-size:.8rem;opacity:1;color:#40514a !important}
-/* كارت الجريد أبيض، وقاعدة الموقع بتلوّن أي لينك جوه .guide بالأخضر الفاتح
-   (1.56:1 على أبيض). النص هنا بقى غامق عشان يتقري. */
-.screens-page .screens-card .screens-name,.screens-page .screens-card .screens-years{color:#0f1b14 !important}
+.screens-name{font-weight:600;font-size:.95rem}
+.screens-years{font-size:.8rem;opacity:.7}
 .screens-interior{width:100%;height:auto;border-radius:10px;display:block;margin-top:4px;object-fit:cover}
 .screens-back{display:inline-block;margin-bottom:8px;font-size:.9rem}
 .screens-item .screens-hero{margin:18px 0;max-width:620px}
@@ -2195,60 +2155,11 @@ function normAscii(v) {
 }
 
 const SCREENS_JS = String.raw`(function(){
-  /* إتمام الطلب في صفحة الشاشة: التلات اختيارات بتتكتب في رسالة الواتساب.
-     الصفحة HTML ثابت، فالسكربت ده هو اللي بيحرّك الأزرار ويبني النص. */
-  (function(){
-    var ob=document.getElementById('scrOrder');
-    if(!ob) return;
-    var wa=document.getElementById('scrwa');
-    if(!wa) return;
-    var base='';
-    try{ base=decodeURIComponent(((wa.getAttribute('data-base')||'').split('text=')[1])||''); }catch(e){ base=''; }
-    var parts=document.getElementById('scrParts');
-    function picked(){
-      if(!parts) return [];
-      var out=[], bs=parts.querySelectorAll('.scr-piece.is-on');
-      for(var i=0;i<bs.length;i++) out.push(bs[i].getAttribute('data-label')||bs[i].textContent.trim());
-      return out;
-    }
-    function apply(){
-      var on=ob.querySelector('.scr-mode.is-on');
-      var lab=on?(on.getAttribute('data-label')||on.textContent.trim()):'';
-      var txt=base;
-      var pp=picked();
-      if(pp.length) txt+='\n\nالقطع: '+pp.join('، ');
-      if(lab) txt+='\n'+lab;
-      wa.setAttribute('href','https://wa.me/201147020100?text='+encodeURIComponent(txt));
-    }
-    ob.addEventListener('click',function(e){
-      var b=e.target.closest?e.target.closest('.scr-mode'):null;
-      if(!b) return;
-      var was=b.classList.contains('is-on');
-      var bs=ob.querySelectorAll('.scr-mode');
-      for(var i=0;i<bs.length;i++){ bs[i].classList.remove('is-on'); bs[i].setAttribute('aria-pressed','false'); }
-      if(!was){ b.classList.add('is-on'); b.setAttribute('aria-pressed','true'); }
-      apply();
-    });
-    if(parts){
-      parts.addEventListener('click',function(e){
-        var b=e.target.closest?e.target.closest('.scr-piece'):null;
-        if(!b) return;
-        var on=b.classList.toggle('is-on');
-        b.setAttribute('aria-pressed',on?'true':'false');
-        apply();
-      });
-    }
-    apply();
-  })();
   var raw=document.getElementById('scrData');
   if(!raw) return;
   var D=null;
   try{ D=JSON.parse(raw.textContent); }catch(e){ return; }
   var en=document.documentElement.lang==='en';
-  /* نفس تصحيح الـslug اللي السيرفر بيستخدمه (SLUG_FIX في routes.js):
-     الجدول بيتبعت جوه السكربت، فمفيش نسخة تانية تتفرّق عنه. */
-  var SLUG_FIX=__SCREEN_SLUG_FIX__;
-  function screenSlug(b,id){ return SLUG_FIX[String(id||'')]||String(id||''); }
   var Q=document.getElementById('scrQ'), QRes=document.getElementById('scrQRes'),
       Chips=document.getElementById('scrChips'), Mchips=document.getElementById('scrMchips'),
       Ychips=document.getElementById('scrYchips'), Mwrap=document.getElementById('scrMwrap'),
@@ -2356,17 +2267,10 @@ const SCREENS_JS = String.raw`(function(){
     });
     if(!list.length){ R.innerHTML='<p class="muted">'+T.none+'</p>'; return; }
     CUR=list; SHOWN=0;
-    /* عدد الموديلات في القسم مكتوب صريح (طلب ٢ يناير) */
-    try{
-      var oldCnt=document.getElementById('scrTotal'); if(oldCnt) oldCnt.remove();
-      var cntEl=document.createElement('p'); cntEl.id='scrTotal'; cntEl.className='scr-total';
-      cntEl.textContent=CUR.length+(document.documentElement.lang==='en'?' models':' موديل');
-      R.parentNode.insertBefore(cntEl,R);
-    }catch(e){}
     R.innerHTML=(st.b?'':'<p class="scr-hint">'+esc(T.hint)+'</p>')+'<div class="scr-page" id="scrPage"></div><button type="button" class="btn ghost scr-more" id="scrMore" hidden></button>';
     more();
   }
-  var PAGE=120, CUR=[], SHOWN=0;
+  var PAGE=48, CUR=[], SHOWN=0;
   function more(){
     var host=document.getElementById('scrPage'), btn=document.getElementById('scrMore');
     if(!host) return;
@@ -2526,18 +2430,9 @@ const SCREENS_JS = String.raw`(function(){
   syncPickers(); paintAz(); paintCats();
   paintBrandChips(); paintModelChips(); paintYearChips(); paintRes();
 })();
-`.replace('__SCREEN_SLUG_FIX__', JSON.stringify(SLUG_FIX));
+`;
 
-/* صورة الكارت في قسم الشاشات: من الكارت نفسه (حقل image)، مفيش أي قراءة
-   من الكتالوج هنا. القسم بقى نسخة مستقلة، وتعديل عربية في الكتالوج ما
-   بيغيّرش حاجة فيه. */
-function cardArtFn(doc) {
-  const map = new Map();
-  for (const c of ((doc && doc.cards) || [])) if (c && c.modelId && c.image) map.set(c.modelId, c.image);
-  return function (mid) { return map.get(mid) || ''; };
-}
-
-function screensBody(doc, en, drawFor, photoFor) {
+function screensBody(doc, en, drawFor) {
   const cards = (doc && Array.isArray(doc.cards)) ? doc.cards : [];
   const T = en
     ? { h1: 'Screens & gauges', p: 'Pre-cut TPU protectors for the touchscreen, the digital cluster and the piano-black surfaces. Pick your make to see its models.',
@@ -2546,10 +2441,7 @@ function screensBody(doc, en, drawFor, photoFor) {
     : { h1: 'الشاشات والعدادات', p: 'فيلم TPU مقصوص لحماية شاشة اللمس والعدادات الرقمية والبيانو بلاك. اختار ماركتك وشوف موديلاتها.',
         ph: 'دوّر بالماركة أو الموديل', empty: 'كروت الشاشات بتتضاف دلوقتي. ارجع لنا بعد شوية.',
         model: 'الموديل', year: 'السنة', letters: 'حروف الماركات' };
-  let out = '<article class="guide screens-page"><h1>' + T.h1 + '</h1><p>' + T.p + '</p>' +
-    /* «احجز معاد»: الصفحة دي ملهاش بلوك إتمام طلب (الاختيارات على صفحة
-       الموديل)، فالزرار بيقف جنب المقدمة وبيوصل لنفس صفحة الحجز. */
-    '<p class="scr-book-row"><a class="scr-book" href="/book">' + (en ? 'Book an appointment' : 'احجز معاد') + '</a></p>';
+  let out = '<article class="guide screens-page"><h1>' + T.h1 + '</h1><p>' + T.p + '</p>';
   if (!cards.length) return out + '<p class="muted">' + T.empty + '</p></article>';
   /* بحث ظاهر فوق (مش بوب-أب مخفي): مربع كتابة + شيبس ماركات + شيبس موديلات/سنين،
      والكارت بيوري صورة صالون الموديل نفسه (طلب محمود، ٣١ ديسمبر). */
@@ -2558,7 +2450,7 @@ function screensBody(doc, en, drawFor, photoFor) {
     return { b: c.brand, bn: c.brandName || c.brand, m: c.model, id: c.modelId, y: ys,
              /* الرسمة بتتجاب من صفحة الموديل نفسها: كارت الشاشة اسمه في خط الإنتاج
                 `<handle>-screen` وده مش اسم كارت في الكتالوج، فالربط بيحصل بالـmodelId. */
-             img: (drawFor && drawFor(c.modelId)) || c.image || '', p: c.photo ? (c.photo.charAt(0) === '/' ? c.photo : '/' + c.photo) : ((photoFor && photoFor(c.modelId)) || ''), k: c.photoKind || 'none', n: c.piecesN || 1,
+             img: (drawFor && drawFor(c.modelId)) || c.image || '', p: c.photo ? (c.photo.charAt(0) === '/' ? c.photo : '/' + c.photo) : '', k: c.photoKind || 'none', n: c.piecesN || 1,
              cats: Array.isArray(c.cats) ? c.cats : [] };
   });
   /* نفس كارت الرئيسية بالحرف: مربع بحث فوق، وتحته صف واحد ماركة/موديل/فئة/سنة/زر. */
@@ -2601,13 +2493,13 @@ function screensBody(doc, en, drawFor, photoFor) {
 
 /* صفحة شاشة لموديل واحد: كارت الشاشة + بيانات العربية + أزرار التواصل/الشحن/
    التركيب. مفيش أي ذكر للكيت الداخلي هنا — القسم ده للشاشات والعدادات بس. */
-function screenItemBody(card, en, draw, photoFor, draws) {
+function screenItemBody(card, en, draw) {
   if (!card) return '';
   const brand = card.brandName || card.brand || '';
   const yrs = (card.years || []).map(function (s) { return Array.isArray(s) ? (s[0] === s[1] ? String(s[0]) : s[0] + '-' + s[1]) : s; }).join(' · ');
   const t = en
-    ? { back: 'Screens &amp; gauges', title: 'Screen & gauge protection', material: 'Material', materialV: 'Transparent TPU, self-healing', pieces: 'Pieces', piecesV: 'Pre-cut to the screen and the cluster of this model', warranty: 'Warranty', warrantyV: '5 years on the film', fit: 'Fitting', fitV: 'Fitting at our branch, fitting at your home, or parts shipped', wa: 'Ask on WhatsApp', ship: 'Shipping', fit2: 'Book fitting', kit: 'Interior kit for this model' }
-    : { back: 'الشاشات والعدادات', title: 'حماية الشاشة والعدادات', material: 'الماتريال', materialV: 'TPU شفاف بيلحم نفسه', pieces: 'القطع', piecesV: 'مقصوصة على شاشة وعدادات الموديل ده بالظبط', warranty: 'الضمان', warrantyV: '٥ سنين على الفيلم', fit: 'التركيب', fitV: 'تركيب في الفرع أو تركيب عند المنزل أو شحن القطع', wa: 'اسأل على واتساب', ship: 'الشحن', fit2: 'احجز تركيب', kit: 'كيت الحماية الداخلي للموديل ده' };
+    ? { back: 'Screens &amp; gauges', title: 'Screen & gauge protection', material: 'Material', materialV: 'Transparent TPU, self-healing', pieces: 'Pieces', piecesV: 'Pre-cut to the screen and the cluster of this model', warranty: 'Warranty', warrantyV: '5 years on the film', fit: 'Fitting', fitV: 'At our workshop or by a mobile fitter', wa: 'Ask on WhatsApp', ship: 'Shipping', fit2: 'Book fitting', kit: 'Interior kit for this model' }
+    : { back: 'الشاشات والعدادات', title: 'حماية الشاشة والعدادات', material: 'الماتريال', materialV: 'TPU شفاف بيلحم نفسه', pieces: 'القطع', piecesV: 'مقصوصة على شاشة وعدادات الموديل ده بالظبط', warranty: 'الضمان', warrantyV: '٥ سنين على الفيلم', fit: 'التركيب', fitV: 'في الورشة أو بفني بيجيلك', wa: 'اسأل على واتساب', ship: 'الشحن', fit2: 'احجز تركيب', kit: 'كيت الحماية الداخلي للموديل ده' };
   const wa = 'https://wa.me/201147020100?text=' + encodeURIComponent((en ? 'Hi, I want the screen protector for ' : 'أهلاً، عايز حماية الشاشة لـ') + brand + ' ' + card.model);
   let h = '<article class="guide screens-page screens-item">';
   h += '<p><a class="screens-back" href="/screens">&larr; ' + t.back + '</a></p>';
@@ -2617,30 +2509,19 @@ function screenItemBody(card, en, draw, photoFor, draws) {
   /* الصورة الأساسية في صفحة الشاشة هي الرسمة (زي القايمة وزي صفحة الموديل)،
      وصورة الصالون تتحتها بلافتة «الداخلية». «اسألنا» تفضل بس للموديل اللي
      فعلاً مفيش له رسمة منشورة. */
-  const ph = card.photo ? (card.photo.charAt(0) === '/' ? card.photo : '/' + card.photo) : ((photoFor && photoFor(card.modelId)) || '');
-  /* صفحة /screens بتعرض رسمة الشاشة والعدادات بس (طلب محمود، ١ يناير).
-     رسمة الطقم الكامل (card.image / draw) ممنوعة هنا — الطقم مكانه صفحة
-     الكيت. لحد ما الرسمة الجديدة توصل كأصل، المكان محجوز من غير بلوب. */
-  /* أصول الرسمات من مولّد الكروت: assets/img/screens/<file> مع مانيفست
-     screens-drawings.json. أي موديل ملهوش أصل = مفيش رسمة خالص (مفيش بلوك). */
-  const dEntry = draws && card.modelId ? draws[card.modelId] : null;
-  /* الرسمة: مسار كامل لو المانيفست قاله (src، لملفات screens2 المولّدة)،
-     وإلا ملف PNG في assets/img/screens. */
-  const drawing = (dEntry && dEntry.src) ? dEntry.src
-    : ((dEntry && dEntry.file) ? ('/assets/img/screens/' + dEntry.file) : (card.screenDraw || ''));
-  /* الترتيب (طلب محمود، ١ يناير): الاسم، صورة الصالون، الرسمة، المستطيلات،
-     إتمام الطلب. الرسمة تتحط بس لما أصلها يوصل، والنسخة الشفافة هي اللي
-     بتتعرض على الخلفية الغامقة. غير كده مكانها مخفي — مفيش بلوك فاضي. */
+  const ph = card.photo ? (card.photo.charAt(0) === '/' ? card.photo : '/' + card.photo) : '';
+  const drawing = draw || card.image || '';
   if (drawing) {
-    h += '<div class="screens-hero scr-hero-draw" data-draw-slot="' + esc(card.modelId || '') + '"><img src="' + drawing + '" alt="' + heroAlt + '" loading="eager" decoding="async" onerror="this.closest(\'[data-draw-slot]\').style.display=\'none\'"></div>';
-  }
-  if (ph) {
-    h += '<figure class="screens-interior" style="margin:0 0 14px">' +
-      '<img src="' + ph + '" alt="' + esc(brand + ' ' + card.model + ' ' + (en ? 'interior' : 'الصالون')) + '" loading="eager" decoding="async" style="width:100%;height:auto;border-radius:14px;display:block">' +
-      '<figcaption style="font-size:13px;color:#cfdcd4;margin-top:6px">' + (en ? 'The interior' : 'الداخلية') + '</figcaption></figure>';
-  } else if (!drawing) {
-    h += '<div class="screens-hero" style="position:relative;min-height:0">' +
-      '<span style="display:inline-block;background:#8CC63E;color:#06140a;font-weight:700;padding:8px 22px;border-radius:999px">' + (en ? 'Ask us' : 'اسألنا') + '</span>' +
+    h += '<div class="screens-hero scr-hero-draw"><img src="' + drawing + '" alt="' + heroAlt + '" loading="eager" decoding="async"></div>';
+    if (ph) {
+      h += '<figure class="screens-interior" style="margin:0 0 18px">' +
+        '<img src="' + ph + '" alt="' + esc(brand + ' ' + card.model + ' ' + (en ? 'interior' : 'الصالون')) + '" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:14px;display:block">' +
+        '<figcaption style="font-size:13px;color:#5d6b64;margin-top:6px">' + (en ? 'The interior' : 'الداخلية') + '</figcaption></figure>';
+    }
+  } else {
+    h += '<div class="screens-hero" style="position:relative">' +
+      (ph ? '<img src="' + ph + '" alt="' + heroAlt + '" loading="eager" decoding="async">' : '') +
+      '<span style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#8CC63E;color:#06140a;font-weight:700;padding:8px 22px;border-radius:999px">' + (en ? 'Ask us' : 'اسألنا') + '</span>' +
       '</div>';
   }
   h += '<dl class="screens-specs">' +
@@ -2649,41 +2530,20 @@ function screenItemBody(card, en, draw, photoFor, draws) {
     '<div><dt>' + t.warranty + '</dt><dd>' + t.warrantyV + '</dd></div>' +
     '<div><dt>' + t.fit + '</dt><dd>' + t.fitV + '</dd></div>' +
     '</dl>';
-  /* اختيارات القطع هنا: الشاشة والعدادات بس (طلب محمود، ١ يناير). عدد
-     الاختيارات بيتبع الرسمة: موديل فيه شاشة بس = اختيار واحد، وفيه شاشة
-     وعدادات = اختيارين. البيانو بلاك والطقم الكامل مش خيارات في القسم ده. */
-  const cats = Array.isArray(card.cats) ? card.cats : [];
-  /* عدد الاختيارات من مانيفست الرسمة نفسها (parts)، ولو مفيش مانيفست
-     بنرجع لبيانات الكارت. */
-  const mparts = (dEntry && Array.isArray(dEntry.parts)) ? dEntry.parts : null;
-  const hasG = mparts ? mparts.indexOf('gauges') >= 0
-                      : (cats.indexOf('g') >= 0 || cats.indexOf('s+g') >= 0);
-  const pieceOpts = [{ id: 's', ar: 'الشاشة', en: 'Screen' }];
-  if (hasG) pieceOpts.push({ id: 'g', ar: 'العدادات', en: 'Gauges' });
-  h += '<div class="screens-pick" id="scrParts"><h2>' + (en ? 'Pieces' : 'القطع') + '</h2><div class="scr-modes">' +
-    pieceOpts.map(function (p) {
-      return '<button type="button" class="scr-mode scr-piece" data-piece="' + p.id + '" data-label="' + esc(en ? p.en : p.ar) + '">' + esc(en ? p.en : p.ar) + '</button>';
-    }).join('') +
-    '</div></div>';
-  /* إتمام الطلب بالتلات اختيارات (طلب محمود، ١ يناير): الفرع، الشحن، البيت.
-     كل اختيار بيتكتب في نص رسالة الواتساب، والزر بيفضل شغال من غير أي حقول
-     إجبارية. */
-  const M = en
-    ? { h: 'Complete the order', p: 'Pick how you want it, and the choice goes into the WhatsApp message.',
-        branch: 'Fitted at our branch', ship: 'Shipping to all governorates', home: 'Fitted at your home', go: 'Complete the order on WhatsApp' }
-    : { h: 'إتمام الطلب', p: 'اختار طريقة الاستلام، والاختيار بيدخل في رسالة واتساب.',
-        branch: 'تركيب في الفرع', ship: 'شحن لجميع المحافظات', home: 'تركيب عند البيت', go: 'إتمام الطلب على واتساب' };
-  h += '<div class="scr-order" id="scrOrder">' +
-    '<h2>' + M.h + '</h2><p>' + M.p + '</p>' +
-    '<div class="scr-modes" id="scrModes">' +
-      '<button type="button" class="scr-mode" data-mode="branch" data-label="' + esc(M.branch) + '">' + esc(M.branch) + '</button>' +
-      '<button type="button" class="scr-mode" data-mode="ship" data-label="' + esc(M.ship) + '">' + esc(M.ship) + '</button>' +
-      '<button type="button" class="scr-mode" data-mode="home" data-label="' + esc(M.home) + '">' + esc(M.home) + '</button>' +
-    '</div>' +
-    '<a class="scr-go" id="scrwa" data-base="' + esc(wa) + '" data-model="' + esc(brand + ' ' + card.model + (yrs ? ' ' + yrs : '')) + '" href="' + wa + '" target="_blank" rel="noopener">' + M.go + '</a>' +
-    /* «احجز معاد» جانب زرار إتمام الطلب (طلب محمود، ١ يناير): بيروح /book
-       ومعه اسم العربية عشان الحقل يتكتب لوحده. */
-    '<a class="scr-book" href="/book?model=' + encodeURIComponent(brand + ' ' + card.model + (yrs ? ' ' + yrs : '')) + '">' + (en ? 'Book an appointment' : 'احجز معاد') + '</a>' +
+  const parts = Array.isArray(card.parts) ? card.parts : [];
+  if (parts.length) {
+    h += '<div class="screens-pick"><h2>' + (en ? 'What do you want covered?' : 'تحب نغطّي إيه؟') + '</h2><ul class="screens-parts">';
+    for (const pt of parts) {
+      const label = en ? (pt.en || pt.ar) : (pt.ar || pt.en);
+      if (!label) continue;
+      h += '<li><label><input type="checkbox" class="scr-part" checked value="' + esc(label) + '"> <span>' + esc(label) + '</span></label></li>';
+    }
+    h += '</ul></div>';
+  }
+  h += '<div class="screens-cta">' +
+    '<a class="btn" id="scrwa" data-base="' + esc(wa) + '" data-model="' + esc(brand + ' ' + card.model + (yrs ? ' ' + yrs : '')) + '" href="' + wa + '" target="_blank" rel="noopener">' + t.wa + '</a>' +
+    '<a class="btn ghost" href="/#shipping">' + t.ship + '</a>' +
+    '<a class="btn ghost" href="/book?model=' + encodeURIComponent(brand + ' ' + card.model) + '">' + t.fit2 + '</a>' +
     '</div>';
   return h + '</article>';
 }
@@ -2923,49 +2783,9 @@ function dropBrands(cat, ids) {
   return cat;
 }
 
-/* قسم الكهربائي بيقرا electric.models كمفاتيح «ماركة/موديل». أي مدخل جاي
-   بصيغة هاندل كارت (زي اللي اتكتب غلط في كوميت efcd1ad) بيتطبّع هنا وقت
-   القراءة، فالصفحة ما تفرقش معاها نسخة التخزين قديمة ولا جديدة. */
-function normalizeElectricKeys(data) {
-  try {
-    if (!data || !data.electric || !Array.isArray(data.electric.models)) return data;
-    const byHandle = new Map(), brandOfModel = new Map();
-    for (const b of (data.brands || [])) {
-      for (const m of (b.models || [])) {
-        if (!m || !m.id) continue;
-        brandOfModel.set(m.id, b.id);
-        const hs = [m.handle].concat(((m.kitRows || []).map(function (r) { return r && r.handle; })));
-        for (const h of hs) if (h && !byHandle.has(h)) byHandle.set(h, { b: b.id, id: m.id });
-      }
-    }
-    const out = [];
-    for (const key of data.electric.models) {
-      const str = String(key == null ? '' : key);
-      const parts = str.split('/');
-      if (parts.length === 2 && brandOfModel.get(parts[1]) === parts[0]) { if (out.indexOf(str) < 0) out.push(str); continue; }
-      const h = parts.length === 2 ? parts[1] : str;
-      const hit = byHandle.get(h);
-      if (hit) { const k = hit.b + '/' + hit.id; if (out.indexOf(k) < 0) out.push(k); continue; }
-      if (out.indexOf(str) < 0) out.push(str);
-    }
-    data.electric.models = out;
-    if (typeof data.electric.count === 'number') data.electric.count = out.length;
-  } catch (e) {}
-  return data;
-}
-
 async function mergedCatalogue(env, request, memo) {
   const data = await assetJson(env, request, '/assets/data/catalogue.json');
   stripSourceFields(data);
-  /* قسم السيارات الكهربائية بقى له ملفه المستقل: electric-models.json هو
-     مصدره، مش catalogue.json. تعديل عربية في الكتالوج ما بيغيّرش القسم،
-     والعكس. لو الملف مش موجود، بنرجع لقايمة الكتالوج عشان الصفحة ما تقعش. */
-  try {
-    const ev = await assetJson(env, request, '/assets/data/electric-models.json');
-    if (ev && Array.isArray(ev.models)) {
-      data.electric = Object.assign({}, data.electric || {}, { models: ev.models.slice(), count: ev.models.length });
-    }
-  } catch (e) {}
   /* محافظات الشحن المنشورة من اللوحة بتغلب اللي في الملف، والملف بيفضل زي ما هو.
      الموقع بيقرا المحافظة ككائن {ar, en}، فبنطابق الاسم المنشور مع اللي في
      الملف عشان الاسم الإنجليزي ما يضيعش، والجديد بيتحط عربي=إنجليزي. */
@@ -3012,7 +2832,7 @@ async function mergedCatalogue(env, request, memo) {
     dropBrands(data, await readBrandHides(env));
     dropModelDeletes(data, await readModelDeletes(env));
     dropHidden(data, await readHidden(env));
-    return jsonResp(normalizeElectricKeys(data));
+    return jsonResp(data);
   }
   try {
   for (const row of rows) {
@@ -3046,7 +2866,7 @@ async function mergedCatalogue(env, request, memo) {
   dropBrands(data, await readBrandHides(env));
   dropModelDeletes(data, await readModelDeletes(env));
   dropHidden(data, await readHidden(env));
-  return jsonResp(normalizeElectricKeys(data));
+  return jsonResp(data);
 }
 
 /* اللوحة لازم تقرا نفس اللي الموقع بيقراه: الملف بعد دمج اللي اتنشر في التخزين.
@@ -3777,7 +3597,6 @@ async function withSeoStatic(env, request, res) {
 
 async function homePage(env, request, path, memo) {
   BANNER_DOC = await readBanners(env);
-  try { BA_DOC = await readBeforeAfter(env); } catch (e) { BA_DOC = null; }
   SECTION_DOC = await readSections(env);
   try { CHROME_DOC = await readChromeLive(env); } catch (e) { CHROME_DOC = null; }
   const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString()));
@@ -3913,7 +3732,9 @@ async function serveKit(env, request, path) {
     : ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg'
     : ext === 'mp4' ? 'video/mp4' : ext === 'webm' ? 'video/webm' : 'application/octet-stream';
   return new Response(hit, {
-    headers: { 'content-type': type, 'cache-control': 'public, max-age=300', 'access-control-allow-origin': '*' }
+    /* صور البانل اسمها فيه جزء عشوائي، فمفيش خطر إن نسخة قديمة تفضل معروضة:
+       كاش سنة في المتصفح = مش طلب الوركر ولا قراية تخزين في الزيارة الجاية. */
+    headers: { 'content-type': type, 'cache-control': 'public, max-age=31536000, immutable', 'access-control-allow-origin': '*' }
   });
 }
 
@@ -3955,10 +3776,16 @@ async function defaultPageInner(env, request, key) {
       const jr = await env.ASSETS.fetch(new Request(new URL('/assets/data/screen-cards.json', request.url).toString()));
       if (jr.ok) doc = await jr.json();
     } catch (e) { doc = { cards: [] }; }
-    /* القسم مستقل: صورة الكارت من الكارت نفسه، مفيش قراءة من الكتالوج.
-       تعديلات اللوحة (إخفاء موديل) بتتطبق هنا كمان. */
-    doc = applyOverlay(doc, await readScreensOver(env));
-    return screensBody(doc, false, cardArtFn(doc));
+    /* نفس الربط بتاع صفحة /screens: الرسمة بتتجاب بالـmodelId. */
+    let df = null;
+    try {
+      const cs = await cardSet(env, request, null);
+      const cat = await assetJson(env, request, '/assets/data/catalogue.json');
+      const byModel = new Map();
+      for (const b of ((cat && cat.brands) || [])) for (const m of (b.models || [])) if (m.id && m.handle) byModel.set(m.id, m.handle);
+      df = function (mid) { const h = byModel.get(mid); return (h && cs.has(h)) ? '/assets/img/cards2/' + h + '.webp' : ''; };
+    } catch (e) { df = null; }
+    return screensBody(doc, false, df);
   }
   if (key === 'material' || key === 'credits') {
     let cat = null;
@@ -4008,6 +3835,7 @@ async function apiInner(request, env, url, ctx) {
   const method = request.method.toUpperCase();
 
   if (path === 'login' && method === 'POST') {
+    await ensureAdminSeed(env);
     const ip = clientIp(request);
     const loginKey = 'lock:login:' + ip;
     /* القفل بيمنع التخمين، مش بيمنع صاحب الحساب. بنتحقق من الباسورد الأول،
@@ -4086,10 +3914,6 @@ async function apiInner(request, env, url, ctx) {
   if (needPerm && needPerm.length && !hasPerm(session.user, needPerm)) {
     return jsonResp({ ok: false, code: 'no_perm', need: needPerm, error: 'القسم ده مش من صلاحياتك' }, 403);
   }
-
-  /* مسارات المرحلة هـ و و. بترجع null لو المسار مش بتاعها، فباقي الوركر بيكمّل. */
-  const ext2 = await ext2Api(request, env, path, method, url, session);
-  if (ext2) return ext2;
 
   /* معاينة: بنعمل توكن للجزء، والطلب اللي جاي بيه بيشوف المسودة */
   if (path === 'preview/mint' && method === 'POST') {
@@ -4409,14 +4233,14 @@ async function apiInner(request, env, url, ctx) {
       if (!(ext === 'webm' ? okWebm : okMp4)) return jsonResp({ ok: false, error: 'ملف الفيديو مش صالح' }, 415);
     } else if (!(okPng || okJpg || okWebp || okSvg)) return jsonResp({ ok: false, error: 'الملف مش صورة صالحة' }, 415);
     const destParam = url.searchParams.get('dest');
-    const dest = destParam === 'hero' ? 'hero' : destParam === 'gallery' ? 'gallery' : destParam === 'interior' ? 'interior' : destParam === 'brand' ? 'brand' : destParam === 'banner' ? 'banner' : destParam === 'screens' ? 'screens' : 'pages';
+    const dest = destParam === 'hero' ? 'hero' : destParam === 'gallery' ? 'gallery' : destParam === 'interior' ? 'interior' : destParam === 'brand' ? 'brand' : destParam === 'banner' ? 'banner' : 'pages';
     const stamp = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
     const file = (toR2 ? 'v-' : 'admin-') + stamp + '.' + ext;
     await env.CATALOGUE_KV.put('img:' + file, buf);
     return jsonResp({
       ok: true, file: file, bytes: buf.byteLength, storage: toR2 ? 'r2' : 'kv',
-      url: dest === 'hero' ? '/assets/img/hero/' + file : dest === 'gallery' ? '/assets/media/' + file : dest === 'interior' ? '/assets/img/interiors/' + file : dest === 'brand' ? '/assets/img/brands/' + file : dest === 'banner' ? '/assets/img/banners/' + file : dest === 'screens' ? '/assets/img/screens/' + file : '/assets/img/drawings/' + file,
-      path: dest === 'hero' ? 'assets/img/hero/' + file : dest === 'gallery' ? 'assets/media/' + file : dest === 'interior' ? 'assets/img/interiors/' + file : dest === 'brand' ? 'assets/img/brands/' + file : dest === 'banner' ? 'assets/img/banners/' + file : dest === 'screens' ? 'assets/img/screens/' + file : 'assets/img/drawings/' + file
+      url: dest === 'hero' ? '/assets/img/hero/' + file : dest === 'gallery' ? '/assets/media/' + file : dest === 'interior' ? '/assets/img/interiors/' + file : dest === 'brand' ? '/assets/img/brands/' + file : dest === 'banner' ? '/assets/img/banners/' + file : '/assets/img/drawings/' + file,
+      path: dest === 'hero' ? 'assets/img/hero/' + file : dest === 'gallery' ? 'assets/media/' + file : dest === 'interior' ? 'assets/img/interiors/' + file : dest === 'brand' ? 'assets/img/brands/' + file : dest === 'banner' ? 'assets/img/banners/' + file : 'assets/img/drawings/' + file
     });
   }
 
@@ -5350,160 +5174,6 @@ async function apiInner(request, env, url, ctx) {
     return jsonResp({ ok: true, items: live.items || [], allOff: !!live.allOff, hasDraft: false });
   }
 
-  /* ---- قبل/بعد ----
-     العنصر = صورتين لنفس العربية + ربط بصفحة + كابشن بالعربي والإنجليزي + مفتاح
-     تشغيل. الحفظ في مسودة، والنشر هو اللي بيطلعه على الموقع. */
-  if (path === 'beforeafter' && method === 'GET') {
-    const shipped = baClean(await readBeforeAfter(env));
-    const bdraft = await kvJson(env, partDraftKey('beforeafter'));
-    const bhas = !!(bdraft && Array.isArray(bdraft.items));
-    const doc = bhas ? baClean(bdraft) : shipped;
-    return jsonResp({
-      ok: true, services: BA_SERVICES, items: doc.items || [],
-      hasDraft: bhas, differs: bhas && canonJson(doc.items) !== canonJson(shipped.items),
-      draftUpdatedAt: (bdraft && bdraft.updatedAt) || null
-    });
-  }
-  if (path === 'beforeafter/save' && method === 'POST') {
-    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
-    let body = {};
-    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
-    const it = (body && body.item) || {};
-    const doc = await partDraftDoc(env, 'beforeafter', baClean(await readBeforeAfter(env)));
-    if (!String(it.before || '')) return jsonResp({ ok: false, error: 'ارفع صورة «قبل» الأول' }, 400);
-    if (!String(it.after || '')) return jsonResp({ ok: false, error: 'ارفع صورة «بعد» الأول' }, 400);
-    const rec = baCleanItem(it);
-    if (!rec) return jsonResp({ ok: false, error: 'الصور مش مقروءة — ارفعهم تاني' }, 400);
-    const target = String(it.id || '');
-    const prev = (doc.items || []).filter(function (x) { return x.id === rec.id || (target && x.id === target); })[0];
-    if (prev) { rec.id = prev.id; rec.at = prev.at; rec.onAt = rec.on ? (prev.onAt || new Date().toISOString()) : null; }
-    const next = (doc.items || []).filter(function (x) { return x.id !== rec.id; });
-    next.push(rec);
-    doc.items = next;
-    await partDraftSave(env, 'beforeafter', doc);
-    const clean = baClean(doc);
-    return jsonResp({ ok: true, item: rec, items: clean.items, hasDraft: true });
-  }
-  if (path === 'beforeafter/delete' && method === 'POST') {
-    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
-    let body = {};
-    try { body = await request.json(); } catch (e) {}
-    const id = String((body && body.id) || '');
-    const doc = await partDraftDoc(env, 'beforeafter', baClean(await readBeforeAfter(env)));
-    doc.items = (doc.items || []).filter(function (x) { return x.id !== id; });
-    await partDraftSave(env, 'beforeafter', doc);
-    return jsonResp({ ok: true, items: baClean(doc).items, hasDraft: true });
-  }
-  if (path === 'beforeafter/publish' && method === 'POST') {
-    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
-    const draft = await kvJson(env, partDraftKey('beforeafter'));
-    if (!draft || !Array.isArray(draft.items)) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة تنشرها' }, 400);
-    const clean = baClean(draft);
-    const live = await partPublishDoc(env, 'beforeafter', clean);
-    BA_DOC = live;
-    auditAdd(env, 'beforeafter/publish', 'نشر صور قبل/بعد من اللوحة');
-    return jsonResp({ ok: true, items: live.items || [], publishedAt: new Date().toISOString() });
-  }
-  if (path === 'beforeafter/discard' && method === 'POST') {
-    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete(partDraftKey('beforeafter'));
-    const live = baClean(await readBeforeAfter(env));
-    return jsonResp({ ok: true, items: live.items || [], hasDraft: false });
-  }
-
-  /* ---- قسم الشاشات والعدادات ----
-     القسم بيتولد من ملفين في الريبو، واللوحة بتحط طبقة فوقهم: رسمة لموديل،
-     إخفاء موديل، واستيراد صور بالجملة. الملفين ما بيتلمسوش. */
-  if (path === 'screens' && method === 'GET') {
-    let cardsDoc = { cards: [] }, manifest = {};
-    try { cardsDoc = await assetJson(env, request, '/assets/data/screen-cards.json'); } catch (e) {}
-    try { manifest = await assetJson(env, request, '/assets/data/screens-drawings.json'); } catch (e) { manifest = {}; }
-    const liveDoc = await readScreensOver(env);
-    const draft = await kvJson(env, partDraftKey('screens'));
-    const hasDraft = !!(draft && (draft.draws || draft.hidden));
-    const doc = hasDraft ? screensClean(draft) : liveDoc;
-    const list = screensList(cardsDoc, manifest, doc);
-    return jsonResp({
-      ok: true, items: list, counts: screensCounts(list), parts: SCREENS_PARTS,
-      hasDraft: hasDraft, draftUpdatedAt: (draft && draft.updatedAt) || null
-    });
-  }
-  if (path === 'screens/draw' && method === 'POST') {
-    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
-    let body = {};
-    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
-    const modelId = modelIdFromName((body && body.modelId) || '');
-    const file = String((body && body.file) || '').replace(/[^A-Za-z0-9._-]/g, '').slice(0, 90);
-    if (!modelId) return jsonResp({ ok: false, error: 'اختار الموديل الأول' }, 400);
-    if (!file) return jsonResp({ ok: false, error: 'ارفع صورة الرسمة الأول' }, 400);
-    const doc = await partDraftDoc(env, 'screens', screensClean(await readScreensOver(env)));
-    const clean = screensClean(doc);
-    clean.draws[modelId] = { file: file, at: new Date().toISOString() };
-    await partDraftSave(env, 'screens', clean);
-    return jsonResp({ ok: true, modelId: modelId, file: file, hasDraft: true });
-  }
-  if (path === 'screens/draw/remove' && method === 'POST') {
-    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
-    let body = {};
-    try { body = await request.json(); } catch (e) {}
-    const modelId = modelIdFromName((body && body.modelId) || '');
-    const doc = screensClean(await partDraftDoc(env, 'screens', screensClean(await readScreensOver(env))));
-    delete doc.draws[modelId];
-    await partDraftSave(env, 'screens', doc);
-    return jsonResp({ ok: true, modelId: modelId, hasDraft: true });
-  }
-  if (path === 'screens/hide' && method === 'POST') {
-    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
-    let body = {};
-    try { body = await request.json(); } catch (e) {}
-    const modelId = modelIdFromName((body && body.modelId) || '');
-    if (!modelId) return jsonResp({ ok: false, error: 'اختار الموديل' }, 400);
-    const doc = screensClean(await partDraftDoc(env, 'screens', screensClean(await readScreensOver(env))));
-    const want = !!(body && body.hidden);
-    const at = doc.hidden.indexOf(modelId);
-    if (want && at < 0) doc.hidden.push(modelId);
-    if (!want && at > -1) doc.hidden.splice(at, 1);
-    await partDraftSave(env, 'screens', doc);
-    return jsonResp({ ok: true, modelId: modelId, hidden: want, hasDraft: true });
-  }
-  if (path === 'screens/import' && method === 'POST') {
-    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
-    let body = {};
-    try { body = await request.json(); } catch (e) { return jsonResp({ ok: false, error: 'بيانات غير مقروءة' }, 400); }
-    const rows = (body && Array.isArray(body.files)) ? body.files : [];
-    if (!rows.length) return jsonResp({ ok: false, error: 'مفيش صور في الاستيراد' }, 400);
-    if (rows.length > 400) return jsonResp({ ok: false, error: 'الاستيراد الواحد ٤٠٠ صورة بالكتير — قسّمهم على دفعتين' }, 400);
-    let cardsDoc = { cards: [] };
-    try { cardsDoc = await assetJson(env, request, '/assets/data/screen-cards.json'); } catch (e) {}
-    const known = {};
-    for (const c of (cardsDoc.cards || [])) if (c && c.modelId) known[c.modelId] = 1;
-    const doc = screensClean(await partDraftDoc(env, 'screens', screensClean(await readScreensOver(env))));
-    const saved = [], skipped = [];
-    for (const r of rows) {
-      const file = String((r && r.file) || '').replace(/[^A-Za-z0-9._-]/g, '').slice(0, 90);
-      const name = String((r && r.name) || '');
-      const id = modelIdFromName(name || file);
-      if (!file) { skipped.push({ name: name, why: 'الملف مش مرفوع' }); continue; }
-      if (!id || !known[id]) { skipped.push({ name: name || file, why: 'مفيش موديل بالاسم ده في قسم الشاشات' }); continue; }
-      doc.draws[id] = { file: file, at: new Date().toISOString() };
-      saved.push({ modelId: id, name: name || file });
-    }
-    await partDraftSave(env, 'screens', doc);
-    return jsonResp({ ok: true, saved: saved, skipped: skipped, hasDraft: true });
-  }
-  if (path === 'screens/publish' && method === 'POST') {
-    if (!env.CATALOGUE_KV) return jsonResp({ ok: false, error: 'مخزن الإعدادات مش مربوط' }, 503);
-    const draft = await kvJson(env, partDraftKey('screens'));
-    if (!draft) return jsonResp({ ok: false, error: 'مفيش حاجة في المسودة تنشرها' }, 400);
-    const live = await partPublishDoc(env, 'screens', screensClean(draft));
-    auditAdd(env, 'screens/publish', 'نشر قسم الشاشات من اللوحة');
-    return jsonResp({ ok: true, draws: Object.keys(live.draws || {}).length, hidden: (live.hidden || []).length, publishedAt: new Date().toISOString() });
-  }
-  if (path === 'screens/discard' && method === 'POST') {
-    if (env.CATALOGUE_KV) await env.CATALOGUE_KV.delete(partDraftKey('screens'));
-    const live = await readScreensOver(env);
-    return jsonResp({ ok: true, draws: Object.keys(live.draws || {}).length, hidden: (live.hidden || []).length, hasDraft: false });
-  }
-
   if (path === 'numbers' && method === 'GET') {
     const cat = await assetJson(env, request, '/assets/data/catalogue.json').catch(function () { return null; });
     const manDoc = await assetJson(env, request, '/assets/data/pages-manifest.json').catch(function () { return null; });
@@ -6004,8 +5674,6 @@ async function apiInner(request, env, url, ctx) {
       { id: 'sitedata', label: 'بيانات الموقع', area: 'sitedata', path: '/', pub: 'site-data/publish', draft: 'site:draft' },
       { id: 'sections', label: 'الأقسام', area: 'settings', path: '/', pub: 'sections/publish', draft: 'sections:draft' },
       { id: 'banners', label: 'البانرات', area: 'banners', path: '/', pub: 'banners/publish', draft: 'banners:draft' },
-      { id: 'beforeafter', label: 'قبل/بعد', area: 'beforeafter', path: '/material', pub: 'beforeafter/publish', draft: 'beforeafter:draft' },
-      { id: 'screens', label: 'قسم الشاشات والعدادات', area: 'screens', path: '/screens', pub: 'screens/publish', draft: 'screens:draft' },
       { id: 'seo', label: 'السيو', area: 'seo', path: '/', pub: 'seo/publish', draft: 'seo:draft' },
       { id: 'cars', label: 'الكتالوج والموديلات', area: 'cars', path: '/models', pub: 'publish', draft: 'draft:v1' },
       { id: 'prices', label: 'الأسعار', area: 'prices', path: '/models', pub: 'prices/publish', draft: 'prices:draft' }
@@ -7466,7 +7134,10 @@ async function notFoundShell(env, request, url) {
 
 const NOT_FOUND_HEADERS = {
   'content-type': 'text/html; charset=utf-8',
-  'cache-control': 'no-store',
+  /* 404 كاش على الحافة ساعة: طلبات البوتات بترجع نفس المسار آلاف المرات،
+     ومن غير كاش كل واحدة بتشغّل الوركر. ساعة كفاية، وأي صفحة جديدة بتظهر
+     بعد كده عادي. */
+  'cache-control': 'public, max-age=300, s-maxage=3600',
   'x-robots-tag': 'noindex'
 };
 
@@ -7551,12 +7222,6 @@ async function sitemapXml(env, request, url, memo) {
     const sr = await env.ASSETS.fetch(new Request(new URL('/assets/data/screen-cards.json', request.url).toString()));
     if (sr.ok) { const sd = await sr.json(); screenCards = Array.isArray(sd.cards) ? sd.cards : []; }
   } catch (e) { screenCards = []; }
-  /* الموديل المخفي من اللوحة مش بيتحط في الـsitemap: صفحته بترجع 404،
-     وروابط 404 في الخريطة بتضر أكتر ما بتنفع. */
-  try {
-    const scrHide = await readScreensOver(env);
-    if (scrHide && scrHide.hidden && scrHide.hidden.length) screenCards = screenCards.filter(function (c) { return scrHide.hidden.indexOf(c.modelId) < 0; });
-  } catch (e) {}
   /* lastmod لكل صفحة على حدة، من ملف مولّد من تاريخ الـgit (tools/lastmod.mjs).
      تاريخ النهاردة لكل الصفحات كان بيخلّي جوجل يتجاهل الإشارة كلها، لأن
      lastmod اللي بيتغيّر كل يوم ما بيقولش إن الصفحة اتغيّرت. الفالباك تاريخ
@@ -7886,8 +7551,6 @@ function injectHead(html, head, canonical, noindex) {
   let headPath = '/';
   try { headPath = new URL(canonical).pathname; } catch (e) {}
   try { html = injectBanners(html, headPath); } catch (e) {}
-  /* قبل/بعد: سكشن مستقل بيظهر على صفحة العربية وصفحة الفيلم بس، ومش بيطلع خالص لو مفيش صور منشورة. */
-  try { html = injectBeforeAfter(html, headPath, BA_DOC, false); } catch (e) {}
   /* القائمة وروابط الفوتر من اللوحة (لو اتنشرت). */
   try { html = withChrome(html, CHROME_DOC); } catch (e) {}
   /* تعديلات السيو اللي من اللوحة بتغلب اللي الكود بيحسبه. */
@@ -8038,7 +7701,6 @@ async function serveRoute(env, request, url, memo) {
     }
   }
   BANNER_DOC = await readBanners(env);
-  try { BA_DOC = await readBeforeAfter(env); } catch (e) { BA_DOC = null; }
   SECTION_DOC = await readSections(env);
   try { CHROME_DOC = await readChromeLive(env); } catch (e) { CHROME_DOC = null; }
   try { SEO_DOC = await seoRead(env); TRACK_HOSTS = trackHosts(SEO_DOC.track); } catch (e) { SEO_DOC = emptySeo(); TRACK_HOSTS = []; }
@@ -8083,11 +7745,6 @@ async function serveRoute(env, request, url, memo) {
   const _price = (!pricesHidden(_pd) && _p && _p.show !== false && String(_p.v || '').trim()) ? ('السعر: ' + String(_p.v).trim()) : '';
   const block = buildSsr({ kind, cat, hit, cards: await cardSet(env, request, memo), wa: await waDigits(env, request), price: _price, trim: (url.searchParams.get('t') || '').trim() });
   if (block) {
-    /* صفحة العربية بتفضل نسخة السيرفر: بلوك الطلب بأسماء القطع، والرسمة،
-       والشريط اللاصق (kit-order.js) كلهم في الـHTML. قبل كده أبلكيشن
-       المتصفح كان بيمسح الصفحة ويبني نسخته، فالكارت كان بيطلع أبيض بتشيك
-       بوكس من غير أسماء والشريط مكنش بيظهر (طلب ٢ يناير). */
-    if (kind.kind === 'model') html = html.replace('<html', '<html data-static-page="1"');
     html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
     /* عنوان h1 واحد في الصفحة: عنوان العربية. عنوان الرئيسية في الهوم شل
        بيتحول لـdiv على مسارات المحتوى، عشان أول h1 اللي جوجل بيقراه في
@@ -8152,13 +7809,7 @@ async function sectionPage(env, request, url, path, sec) {
   let html = await assetRes.text();
   const before = html;
   html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
-  /* الأقسام الفرعية: كارت لكل قسم ابن + لينك رجوع للأب. */
-  let body = wrapSectionBody(sectionBodyHtml(sec, en, await waDigits(env, request).catch(function () { return ''; })), SECTION_DOC, sec, en);
-  /* صفحة الفيلم فيها زرار واتساب للطلب، فبيتقف جنبه «احجز معاد» (طلب محمود،
-     ١ يناير). الصفحة نصّها من اللوحة، فالزرار بيتحط هنا مش في النص. */
-  if (path === '/material' && body.indexOf('</article>') > 0) {
-    body = body.replace('</article>', '<p class="scr-book-row"><a class="scr-book" href="/book">' + (en ? 'Book an appointment' : 'احجز معاد') + '</a></p></article>');
-  }
+  const body = sectionBodyHtml(sec, en, await waDigits(env, request).catch(function () { return ''; }));
   html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + body + '</section>');
   html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
   if (html === before) return new Response('section shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
@@ -8202,7 +7853,6 @@ async function guidePage(env, request, url, path) {
     if (gMeta.descEn) g.descEn = gMeta.descEn;
   }
   BANNER_DOC = await readBanners(env);
-  try { BA_DOC = await readBeforeAfter(env); } catch (e) { BA_DOC = null; }
   SECTION_DOC = await readSections(env);
   try { CHROME_DOC = await readChromeLive(env); } catch (e) { CHROME_DOC = null; }
   const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString(), { headers: request.headers }));
@@ -8225,11 +7875,6 @@ async function guidePage(env, request, url, path) {
       gBody = gBody.split(k).join(over[k]);
     }
   } catch (e) {}
-  /* صفحة الفيلم دليل، مش سكشن: زرار «احجز معاد» بيتحط هنا جانب زرار الواتساب
-     اللي في نص الصفحة (طلب محمود، ١ يناير). */
-  if (path === '/material' && gBody.indexOf('</article>') > 0) {
-    gBody = gBody.replace('</article>', '<p class="scr-book-row"><a class="scr-book" href="/book">' + (en ? 'Book an appointment' : 'احجز معاد') + '</a></p></article>');
-  }
   html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + gBody + '</section>');
   /* عنوان h1 واحد في الصفحة: الهوم بيتخفي، بس عنوانه البطل بيفضل في الـbytes.
      بنحوّله لـdiv زي ما بنعمل في صفحات الموديل، عشان أول h1 اللي جوجل بيقراه
@@ -8415,20 +8060,8 @@ async function handleRequest(request, env, ctx) {
         const pd = await readPrices(env);
         return new Response(JSON.stringify({ handles: pd.handles || {}, allOff: !!pd.allOff }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache' } });
       }
-      /* خيارات الحجز للفورم: الأيام المتاحة والباقات وأماكن التركيب. أسماء بس،
-         مفيش سعر واحد طول ما الأسعار مقفولة. */
-      if (path === '/api/book-options') {
-        const days = Number(url.searchParams.get('days')) || 0;
-        const opt = await bookOptions(env, days);
-        return new Response(JSON.stringify(opt), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
-      }
-      /* التحقق من كود الكوبون قبل ما الطلب يتبعت. */
-      if (path === '/api/coupon') {
-        const r = await publicCoupon(env, url.searchParams.get('code') || '');
-        return new Response(JSON.stringify(r), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
-      }
       if (path.startsWith('/api/admin/')) return await api(request, env, url, ctx);
-      if (path === '/api/order' && request.method === 'POST') return await publicOrder(request, env, clientIp(request), ctx);
+      if (path === '/api/order' && request.method === 'POST') return await publicOrder(request, env, clientIp(request));
       if (path === '/api/view' && request.method === 'POST') return await recordView(request, env, ctx);
       /* نقرة على واتساب. مفيش أي بيانات عن الشخص: ماركة وموديل الصفحة وبس،
          زي عدّاد الفتح بالظبط. وأي فشل هنا بيترجع 204 برضه — النقرة بتكمل. */
@@ -8460,11 +8093,6 @@ async function handleRequest(request, env, ctx) {
         });
       }
       /* سكربت اللوحة كملف، عشان سياسة المحتوى تفضل ضيقة على مسار الإدارة كمان. */
-      if (path === '/admin-cat.js' || path === '/admin-book2.js') {
-        return new Response(path === '/admin-cat.js' ? CAT_JS : BOOK2_JS, {
-          headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store' }
-        });
-      }
       if (path === '/admin-inline.js') {
         return new Response(INLINE_JS, { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'public, max-age=600' } });
       }
@@ -8570,8 +8198,6 @@ async function handleRequest(request, env, ctx) {
         html = html.replace('<html', '<html data-static-page="1"');
         html = shellLang(html, wantsEn(request));
         if (html.indexOf('/book.js') < 0) html = html.replace('</body>', '<script src="/book.js" defer></script></body>');
-        /* الأيام المتاحة والباقات وأماكن التركيب على نفس الفورم (المرحلة و). */
-        if (html.indexOf('/assets/js/book-avail.js') < 0) html = html.replace('</body>', '<script src="/assets/js/book-avail.js" defer></script></body>');
         return new Response(injectHead(html, {
           title: wantsEn(request) ? 'Book a fitting - InShield' : 'احجز تركيب - InShield',
           desc: wantsEn(request) ? 'Send the car and your number and we call you back to confirm.' : 'اكتب عربيتك ورقمك وإحنا بنكلمك نأكد اليوم والسعر.',
@@ -8614,7 +8240,7 @@ async function handleRequest(request, env, ctx) {
         html = html.replace('<html', '<html data-static-page="1"');
         html = shellLang(html, wantsEn(request));
         /* index.html بيحمّل garage.js أصلاً، فالسطر ده كان بيحمّله مرتين. */
-        /* garage.js مبقى موجود كأصل — شيلنا الوسم من index.html، فمفيش 404 كل تحميل. */
+        if (html.indexOf('/garage.js') < 0) html = html.replace('</body>', '<script src="/garage.js" defer></script></body>');
         if (html.indexOf('/contact-links.js') < 0) html = html.replace('</body>', '<script src="/contact-links.js"></script></body>');
         return new Response(injectHead(html, {
           title: wantsEn(request) ? 'Garage | InShield' : 'الجراج | InShield',
@@ -8634,10 +8260,6 @@ async function handleRequest(request, env, ctx) {
           const jr = await env.ASSETS.fetch(new Request(new URL('/assets/data/screen-cards.json', request.url).toString()));
           if (jr.ok) doc = await jr.json();
         } catch (e) { doc = { cards: [] }; }
-        /* تعديلات اللوحة على القسم: موديل مخفي بيطلع 404 لصفحته وبيختفي من
-           القايمة، والرسمة المرفوعة بترجّح على مانيفست الريبو. */
-        const scrOver = await readScreensOver(env);
-        doc = applyOverlay(doc, scrOver);
         let one = null;
         if (screenMatch) {
           const sb = decodeURIComponent(screenMatch[1]);
@@ -8654,17 +8276,16 @@ async function handleRequest(request, env, ctx) {
             return new Response(null, { status: 301, headers: { location: '/screens/' + encodeURIComponent(sb) + '/' + encodeURIComponent(canon), 'cache-control': 'public, max-age=86400' } });
           }
         }
-        /* القسم مستقل تمامًا: صورة الكارت من الكارت (image)، وصورة الصالون من
-           الكارت (photo/interior)، والرسمة من مانيفست screens-drawings.json.
-           مفيش أي قراءة من catalogue.json في المسار ده. */
-        const drawFor = cardArtFn(doc), photoFor = null;
-        /* مانيفست رسمات الشاشة/العدادات (مولّد الكروت). */
-        let screenDraws = null;
-        try { screenDraws = await assetJson(env, request, '/assets/data/screens-drawings.json'); } catch (e) { screenDraws = null; }
-        if (screenDraws && scrOver && scrOver.draws) {
-          for (const mid of Object.keys(scrOver.draws)) screenDraws[mid] = { src: '/assets/img/screens/' + scrOver.draws[mid].file };
-        }
-        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + (one ? screenItemBody(one, wantsEn(request), drawFor ? drawFor(one.modelId) : '', photoFor, screenDraws) : '<div data-pg="screens">' + screensBody(doc, wantsEn(request), drawFor, photoFor) + '</div>') + '</section>');
+        /* كل موديل عنده رسمة منشورة تظهر على /screens: الربط بالـmodelId مش بالـhandle. */
+        let drawFor = null;
+        try {
+          const cs = await cardSet(env, request, memo);
+          const cat = await assetJson(env, request, '/assets/data/catalogue.json');
+          const byModel = new Map();
+          for (const b of ((cat && cat.brands) || [])) for (const m of (b.models || [])) if (m.id && m.handle) byModel.set(m.id, m.handle);
+          drawFor = function (mid) { const h = byModel.get(mid); return (h && cs.has(h)) ? '/assets/img/cards2/' + h + '.webp' : ''; };
+        } catch (e) { drawFor = null; }
+        html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + (one ? screenItemBody(one, wantsEn(request), drawFor ? drawFor(one.modelId) : '') : '<div data-pg="screens">' + screensBody(doc, wantsEn(request), drawFor) + '</div>') + '</section>');
         html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
         if (html === before) return new Response('screens shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
         html = html.replace('<html', '<html data-static-page="1"');
@@ -8677,7 +8298,7 @@ async function handleRequest(request, env, ctx) {
           : (wantsEn(request) ? 'Screens & gauges | InShield' : 'الشاشات والعدادات | InShield');
         const itemDesc = one
           ? (wantsEn(request) ? 'Pre-cut TPU protector for the screen and the digital cluster of the ' + (one.brandName || one.brand) + ' ' + one.model + '.' : 'فيلم TPU مقصوص لحماية شاشة وعدادات ' + (one.brandName || one.brand) + ' ' + one.model + '.')
-          : (wantsEn(request) ? 'Pre-cut TPU screen and gauge protection, cut to size for every model we cover, with the piano black. Pick your car and see the piece.' : 'حماية الشاشات والعدادات بفيلم TPU مقصوص على المقاس لكل موديل بنغطيه، مع البيانو بلاك. اختار عربيتك وشوف القطعة.');
+          : (wantsEn(request) ? 'Pre-cut TPU screen and gauge protectors for every model we cover.' : 'أفيلم TPU مقصوصة لحماية الشاشات والعدادات لكل موديل بنغطيه.');
         return new Response(injectHead(html, {
           title: itemTitle,
           desc: itemDesc,
@@ -8764,8 +8385,6 @@ async function handleRequest(request, env, ctx) {
       if (path.startsWith('/assets/img/brands/admin-')) return await serveKit(env, request, path);
       /* بانرات رفعها من اللوحة: نفس التخزين، بادئة لوحدها. */
       if (path.startsWith('/assets/img/banners/admin-')) return await serveKit(env, request, path);
-      /* رسمات قسم الشاشات المرفوعة من اللوحة: نفس التخزين. */
-      if (path.startsWith('/assets/img/screens/admin-')) return await serveKit(env, request, path);
       /* لوجو مرفوع من اللوحة: بيتخدم مكان اللوجو الأصلي على نفس مساره. */
       if (LOGO_PATHS.indexOf(path) > -1) { const lo = await logoOverride(env); if (lo) return lo; }
       /* فيديوهات اللوحة (mp4/mov/webm) في R2 ببادئة v- — بتتخدم بنفس الدالة
