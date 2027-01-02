@@ -2521,7 +2521,7 @@ const SCREENS_JS = String.raw`(function(){
     }
     function label(){
       var o=SB.options[SB.selectedIndex];
-      btn.textContent=(o&&o.value)?(o.textContent||'').trim():(en?'Choose make':'اختار الماركة');
+      btn.textContent=(o&&o.value)?(o.textContent||'').trim():(en?'Make':'الماركة');
       btn.classList.toggle('has-val',!!(o&&o.value));
     }
     function initial(n){ var c=String(n||'').trim().charAt(0).toUpperCase(); return /[A-Z]/.test(c)?c:'#'; }

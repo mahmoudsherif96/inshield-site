@@ -1648,7 +1648,7 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
 @media (max-width:760px){
   .scr-pick .sel-pop.is-brand{position:fixed !important;left:10px !important;right:10px !important;
     top:auto !important;bottom:10px !important;width:auto !important;max-height:65vh !important}
-  .scr-pick .bp-btn{font-size:11px !important;padding:9px 8px !important;
+  .scr-pick .bp-btn{font-size:10px !important;padding:9px 3px !important;
     white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}
 }
 @media (max-width:430px){
