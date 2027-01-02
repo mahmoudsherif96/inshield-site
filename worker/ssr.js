@@ -128,7 +128,7 @@ function photoCard(b, m) {
   /* نفس تحويل الـWebP في كروت /models، والرجوع للـjpg في data-jpg. */
   /* مسار الصورة في الكتالوج من غير شرطة أول: assets/img/interiors/x.jpg.
      الـregex القديم كان بيلزم /assets فماكانش بيحوّل حاجة، والكروت فضلت jpg. (٢ يناير) */
-  const img = imgRaw.replace(/^\/?/, '/').replace(/(\/?assets\/img\/interiors\/[^?]+)\.jpe?g(\?|$)/i, '/$1.webp$2');
+  const img = imgRaw.replace(/^\/?/, '/').replace(/(\/?assets\/img\/interiors\/[^?]+)\.jpe?g(\?|$)/i, '$1.webp$2');
   const ar = nameAr(b, m), en = nameEn(b, m);
   const alt = (ar + ' ' + en + ' — صالون').replace(/\s+/g, ' ').trim();
   return '<div class="model-card">' +
@@ -270,7 +270,7 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs) {
   /* صورة الصالون بقت WebP (نفس المقاس، ٤٠٪ أخف). الـjpg الأصلي بيتحفظ في
      data-jpg، ومعالج الأخطاء بيرجع له لو الـwebp ما نزلش — مفيش صورة مكسورة.
      (٢ يناير) */
-  const photoWebp = String(photo || '').replace(/^\/?/, '/').replace(/(\/?assets\/img\/interiors\/[^?]+)\.jpe?g(\?|$)/i, '/$1.webp$2');
+  const photoWebp = String(photo || '').replace(/^\/?/, '/').replace(/(\/?assets\/img\/interiors\/[^?]+)\.jpe?g(\?|$)/i, '$1.webp$2');
   const photoFig = photo
     ? '<figure class="ap-photo ap-photo-under"><img src="' + esc(photoWebp) + '" data-jpg="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async">'
       + '<figcaption data-i18n="kit.interior" style="font-size:13px;color:#cfdcd4;margin-top:6px">الداخلية</figcaption></figure>'
