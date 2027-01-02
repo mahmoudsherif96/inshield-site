@@ -2594,11 +2594,16 @@ const SCREENS_JS = String.raw`(function(){
        بـ٢٨ بكسل على ٣٩٠). (٢ يناير) */
     function place(){
       if(window.innerWidth>760){ pop.style.top=''; pop.style.bottom=''; pop.style.maxHeight=''; return; }
-      var r=btn.getBoundingClientRect();
+      var r=btn.getBoundingClientRect(), vh=window.innerHeight;
+      /* البانل لازم يبان كامل جوه الشاشة: لو مفيش مكان تحته، يفتح فوقه،
+         ولو الاتنين مفيش، يتثبّت جوه الشاشة بارتفاع أقل. (٢ يناير) */
+      var maxH=Math.min(Math.round(vh*0.55),420);
       var top=Math.round(r.bottom+8);
-      var room=window.innerHeight-top-70;
-      if(room<220){ top=Math.max(8,Math.round(window.innerHeight-220-70)); room=window.innerHeight-top-70; }
-      pop.style.top=top+'px'; pop.style.bottom='auto'; pop.style.maxHeight=room+'px';
+      if(top+maxH+8>vh){
+        var above=Math.round(r.top-8-maxH);
+        top = above>=8 ? above : Math.max(8, vh-maxH-8);
+      }
+      pop.style.top=top+'px'; pop.style.bottom='auto'; pop.style.maxHeight=maxH+'px';
     }
     function open(){ pop.hidden=false; btn.setAttribute('aria-expanded','true'); place(); paintRail(); paintList(); }
     window.addEventListener('resize',function(){ if(!pop.hidden) place(); });
