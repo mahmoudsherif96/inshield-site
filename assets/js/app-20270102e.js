@@ -2600,6 +2600,14 @@
         pop: document.getElementById(selEl.id + 'Pop') || list, at: -1 };
     }
     var combos = [comboFor(sb), comboFor(sm), comboFor(st), comboFor(sy)].filter(Boolean);
+    /* نوع آخر مؤشر: اللمس بيتعامل غير الماوس (شوف تحت عند focus) */
+    var lastPointer = 'mouse';
+    try {
+      document.addEventListener('pointerdown', function (e) {
+        lastPointer = (e && e.pointerType) ? e.pointerType : 'mouse';
+      }, true);
+      document.addEventListener('touchstart', function () { lastPointer = 'touch'; }, { capture: true, passive: true });
+    } catch (e) {}
     function labelFor(selEl, v) {
       for (var i = 0; i < selEl.options.length; i++) if (selEl.options[i].value === v) return (searchContext && selEl === sy && !v) ? '' : selEl.options[i].textContent;
       return '';
@@ -2628,6 +2636,10 @@
     function portalPop(c) {
       if (!c.pop || c.pop === c.list) return;
       if ((document.documentElement.clientWidth || 999) > 560) return;
+      /* شريط الاختيار في الرئيسية: القايمة بتفضل معلّقة تحت خانتها زي ما
+         العميل طلب، مش شيت بيغطي الشاشة. الحاوية متفتوحة (overflow) من
+         picker-fix، فمفيش قص. */
+      if (c.pop.closest && c.pop.closest('#chooserBar')) return;
       if (c.pop.parentNode === document.body) return;
       c.__popHome = c.pop.parentNode;
       c.__popNext = c.pop.nextSibling;
@@ -2827,6 +2839,7 @@
       paintRail(c, typed);
       portalPop(c);
       c.pop.hidden = false;
+      c.lockUntil = Date.now() + 300;   /* القايمة اتغيرت: اللمسة الجاية مش اختيار */
       if (!c.pop.classList.contains('is-sheet')) placePop(c, c.list.scrollHeight + 14);
       c.inp.setAttribute('aria-expanded', 'true'); c.at = -1;
     }
@@ -2842,6 +2855,7 @@
         }).join('');
       }
       c.pop.hidden = false; c.inp.setAttribute('aria-expanded', 'true'); c.at = -1;
+      c.lockUntil = Date.now() + 300;
     }
     /* الاختيار بيكتب الحالة في العنوان زي ما الزرار بيعمل، فالصفحة بترسم
        الشبكة والعدد على طول، واللينك بيفضل قابل للمشاركة زي الأول. */
@@ -2861,7 +2875,23 @@
     }
     combos.forEach(function (c) {
       var cleared = false;
-      c.inp.addEventListener('focus', function () { if (!c.sel.disabled) openList(c, ''); });
+      /* اللمسة الأولى على الموبايل = تركيز وكتابة بس. قبل كده القايمة كانت
+         بتتفتح في نفس اللمسة، فالإصبع ينزل على صف ماركة والصف يتختار والصفحة
+         تفتح ماركة وهو لسه بيحاول يكتب. الماوس بيفتح القايمة زي ما هو. */
+      c.inp.addEventListener('focus', function () {
+        if (c.sel.disabled) return;
+        c.focusAt = Date.now();
+        if (lastPointer === 'touch') return;
+        openList(c, '');
+      });
+      /* اللمسة التانية على خانة مفتوحة/مركّزة هي اللي بتفتح القايمة */
+      c.inp.addEventListener('click', function () {
+        if (c.sel.disabled || lastPointer !== 'touch') return;
+        if (Date.now() - (c.focusAt || 0) < 400) return;
+        if (c.pop && !c.pop.hidden) return;
+        if (Date.now() < (c.lockUntil || 0)) return;
+        openList(c, '');
+      });
       c.inp.addEventListener('input', function () {
         if (c.sel.disabled) return;
         /* الكتابة أقرب من الحرف، فهي بتشيل فلتر الحرف وبتفلتر هي */
@@ -2911,10 +2941,21 @@
           if (!c.pop.hidden) c.inp.focus();
         });
       }
+      /* الصف اللي الإصبع نزل عليه، ووقت النزول: لو القايمة اترسمت تاني بين
+         النزول والاختيار، الصف اللي تحت الإصبع بقى صف تاني. */
+      c.list.addEventListener('pointerdown', function (e) {
+        var li = e.target.closest ? e.target.closest('[role=option]') : null;
+        c.downEl = li; c.downAt = Date.now();
+      }, true);
       c.list.addEventListener('mousedown', function (e) {
         var li = e.target.closest('[role=option]');
         if (!li) return;
         e.preventDefault();
+        /* القايمة لسه بتترسم: أي لمسة في الـ٣٠٠ مللي دي مش اختيار */
+        if (Date.now() < (c.lockUntil || 0)) return;
+        /* الإصبع نزل على صف، والاختيار وقع على صف تاني */
+        if (c.downEl && c.downEl !== li) return;
+        if (c.downEl && Date.now() - (c.downAt || 0) > 1200) return;
         pick(c, li.getAttribute('data-v'));
       });
       c.inp.addEventListener('blur', function () {

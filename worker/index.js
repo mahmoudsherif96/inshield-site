@@ -9944,13 +9944,19 @@ export default {
         return pth;
       } catch (e) { return null; }
     })();
+    /* بصمة النشر: كاش الحافة بيعيش ١٠ دقايق، ورقم إصدار الموقع بيتغيّر مع
+       النشر من البانل مش مع ديبلوي كود. من غير البصمة دي، أي ديبلوي بيغيّر
+       HTML أو ملفات JS/CSS كان بيتخدم من الكاش القديم لحد ما وقته يخلص،
+       والزائر يشوف النسخة القديمة بعد النشر. بتتزوّد مع كل ديبلوي بيلمس
+       صفحات أو أصول. */
+    const PAGE_BUILD = '2027-01-02c';
     let edgePageCache = null;
     if (pageCacheKey) {
       try { edgePageCache = caches.default; } catch (e) { edgePageCache = null; }
       if (edgePageCache) {
         try {
           const rev = await siteRev(env);
-          const ck = new Request(reqUrl.origin + pageCacheKey + '?lang=' + (wantsEn(request) ? 'en' : 'ar') + '&rev=' + encodeURIComponent(rev), { method: 'GET' });
+          const ck = new Request(reqUrl.origin + pageCacheKey + '?lang=' + (wantsEn(request) ? 'en' : 'ar') + '&rev=' + encodeURIComponent(rev) + '&b=' + PAGE_BUILD, { method: 'GET' });
           const hit = await edgePageCache.match(ck);
           if (hit) {
             /* ترويسات التشخيص على رد الكاش: صفر قراءة، والرد جه من الحافة. */
@@ -10092,7 +10098,7 @@ export default {
       try {
         if (outRes.status === 200 && /text\/html/i.test(outRes.headers.get('content-type') || '') && !wantsEn(request)) {
           const rev = await siteRev(env);
-          const ck = new Request(reqUrl.origin + pageCacheKey + '?lang=' + (wantsEn(request) ? 'en' : 'ar') + '&rev=' + encodeURIComponent(rev), { method: 'GET' });
+          const ck = new Request(reqUrl.origin + pageCacheKey + '?lang=' + (wantsEn(request) ? 'en' : 'ar') + '&rev=' + encodeURIComponent(rev) + '&b=' + PAGE_BUILD, { method: 'GET' });
           const h = new Headers(outRes.headers);
           /* الكاش الداخلي هو اللي بيخدم الزوار؛ الرد نفسه بيطلع no-store
              عشان كاش كلاودفلير الخارجي ما يمسكش نسخة قديمة بعد النشر. */

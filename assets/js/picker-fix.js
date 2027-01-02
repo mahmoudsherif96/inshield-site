@@ -23,16 +23,10 @@
     if (row) row.style.setProperty('overflow', 'visible', 'important');
   }
 
-  function popFor(inp) {
-    return document.getElementById(inp.id.replace(/Inp$/, 'Pop'));
-  }
-
-  function nudge(inp) {
-    var pop = popFor(inp);
-    if (pop && pop.hidden && !inp.disabled) {
-      inp.dispatchEvent(new FocusEvent('focus', { bubbles: false }));
-    }
-  }
+  /* (the old pointerdown/click "nudge" that force-opened the picker on the
+     same tap is gone: it opened the list under the finger, so the tap that
+     was meant to type landed on a row and opened a make. The picker now
+     opens on the second tap, in app.js.) */
 
 
   /* the /screens letter row: its no-wrap comes from a cascade layer, so it
@@ -158,17 +152,4 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
-
-  document.addEventListener('pointerdown', function (e) {
-    var t = e.target;
-    var inp = t && t.closest ? t.closest('.sel-inp') : null;
-    if (inp) nudge(inp);
-  }, true);
-
-  document.addEventListener('click', function (e) {
-    var t = e.target;
-    var inp = t && t.closest ? t.closest('.sel-inp') : null;
-    if (!inp) return;
-    setTimeout(function () { nudge(inp); }, 170);
-  }, true);
 })();

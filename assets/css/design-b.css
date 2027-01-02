@@ -1766,3 +1766,46 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
 @media (max-width:899px){
   .scr-order .scr-mode,#scrParts .scr-mode{flex:1 1 100% !important;min-height:58px !important;font-size:16px !important}
 }
+
+/* =====================================================================
+   pass 12 — the brand picker on a phone: the list hangs under the field,
+   the A–Z rail stands up beside it, and the cards are smaller
+   (the sheet is gone; the field stays visible while you filter)
+   ===================================================================== */
+@media (max-width:759px){
+  #chooserBar .sel-pop.is-brand{
+    flex-direction:row !important;align-items:stretch !important;
+    height:auto !important;max-height:min(46vh,330px) !important;
+    border-radius:14px !important;overflow:hidden !important;
+    box-shadow:0 18px 40px rgba(0,0,0,.38) !important}
+  #chooserBar .sel-pop.is-brand .sel-rail{
+    order:0 !important;flex:0 0 26px !important;width:26px !important;min-width:26px !important;
+    display:flex !important;flex-direction:column !important;flex-wrap:nowrap !important;
+    direction:ltr !important;align-items:stretch !important;justify-content:flex-start !important;
+    height:auto !important;max-height:none !important;overflow-y:auto !important;
+    padding:4px 2px !important;gap:1px !important;
+    border:0 !important;border-inline-end:1px solid rgba(13,26,19,.10) !important;
+    background:#f1f4f0 !important}
+  #chooserBar .sel-pop.is-brand .sel-rail button{
+    flex:0 0 auto !important;width:22px !important;min-width:22px !important;
+    height:20px !important;min-height:20px !important;line-height:20px !important;
+    font-size:10px !important;border-radius:5px !important;padding:0 !important}
+  #chooserBar .sel-pop.is-brand .sel-rail .sr-all{
+    width:auto !important;min-width:22px !important;height:20px !important;line-height:20px !important;
+    font-size:9px !important;padding:0 2px !important}
+  #chooserBar .sel-pop.is-brand .sel-list{
+    flex:1 1 auto !important;min-width:0 !important;min-height:0 !important;
+    max-height:none !important;overflow-y:auto !important;
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    gap:5px !important;padding:6px !important;
+    -webkit-overflow-scrolling:touch !important;overscroll-behavior:contain !important}
+  #chooserBar .sel-pop.is-brand .sel-list li[role="option"]{
+    height:62px !important;padding:4px 3px 3px !important;border-radius:10px !important;gap:2px !important}
+  #chooserBar .sel-pop.is-brand .sel-list li[role="option"] .bl{
+    width:26px !important;height:26px !important;border-radius:7px !important}
+  #chooserBar .sel-pop.is-brand .sel-list li[role="option"] .bl img{
+    width:20px !important;height:20px !important}
+  #chooserBar .sel-pop.is-brand .sel-list li[role="option"] .t-en{font-size:9.5px !important}
+  #chooserBar .sel-pop.is-brand .sel-list li[role="option"] .t-ar{font-size:8.5px !important}
+  #chooserBar .sel-pop.is-brand .sel-list li[role="option"] .t-n{font-size:8px !important;margin-top:0 !important}
+}
