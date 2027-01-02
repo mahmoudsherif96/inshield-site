@@ -7716,6 +7716,14 @@ async function guidesIndexShell(env, request, url) {
 }
 
 async function notFoundShell(env, request, url) {
+  /* صفحة 404 ثابتة تمامًا: من غير أي قراءة من المخزن ومن غير بناء قشرة.
+     البوتات بتضرب مسارات كتير، وكل 404 كان بيترندر بقشرة الموقع ويقرا نصوص
+     وأقسام — ده اللي خلّى قراءات KV تخلص (٣ يناير). الكاش يوم كامل على
+     الحافة، وصفحة واحدة صغيرة بتخدم كل المسارات الميتة. */
+  return new Response(notFoundPage(), { status: 404, headers: STATIC_404_HEADERS });
+}
+
+async function notFoundShellOld(env, request, url) {
   try {
     const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString(), { headers: request.headers }));
     let html = await assetRes.text();
@@ -7737,6 +7745,11 @@ async function notFoundShell(env, request, url) {
   }
 }
 
+const STATIC_404_HEADERS = {
+  'content-type': 'text/html; charset=utf-8',
+  'cache-control': 'public, max-age=3600, s-maxage=86400',
+  'x-robots-tag': 'noindex'
+};
 const NOT_FOUND_HEADERS = {
   'content-type': 'text/html; charset=utf-8',
   /* 404 كاش على الحافة ساعة: طلبات البوتات بترجع نفس المسار آلاف المرات،

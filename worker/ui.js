@@ -97,7 +97,22 @@ var FRESH_UNTIL=0;
 async function api(p,o){o=o||{};o.headers=Object.assign({'x-inshield':'1'},o.headers||{});
   var isWrite=o&&o.method&&String(o.method).toUpperCase()!=='GET';
   if(!isWrite&&Date.now()<FRESH_UNTIL)o.headers['x-fresh']='1';
-  var r=await fetch('/api/admin/'+p,o);var j={};try{j=await r.json();}catch(e){}
+  /* مفيش تعليق للأبد: لو المخزن مش متاح (حد قراءات KV خلص، أو الشبكة وقعت)
+     الطلب بيقطع بعد ١٢ ثانية، والشاشة بتقول السبب بدل «بقرأ…» للأبد. */
+  var ctl=null,tm=null;
+  try{ if(typeof AbortController!=='undefined'){ctl=new AbortController();o.signal=ctl.signal;tm=setTimeout(function(){try{ctl.abort();}catch(e){}},12000);} }catch(e){}
+  var r;
+  try{ r=await fetch('/api/admin/'+p,o); }
+  catch(e){
+    if(tm)clearTimeout(tm);
+    try{ storageBanner('المخزن مش متاح دلوقتي — الطلب ما وصلش. جرّب تاني بعد شوية.'); }catch(e2){}
+    throw e;
+  }
+  if(tm)clearTimeout(tm);
+  var j={};try{j=await r.json();}catch(e){}
+  if(!j||(!j.ok&&!j.error&&r.status>=500)){
+    try{ storageBanner('المخزن مش متاح دلوقتي ('+r.status+'). جرّب تاني بعد شوية.'); }catch(e3){}
+  }
   if(r.status===401){location.replace('/admin');throw new Error('401');}
   if(r.status===403&&j.code==='no_perm'){showNoPerm();throw new Error('403');}
   if(r.status===403&&j.code==='must_change'){showForceChange();throw new Error('403');}
