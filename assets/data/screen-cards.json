@@ -1,8 +1,8 @@
 {
   "version": 5,
-  "updated": "2026-12-31",
+  "updated": "2027-01-02",
   "note": "كروت الشاشات والعدادات. cats: s=شاشة، g=عدادات، s+g=الاتنين، p=بيانو بلاك. image = رسمة فيها قطع الشاشة/العدادات بس (لو الكيت كله شاشات وعدادات ومفيهوش نص ولا واترمارك). لو مفيش: صورة صالون الموديل نفسه + «اسألنا». | نسخة مستقلة: صورة الكارت (image) وصورة الصالون (photo/interior) والرسمة بقت جوه الكارت نفسه.",
-  "count": 544,
+  "count": 718,
   "cards": [
     {
       "handle": "acura-adx-2025-2027-screen",
@@ -18041,6 +18041,1149 @@
       "cats": [
         "s"
       ]
+    },
+    {
+      "handle": "mercedes-benz-a-class-sedan-2024-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "A-Class",
+      "modelId": "mercedes-benz-a-class-sedan-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Sedan"
+    },
+    {
+      "handle": "mercedes-benz-a-class-amg-2024-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "A-Class",
+      "modelId": "mercedes-benz-a-class-amg-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "AMG"
+    },
+    {
+      "handle": "mercedes-benz-a-class-amg-2020-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "A-Class",
+      "modelId": "mercedes-benz-a-class-amg-2020-screen",
+      "years": [
+        [
+          2020,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "AMG"
+    },
+    {
+      "handle": "mercedes-benz-a-class-hatchback-2019-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "A-Class",
+      "modelId": "mercedes-benz-a-class-hatchback-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "hatchback"
+    },
+    {
+      "handle": "mercedes-benz-a-class-sedan-2019-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "A-Class",
+      "modelId": "mercedes-benz-a-class-sedan-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Sedan"
+    },
+    {
+      "handle": "mercedes-benz-a-class-amg-2019-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "A-Class",
+      "modelId": "mercedes-benz-a-class-amg-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "AMG"
+    },
+    {
+      "handle": "mercedes-benz-amg-gt-two-door-version-2025-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "AMG-GT",
+      "modelId": "mercedes-benz-amg-gt-two-door-version-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Two door version"
+    },
+    {
+      "handle": "mercedes-benz-amg-gt-four-door-version-2022-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "AMG-GT",
+      "modelId": "mercedes-benz-amg-gt-four-door-version-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version"
+    },
+    {
+      "handle": "mercedes-benz-amg-gt-two-door-version-2022-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "AMG-GT",
+      "modelId": "mercedes-benz-amg-gt-two-door-version-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Two door version"
+    },
+    {
+      "handle": "mercedes-benz-amg-gt-four-door-version-2020-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "AMG-GT",
+      "modelId": "mercedes-benz-amg-gt-four-door-version-2020-screen",
+      "years": [
+        [
+          2020,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version"
+    },
+    {
+      "handle": "mercedes-benz-amg-gt-two-door-version-2020-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "AMG-GT",
+      "modelId": "mercedes-benz-amg-gt-two-door-version-2020-screen",
+      "years": [
+        [
+          2020,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Two door version"
+    },
+    {
+      "handle": "mercedes-benz-amg-gt-four-door-version-2019-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "AMG-GT",
+      "modelId": "mercedes-benz-amg-gt-four-door-version-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version"
+    },
+    {
+      "handle": "mercedes-benz-amg-gt-2019-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "AMG-GT",
+      "modelId": "mercedes-benz-amg-gt-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "mercedes-benz-amg-gt-r-2018-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "AMG-GT",
+      "modelId": "mercedes-benz-amg-gt-r-2018-screen",
+      "years": [
+        [
+          2018,
+          2018
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "R"
+    },
+    {
+      "handle": "mercedes-benz-b-class-2020-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "B-Class",
+      "modelId": "mercedes-benz-b-class-2020-screen",
+      "years": [
+        [
+          2020,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "mercedes-benz-c-class-amg-2023-2025-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "C-Class",
+      "modelId": "mercedes-benz-c-class-amg-2023-2025-screen",
+      "years": [
+        [
+          2023,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "AMG"
+    },
+    {
+      "handle": "mercedes-benz-c-class-four-door-version-l-sedan-2022-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "C-Class",
+      "modelId": "mercedes-benz-c-class-four-door-version-l-sedan-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version L Sedan"
+    },
+    {
+      "handle": "mercedes-benz-c-class-four-door-version-sedan-2022-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "C-Class",
+      "modelId": "mercedes-benz-c-class-four-door-version-sedan-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version Sedan"
+    },
+    {
+      "handle": "mercedes-benz-c-class-amg-four-door-2020-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "C-Class",
+      "modelId": "mercedes-benz-c-class-amg-four-door-2020-screen",
+      "years": [
+        [
+          2020,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "AMG Four door"
+    },
+    {
+      "handle": "mercedes-benz-c-class-four-door-version-l-sedan-2020-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "C-Class",
+      "modelId": "mercedes-benz-c-class-four-door-version-l-sedan-2020-screen",
+      "years": [
+        [
+          2020,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version L Sedan"
+    },
+    {
+      "handle": "mercedes-benz-c-class-amg-four-door-2019-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "C-Class",
+      "modelId": "mercedes-benz-c-class-amg-four-door-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "AMG Four door"
+    },
+    {
+      "handle": "mercedes-benz-c-class-amg-two-door-2019-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "C-Class",
+      "modelId": "mercedes-benz-c-class-amg-two-door-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "AMG Two door"
+    },
+    {
+      "handle": "mercedes-benz-c-class-four-door-version-l-sedan-2019-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "C-Class",
+      "modelId": "mercedes-benz-c-class-four-door-version-l-sedan-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version L Sedan"
+    },
+    {
+      "handle": "mercedes-benz-c-class-four-door-version-sedan-2019-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "C-Class",
+      "modelId": "mercedes-benz-c-class-four-door-version-sedan-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version Sedan"
+    },
+    {
+      "handle": "mercedes-benz-c-class-amg-2018-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "C-Class",
+      "modelId": "mercedes-benz-c-class-amg-2018-screen",
+      "years": [
+        [
+          2018,
+          2018
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "AMG"
+    },
+    {
+      "handle": "mercedes-benz-c-class-amg-four-door-2016-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "C-Class",
+      "modelId": "mercedes-benz-c-class-amg-four-door-2016-screen",
+      "years": [
+        [
+          2016,
+          2016
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "AMG Four door"
+    },
+    {
+      "handle": "mercedes-benz-c-class-amg-two-door-2016-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "C-Class",
+      "modelId": "mercedes-benz-c-class-amg-two-door-2016-screen",
+      "years": [
+        [
+          2016,
+          2016
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "AMG Two door"
+    },
+    {
+      "handle": "mercedes-benz-cla-amg-2024-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "CLA",
+      "modelId": "mercedes-benz-cla-amg-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "AMG"
+    },
+    {
+      "handle": "mercedes-benz-cla-2019-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "CLA",
+      "modelId": "mercedes-benz-cla-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "mercedes-benz-cls-2018-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "CLS",
+      "modelId": "mercedes-benz-cls-2018-screen",
+      "years": [
+        [
+          2018,
+          2018
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "mercedes-benz-cls-2014-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "CLS",
+      "modelId": "mercedes-benz-cls-2014-screen",
+      "years": [
+        [
+          2014,
+          2014
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "mercedes-benz-e-class-amg-four-door-2024-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "E-Class",
+      "modelId": "mercedes-benz-e-class-amg-four-door-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "AMG Four door"
+    },
+    {
+      "handle": "mercedes-benz-e-class-amg-two-door-2024-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "E-Class",
+      "modelId": "mercedes-benz-e-class-amg-two-door-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "AMG Two door"
+    },
+    {
+      "handle": "mercedes-benz-e-class-four-door-version-l-sedan-2024-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "E-Class",
+      "modelId": "mercedes-benz-e-class-four-door-version-l-sedan-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version L Sedan"
+    },
+    {
+      "handle": "mercedes-benz-e-class-four-door-version-sedan-2024-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "E-Class",
+      "modelId": "mercedes-benz-e-class-four-door-version-sedan-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version Sedan"
+    },
+    {
+      "handle": "mercedes-benz-e-class-wagon-2024-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "E-Class",
+      "modelId": "mercedes-benz-e-class-wagon-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Wagon"
+    },
+    {
+      "handle": "mercedes-benz-e-class-amg-e63s-wagon-2023-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "E-Class",
+      "modelId": "mercedes-benz-e-class-amg-e63s-wagon-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "AMG E63S Wagon"
+    },
+    {
+      "handle": "mercedes-benz-e-class-coupe-2022-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "E-Class",
+      "modelId": "mercedes-benz-e-class-coupe-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Coupe"
+    },
+    {
+      "handle": "mercedes-benz-e-class-limousine-2022-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "E-Class",
+      "modelId": "mercedes-benz-e-class-limousine-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "limousine"
+    },
+    {
+      "handle": "mercedes-benz-e-class-amg-four-door-2021-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "E-Class",
+      "modelId": "mercedes-benz-e-class-amg-four-door-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "AMG Four door"
+    },
+    {
+      "handle": "mercedes-benz-e-class-four-door-version-l-sedan-2021-screen",
+      "brand": "mercedes-benz",
+      "brandName": "Mercedes-Benz",
+      "model": "E-Class",
+      "modelId": "mercedes-benz-e-class-four-door-version-l-sedan-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Four door version L Sedan"
     }
   ]
 }

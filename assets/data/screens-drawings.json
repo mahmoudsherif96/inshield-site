@@ -3568,11 +3568,325 @@
    "screen"
   ]
  },
+ "mercedes-benz-a-class-amg-2019": {
+  "file": "mercedes-benz-a-class-amg-2019.png",
+  "parts": []
+ },
+ "mercedes-benz-a-class-amg-2019-screen": {
+  "file": "mercedes-benz-a-class-amg-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-a-class-amg-2020": {
+  "file": "mercedes-benz-a-class-amg-2020.png",
+  "parts": []
+ },
+ "mercedes-benz-a-class-amg-2020-screen": {
+  "file": "mercedes-benz-a-class-amg-2020-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-a-class-amg-2024": {
+  "file": "mercedes-benz-a-class-amg-2024.png",
+  "parts": []
+ },
+ "mercedes-benz-a-class-amg-2024-screen": {
+  "file": "mercedes-benz-a-class-amg-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-a-class-hatchback-2019": {
+  "file": "mercedes-benz-a-class-hatchback-2019.png",
+  "parts": []
+ },
+ "mercedes-benz-a-class-hatchback-2019-screen": {
+  "file": "mercedes-benz-a-class-hatchback-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-a-class-sedan-2019": {
+  "file": "mercedes-benz-a-class-sedan-2019.png",
+  "parts": []
+ },
+ "mercedes-benz-a-class-sedan-2019-screen": {
+  "file": "mercedes-benz-a-class-sedan-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-a-class-sedan-2024": {
+  "file": "mercedes-benz-a-class-sedan-2024.png",
+  "parts": []
+ },
+ "mercedes-benz-a-class-sedan-2024-screen": {
+  "file": "mercedes-benz-a-class-sedan-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-amg-gt-2-door-2020": {
+  "file": "mercedes-benz-amg-gt-2-door-2020.png",
+  "parts": []
+ },
+ "mercedes-benz-amg-gt-2019": {
+  "file": "mercedes-benz-amg-gt-2019.png",
+  "parts": []
+ },
+ "mercedes-benz-amg-gt-2019-screen": {
+  "file": "mercedes-benz-amg-gt-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "mercedes-benz-amg-gt-2024-2027": {
   "file": "mercedes-benz-amg-gt-2024-2027.png",
   "parts": [
    "screen"
   ]
+ },
+ "mercedes-benz-amg-gt-4-door-2019": {
+  "file": "mercedes-benz-amg-gt-4-door-2019.png",
+  "parts": []
+ },
+ "mercedes-benz-amg-gt-four-door-version-2019": {
+  "file": "mercedes-benz-amg-gt-four-door-version-2019.png",
+  "parts": []
+ },
+ "mercedes-benz-amg-gt-four-door-version-2019-screen": {
+  "file": "mercedes-benz-amg-gt-four-door-version-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-amg-gt-four-door-version-2020": {
+  "file": "mercedes-benz-amg-gt-four-door-version-2020.png",
+  "parts": []
+ },
+ "mercedes-benz-amg-gt-four-door-version-2020-screen": {
+  "file": "mercedes-benz-amg-gt-four-door-version-2020-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-amg-gt-four-door-version-2022": {
+  "file": "mercedes-benz-amg-gt-four-door-version-2022.png",
+  "parts": []
+ },
+ "mercedes-benz-amg-gt-four-door-version-2022-screen": {
+  "file": "mercedes-benz-amg-gt-four-door-version-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-amg-gt-r-2018": {
+  "file": "mercedes-benz-amg-gt-r-2018.png",
+  "parts": []
+ },
+ "mercedes-benz-amg-gt-r-2018-screen": {
+  "file": "mercedes-benz-amg-gt-r-2018-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-amg-gt-two-door-version-2016": {
+  "file": "mercedes-benz-amg-gt-two-door-version-2016.png",
+  "parts": []
+ },
+ "mercedes-benz-amg-gt-two-door-version-2018": {
+  "file": "mercedes-benz-amg-gt-two-door-version-2018.png",
+  "parts": []
+ },
+ "mercedes-benz-amg-gt-two-door-version-2020": {
+  "file": "mercedes-benz-amg-gt-two-door-version-2020.png",
+  "parts": []
+ },
+ "mercedes-benz-amg-gt-two-door-version-2020-screen": {
+  "file": "mercedes-benz-amg-gt-two-door-version-2020-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-amg-gt-two-door-version-2022": {
+  "file": "mercedes-benz-amg-gt-two-door-version-2022.png",
+  "parts": []
+ },
+ "mercedes-benz-amg-gt-two-door-version-2022-screen": {
+  "file": "mercedes-benz-amg-gt-two-door-version-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-amg-gt-two-door-version-2025": {
+  "file": "mercedes-benz-amg-gt-two-door-version-2025.png",
+  "parts": []
+ },
+ "mercedes-benz-amg-gt-two-door-version-2025-screen": {
+  "file": "mercedes-benz-amg-gt-two-door-version-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-b-class-2020": {
+  "file": "mercedes-benz-b-class-2020.png",
+  "parts": []
+ },
+ "mercedes-benz-b-class-2020-screen": {
+  "file": "mercedes-benz-b-class-2020-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-c-class-amg-2018": {
+  "file": "mercedes-benz-c-class-amg-2018.png",
+  "parts": []
+ },
+ "mercedes-benz-c-class-amg-2018-screen": {
+  "file": "mercedes-benz-c-class-amg-2018-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-c-class-amg-2023-2025-screen": {
+  "file": "mercedes-benz-c-class-amg-2023-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-c-class-amg-2023-2026": {
+  "file": "mercedes-benz-c-class-amg-2023-2026.png",
+  "parts": []
+ },
+ "mercedes-benz-c-class-amg-four-door-2013": {
+  "file": "mercedes-benz-c-class-amg-four-door-2013.png",
+  "parts": []
+ },
+ "mercedes-benz-c-class-amg-four-door-2015": {
+  "file": "mercedes-benz-c-class-amg-four-door-2015.png",
+  "parts": []
+ },
+ "mercedes-benz-c-class-amg-four-door-2016": {
+  "file": "mercedes-benz-c-class-amg-four-door-2016.png",
+  "parts": []
+ },
+ "mercedes-benz-c-class-amg-four-door-2016-screen": {
+  "file": "mercedes-benz-c-class-amg-four-door-2016-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-c-class-amg-four-door-2019": {
+  "file": "mercedes-benz-c-class-amg-four-door-2019.png",
+  "parts": []
+ },
+ "mercedes-benz-c-class-amg-four-door-2019-screen": {
+  "file": "mercedes-benz-c-class-amg-four-door-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-c-class-amg-four-door-2020": {
+  "file": "mercedes-benz-c-class-amg-four-door-2020.png",
+  "parts": []
+ },
+ "mercedes-benz-c-class-amg-four-door-2020-screen": {
+  "file": "mercedes-benz-c-class-amg-four-door-2020-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-c-class-amg-two-door-2012": {
+  "file": "mercedes-benz-c-class-amg-two-door-2012.png",
+  "parts": []
+ },
+ "mercedes-benz-c-class-amg-two-door-2016": {
+  "file": "mercedes-benz-c-class-amg-two-door-2016.png",
+  "parts": []
+ },
+ "mercedes-benz-c-class-amg-two-door-2016-screen": {
+  "file": "mercedes-benz-c-class-amg-two-door-2016-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-c-class-amg-two-door-2019": {
+  "file": "mercedes-benz-c-class-amg-two-door-2019.png",
+  "parts": []
+ },
+ "mercedes-benz-c-class-amg-two-door-2019-screen": {
+  "file": "mercedes-benz-c-class-amg-two-door-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-c-class-four-door-version-l-sedan-2015": {
+  "file": "mercedes-benz-c-class-four-door-version-l-sedan-2015.png",
+  "parts": []
+ },
+ "mercedes-benz-c-class-four-door-version-l-sedan-2018": {
+  "file": "mercedes-benz-c-class-four-door-version-l-sedan-2018.png",
+  "parts": []
+ },
+ "mercedes-benz-c-class-four-door-version-l-sedan-2019": {
+  "file": "mercedes-benz-c-class-four-door-version-l-sedan-2019.png",
+  "parts": []
+ },
+ "mercedes-benz-c-class-four-door-version-l-sedan-2019-screen": {
+  "file": "mercedes-benz-c-class-four-door-version-l-sedan-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-c-class-four-door-version-l-sedan-2020": {
+  "file": "mercedes-benz-c-class-four-door-version-l-sedan-2020.png",
+  "parts": []
+ },
+ "mercedes-benz-c-class-four-door-version-l-sedan-2020-screen": {
+  "file": "mercedes-benz-c-class-four-door-version-l-sedan-2020-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-c-class-four-door-version-l-sedan-2022": {
+  "file": "mercedes-benz-c-class-four-door-version-l-sedan-2022.png",
+  "parts": []
+ },
+ "mercedes-benz-c-class-four-door-version-l-sedan-2022-screen": {
+  "file": "mercedes-benz-c-class-four-door-version-l-sedan-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-c-class-four-door-version-sedan-2018": {
+  "file": "mercedes-benz-c-class-four-door-version-sedan-2018.png",
+  "parts": []
+ },
+ "mercedes-benz-c-class-four-door-version-sedan-2019": {
+  "file": "mercedes-benz-c-class-four-door-version-sedan-2019.png",
+  "parts": []
+ },
+ "mercedes-benz-c-class-four-door-version-sedan-2019-screen": {
+  "file": "mercedes-benz-c-class-four-door-version-sedan-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-c-class-four-door-version-sedan-2022": {
+  "file": "mercedes-benz-c-class-four-door-version-sedan-2022.png",
+  "parts": []
+ },
+ "mercedes-benz-c-class-four-door-version-sedan-2022-screen": {
+  "file": "mercedes-benz-c-class-four-door-version-sedan-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-c-class-two-door-version-coupe-2017": {
+  "file": "mercedes-benz-c-class-two-door-version-coupe-2017.png",
+  "parts": []
  },
  "mercedes-benz-c-class-w205-2018-2021": {
   "file": "mercedes-benz-c-class-w205-2018-2021.png",
@@ -3583,6 +3897,34 @@
  },
  "mercedes-benz-c-class-w206-2022-2026": {
   "file": "mercedes-benz-c-class-w206-2022-2026.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-cla-2013": {
+  "file": "mercedes-benz-cla-2013.png",
+  "parts": []
+ },
+ "mercedes-benz-cla-2019": {
+  "file": "mercedes-benz-cla-2019.png",
+  "parts": []
+ },
+ "mercedes-benz-cla-2019-screen": {
+  "file": "mercedes-benz-cla-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-cla-amg-2020": {
+  "file": "mercedes-benz-cla-amg-2020.png",
+  "parts": []
+ },
+ "mercedes-benz-cla-amg-2024": {
+  "file": "mercedes-benz-cla-amg-2024.png",
+  "parts": []
+ },
+ "mercedes-benz-cla-amg-2024-screen": {
+  "file": "mercedes-benz-cla-amg-2024-screen.png",
   "parts": [
    "screen"
   ]
@@ -3617,6 +3959,38 @@
    "gauges"
   ]
  },
+ "mercedes-benz-cls-2012": {
+  "file": "mercedes-benz-cls-2012.png",
+  "parts": []
+ },
+ "mercedes-benz-cls-2014": {
+  "file": "mercedes-benz-cls-2014.png",
+  "parts": []
+ },
+ "mercedes-benz-cls-2014-screen": {
+  "file": "mercedes-benz-cls-2014-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-cls-2018": {
+  "file": "mercedes-benz-cls-2018.png",
+  "parts": []
+ },
+ "mercedes-benz-cls-2018-screen": {
+  "file": "mercedes-benz-cls-2018-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-cls-amg-2012": {
+  "file": "mercedes-benz-cls-amg-2012.png",
+  "parts": []
+ },
+ "mercedes-benz-cls-amg-2016": {
+  "file": "mercedes-benz-cls-amg-2016.png",
+  "parts": []
+ },
  "mercedes-benz-cls-class-2019-2024": {
   "file": "mercedes-benz-cls-class-2019-2024.png",
   "parts": [
@@ -3630,11 +4004,119 @@
    "gauges"
   ]
  },
+ "mercedes-benz-e-class-amg-e63s-wagon-2023": {
+  "file": "mercedes-benz-e-class-amg-e63s-wagon-2023.png",
+  "parts": []
+ },
+ "mercedes-benz-e-class-amg-e63s-wagon-2023-screen": {
+  "file": "mercedes-benz-e-class-amg-e63s-wagon-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-e-class-amg-four-door-2021": {
+  "file": "mercedes-benz-e-class-amg-four-door-2021.png",
+  "parts": []
+ },
+ "mercedes-benz-e-class-amg-four-door-2021-screen": {
+  "file": "mercedes-benz-e-class-amg-four-door-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-e-class-amg-four-door-2024": {
+  "file": "mercedes-benz-e-class-amg-four-door-2024.png",
+  "parts": []
+ },
+ "mercedes-benz-e-class-amg-four-door-2024-screen": {
+  "file": "mercedes-benz-e-class-amg-four-door-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-e-class-amg-two-door-2024": {
+  "file": "mercedes-benz-e-class-amg-two-door-2024.png",
+  "parts": []
+ },
+ "mercedes-benz-e-class-amg-two-door-2024-screen": {
+  "file": "mercedes-benz-e-class-amg-two-door-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-e-class-coupe-2022": {
+  "file": "mercedes-benz-e-class-coupe-2022.png",
+  "parts": []
+ },
+ "mercedes-benz-e-class-coupe-2022-screen": {
+  "file": "mercedes-benz-e-class-coupe-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-e-class-four-door-version-l-sedan-2021": {
+  "file": "mercedes-benz-e-class-four-door-version-l-sedan-2021.png",
+  "parts": []
+ },
+ "mercedes-benz-e-class-four-door-version-l-sedan-2021-screen": {
+  "file": "mercedes-benz-e-class-four-door-version-l-sedan-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-e-class-four-door-version-l-sedan-2024": {
+  "file": "mercedes-benz-e-class-four-door-version-l-sedan-2024.png",
+  "parts": []
+ },
+ "mercedes-benz-e-class-four-door-version-l-sedan-2024-screen": {
+  "file": "mercedes-benz-e-class-four-door-version-l-sedan-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-e-class-four-door-version-sedan-2024": {
+  "file": "mercedes-benz-e-class-four-door-version-sedan-2024.png",
+  "parts": []
+ },
+ "mercedes-benz-e-class-four-door-version-sedan-2024-screen": {
+  "file": "mercedes-benz-e-class-four-door-version-sedan-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-e-class-limousine-2022": {
+  "file": "mercedes-benz-e-class-limousine-2022.png",
+  "parts": []
+ },
+ "mercedes-benz-e-class-limousine-2022-screen": {
+  "file": "mercedes-benz-e-class-limousine-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "mercedes-benz-e-class-two-door-version-2021": {
+  "file": "mercedes-benz-e-class-two-door-version-2021.png",
+  "parts": []
+ },
  "mercedes-benz-e-class-w213-2020-2023": {
   "file": "mercedes-benz-e-class-w213-2020-2023.png",
   "parts": [
    "screen",
    "gauges"
+  ]
+ },
+ "mercedes-benz-e-class-wagon-2021": {
+  "file": "mercedes-benz-e-class-wagon-2021.png",
+  "parts": []
+ },
+ "mercedes-benz-e-class-wagon-2024": {
+  "file": "mercedes-benz-e-class-wagon-2024.png",
+  "parts": []
+ },
+ "mercedes-benz-e-class-wagon-2024-screen": {
+  "file": "mercedes-benz-e-class-wagon-2024-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "mercedes-benz-eqa-class-2021-2026": {

@@ -47,7 +47,10 @@ function visibleModel(m) {
   if (!m) return false;
   const hasPhoto = !!((m.interior && String(m.interior).trim()) || (m.exterior && String(m.exterior).trim()));
   const hasKit = m.status === 'has_diagram' || (m.kitRows && m.kitRows.length) || !!m.card;
-  return hasPhoto && hasKit;
+  /* موديلات دفعات الرسومات الجديدة (٢ يناير): ملهاش صورة داخلية، والرسمة هي
+     اللي بتتعرض. مكتوب عليها batch عشان تفضل ظاهرة في القوايم ومن غير ما
+     نحوّل موديل قديم من غير صورة لظاهر. */
+  return (hasPhoto || !!m.batch) && hasKit;
 }
 function visModels(brand) { return ((brand && brand.models) || []).filter(visibleModel); }
 

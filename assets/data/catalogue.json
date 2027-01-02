@@ -1,6 +1,6 @@
 {
  "version": 8,
- "updated": "2026-12-30",
+ "updated": "2027-01-02",
  "yearWindow": [
   2013,
   2027
@@ -16652,6 +16652,1290 @@
        "canonical": "Door Trim"
       }
      ]
+    },
+    {
+     "id": "mercedes-benz-a-class-sedan-2024",
+     "name": "A-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز A-Class Sedan 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "Sedan"
+     ],
+     "handle": "mercedes-benz-a-class-sedan-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-a-class-amg-2024",
+     "name": "A-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز A-Class AMG 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "AMG"
+     ],
+     "handle": "mercedes-benz-a-class-amg-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-a-class-amg-2020",
+     "name": "A-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز A-Class AMG 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [
+      "AMG"
+     ],
+     "handle": "mercedes-benz-a-class-amg-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-a-class-hatchback-2019",
+     "name": "A-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز A-Class hatchback 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "hatchback"
+     ],
+     "handle": "mercedes-benz-a-class-hatchback-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-a-class-sedan-2019",
+     "name": "A-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز A-Class Sedan 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "Sedan"
+     ],
+     "handle": "mercedes-benz-a-class-sedan-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-a-class-amg-2019",
+     "name": "A-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز A-Class AMG 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "AMG"
+     ],
+     "handle": "mercedes-benz-a-class-amg-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-amg-gt-two-door-version-2025",
+     "name": "AMG-GT",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز AMG-GT Two door version 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "Two door version"
+     ],
+     "handle": "mercedes-benz-amg-gt-two-door-version-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-amg-gt-four-door-version-2022",
+     "name": "AMG-GT",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز AMG-GT Four door version 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "Four door version"
+     ],
+     "handle": "mercedes-benz-amg-gt-four-door-version-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-amg-gt-two-door-version-2022",
+     "name": "AMG-GT",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز AMG-GT Two door version 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "Two door version"
+     ],
+     "handle": "mercedes-benz-amg-gt-two-door-version-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-amg-gt-four-door-version-2020",
+     "name": "AMG-GT",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز AMG-GT Four door version 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [
+      "Four door version"
+     ],
+     "handle": "mercedes-benz-amg-gt-four-door-version-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-amg-gt-two-door-version-2020",
+     "name": "AMG-GT",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز AMG-GT Two door version 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [
+      "Two door version"
+     ],
+     "handle": "mercedes-benz-amg-gt-two-door-version-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-amg-gt-2-door-2020",
+     "name": "AMG-GT",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز AMG-GT 2 Door 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [
+      "2 Door"
+     ],
+     "handle": "mercedes-benz-amg-gt-2-door-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-amg-gt-four-door-version-2019",
+     "name": "AMG-GT",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز AMG-GT Four door version 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "Four door version"
+     ],
+     "handle": "mercedes-benz-amg-gt-four-door-version-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-amg-gt-2019",
+     "name": "AMG-GT",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز AMG-GT 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "mercedes-benz-amg-gt-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-amg-gt-4-door-2019",
+     "name": "AMG-GT",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز AMG-GT 4 Door 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "4 Door"
+     ],
+     "handle": "mercedes-benz-amg-gt-4-door-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-amg-gt-two-door-version-2018",
+     "name": "AMG-GT",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز AMG-GT Two door version 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [
+      "Two door version"
+     ],
+     "handle": "mercedes-benz-amg-gt-two-door-version-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-amg-gt-r-2018",
+     "name": "AMG-GT",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز AMG-GT R 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [
+      "R"
+     ],
+     "handle": "mercedes-benz-amg-gt-r-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-amg-gt-two-door-version-2016",
+     "name": "AMG-GT",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز AMG-GT Two door version 2016",
+     "years": [
+      [
+       2016,
+       2016
+      ]
+     ],
+     "trims": [
+      "Two door version"
+     ],
+     "handle": "mercedes-benz-amg-gt-two-door-version-2016-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-b-class-2020",
+     "name": "B-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز B-Class 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [],
+     "handle": "mercedes-benz-b-class-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-c-class-amg-2023-2026",
+     "name": "C-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز C-Class AMG 2023-2026",
+     "years": [
+      [
+       2023,
+       2026
+      ]
+     ],
+     "trims": [
+      "AMG"
+     ],
+     "handle": "mercedes-benz-c-class-amg-2023-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-c-class-four-door-version-l-sedan-2022",
+     "name": "C-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز C-Class Four door version L Sedan 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "Four door version L Sedan"
+     ],
+     "handle": "mercedes-benz-c-class-four-door-version-l-sedan-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-c-class-four-door-version-sedan-2022",
+     "name": "C-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز C-Class Four door version Sedan 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "Four door version Sedan"
+     ],
+     "handle": "mercedes-benz-c-class-four-door-version-sedan-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-c-class-amg-four-door-2020",
+     "name": "C-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز C-Class AMG Four door 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [
+      "AMG Four door"
+     ],
+     "handle": "mercedes-benz-c-class-amg-four-door-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-c-class-four-door-version-l-sedan-2020",
+     "name": "C-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز C-Class Four door version L Sedan 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [
+      "Four door version L Sedan"
+     ],
+     "handle": "mercedes-benz-c-class-four-door-version-l-sedan-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-c-class-amg-four-door-2019",
+     "name": "C-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز C-Class AMG Four door 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "AMG Four door"
+     ],
+     "handle": "mercedes-benz-c-class-amg-four-door-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-c-class-amg-two-door-2019",
+     "name": "C-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز C-Class AMG Two door 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "AMG Two door"
+     ],
+     "handle": "mercedes-benz-c-class-amg-two-door-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-c-class-four-door-version-l-sedan-2019",
+     "name": "C-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز C-Class Four door version L Sedan 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "Four door version L Sedan"
+     ],
+     "handle": "mercedes-benz-c-class-four-door-version-l-sedan-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-c-class-four-door-version-sedan-2019",
+     "name": "C-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز C-Class Four door version Sedan 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "Four door version Sedan"
+     ],
+     "handle": "mercedes-benz-c-class-four-door-version-sedan-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-c-class-four-door-version-l-sedan-2018",
+     "name": "C-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز C-Class Four door version L Sedan 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [
+      "Four door version L Sedan"
+     ],
+     "handle": "mercedes-benz-c-class-four-door-version-l-sedan-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-c-class-four-door-version-sedan-2018",
+     "name": "C-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز C-Class Four door version Sedan 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [
+      "Four door version Sedan"
+     ],
+     "handle": "mercedes-benz-c-class-four-door-version-sedan-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-c-class-amg-2018",
+     "name": "C-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز C-Class AMG 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [
+      "AMG"
+     ],
+     "handle": "mercedes-benz-c-class-amg-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-c-class-two-door-version-coupe-2017",
+     "name": "C-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز C-Class Two door version Coupe 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [
+      "Two door version Coupe"
+     ],
+     "handle": "mercedes-benz-c-class-two-door-version-coupe-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-c-class-amg-four-door-2016",
+     "name": "C-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز C-Class AMG Four door 2016",
+     "years": [
+      [
+       2016,
+       2016
+      ]
+     ],
+     "trims": [
+      "AMG Four door"
+     ],
+     "handle": "mercedes-benz-c-class-amg-four-door-2016-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-c-class-amg-two-door-2016",
+     "name": "C-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز C-Class AMG Two door 2016",
+     "years": [
+      [
+       2016,
+       2016
+      ]
+     ],
+     "trims": [
+      "AMG Two door"
+     ],
+     "handle": "mercedes-benz-c-class-amg-two-door-2016-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-c-class-amg-four-door-2015",
+     "name": "C-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز C-Class AMG Four door 2015",
+     "years": [
+      [
+       2015,
+       2015
+      ]
+     ],
+     "trims": [
+      "AMG Four door"
+     ],
+     "handle": "mercedes-benz-c-class-amg-four-door-2015-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-c-class-four-door-version-l-sedan-2015",
+     "name": "C-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز C-Class Four door version L Sedan 2015",
+     "years": [
+      [
+       2015,
+       2015
+      ]
+     ],
+     "trims": [
+      "Four door version L Sedan"
+     ],
+     "handle": "mercedes-benz-c-class-four-door-version-l-sedan-2015-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-c-class-amg-four-door-2013",
+     "name": "C-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز C-Class AMG Four door 2013",
+     "years": [
+      [
+       2013,
+       2013
+      ]
+     ],
+     "trims": [
+      "AMG Four door"
+     ],
+     "handle": "mercedes-benz-c-class-amg-four-door-2013-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-c-class-amg-two-door-2012",
+     "name": "C-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز C-Class AMG Two door 2012",
+     "years": [
+      [
+       2012,
+       2012
+      ]
+     ],
+     "trims": [
+      "AMG Two door"
+     ],
+     "handle": "mercedes-benz-c-class-amg-two-door-2012-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-cla-amg-2024",
+     "name": "CLA",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز CLA AMG 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "AMG"
+     ],
+     "handle": "mercedes-benz-cla-amg-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-cla-amg-2020",
+     "name": "CLA",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز CLA AMG 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [
+      "AMG"
+     ],
+     "handle": "mercedes-benz-cla-amg-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-cla-2019",
+     "name": "CLA",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز CLA 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "mercedes-benz-cla-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-cla-2013",
+     "name": "CLA",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز CLA 2013",
+     "years": [
+      [
+       2013,
+       2013
+      ]
+     ],
+     "trims": [],
+     "handle": "mercedes-benz-cla-2013-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-cls-2018",
+     "name": "CLS",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز CLS 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [],
+     "handle": "mercedes-benz-cls-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-cls-amg-2016",
+     "name": "CLS",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز CLS AMG 2016",
+     "years": [
+      [
+       2016,
+       2016
+      ]
+     ],
+     "trims": [
+      "AMG"
+     ],
+     "handle": "mercedes-benz-cls-amg-2016-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-cls-2014",
+     "name": "CLS",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز CLS 2014",
+     "years": [
+      [
+       2014,
+       2014
+      ]
+     ],
+     "trims": [],
+     "handle": "mercedes-benz-cls-2014-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-cls-amg-2012",
+     "name": "CLS",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز CLS AMG 2012",
+     "years": [
+      [
+       2012,
+       2012
+      ]
+     ],
+     "trims": [
+      "AMG"
+     ],
+     "handle": "mercedes-benz-cls-amg-2012-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-cls-2012",
+     "name": "CLS",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز CLS 2012",
+     "years": [
+      [
+       2012,
+       2012
+      ]
+     ],
+     "trims": [],
+     "handle": "mercedes-benz-cls-2012-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-e-class-amg-four-door-2024",
+     "name": "E-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز E-Class AMG Four door 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "AMG Four door"
+     ],
+     "handle": "mercedes-benz-e-class-amg-four-door-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-e-class-amg-two-door-2024",
+     "name": "E-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز E-Class AMG Two door 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "AMG Two door"
+     ],
+     "handle": "mercedes-benz-e-class-amg-two-door-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-e-class-four-door-version-l-sedan-2024",
+     "name": "E-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز E-Class Four door version L Sedan 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "Four door version L Sedan"
+     ],
+     "handle": "mercedes-benz-e-class-four-door-version-l-sedan-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-e-class-four-door-version-sedan-2024",
+     "name": "E-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز E-Class Four door version Sedan 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "Four door version Sedan"
+     ],
+     "handle": "mercedes-benz-e-class-four-door-version-sedan-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-e-class-wagon-2024",
+     "name": "E-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز E-Class Wagon 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "Wagon"
+     ],
+     "handle": "mercedes-benz-e-class-wagon-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-e-class-amg-e63s-wagon-2023",
+     "name": "E-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز E-Class AMG E63S Wagon 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [
+      "AMG E63S Wagon"
+     ],
+     "handle": "mercedes-benz-e-class-amg-e63s-wagon-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-e-class-coupe-2022",
+     "name": "E-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز E-Class Coupe 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "Coupe"
+     ],
+     "handle": "mercedes-benz-e-class-coupe-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-e-class-limousine-2022",
+     "name": "E-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز E-Class limousine 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "limousine"
+     ],
+     "handle": "mercedes-benz-e-class-limousine-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-e-class-amg-four-door-2021",
+     "name": "E-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز E-Class AMG Four door 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "AMG Four door"
+     ],
+     "handle": "mercedes-benz-e-class-amg-four-door-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-e-class-four-door-version-l-sedan-2021",
+     "name": "E-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز E-Class Four door version L Sedan 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "Four door version L Sedan"
+     ],
+     "handle": "mercedes-benz-e-class-four-door-version-l-sedan-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-e-class-two-door-version-2021",
+     "name": "E-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز E-Class Two door version 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "Two door version"
+     ],
+     "handle": "mercedes-benz-e-class-two-door-version-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
+    },
+    {
+     "id": "mercedes-benz-e-class-wagon-2021",
+     "name": "E-Class",
+     "ar": "طقم الحماية الداخلية مرسيدس-بنز E-Class Wagon 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "Wagon"
+     ],
+     "handle": "mercedes-benz-e-class-wagon-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b01"
     }
    ]
   },
