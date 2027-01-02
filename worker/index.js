@@ -10098,8 +10098,17 @@ export default {
              عشان كاش كلاودفلير الخارجي ما يمسكش نسخة قديمة بعد النشر. */
           h.set('cache-control', 'private, no-store');
           h.set('x-edge-cache', 'miss');
-          const copy = new Response(outRes.body, { status: outRes.status, headers: h });
-          ctx.waitUntil(edgePageCache.put(ck, copy.clone()).catch(function () {}));
+          /* النسخة اللي بتتخزن لازم تكون قابلة للتخزين: كاش الحافة بيرفض
+             يخزّن رد مكتوب عليه no-store أو private، وكانت دي السبب إن كل
+             طلب كان بيرجع miss ويدفع ١٥ قراية من التخزين. الرد اللي بيروح
+             للمتصفح بيفضل no-store زي ما هو. */
+          const sh = new Headers(outRes.headers);
+          sh.delete('set-cookie');
+          sh.set('cache-control', 'public, max-age=0, s-maxage=600');
+          sh.set('x-edge-cache', 'hit');
+          const stored = new Response(outRes.body, { status: outRes.status, headers: sh });
+          const copy = new Response(stored.clone().body, { status: outRes.status, headers: h });
+          ctx.waitUntil(edgePageCache.put(ck, stored).catch(function () {}));
           return copy;
         }
       } catch (e) {}
