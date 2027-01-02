@@ -2721,7 +2721,7 @@ function screensBody(doc, en, drawFor, photoFor, draws) {
                 وصورة الصالون بترجع بس للموديل اللي لسه من غير رسمة (طلب محمود، ٢ يناير). */
              /* الرسمة الأول دايمًا: المانيفست بيكسب على cards2. cards2 fallback
                 للمفتاح اللي مش في المانيفست بس (طلب محمود، ٢ يناير). */
-             img: (draws && draws[c.modelId] ? (draws[c.modelId].src || (draws[c.modelId].file ? '/assets/img/screens/' + draws[c.modelId].file : '') || ('/assets/img/screens/' + c.modelId + '.png')) : '') || (drawFor && drawFor(c.modelId)) || c.image || '', p: c.photo ? (c.photo.charAt(0) === '/' ? c.photo : '/' + c.photo) : ((photoFor && photoFor(c.modelId)) || ''), k: c.photoKind || 'none', n: c.piecesN || 1,
+             img: (draws && draws[c.modelId] ? (draws[c.modelId].src || (draws[c.modelId].file ? '/assets/img/screens/' + draws[c.modelId].file + '?v=4' : '') || ('/assets/img/screens/' + c.modelId + '.png')) : '') || (drawFor && drawFor(c.modelId)) || c.image || '', p: c.photo ? (c.photo.charAt(0) === '/' ? c.photo : '/' + c.photo) : ((photoFor && photoFor(c.modelId)) || ''), k: c.photoKind || 'none', n: c.piecesN || 1,
              cats: Array.isArray(c.cats) ? c.cats : [] };
   });
   /* نفس كارت الرئيسية بالحرف: مربع بحث فوق، وتحته صف واحد ماركة/موديل/فئة/سنة/زر. */
@@ -2790,7 +2790,7 @@ function screenItemBody(card, en, draw, photoFor, draws) {
   /* الرسمة: مسار كامل لو المانيفست قاله (src، لملفات screens2 المولّدة)،
      وإلا ملف PNG في assets/img/screens. */
   const drawing = (dEntry && dEntry.src) ? dEntry.src
-    : ((dEntry && dEntry.file) ? ('/assets/img/screens/' + dEntry.file) : (card.screenDraw || ''));
+    : ((dEntry && dEntry.file) ? ('/assets/img/screens/' + dEntry.file + '?v=4') : (card.screenDraw || ''));
   /* الترتيب (طلب محمود، ١ يناير): الاسم، صورة الصالون، الرسمة، المستطيلات،
      إتمام الطلب. الرسمة تتحط بس لما أصلها يوصل، والنسخة الشفافة هي اللي
      بتتعرض على الخلفية الغامقة. غير كده مكانها مخفي — مفيش بلوك فاضي. */
@@ -9079,7 +9079,7 @@ async function handleRequest(request, env, ctx) {
         let screenDraws = null;
         try { screenDraws = await assetJson(env, request, '/assets/data/screens-drawings.json'); } catch (e) { screenDraws = null; }
         if (screenDraws && scrOver && scrOver.draws) {
-          for (const mid of Object.keys(scrOver.draws)) screenDraws[mid] = { src: '/assets/img/screens/' + scrOver.draws[mid].file };
+          for (const mid of Object.keys(scrOver.draws)) screenDraws[mid] = { src: '/assets/img/screens/' + scrOver.draws[mid].file + '?v=4' };
         }
         html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + (one ? screenItemBody(one, wantsEn(request), drawFor ? drawFor(one.modelId) : '', photoFor, screenDraws) : '<div data-pg="screens">' + screensBody(doc, wantsEn(request), drawFor, photoFor, screenDraws) + '</div>') + '</section>');
         html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
@@ -9954,7 +9954,7 @@ export default {
        HTML أو ملفات JS/CSS كان بيتخدم من الكاش القديم لحد ما وقته يخلص،
        والزائر يشوف النسخة القديمة بعد النشر. بتتزوّد مع كل ديبلوي بيلمس
        صفحات أو أصول. */
-    const PAGE_BUILD = '2027-01-02p';
+    const PAGE_BUILD = '2027-01-02q';
     let edgePageCache = null;
     if (pageCacheKey) {
       try { edgePageCache = caches.default; } catch (e) { edgePageCache = null; }

@@ -59,7 +59,9 @@ export function drawingFor(modelId, over, manifestEntry) {
   const m = manifestEntry;
   if (!m) return { src: '', source: '' };
   if (m.src) return { src: m.src, source: 'repo' };
-  if (m.file) return { src: '/assets/img/screens/' + m.file, source: 'repo' };
+  /* ?v=4: الرسمات بتتغير بنفس الاسم، فمن غير النسخة دي المتصفح بيفضل
+     يعرض الرسمة القديمة من الكاش أسبوع. */
+  if (m.file) return { src: '/assets/img/screens/' + m.file + '?v=4', source: 'repo' };
   return { src: '', source: '' };
 }
 

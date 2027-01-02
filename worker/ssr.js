@@ -254,7 +254,7 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs, draws) {
   const drawSrc = dEntry ? (dEntry.src || (dEntry.file ? '/assets/img/screens/' + dEntry.file : '')) : '';
   const drawFig = drawSrc
     ? '<figure class="ap-draw" data-draw="' + esc(model.id) + '">' +
-      '<img src="' + esc(drawSrc + (drawSrc.indexOf('?') > -1 ? '&' : '?') + 'v=3') + '" alt="' + esc('رسمة قطع الحماية لـ ' + ar + (yrs ? ' ' + yrs : '')) + '" width="1400" height="900" loading="lazy" decoding="async" onerror="this.closest(\'figure\').style.display=\'none\'">' +
+      '<img src="' + esc(drawSrc + (drawSrc.indexOf('?') > -1 ? '&' : '?') + 'v=4') + '" alt="' + esc('رسمة قطع الحماية لـ ' + ar + (yrs ? ' ' + yrs : '')) + '" width="1400" height="900" loading="lazy" decoding="async" onerror="this.closest(\'figure\').style.display=\'none\'">' +
       '<figcaption>القطع المرقّمة على موديلك</figcaption></figure>'
     : '';
   const photo = model.interior ? '/' + String(model.interior).replace(/^\/+/, '') : '';
