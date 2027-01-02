@@ -8,6 +8,7 @@
    لكل الـ677 صفحة من غير ما تعتمد على كليكات. */
 
 import { pathFor, brandPath } from './routes.js';
+import { pianoCompareHtml } from './beforeafter.js';
 
 const esc = (x) => String(x == null ? '' : x)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -366,6 +367,9 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs, draws) {
         '<p class="ap-line">' + esc(line) + '</p>' +
         (price ? '<p class="ap-price" style="margin:10px 0 0;font-weight:700;font-size:16px">' + esc(price) + '</p>' : '') +
         drawFig +
+        /* قبل/بعد للبيانو بلاك: في مكانه الطبيعي تحت الرسمة وفوق الطلب،
+           مش مدفون في آخر الصفحة قبل الفوتر. (٢ يناير) */
+        pianoCompareHtml('ar') +
         kitOrder +
         '<p class="ap-back">' + (yearsLinks(model) ? 'موديلات: ' + yearsLinks(model) + ' · ' : '') +
         '<a href="/models" data-i18n="work.allModels">كل الموديلات</a></p>' +

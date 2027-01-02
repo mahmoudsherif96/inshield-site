@@ -150,7 +150,9 @@ export function baSectionHtml(items, lang) {
 export function injectBeforeAfter(html, path, doc, lang) {
   try {
     if (!html || html.indexOf('</body>') === -1) return html;
-    if (html.indexOf('class="ins-ba"') > -1) return html;
+    /* سكشن اللوحة له id قبل/بعد؛ سلايدر البيانو الثابت في صفحة الموديل
+       مالهوش نفس الـid، فمايمنعش سكشن اللوحة لو اتنشر منه عنصر. */
+    if (html.indexOf('id="before-after"') > -1) return html;
     const items = baForPath(doc, path);
     if (!items.length) return html;
     const block = baSectionHtml(items, lang);
@@ -159,4 +161,32 @@ export function injectBeforeAfter(html, path, doc, lang) {
     if (at > -1) return html.slice(0, at) + block + html.slice(at);
     return html.replace('</main>', block + '</main>');
   } catch (e) { return html; }
+}
+
+/* ---------- سلايدر ثابت في صفحة الموديل ----------
+   صورتين لنفس الكونسول: قبل الخدوش وبعد الحماية. الصور في
+   assets/img/piano (webp)، ونفس الكادر بالظبط (1420x800)، فالمقبض
+   بيكشف الفرق من غير أي إزاحة. المكوّن نفسه هو مكوّن اللوحة
+   (data-ba-stage) فالسحب بالإصبع شغال زي ما هو. */
+export function pianoCompareHtml(lang) {
+  const ar = lang !== 'en';
+  const cap = ar ? 'البيانو بلاك في الكونسول الوسطى — نفس الكادر قبل وبعد' : 'Piano black on the centre console — same frame, before and after';
+  let out = baStyle().replace(/<\/?style>/g, '') ? ('<style>' + baStyle().replace(/<\/?style>/g, '') +
+    '.ins-ba-solo .ins-ba-stage{aspect-ratio:16/9}' +
+    '.ins-ba-solo .ins-ba-grid{grid-template-columns:1fr}' +
+    '</style>') : '';
+  out += '<section class="ins-ba ins-ba-solo" id="piano-before-after" aria-labelledby="ins-ba-h">' +
+    '<h2 id="ins-ba-h">' + (ar ? 'البيانو بلاك قبل وبعد' : 'Piano black before and after') + '</h2>' +
+    '<p class="ins-ba-sub">' + (ar ? 'اسحب المقبض بإصبعك وشوف الفرق.' : 'Drag the handle with your finger to see the difference.') + '</p>' +
+    '<div class="ins-ba-grid">' +
+      '<figure class="ins-ba-item"><div class="ins-ba-stage" data-ba-stage>' +
+        '<img class="ins-ba-img" src="/assets/img/piano/after.webp" alt="' + esc(ar ? 'بعد الحماية — بيانو بلاك نضيف لامع' : 'After — clean glossy piano black') + '" loading="lazy" decoding="async">' +
+        '<div class="ins-ba-clip" data-ba-clip><img class="ins-ba-img" src="/assets/img/piano/before.webp" alt="' + esc(ar ? 'قبل الحماية — خدوش على البيانو بلاك' : 'Before — scratched piano black') + '" loading="lazy" decoding="async"></div>' +
+        '<span class="ins-ba-tag ins-ba-tag-b">' + (ar ? 'قبل' : 'Before') + '</span>' +
+        '<span class="ins-ba-tag ins-ba-tag-a">' + (ar ? 'بعد' : 'After') + '</span>' +
+        '<button class="ins-ba-handle" data-ba-handle type="button" role="slider" aria-label="' + esc(ar ? 'اسحب للمقارنة بين قبل وبعد' : 'Drag to compare before and after') + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></button>' +
+      '</div><figcaption>' + esc(cap) + '</figcaption></figure>' +
+    '</div></section>';
+  out += '<script src="/assets/js/before-after.js?v=2" defer></script>';
+  return out;
 }
