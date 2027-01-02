@@ -5479,7 +5479,7 @@ border-radius:12px;padding:10px;background:var(--panel)}
       <h2>قسم الشاشات والعدادات</h2>
       <p class="muted" style="margin:0 0 10px">القسم فيه <b id="scnum">—</b>. من هنا ترفع رسمة لموديل، تستورد صور كتير مرة واحدة (اسم الملف = اسم الموديل، زي <span dir="ltr">acura-adx-2025-2027.png</span>)، أو تخفي موديل من القسم. الرسمة اللي ترفعها هنا بترجّح على رسمة الريبو، وإخفاء موديل بيشيل كارتّه وصفحته.</p>
       <div class="row g2">
-        <div><label>استيراد بالجملة</label><div class="drop2" id="scdrop">دوس واختار صور الرسمات (تقدر تختار كتير مرة واحدة)<input id="scfiles" type="file" accept="image/*" multiple hidden></div></div>
+        <div><label>استيراد بالجملة</label><div class="drop2" id="scdrop">دوس واختار صور الرسمات (تقدر تختار كتير مرة واحدة)</div><input id="scfiles" type="file" accept="image/png,image/webp,image/jpeg" multiple style="display:block;width:100%;margin-top:8px;font-size:12px"><div class="muted" id="scfilesname" style="font-size:12px;margin-top:4px"></div></div>
         <div><label for="scq">بحث</label><input id="scq" placeholder="ماركة أو موديل"></div>
       </div>
       <div class="muted" id="scbusy" style="margin-top:8px"></div>
