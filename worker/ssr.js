@@ -661,23 +661,41 @@ export function homeBlocks(opts) {
   }).join('');
 
   /* الأقسام: نفس كروت app.js، بلينكات حقيقية مش hash */
+  /* الأقسام: نفس كروت app.js، بلينكات حقيقية مش hash.
+     الصورة بقت <picture>: ملف الموبايل على الموبايل، وwebp لللي بيدعمه،
+     والـjpg بديل. قبل كده الـSSR كان بيحط ملف الديسكتوب على كل المقاسات
+     (home-d ٣١١ كيلو على الموبايل) والـJS بعدها يعيد الرسم بملف تاني. */
   const CATS = en ? [
-    ['Cars', '/models', '/assets/img/hero/car-1.jpg'],
-    ['EVs', '/electric', '/assets/img/hero/ev-d.jpg'],
-    ['Shipping to every governorate', '/models', '/assets/img/hero/ship-d.jpg'],
-    ['Fitted at home or at the workshop', '/models', '/assets/img/hero/home-d.jpg'],
-    ['Screens', '/screens', '/assets/img/hero/screens-tile2.webp']
+    ['Cars', '/models', '/assets/img/hero/car-1.webp', '/assets/img/hero/car-1.webp'],
+    ['EVs', '/electric', '/assets/img/hero/ev-m.webp', '/assets/img/hero/ev-d.webp'],
+    ['Shipping to every governorate', '/models', '/assets/img/hero/ship-m-2027-v4.webp', '/assets/img/hero/ship-m-2027-v4.webp'],
+    ['Fitted at home or at the workshop', '/models', '/assets/img/hero/home-d.webp', '/assets/img/hero/home-d.webp'],
+    ['Screens', '/screens', '/assets/img/hero/screens-tile2.webp', '/assets/img/hero/screens-tile2.webp']
   ] : [
-    ['سيارات', '/models', '/assets/img/hero/car-1.jpg'],
-    ['كهربائية', '/electric', '/assets/img/hero/ev-d.jpg'],
-    ['شحن المحافظات', '/models', '/assets/img/hero/ship-d.jpg'],
-    ['تركيب عند المنزل', '/models', '/assets/img/hero/home-d.jpg'],
-    ['شاشات وعدادات', '/screens', '/assets/img/hero/screens-tile2.webp']
+    ['سيارات', '/models', '/assets/img/hero/car-1.webp', '/assets/img/hero/car-1.webp'],
+    ['كهربائية', '/electric', '/assets/img/hero/ev-m.webp', '/assets/img/hero/ev-d.webp'],
+    ['شحن المحافظات', '/models', '/assets/img/hero/ship-m-2027-v4.webp', '/assets/img/hero/ship-m-2027-v4.webp'],
+    ['تركيب عند المنزل', '/models', '/assets/img/hero/home-d.webp', '/assets/img/hero/home-d.webp'],
+    ['شاشات وعدادات', '/screens', '/assets/img/hero/screens-tile2.webp', '/assets/img/hero/screens-tile2.webp']
   ];
-  out.cats = CATS.map(([label, href, img]) =>
-    '<a class="cat-tile cat-tile--svc" href="' + href + '">' +
-    '<span class="cat-photo"><img src="' + img + '" alt="' + esc(label) + '" decoding="async"></span>' +
-    '<span class="cat-name">' + esc(label) + '</span></a>').join('');
+  out.cats = CATS.map(function (c) {
+    var label = c[0], href = c[1], m = c[2], d = c[3];
+    var body;
+    if (/\.webp$/i.test(d) && d === m) {
+      body = '<img src="' + d + '" alt="' + esc(label) + '" loading="lazy" decoding="async">';
+    } else if (/\.webp$/i.test(d)) {
+      body = '<picture><source media="(max-width:759px)" srcset="' + m + '">'
+        + '<img src="' + d + '" alt="' + esc(label) + '" loading="lazy" decoding="async"></picture>';
+    } else {
+      body = '<picture><source media="(max-width:759px)" type="image/webp" srcset="' + String(m).replace(/\.jpe?g$/i, '.webp') + '">'
+        + '<source media="(max-width:759px)" srcset="' + m + '">'
+        + '<source type="image/webp" srcset="' + String(d).replace(/\.jpe?g$/i, '.webp') + '">'
+        + '<img src="' + d + '" alt="' + esc(label) + '" loading="lazy" decoding="async"></picture>';
+    }
+    return '<a class="cat-tile cat-tile--svc" href="' + href + '">'
+      + '<span class="cat-photo">' + body + '</span>'
+      + '<span class="cat-name">' + esc(label) + '</span></a>';
+  }).join('');
 
   /* الماركات: كلها، أبجدي عربي زي قايمة الصفحة */
   const sorted = brands.slice().sort((x, y) => String(x.ar || x.name || '').localeCompare(String(y.ar || y.name || ''), 'ar'));
