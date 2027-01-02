@@ -4175,7 +4175,11 @@
       "screen",
       "ac control",
       "steering wheel button",
-      "cabin light"
+      "cabin light",
+      "dashboard trim",
+      "door trim",
+      "door trim",
+      "center console"
     ]
   },
   "ssangyong-torres-2023-2025": {
@@ -4270,7 +4274,7 @@
     "parts": [
       "screen",
       "ac control",
-      "console"
+      "center console"
     ]
   },
   "toyota-fortuner-2019-2026": {
