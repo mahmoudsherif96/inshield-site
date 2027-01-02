@@ -19,7 +19,14 @@
       n.className = 'muted';
       n.style.cssText = 'margin:0;font-size:13px;line-height:1.7';
       var form = el('bkform') || (dateEl.parentNode && dateEl.parentNode.parentNode);
-      if (form) form.insertBefore(n, dateEl.parentNode || dateEl);
+      /* insertBefore بيرمي استثناء لو المرجع مش ابن مباشر للفورم — وحقل اليوم
+         ابن مباشر، فكان الاستثناء بيوقف باقي الدالة ويمنع حقول المكان والباقة
+         إنها تتولد أصلاً (٢ يناير). بنجرّب المرجع، ولو مش ابن نضيف في الآخر. */
+      if (form) {
+        var ref = dateEl.parentNode || dateEl;
+        if (ref && ref.parentNode === form) form.insertBefore(n, ref);
+        else form.appendChild(n);
+      }
     }
     n.textContent = txt;
   }
