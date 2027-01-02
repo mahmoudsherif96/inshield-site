@@ -66,6 +66,13 @@ export function slugBase(brandId, modelId) {
   return s.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
 }
 
+/* موديلات مكررة على نفس العربية: بتتحوّل للموديل اللي بيغطيها بدل ما تبقى
+   صفحة فاضية من غير صورة. (٢ يناير) */
+export const MODEL_ALIAS = {
+  'toyota-corolla-2026-2027-interior-protection-kit': 'toyota-corolla-2023-2027',
+  'toyota-corolla-2026-2027': 'toyota-corolla-2023-2027',
+};
+
 export function pathFor(brandId, modelId) {
   return '/brands/' + encodeURIComponent(brandId) + '/' + slug(brandId, modelId);
 }
@@ -126,7 +133,7 @@ export function resolve(index, pathname) {
     const want = decodeURIComponent(parts.slice(2).join('-')).toLowerCase();
     const modelId = map[want];
     if (!modelId) return null;
-    return { kind: 'model', brandId, modelId };
+    return { kind: 'model', brandId, modelId: MODEL_ALIAS[modelId] || modelId };
   }
   return null;
 }
