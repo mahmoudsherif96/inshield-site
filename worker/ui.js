@@ -2226,6 +2226,13 @@ function paintWarranty(){
     if(nl){nl.hidden=false;nl.textContent='رقم الضمان '+String(x.num||'')+' — الرقم ده مبيتغيّرش بعد الطباعة.';}
     document.getElementById('wadd').textContent='احفظ التعديل';
     document.getElementById('wcancel').hidden=false;
+    /* من غير السطرين دول الضغطة كانت بتغيّر حاجة في مكان مش باين: الفورم
+       فوق الجدول، واللي بيدوس «تعديل» واقف عند الصف، فيحس إن مفيش حاجة حصلت. */
+    var wb=document.getElementById('weditbar'),wn=document.getElementById('weditname');
+    if(wb){wb.hidden=false;}
+    if(wn){wn.textContent='رقم الضمان '+(x.num||'—')+' · '+(x.name||'')+' · '+(x.model||'');}
+    try{document.getElementById('wform').scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}
+    try{document.getElementById('wname').focus({preventScroll:true});}catch(e){}
   });});
   [].forEach.call(tb.querySelectorAll('[data-wdel]'),function(b){b.addEventListener('click',async function(){
     var x=wById(b.getAttribute('data-wdel'));if(!x)return;
@@ -2274,12 +2281,14 @@ document.getElementById('wform').addEventListener('submit',async function(ev){
   }
   document.getElementById('wform').reset();
   document.getElementById('wnumline').hidden=true;
+  var wb0=document.getElementById('weditbar');if(wb0)wb0.hidden=true;
   W.edit=null;b.textContent='أضف السجل';document.getElementById('wcancel').hidden=true;
   toast('السجل اتحفظ');
   loadWarranty();
 });
 document.getElementById('wcancel').addEventListener('click',function(){
   W.edit=null;document.getElementById('wform').reset();
+  var wb1=document.getElementById('weditbar');if(wb1)wb1.hidden=true;
   document.getElementById('wnumline').hidden=true;
   document.getElementById('wadd').textContent='أضف السجل';
   this.hidden=true;
@@ -5585,6 +5594,10 @@ border-radius:12px;padding:10px;background:var(--panel)}
         <div><label for="wkit">نوع الكيت <span class="muted">(اختياري)</span></label><input id="wkit" maxlength="120" placeholder="كيت الحماية الداخلية — الطقم الكامل"></div>
         <div><label for="winstaller">التركيب عند <span class="muted">(اختياري)</span></label><input id="winstaller" maxlength="80"></div>
         <div><label for="wprice">السعر اللي اتباع بيه <span class="muted">(اختياري — للبانل والشيت بس، مش على الشهادة)</span></label><input id="wprice" dir="ltr" inputmode="numeric" maxlength="9" placeholder="مثال: 2500"></div>
+      </div>
+      <div id="weditbar" hidden style="margin:0 0 12px;padding:10px 12px;border:1px solid #8CC63E;border-radius:10px;background:rgba(140,198,62,.10)">
+        <b style="display:block;font-size:14px">أنت بتعدّل سجل محفوظ</b>
+        <span class="muted" id="weditname" style="font-size:12.5px"></span>
       </div>
       <p class="muted" id="wnumline" hidden style="margin:0 0 4px"></p>
       <p class="err" id="werr"></p>
