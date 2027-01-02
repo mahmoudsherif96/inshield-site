@@ -5277,7 +5277,7 @@
               "canonical": "Door Trim"
             }
           ],
-          "interior": "assets/img/interiors/byd-yuan-up-2024.jpg?v=2",
+          "interior": "assets/img/interiors/byd-yuan-up-2024.jpg?v=3",
           "interiorKind": "photo"
         },
         {
@@ -13061,7 +13061,7 @@
               ]
             }
           ],
-          "interior": "assets/img/interiors/chery-tiggo-3-2020-2023.jpg",
+          "interior": "assets/img/interiors/chery-tiggo-3-2020-2023.jpg?v=2",
           "pieces": [
             {
               "n": "1",
