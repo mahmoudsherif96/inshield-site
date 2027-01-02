@@ -3289,6 +3289,63 @@
     }).join('');
   }
 
+  /* ---- لستة ماركات تحت خانة بحث ----
+     نفس شكل صفحة /screens: كروت ماركات + شريط حروف رأسي على الجنب،
+     والفلترة مع الكتابة. بتتركب على أي خانة (بحث الموديلات، وبحث الرئيسية). */
+  function mountBrandPicker(inputId, hostId) {
+    var inp = document.getElementById(inputId);
+    var host = document.getElementById(hostId);
+    if (!inp || !host || host.getAttribute('data-bp') === '1') return;
+    host.setAttribute('data-bp', '1');
+    var letter = '';
+    function initial(b) {
+      var m = String((b && b.name) || '').trim().charAt(0).toUpperCase();
+      return /[A-Z]/.test(m) ? m : '';
+    }
+    function paint() {
+      if (!CAT || !CAT.brands || !CAT.brands.length) return;
+      var q = norm(inp.value || '');
+      var coll = new Intl.Collator('ar', { sensitivity: 'base', numeric: true });
+      var sorted = CAT.brands.slice().sort(function (a, b) { return coll.compare(String(a.name || ''), String(b.name || '')); });
+      var typed = sorted.filter(function (b) {
+        return !q || norm(b.name || '').indexOf(q) >= 0 || norm(b.ar || '').indexOf(q) >= 0;
+      });
+      var have = {};
+      typed.forEach(function (b) { var k = initial(b); if (k) have[k] = 1; });
+      var shown = letter ? typed.filter(function (b) { return initial(b) === letter; }) : typed;
+      var cards = shown.length
+        ? shown.map(function (b) {
+            var n = (b.models || []).length;
+            return '<li role="option" data-b="' + esc(b.id) + '">' + brandMark(b.id) +
+              '<span class="t-txt"><span class="t-en" dir="ltr">' + esc(b.name || '') + '</span>' +
+              '<span class="t-ar">' + esc(b.ar || '') + '</span>' +
+              (n ? '<span class="t-n">' + n + ' ' + countT('count.models', n) + '</span>' : '') +
+              '</span></li>';
+          }).join('')
+        : '<li class="sel-none">' + esc(t('search.none')) + '</li>';
+      var rail = '<button type="button" class="sr-all' + (letter ? '' : ' is-on') + '" data-letter="">' + (LANG === 'en' ? 'ALL' : 'كل') + '</button>';
+      for (var i = 65; i <= 90; i++) {
+        var L = String.fromCharCode(i);
+        rail += '<button type="button" class="sr-l' + (have[L] ? '' : ' is-off') + (letter === L ? ' is-on' : '') +
+          '" data-letter="' + L + '"' + (have[L] ? '' : ' disabled') + '>' + L + '</button>';
+      }
+      host.innerHTML = '<ul class="sel-list" role="listbox">' + cards + '</ul><div class="sel-rail">' + rail + '</div>';
+      host.hidden = false;
+    }
+    inp.addEventListener('focus', function () { letter = ''; paint(); });
+    inp.addEventListener('input', function () { letter = ''; paint(); });
+    host.addEventListener('mousedown', function (e) { if (e.target.closest('.sel-rail')) e.preventDefault(); });
+    host.addEventListener('click', function (e) {
+      var li = e.target.closest('[role=option]');
+      if (li && li.getAttribute('data-b')) { goPath('/brands/' + li.getAttribute('data-b')); return; }
+      var btn = e.target.closest('.sel-rail button[data-letter]');
+      if (!btn || btn.disabled) return;
+      var L2 = btn.getAttribute('data-letter') || '';
+      letter = (L2 && L2 !== letter) ? L2 : '';
+      paint();
+    });
+  }
+
   /* البحث في الهيدر: خانة على الديسكتوب وزر بيفتح شيت على الموبايل */
   function bindHeadSearch() {
     var input = document.getElementById('headSearch');
@@ -3305,10 +3362,71 @@
       document.body.classList.remove('sheet-open');
     }
 
+    /* ---- ماركات تحت الخانة في الشيت ----
+       نفس شكل صفحة /screens: كروت ماركات + شريط حروف رأسي على الجنب،
+       والفلترة بتحصل مع الكتابة. قبل كده الشيت كان خانة ونتايج بس،
+       فاللي بيفتحه على الموبايل ماكانش شايف ولا ماركة ولا حرف. */
+    var sheetLetter = '';
+    function brandInitial(b) {
+      var m = String((b && b.name) || '').trim().charAt(0).toUpperCase();
+      return /[A-Z]/.test(m) ? m : '';
+    }
+    function paintSheetBrands(q) {
+      var host = document.getElementById('sheetBrands');
+      if (!host || !CAT || !CAT.brands || !CAT.brands.length) return;
+      var coll = new Intl.Collator('ar', { sensitivity: 'base', numeric: true });
+      var sorted = CAT.brands.slice().sort(function (a, b) {
+        return coll.compare(String(a.name || ''), String(b.name || ''));
+      });
+      var nq = norm(q || '');
+      var typed = sorted.filter(function (b) {
+        return !nq || norm(b.name || '').indexOf(nq) >= 0 || norm(b.ar || '').indexOf(nq) >= 0;
+      });
+      var have = {};
+      typed.forEach(function (b) { var k = brandInitial(b); if (k) have[k] = 1; });
+      var shown = sheetLetter ? typed.filter(function (b) { return brandInitial(b) === sheetLetter; }) : typed;
+      var cards = shown.length
+        ? shown.map(function (b) {
+            var n = (b.models || []).length;
+            return '<li role="option" data-b="' + esc(b.id) + '">' + brandMark(b.id) +
+              '<span class="t-txt"><span class="t-en" dir="ltr">' + esc(b.name || '') + '</span>' +
+              '<span class="t-ar">' + esc(b.ar || '') + '</span>' +
+              (n ? '<span class="t-n">' + n + ' ' + countT('count.models', n) + '</span>' : '') +
+              '</span></li>';
+          }).join('')
+        : '<li class="sel-none">' + esc(t('search.none')) + '</li>';
+      var rail = '<button type="button" class="sr-all' + (sheetLetter ? '' : ' is-on') + '" data-letter="">' + (LANG === 'en' ? 'ALL' : 'كل') + '</button>';
+      for (var i = 65; i <= 90; i++) {
+        var L = String.fromCharCode(i);
+        rail += '<button type="button" class="sr-l' + (have[L] ? '' : ' is-off') + (sheetLetter === L ? ' is-on' : '') +
+          '" data-letter="' + L + '"' + (have[L] ? '' : ' disabled') + '>' + L + '</button>';
+      }
+      host.innerHTML = '<ul class="sel-list" role="listbox">' + cards + '</ul><div class="sel-rail">' + rail + '</div>';
+      host.hidden = false;
+    }
+    var sheetBrandsEl = document.getElementById('sheetBrands');
+    if (sheetBrandsEl) {
+      sheetBrandsEl.addEventListener('mousedown', function (e) { if (e.target.closest('.sel-rail')) e.preventDefault(); });
+      sheetBrandsEl.addEventListener('click', function (e) {
+        var li = e.target.closest('[role=option]');
+        if (li && li.getAttribute('data-b')) {
+          goPath('/brands/' + li.getAttribute('data-b'));
+          close();
+          return;
+        }
+        var btn = e.target.closest('.sel-rail button[data-letter]');
+        if (!btn || btn.disabled) return;
+        var L2 = btn.getAttribute('data-letter') || '';
+        sheetLetter = (L2 && L2 !== sheetLetter) ? L2 : '';
+        paintSheetBrands(sInput ? sInput.value : '');
+      });
+    }
+
     function wire(inp, out) {
       if (!inp || !out) return;
       inp.addEventListener('input', function () {
         var q = inp.value.trim();
+        if (inp === sInput) { sheetLetter = ''; paintSheetBrands(q); }
         if (!q) { out.hidden = true; out.innerHTML = ''; return; }
         out.innerHTML = searchResultsHTML(q);
         out.hidden = false;
@@ -4847,6 +4965,8 @@
       '<div class="models-controls">' +
       '<div class="search-wrap"><svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg>' +
       '<input id="mSearch" type="search" autocomplete="off" placeholder="' + esc(t('search.ph')) + '" aria-label="' + esc(t('search.ph')) + '"></div>' +
+      /* ماركات تحت الخانة بشريط حروف رأسي، زي /screens (طلب محمود، ٢ يناير) */
+      '<div class="ss-brands" id="mBrands" hidden></div>' +
       '<div class="m-panel" id="mFilterPanel" hidden>' +
       '<div class="m-row"><label class="m-lab" for="mBrand">' + t('models.brand') + '</label>' +
       '<select id="mBrand" class="m-select"><option value="">' + t('models.allBrands') + '</option>' +
@@ -5033,6 +5153,8 @@
     });
     var ms = document.getElementById('mSearch');
     if (ms) ms.addEventListener('input', function () { state.q = ms.value; state.shown = 48; paint(); });
+    mountBrandPicker('mSearch', 'mBrands');
+    mountBrandPicker('heroSearch', 'heroBrands');
 
     if (state.year) {
       var on = document.querySelector('#mYears .chip[data-year="' + state.year + '"]');
