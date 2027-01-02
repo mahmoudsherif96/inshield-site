@@ -2493,6 +2493,69 @@ const SCREENS_JS = String.raw`(function(){
   function syncPickers(){ if(SB) SB.value=st.b||''; fillModels(); if(SC) SC.value=st.c||''; fillYears(); }
   function repaintAll(){ syncPickers(); paintBrandChips(); paintModelChips(); paintYearChips(); paintRes(); }
   if(SB) SB.addEventListener('change',function(){ st.b=SB.value||''; st.m=''; st.y=''; azL=''; repaintAll(); paintAz(); });
+  /* ---------- بانل الماركة: زرار بيفتح قايمة فيها شريط A–Z فوق ----------
+     الـselect نفسه بيفضل في الصفحة (مخفي) وهو اللي شايل القيمة، فأي كود
+     بيقرا SB.value أو بيسمع change بيفضل شغال زي ما هو. الشكل نفس بانل
+     الماركة في الرئيسية (.sel-pop.is-brand). (٢ يناير) */
+  (function brandPanel(){
+    if(!SB || !SB.parentNode) return;
+    var wrap=SB.parentNode;
+    SB.style.display='none';
+    var btn=document.createElement('button');
+    btn.type='button'; btn.id='scrBrandBtn'; btn.className='sel-inp bp-btn';
+    btn.setAttribute('aria-haspopup','listbox'); btn.setAttribute('aria-expanded','false');
+    var pop=document.createElement('div');
+    pop.className='sel-pop is-brand'; pop.id='scrBrandPop'; pop.hidden=true;
+    pop.innerHTML='<ul class="sel-list" id="scrBrandList" role="listbox" aria-label="'+(en?'Make':'الماركة')+'"></ul>'+
+      '<div class="sel-rail" id="scrBrandRail" role="group" aria-label="'+(en?'Make letters':'حروف الماركات')+'"></div>';
+    wrap.appendChild(btn); wrap.appendChild(pop);
+    var railLetter='';
+    function opts(){
+      var out=[];
+      for(var i=0;i<SB.options.length;i++){
+        var o=SB.options[i];
+        if(!o.value) continue;
+        out.push({v:o.value,n:(o.textContent||'').trim()});
+      }
+      return out;
+    }
+    function label(){
+      var o=SB.options[SB.selectedIndex];
+      btn.textContent=(o&&o.value)?(o.textContent||'').trim():(en?'Choose make':'اختار الماركة');
+      btn.classList.toggle('has-val',!!(o&&o.value));
+    }
+    function initial(n){ var c=String(n||'').trim().charAt(0).toUpperCase(); return /[A-Z]/.test(c)?c:'#'; }
+    function paintList(){
+      var list=opts().filter(function(o){ return !railLetter || initial(o.n)===railLetter; });
+      document.getElementById('scrBrandList').innerHTML=list.length
+        ? list.map(function(o){ return '<li role="option" data-b="'+esc(o.v)+'"'+(o.v===SB.value?' class="is-on" aria-selected="true"':'')+'><span class="t-ar">'+esc(o.n)+'</span></li>'; }).join('')
+        : '<li class="is-empty" aria-disabled="true">'+(en?'No make here':'مفيش ماركة بالحرف ده')+'</li>';
+    }
+    function paintRail(){
+      var have={};
+      opts().forEach(function(o){ have[initial(o.n)]=1; });
+      var letters=Object.keys(have).sort(function(a,b){
+        if(a==='#') return 1; if(b==='#') return -1; return a<b?-1:1; });
+      document.getElementById('scrBrandRail').innerHTML=
+        '<button type="button" class="sr-all'+(railLetter?'':' is-on')+'" data-letter="">'+(en?'ALL':'كل')+'</button>'+
+        letters.map(function(L){ return '<button type="button" class="sr-l'+(railLetter===L?' is-on':'')+'" data-letter="'+L+'">'+L+'</button>'; }).join('');
+    }
+    function open(){ pop.hidden=false; btn.setAttribute('aria-expanded','true'); paintRail(); paintList(); }
+    function close(){ pop.hidden=true; btn.setAttribute('aria-expanded','false'); }
+    btn.addEventListener('click',function(e){ e.stopPropagation(); pop.hidden?open():close(); });
+    pop.addEventListener('click',function(e){
+      e.stopPropagation();
+      var L=e.target.closest?e.target.closest('[data-letter]'):null;
+      if(L){ railLetter=L.getAttribute('data-letter')||''; paintRail(); paintList(); return; }
+      var it=e.target.closest?e.target.closest('[data-b]'):null;
+      if(it){ SB.value=it.getAttribute('data-b')||''; label(); close();
+        SB.dispatchEvent(new Event('change',{bubbles:true})); }
+    });
+    document.addEventListener('click',function(e){ if(!pop.hidden && !pop.contains(e.target) && e.target!==btn) close(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !pop.hidden) close(); });
+    SB.addEventListener('change',function(){ label(); });
+    label();
+  })();
   if(SM) SM.addEventListener('change',function(){ st.m=SM.value||''; st.y=''; syncPickers(); paintModelChips(); paintYearChips(); paintRes(); });
   if(SC) SC.addEventListener('change',function(){ st.c=SC.value||''; paintCats(); paintRes(); });
   if(SY) SY.addEventListener('change',function(){ st.y=SY.value||''; paintYearChips(); paintRes(); });
