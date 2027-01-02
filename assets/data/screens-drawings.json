@@ -749,7 +749,10 @@
  "bestune-t77-2023-2025": {
   "file": "bestune-t77-2023-2025.png",
   "parts": [
-   "screen"
+   "screen",
+   "ac control",
+   "center console",
+   "door trim"
   ]
  },
  "bestune-t99-2022-2025": {
@@ -762,7 +765,9 @@
  "bmw-1-series-2020-2024": {
   "file": "bmw-1-series-2020-2024.png",
   "parts": [
-   "screen"
+   "screen",
+   "ac control",
+   "center console"
   ]
  },
  "bmw-2-series-2019-2023": {
@@ -775,7 +780,12 @@
  "bmw-2-series-2024-2027": {
   "file": "bmw-2-series-2024-2027.png",
   "parts": [
-   "screen"
+   "screen",
+   "ac control",
+   "center console",
+   "console frame",
+   "dashboard trim",
+   "door trim"
   ]
  },
  "bmw-3-series-2017-2018": {
