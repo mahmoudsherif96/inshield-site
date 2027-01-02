@@ -1674,7 +1674,7 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
    كانت مقيّدة بـ#chooserBar ما كانتش بتوصل له. دي نسخة عامة: شريط الحروف
    فوق القايمة وبيسكرول أفقيًا. (٢ يناير) */
 @media (max-width:760px){
-  .sel-pop.is-brand:not([hidden]){flex-direction:column !important}
+  .sel-pop.is-brand:not([hidden]){display:flex !important;flex-direction:column !important}
   .sel-pop.is-brand .sel-rail{
     order:-1 !important;display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;
     direction:ltr !important;width:100% !important;height:auto !important;min-height:0 !important;max-height:none !important;
