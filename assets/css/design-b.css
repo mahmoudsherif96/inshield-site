@@ -1674,7 +1674,7 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
    كانت مقيّدة بـ#chooserBar ما كانتش بتوصل له. دي نسخة عامة: شريط الحروف
    فوق القايمة وبيسكرول أفقيًا. (٢ يناير) */
 @media (max-width:760px){
-  .sel-pop.is-brand{display:flex !important;flex-direction:column !important}
+  .sel-pop.is-brand:not([hidden]){flex-direction:column !important}
   .sel-pop.is-brand .sel-rail{
     order:-1 !important;display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;
     direction:ltr !important;width:100% !important;height:auto !important;min-height:0 !important;max-height:none !important;
@@ -1685,3 +1685,13 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
   .sel-pop.is-brand .sel-rail::-webkit-scrollbar{display:none !important}
   .sel-pop.is-brand .sel-rail button{flex:0 0 auto !important}
 }
+
+/* =====================================================================
+   الفتح والإخفاء بيتحكم فيهما أتريبيوت hidden على .sel-pop. قاعدة
+   .is-brand كانت بتفرض display:flex !important فالبانل يفضل ظاهر وهو
+   [hidden] — شيت أبيض بيغطي الكروت على الموبايل. القاعدة دي أقوى
+   وبتيجي بعد كل قواعد البانل. (٢ يناير)
+   ===================================================================== */
+.sel-pop.is-brand[hidden],
+.scr-pick .sel-pop.is-brand[hidden],
+#chooserBar .sel-pop.is-brand[hidden]{display:none !important}
