@@ -6253,3 +6253,42 @@ document.addEventListener('click', function (e) {
   }, { passive: true });
 })();
 
+
+/* كروت الموديلات على الموبايل كانت بتوصل بيضا: الـ`loading="lazy"` بتاع
+   المتصفح هامشه صغير، فالصورة تبدأ تتحمّل وهي على بُعد شاشة تقريباً،
+   والكارت يفضل أبيض ٥–١٠ ثواني قدام اللي بيسكرول. هنا بنراقب الكروت
+   بهامش ٨٠٠ بكسل، وأول ما الكارت يقرب نديله `eager` فيبدأ التحميل
+   قبل ما يبان. مفيش `src` بيتغيّر، فلو الجافاسكريبت وقع الكروت بتشتغل
+   عادي بالـlazy الافتراضي. (٢ يناير) */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    for (var i = 0; i < es.length; i++) {
+      var e = es[i];
+      if (!e.isIntersecting) continue;
+      var img = e.target;
+      io.unobserve(img);
+      if (img.getAttribute('loading') === 'lazy') img.setAttribute('loading', 'eager');
+    }
+  }, { rootMargin: '800px 0px', threshold: 0.01 });
+
+  function scan() {
+    var list = document.querySelectorAll('.model-card img[loading="lazy"]');
+    for (var i = 0; i < list.length; i++) {
+      var img = list[i];
+      if (img.getAttribute('data-io') === '1') continue;
+      img.setAttribute('data-io', '1');
+      io.observe(img);
+    }
+  }
+
+  scan();
+  document.addEventListener('DOMContentLoaded', scan);
+  /* البحث والفلاتر بيرسموا كروت جديدة بعد كده — بنراقبها كمان */
+  var queued = false;
+  new MutationObserver(function () {
+    if (queued) return;
+    queued = true;
+    setTimeout(function () { queued = false; scan(); }, 120);
+  }).observe(document.documentElement, { childList: true, subtree: true });
+})();
