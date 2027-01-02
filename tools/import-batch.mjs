@@ -28,6 +28,8 @@ const P = (p) => path.join(ROOT, p);
 const readJson = (p) => JSON.parse(fs.readFileSync(P(p), 'utf8'));
 const writeJson = (p, o, indent) => fs.writeFileSync(P(p), JSON.stringify(o, null, indent) + '\n', 'utf8');
 
+/* صورة الداخلية الموجودة أصلاً في الريبو بتتربط بالموديل الجديد لو الملف موجود. */
+const interiorFile = (id) => (fs.existsSync(P('assets/img/interiors/' + id + '.jpg')) ? 'assets/img/interiors/' + id + '.jpg' : '');
 const slug = (s) => String(s || '')
   .toLowerCase()
   .replace(/&/g, ' and ')
@@ -145,8 +147,8 @@ for (const r of rows) {
       status: 'has_diagram',
       gap: '',
       kitRows: [],
-      interior: '',
-      interiorKind: 'none',
+      interior: interiorFile(id),
+      interiorKind: interiorFile(id) ? 'photo' : 'none',
       pieces: [],
       batch: BATCH
     };
