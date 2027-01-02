@@ -5586,6 +5586,16 @@
   }
 
   function routeInner() {
+    /* صفحة رندرها السيرفر (صفحة قطعة /parts/*، صفحة إنجليزي /en/*، دليل):
+       السيرفر بيبعت الـHTML جاهز في #view-app بكلاس guide-page. الراوتر كان
+       بيمسحها ويحط كتالوج الموديلات مكانها، فـ٥٨ صفحة قطعة كانت بتعرض
+       «كل الموديلات» بدل صفحة القطعة. لو المستخدم داس لينك hash (#/...) بنكمل
+       عادي، لكن مسار عادي جاي من السيرفر بنسيبه زي ما هو. */
+    try {
+      var va = document.getElementById('view-app');
+      var fromHash = location.hash && location.hash.indexOf('#/') === 0;
+      if (va && va.classList && va.classList.contains('guide-page') && !fromHash) return;
+    } catch (e0) {}
     currentWaText = null;
     pendingVariant = null;
     /* أي رسم بيمسح بلوكات JSON-LD اللي السيرفر بعتها: بنرجّعها بعد الرسم. */
