@@ -277,7 +277,7 @@
  ],
  "electric": {
   "note": "battery-electric rows only. A row is here when the nameplate itself is electric, or when the row name marks the EV version (\"Seal EV\", \"SeaLion 06 EV\"). Nameplates that also sell a petrol or range-extender engine under the same name (BYD DM-i, Seal U, Han L, Tang L, Song L, Leopard 8, Shark, Yangwang U8; Deepal; AITO; IM; Avatr 06/07; Zeekr 9X/8X; iCar; Exeed ET; Lynk 08/900/07/06; Dongfeng 008) are left out on purpose: a petrol car on this page is worse than a missing electric one. Reviewed row by row on 16 Dec 2026.",
-  "count": 146,
+  "count": 161,
   "models": [
    "tesla/tesla-model-s-plaid-protection-kit-2021-2023",
    "tesla/tesla-model-s-protection-kit-2016-2021",
@@ -710,7 +710,22 @@
    "byd/byd-seagull-dolphin-mini-2023-interior-protection-kit",
    "byd/byd-seal-07-2024-interior-protection-kit",
    "byd/byd-seal-2022-interior-protection-kit",
-   "byd/byd-seal-06-china-ev-2025-interior-protection-kit"
+   "byd/byd-seal-06-china-ev-2025-interior-protection-kit",
+   "byd/byd-sealion-07-ev-2024-interior-protection-kit",
+   "byd/byd-song-ultra-ev-2026-interior-protection-kit",
+   "byd/byd-song-l-ev-2024-interior-protection-kit",
+   "byd/byd-song-pro-ev-2022-interior-protection-kit",
+   "byd/byd-tang-new-energy-2025-interior-protection-kit",
+   "byd/byd-tang-new-energy-2024-interior-protection-kit",
+   "byd/byd-tang-fuel-2021-interior-protection-kit",
+   "byd/byd-tang-gasoline-2021-interior-protection-kit",
+   "byd/byd-tang-new-energy-2021-interior-protection-kit",
+   "byd/byd-tang-new-energy-base-luxury-2018-2020-interior-protection-kit",
+   "byd/byd-tang-new-energy-2020-interior-protection-kit",
+   "byd/byd-tang-new-energy-2018-interior-protection-kit",
+   "byd/byd-xia-2025-interior-protection-kit",
+   "byd/byd-yuan-plus-2022-interior-protection-kit",
+   "byd/byd-yuan-pro-2021-interior-protection-kit"
   ]
  },
  "featuredNote": "قايمة مختارة بإيد العميل، بالترتيب اللي كتبها بيه، 15 ديسمبر. سطر واحد لكل عربية بشكل brand/model. Jolione و Reev مستنيين تأكيد الاسم منه، فمكانهم فاضي دلوقتي. مفيش سعر على الكارت، والتواصل أيقونات بس.",
@@ -12374,6 +12389,682 @@
      "interiorKind": "none",
      "pieces": [],
      "batch": "b08"
+    },
+    {
+     "id": "byd-sealion-05-dm-i-2024",
+     "name": "Sealion",
+     "ar": "طقم الحماية الداخلية بي واي دي Sealion 05 DM i 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "05 DM i"
+     ],
+     "handle": "byd-sealion-05-dm-i-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-sealion-07-ev-2024",
+     "name": "Sealion",
+     "ar": "طقم الحماية الداخلية بي واي دي Sealion 07 EV 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "07 EV"
+     ],
+     "handle": "byd-sealion-07-ev-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-song-l-dm-i-2026",
+     "name": "Song",
+     "ar": "طقم الحماية الداخلية بي واي دي Song L DM i 2026",
+     "years": [
+      [
+       2026,
+       2026
+      ]
+     ],
+     "trims": [
+      "L DM i"
+     ],
+     "handle": "byd-song-l-dm-i-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-song-pro-2026",
+     "name": "Song",
+     "ar": "طقم الحماية الداخلية بي واي دي Song Pro 2026",
+     "years": [
+      [
+       2026,
+       2026
+      ]
+     ],
+     "trims": [
+      "Pro"
+     ],
+     "handle": "byd-song-pro-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-song-ultra-ev-2026",
+     "name": "Song",
+     "ar": "طقم الحماية الداخلية بي واي دي Song Ultra EV 2026",
+     "years": [
+      [
+       2026,
+       2026
+      ]
+     ],
+     "trims": [
+      "Ultra EV"
+     ],
+     "handle": "byd-song-ultra-ev-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-song-pro-dmi-2025",
+     "name": "Song",
+     "ar": "طقم الحماية الداخلية بي واي دي Song Pro DMi 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "Pro DMi"
+     ],
+     "handle": "byd-song-pro-dmi-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-song-champion-2024",
+     "name": "Song",
+     "ar": "طقم الحماية الداخلية بي واي دي Song CHAMPION 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "CHAMPION"
+     ],
+     "handle": "byd-song-champion-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-song-l-dm-i-2024",
+     "name": "Song",
+     "ar": "طقم الحماية الداخلية بي واي دي Song L DM i 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "L DM i"
+     ],
+     "handle": "byd-song-l-dm-i-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-song-l-ev-2024",
+     "name": "Song",
+     "ar": "طقم الحماية الداخلية بي واي دي Song L EV 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "L EV"
+     ],
+     "handle": "byd-song-l-ev-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-song-pro-2021-2023",
+     "name": "Song",
+     "ar": "طقم الحماية الداخلية بي واي دي Song Pro 2021-2023",
+     "years": [
+      [
+       2021,
+       2023
+      ]
+     ],
+     "trims": [
+      "Pro"
+     ],
+     "handle": "byd-song-pro-2021-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-song-max-2022",
+     "name": "Song",
+     "ar": "طقم الحماية الداخلية بي واي دي Song MAX 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "MAX"
+     ],
+     "handle": "byd-song-max-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-song-pro-ev-2022",
+     "name": "Song",
+     "ar": "طقم الحماية الداخلية بي واي دي Song Pro EV 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "Pro EV"
+     ],
+     "handle": "byd-song-pro-ev-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-song-max-2021",
+     "name": "Song",
+     "ar": "طقم الحماية الداخلية بي واي دي Song Max 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "Max"
+     ],
+     "handle": "byd-song-max-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-song-pro-2021",
+     "name": "Song",
+     "ar": "طقم الحماية الداخلية بي واي دي Song Pro 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "Pro"
+     ],
+     "handle": "byd-song-pro-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-song-ev-2019",
+     "name": "Song",
+     "ar": "طقم الحماية الداخلية بي واي دي Song EV 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "EV"
+     ],
+     "handle": "byd-song-ev-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-song-new-energy-2019",
+     "name": "Song",
+     "ar": "طقم الحماية الداخلية بي واي دي Song new energy 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "new energy"
+     ],
+     "handle": "byd-song-new-energy-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-song-pro-new-energy-2019",
+     "name": "Song",
+     "ar": "طقم الحماية الداخلية بي واي دي Song Pro new energy 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "Pro new energy"
+     ],
+     "handle": "byd-song-pro-new-energy-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-tang-new-energy-2025",
+     "name": "Tang",
+     "ar": "طقم الحماية الداخلية بي واي دي Tang New Energy 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "New Energy"
+     ],
+     "handle": "byd-tang-new-energy-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-tang-new-energy-2024",
+     "name": "Tang",
+     "ar": "طقم الحماية الداخلية بي واي دي Tang New Energy 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "New Energy"
+     ],
+     "handle": "byd-tang-new-energy-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-tang-fuel-2021",
+     "name": "Tang",
+     "ar": "طقم الحماية الداخلية بي واي دي Tang Fuel 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "Fuel"
+     ],
+     "handle": "byd-tang-fuel-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-tang-gasoline-2021",
+     "name": "Tang",
+     "ar": "طقم الحماية الداخلية بي واي دي Tang Gasoline 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "Gasoline"
+     ],
+     "handle": "byd-tang-gasoline-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-tang-new-energy-2021",
+     "name": "Tang",
+     "ar": "طقم الحماية الداخلية بي واي دي Tang New Energy 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "New Energy"
+     ],
+     "handle": "byd-tang-new-energy-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-tang-new-energy-base-luxury-2018-2020",
+     "name": "Tang",
+     "ar": "طقم الحماية الداخلية بي واي دي Tang New Energy Base, Luxury 2018-2020",
+     "years": [
+      [
+       2018,
+       2020
+      ]
+     ],
+     "trims": [
+      "New Energy Base, Luxury"
+     ],
+     "handle": "byd-tang-new-energy-base-luxury-2018-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-tang-new-energy-2020",
+     "name": "Tang",
+     "ar": "طقم الحماية الداخلية بي واي دي Tang New Energy 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [
+      "New Energy"
+     ],
+     "handle": "byd-tang-new-energy-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-tang-new-energy-2018",
+     "name": "Tang",
+     "ar": "طقم الحماية الداخلية بي واي دي Tang New Energy 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [
+      "New Energy"
+     ],
+     "handle": "byd-tang-new-energy-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-u8-2023-2026",
+     "name": "U8",
+     "ar": "طقم الحماية الداخلية بي واي دي U8 2023-2026",
+     "years": [
+      [
+       2023,
+       2026
+      ]
+     ],
+     "trims": [],
+     "handle": "byd-u8-2023-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-u8-2024",
+     "name": "U8",
+     "ar": "طقم الحماية الداخلية بي واي دي U8 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [],
+     "handle": "byd-u8-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-xia-2025",
+     "name": "Xia",
+     "ar": "طقم الحماية الداخلية بي واي دي Xia 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [],
+     "handle": "byd-xia-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-xia-dm-i-2025",
+     "name": "Xia",
+     "ar": "طقم الحماية الداخلية بي واي دي Xia DM i 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "DM i"
+     ],
+     "handle": "byd-xia-dm-i-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-yuan-plus-2022",
+     "name": "Yuan",
+     "ar": "طقم الحماية الداخلية بي واي دي Yuan Plus 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "Plus"
+     ],
+     "handle": "byd-yuan-plus-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "byd-yuan-pro-2021",
+     "name": "Yuan",
+     "ar": "طقم الحماية الداخلية بي واي دي Yuan Pro 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "Pro"
+     ],
+     "handle": "byd-yuan-pro-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
     }
    ]
   },
@@ -57528,6 +58219,524 @@
      "plateBandStatus": "band_exact",
      "plateSource": "redrawn for this row (batch D)",
      "nameAr": "أكورد"
+    },
+    {
+     "id": "honda-accord-2023",
+     "name": "Accord",
+     "ar": "طقم الحماية الداخلية هوندا Accord 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "honda-accord-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-accord-2018-2022",
+     "name": "Accord",
+     "ar": "طقم الحماية الداخلية هوندا Accord 2018-2022",
+     "years": [
+      [
+       2018,
+       2022
+      ]
+     ],
+     "trims": [],
+     "handle": "honda-accord-2018-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-accord-hybrid-2018-2022",
+     "name": "Accord",
+     "ar": "طقم الحماية الداخلية هوندا Accord Hybrid 2018-2022",
+     "years": [
+      [
+       2018,
+       2022
+      ]
+     ],
+     "trims": [
+      "Hybrid"
+     ],
+     "handle": "honda-accord-hybrid-2018-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-accord-2017",
+     "name": "Accord",
+     "ar": "طقم الحماية الداخلية هوندا Accord 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [],
+     "handle": "honda-accord-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-accord-hybrid-2014-2017",
+     "name": "Accord",
+     "ar": "طقم الحماية الداخلية هوندا Accord Hybrid 2014-2017",
+     "years": [
+      [
+       2014,
+       2017
+      ]
+     ],
+     "trims": [
+      "Hybrid"
+     ],
+     "handle": "honda-accord-hybrid-2014-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-accord-2008",
+     "name": "Accord",
+     "ar": "طقم الحماية الداخلية هوندا Accord 2008",
+     "years": [
+      [
+       2008,
+       2008
+      ]
+     ],
+     "trims": [],
+     "handle": "honda-accord-2008-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-avancier-2022",
+     "name": "Avancier",
+     "ar": "طقم الحماية الداخلية هوندا Avancier 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [],
+     "handle": "honda-avancier-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-avancier-2017",
+     "name": "Avancier",
+     "ar": "طقم الحماية الداخلية هوندا Avancier 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [],
+     "handle": "honda-avancier-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-breeze-2023",
+     "name": "Breeze",
+     "ar": "طقم الحماية الداخلية هوندا Breeze 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "honda-breeze-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-breeze-2020",
+     "name": "Breeze",
+     "ar": "طقم الحماية الداخلية هوندا Breeze 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [],
+     "handle": "honda-breeze-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-city-2022",
+     "name": "City",
+     "ar": "طقم الحماية الداخلية هوندا City 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [],
+     "handle": "honda-city-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-city-2014",
+     "name": "City",
+     "ar": "طقم الحماية الداخلية هوندا City 2014",
+     "years": [
+      [
+       2014,
+       2014
+      ]
+     ],
+     "trims": [],
+     "handle": "honda-city-2014-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-civic-2021-2023",
+     "name": "Civic",
+     "ar": "طقم الحماية الداخلية هوندا Civic 2021-2023",
+     "years": [
+      [
+       2021,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "honda-civic-2021-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-civic-2022",
+     "name": "Civic",
+     "ar": "طقم الحماية الداخلية هوندا Civic 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [],
+     "handle": "honda-civic-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-civic-2017-2021",
+     "name": "Civic",
+     "ar": "طقم الحماية الداخلية هوندا Civic 2017-2021",
+     "years": [
+      [
+       2017,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "honda-civic-2017-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-cr-v-crv-2026",
+     "name": "CR-V",
+     "ar": "طقم الحماية الداخلية هوندا CR-V CRV 2026",
+     "years": [
+      [
+       2026,
+       2026
+      ]
+     ],
+     "trims": [
+      "CRV"
+     ],
+     "handle": "honda-cr-v-crv-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-cr-v-crv-2023",
+     "name": "CR-V",
+     "ar": "طقم الحماية الداخلية هوندا CR-V CRV 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [
+      "CRV"
+     ],
+     "handle": "honda-cr-v-crv-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-cr-v-2020",
+     "name": "CR-V",
+     "ar": "طقم الحماية الداخلية هوندا CR-V 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [],
+     "handle": "honda-cr-v-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-cr-v-crv-2019",
+     "name": "CR-V",
+     "ar": "طقم الحماية الداخلية هوندا CR-V CRV 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "CRV"
+     ],
+     "handle": "honda-cr-v-crv-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-cr-v-crv-2017",
+     "name": "CR-V",
+     "ar": "طقم الحماية الداخلية هوندا CR-V CRV 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [
+      "CRV"
+     ],
+     "handle": "honda-cr-v-crv-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-cr-v-2012",
+     "name": "CR-V",
+     "ar": "طقم الحماية الداخلية هوندا CR-V 2012",
+     "years": [
+      [
+       2012,
+       2012
+      ]
+     ],
+     "trims": [],
+     "handle": "honda-cr-v-2012-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-cr-v-crv-2012",
+     "name": "CR-V",
+     "ar": "طقم الحماية الداخلية هوندا CR-V CRV 2012",
+     "years": [
+      [
+       2012,
+       2012
+      ]
+     ],
+     "trims": [
+      "CRV"
+     ],
+     "handle": "honda-cr-v-crv-2012-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-crider-2019-2021",
+     "name": "Crider",
+     "ar": "طقم الحماية الداخلية هوندا Crider 2019-2021",
+     "years": [
+      [
+       2019,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "honda-crider-2019-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-e-np2-e-np2-2024",
+     "name": "E-Np2",
+     "ar": "طقم الحماية الداخلية هوندا E-Np2 e:NP2 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "e:NP2"
+     ],
+     "handle": "honda-e-np2-e-np2-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
+    },
+    {
+     "id": "honda-e-ns2-e-ns2-2024",
+     "name": "E-Ns2",
+     "ar": "طقم الحماية الداخلية هوندا E-Ns2 e:NS2 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "e:NS2"
+     ],
+     "handle": "honda-e-ns2-e-ns2-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b09"
     }
    ]
   },

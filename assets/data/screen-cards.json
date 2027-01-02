@@ -2,7 +2,7 @@
   "version": 5,
   "updated": "2027-01-02",
   "note": "كروت الشاشات والعدادات. cats: s=شاشة، g=عدادات، s+g=الاتنين، p=بيانو بلاك. image = رسمة فيها قطع الشاشة/العدادات بس (لو الكيت كله شاشات وعدادات ومفيهوش نص ولا واترمارك). لو مفيش: صورة صالون الموديل نفسه + «اسألنا». | نسخة مستقلة: صورة الكارت (image) وصورة الصالون (photo/interior) والرسمة بقت جوه الكارت نفسه.",
-  "count": 1013,
+  "count": 1057,
   "cards": [
     {
       "handle": "acura-adx-2025-2027-screen",
@@ -27333,6 +27333,1225 @@
         "s"
       ],
       "trim": "Song Plus"
+    },
+    {
+      "handle": "byd-sealion-05-dm-i-2024-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Sealion",
+      "modelId": "byd-sealion-05-dm-i-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "05 DM i"
+    },
+    {
+      "handle": "byd-sealion-07-ev-2024-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Sealion",
+      "modelId": "byd-sealion-07-ev-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "07 EV"
+    },
+    {
+      "handle": "byd-song-l-dm-i-2026-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Song",
+      "modelId": "byd-song-l-dm-i-2026-screen",
+      "years": [
+        [
+          2026,
+          2026
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "L DM i"
+    },
+    {
+      "handle": "byd-song-pro-2026-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Song",
+      "modelId": "byd-song-pro-2026-screen",
+      "years": [
+        [
+          2026,
+          2026
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Pro"
+    },
+    {
+      "handle": "byd-song-ultra-2026-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Song",
+      "modelId": "byd-song-ultra-2026-screen",
+      "years": [
+        [
+          2026,
+          2026
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Ultra"
+    },
+    {
+      "handle": "byd-song-pro-dmi-2025-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Song",
+      "modelId": "byd-song-pro-dmi-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Pro DMi"
+    },
+    {
+      "handle": "byd-song-champion-2024-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Song",
+      "modelId": "byd-song-champion-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "CHAMPION"
+    },
+    {
+      "handle": "byd-song-l-dm-i-2024-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Song",
+      "modelId": "byd-song-l-dm-i-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "L DM i"
+    },
+    {
+      "handle": "byd-song-l-ev-2024-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Song",
+      "modelId": "byd-song-l-ev-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "L EV"
+    },
+    {
+      "handle": "byd-song-pro-2021-2023-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Song",
+      "modelId": "byd-song-pro-2021-2023-screen",
+      "years": [
+        [
+          2021,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Pro"
+    },
+    {
+      "handle": "byd-song-max-2022-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Song",
+      "modelId": "byd-song-max-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "MAX"
+    },
+    {
+      "handle": "byd-song-pro-ev-2022-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Song",
+      "modelId": "byd-song-pro-ev-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Pro EV"
+    },
+    {
+      "handle": "byd-song-max-2021-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Song",
+      "modelId": "byd-song-max-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Max"
+    },
+    {
+      "handle": "byd-song-ev-2019-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Song",
+      "modelId": "byd-song-ev-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "EV"
+    },
+    {
+      "handle": "byd-song-new-energy-2019-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Song",
+      "modelId": "byd-song-new-energy-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "new energy"
+    },
+    {
+      "handle": "byd-tang-new-energy-2025-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Tang",
+      "modelId": "byd-tang-new-energy-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "New Energy"
+    },
+    {
+      "handle": "byd-tang-new-energy-2024-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Tang",
+      "modelId": "byd-tang-new-energy-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "New Energy"
+    },
+    {
+      "handle": "byd-tang-fuel-2021-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Tang",
+      "modelId": "byd-tang-fuel-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Fuel"
+    },
+    {
+      "handle": "byd-tang-gasoline-2021-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Tang",
+      "modelId": "byd-tang-gasoline-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Gasoline"
+    },
+    {
+      "handle": "byd-tang-new-energy-2021-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Tang",
+      "modelId": "byd-tang-new-energy-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "New Energy"
+    },
+    {
+      "handle": "byd-tang-new-energy-base-luxury-2018-2020-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Tang",
+      "modelId": "byd-tang-new-energy-base-luxury-2018-2020-screen",
+      "years": [
+        [
+          2018,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "New Energy Base, Luxury"
+    },
+    {
+      "handle": "byd-tang-new-energy-2020-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Tang",
+      "modelId": "byd-tang-new-energy-2020-screen",
+      "years": [
+        [
+          2020,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "New Energy"
+    },
+    {
+      "handle": "byd-tang-new-energy-2018-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Tang",
+      "modelId": "byd-tang-new-energy-2018-screen",
+      "years": [
+        [
+          2018,
+          2018
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "New Energy"
+    },
+    {
+      "handle": "byd-u8-2023-2025-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "U8",
+      "modelId": "byd-u8-2023-2025-screen",
+      "years": [
+        [
+          2023,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "byd-u8-2024-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "U8",
+      "modelId": "byd-u8-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "byd-xia-2025-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Xia",
+      "modelId": "byd-xia-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "byd-xia-dm-i-2025-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Xia",
+      "modelId": "byd-xia-dm-i-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "DM i"
+    },
+    {
+      "handle": "byd-yuan-plus-2022-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Yuan",
+      "modelId": "byd-yuan-plus-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Plus"
+    },
+    {
+      "handle": "byd-yuan-pro-2021-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Yuan",
+      "modelId": "byd-yuan-pro-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Pro"
+    },
+    {
+      "handle": "honda-accord-2023-screen",
+      "brand": "honda",
+      "brandName": "Honda",
+      "model": "Accord",
+      "modelId": "honda-accord-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "honda-accord-2018-2022-screen",
+      "brand": "honda",
+      "brandName": "Honda",
+      "model": "Accord",
+      "modelId": "honda-accord-2018-2022-screen",
+      "years": [
+        [
+          2018,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "honda-avancier-2022-screen",
+      "brand": "honda",
+      "brandName": "Honda",
+      "model": "Avancier",
+      "modelId": "honda-avancier-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "honda-avancier-2017-screen",
+      "brand": "honda",
+      "brandName": "Honda",
+      "model": "Avancier",
+      "modelId": "honda-avancier-2017-screen",
+      "years": [
+        [
+          2017,
+          2017
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "honda-breeze-2023-screen",
+      "brand": "honda",
+      "brandName": "Honda",
+      "model": "Breeze",
+      "modelId": "honda-breeze-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "honda-breeze-2020-screen",
+      "brand": "honda",
+      "brandName": "Honda",
+      "model": "Breeze",
+      "modelId": "honda-breeze-2020-screen",
+      "years": [
+        [
+          2020,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "honda-city-2022-screen",
+      "brand": "honda",
+      "brandName": "Honda",
+      "model": "City",
+      "modelId": "honda-city-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "honda-civic-2023-screen",
+      "brand": "honda",
+      "brandName": "Honda",
+      "model": "Civic",
+      "modelId": "honda-civic-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "honda-civic-2022-screen",
+      "brand": "honda",
+      "brandName": "Honda",
+      "model": "Civic",
+      "modelId": "honda-civic-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "honda-cr-v-crv-2026-screen",
+      "brand": "honda",
+      "brandName": "Honda",
+      "model": "CR-V",
+      "modelId": "honda-cr-v-crv-2026-screen",
+      "years": [
+        [
+          2026,
+          2026
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "CRV"
+    },
+    {
+      "handle": "honda-cr-v-crv-2023-screen",
+      "brand": "honda",
+      "brandName": "Honda",
+      "model": "CR-V",
+      "modelId": "honda-cr-v-crv-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "CRV"
+    },
+    {
+      "handle": "honda-cr-v-2020-screen",
+      "brand": "honda",
+      "brandName": "Honda",
+      "model": "CR-V",
+      "modelId": "honda-cr-v-2020-screen",
+      "years": [
+        [
+          2020,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "honda-cr-v-crv-2019-screen",
+      "brand": "honda",
+      "brandName": "Honda",
+      "model": "CR-V",
+      "modelId": "honda-cr-v-crv-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "CRV"
+    },
+    {
+      "handle": "honda-cr-v-crv-2017-screen",
+      "brand": "honda",
+      "brandName": "Honda",
+      "model": "CR-V",
+      "modelId": "honda-cr-v-crv-2017-screen",
+      "years": [
+        [
+          2017,
+          2017
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "CRV"
+    },
+    {
+      "handle": "honda-e-np2-e-np2-2024-screen",
+      "brand": "honda",
+      "brandName": "Honda",
+      "model": "E-Np2",
+      "modelId": "honda-e-np2-e-np2-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "e:NP2"
     }
   ]
 }
