@@ -8932,7 +8932,12 @@ async function handleRequest(request, env, ctx) {
         const to = gm.redirects[path];
         if (to && to !== path) return Response.redirect(url.origin + to, 301);
         await seoPaths(env, request);
-        if (gm.paths.indexOf(path) > -1 || path.indexOf('/parts/') === 0 || (SEO_PATHS && SEO_PATHS[path])) return await guidePage(env, request, url, path);
+        /* صفحات السيو ممكن تكون في الملف من غير ما يتحمّل في وقت البناء،
+           فبنحاول على أي مسار بسيط — guidePage بترجّع 404 لو مش معروفة. */
+        if (gm.paths.indexOf(path) > -1 || path.indexOf('/parts/') === 0 || (SEO_PATHS && SEO_PATHS[path]) || /^\/(en\/)?[a-z0-9-]+$/.test(path)) {
+          const gres = await guidePage(env, request, url, path);
+          if (gres && gres.status !== 404) return gres;
+        }
       }
       if (path === '/' || path === '/index.html') return await withSeoStatic(env, request, await homePage(env, request, path, memo));
       /* صفحة فحص الضمان: صفحة عامة، بنفس الهيدر والفوتر. السكربت بتاعها ملف
