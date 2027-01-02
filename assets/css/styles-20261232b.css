@@ -4895,8 +4895,9 @@ html[lang="ar"] .kp-en,
 html[lang="ar"] .kp-list .kp-en { display: none !important; }
 
 /* قبل ما التطبيق يجهّز: بوكس الصفحة الفاضي وشيب واتساب ما يبانوش مكسورين. */
-html:not(.is-app-ready) .ap-acts,
-html:not(.is-app-ready) .ap-art { visibility: hidden; }
+html:not(.is-app-ready) .ap-acts { visibility: hidden; }
+/* .ap-art (كارت الكيت والرسمة) مبقاش مستخبي ورا is-app-ready: الرسمة مش
+   محتاجة تستنى الجافاسكريبت، وكانت بتطلع فراغ فاضي في كل صفحة موديل. (٢ يناير) */
 
 /* مقاس ثابت للوجو الماركة في الرأس/الشيبس */
 .bl { width: 36px; height: 36px; }
