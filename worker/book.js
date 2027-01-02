@@ -114,24 +114,55 @@ export const BOOK_JS = String.raw`(function(){
   }catch(e){}
   /* زرار واتساب: بياخد كل اللي المستخدم اختاره في الفورم ويكتبه في رسالة واحدة
      جاهزة، عشان الطلب يوصل بالتفاصيل بدل «عايز أحجز». */
+  /* التاريخ بالعربي زي باقي الموقع: «الأحد ٣ يناير ٢٠٢٧».
+     خانة التاريخ نفسها native وبتعرض أرقام لاتيني، فبنحط السطر العربي تحتها
+     وبنستخدمه هو في رسالة الواتساب. (٢ يناير) */
+  function fmtDate(iso){
+    if(!iso)return '';
+    try{
+      var d=new Date(iso+'T12:00:00');
+      if(isNaN(d))return iso;
+      return new Intl.DateTimeFormat(EN?'en-GB':'ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
+    }catch(e){return iso;}
+  }
+  var dateEl=document.getElementById('bk-date');
+  if(dateEl&&!document.getElementById('bk-date-ar')){
+    var cap=document.createElement('span');
+    cap.id='bk-date-ar'; cap.className='muted';
+    cap.style.cssText='font-size:13px;margin-top:-6px';
+    dateEl.parentNode.insertBefore(cap,dateEl.nextSibling);
+  }
+  function paintDate(){
+    var c=document.getElementById('bk-date-ar');
+    if(c)c.textContent=fmtDate(q('bk-date'));
+  }
+  if(dateEl){dateEl.addEventListener('change',paintDate);dateEl.addEventListener('input',paintDate);}
+  /* زرار واتساب: الرسالة بتتبني كاملة من أول ما الصفحة تفتح، وبتتحدّث مع أي
+     تغيير في الفورم — عشان لو حد نسخ اللينك بدري يلاقي التفاصيل. (٢ يناير) */
   var wa=document.getElementById('bk-wa');
+  function buildWa(){
+    if(!wa)return;
+    var base=String(wa.getAttribute('href')||'').split('?')[0];
+    var lines=[EN?'I want to book a fitting':'عايز أحجز تركيب'];
+    function lbl(id){var e=document.getElementById(id);return e&&e.options&&e.selectedIndex>-1?e.options[e.selectedIndex].text:'';}
+    var md=q('bk-model'),sv=lbl('bk-svc'),pk=lbl('bk-pkg'),pl=lbl('bk-place'),dt=fmtDate(q('bk-date')),
+        nm=q('bk-name'),ph=q('bk-phone'),nt=q('bk-note');
+    if(md)lines.push((EN?'Car: ':'العربية: ')+md);
+    if(sv)lines.push((EN?'Service: ':'الخدمة: ')+sv);
+    if(pk)lines.push((EN?'Package: ':'الباقة: ')+pk);
+    if(pl)lines.push((EN?'Place: ':'المكان: ')+pl);
+    if(dt)lines.push((EN?'Day: ':'اليوم: ')+dt);
+    if(nm)lines.push((EN?'Name: ':'الاسم: ')+nm);
+    if(ph)lines.push((EN?'Phone: ':'التليفون: ')+ph);
+    if(nt)lines.push((EN?'Note: ':'ملاحظات: ')+nt);
+    wa.href=base+'?text='+encodeURIComponent(lines.join('\n'));
+  }
   if(wa){
-    wa.onclick=function(){
-      var base=String(wa.getAttribute('href')||'').split('?')[0];
-      var lines=[EN?'I want to book a fitting':'عايز أحجز تركيب'];
-      function lbl(id){var e=document.getElementById(id);return e&&e.options&&e.selectedIndex>-1?e.options[e.selectedIndex].text:'';}
-      var md=q('bk-model'),sv=lbl('bk-svc'),pk=q('bk-pkg'),pl=lbl('bk-place'),dt=q('bk-date'),
-          nm=q('bk-name'),ph=q('bk-phone'),nt=q('bk-note');
-      if(md)lines.push((EN?'Car: ':'العربية: ')+md);
-      if(sv)lines.push((EN?'Service: ':'الخدمة: ')+sv);
-      if(pk)lines.push((EN?'Package: ':'الباقة: ')+pk);
-      if(pl)lines.push((EN?'Place: ':'المكان: ')+pl);
-      if(dt)lines.push((EN?'Day: ':'اليوم: ')+dt);
-      if(nm)lines.push((EN?'Name: ':'الاسم: ')+nm);
-      if(ph)lines.push((EN?'Phone: ':'التليفون: ')+ph);
-      if(nt)lines.push((EN?'Note: ':'ملاحظات: ')+nt);
-      wa.href=base+'?text='+encodeURIComponent(lines.join('\n'));
-    };
+    wa.onclick=buildWa;
+    buildWa();
+    var form=document.getElementById('bkform');
+    if(form){form.addEventListener('input',buildWa);form.addEventListener('change',function(){buildWa();paintDate();});}
+    paintDate();
   }
   btn.onclick=function(){
     var body={name:q('bk-name'),phone:q('bk-phone'),model:q('bk-model'),service:q('bk-svc'),
