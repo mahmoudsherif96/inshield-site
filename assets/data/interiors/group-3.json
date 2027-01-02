@@ -2049,7 +2049,7 @@
    "kind": "real exterior photograph",
    "note": "real exterior photograph of the car from Wikimedia Commons (CC BY 3.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
    "placed_at": "2026-12-17",
-   "serve_as": "assets/img/interiors/jaecoo-5-2026-2027.jpg",
+   "serve_as": "assets/img/interiors/jaecoo-5-2026-2027.jpg?v=4",
    "provenance_url": "https://commons.wikimedia.org/wiki/File:2025_Jaecoo_5_1.6_Luxury_(United_Kingdom)_front_view.jpg",
    "view": "exterior",
    "pixels": [
@@ -2088,7 +2088,7 @@
    "note": "THE CARD SHOWS THE CAR, NOT A CABIN, on the owner's decision: the Step WGN was never built left-hand drive, so no LHD cabin exists to show. Solo SPADA three-quarter from Honda's own launch press set, studio ground, HONDA display plate, no second vehicle, no overlay, RP generation pre-facelift launch car inside the 2022-2027 span. The display plate is deliberate and stays: a manufacturer plate reading HONDA says the car's own name and is not the class of legible printed material the crop rule exists for. The row carries interiorKind 'car' so the figcaption prints العربية / The car instead of الصالون. Composed on the house card, window 984x656 at (108,72).",
    "placed_at": "2026-12-17",
    "resolution_note": "984x656 window on the 1200x800 ground",
-   "serve_as": "assets/img/interiors/honda-stepwgn-2022-2027.jpg"
+   "serve_as": "assets/img/interiors/honda-stepwgn-2022-2027.jpg?v=4"
   },
   {
    "model": "kia-sorento-prime-2018-2021",
