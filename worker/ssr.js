@@ -243,8 +243,14 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs) {
     '<p class="ap-ask-p">' + esc('الكيت بيتركب على المقاس، والقطع بنأكدها معاك على واتساب قبل الطلب.') + '</p>' +
     (wa ? waButton(wa, 'السلام عليكم، عايز أسأل على كيت حماية ' + ar + (yrs ? ' ' + yrs : ''), 'اسألنا على واتساب') : '') +
     '</div></figure>';
+  /* صورة الصالون بتتحط تحت الرسم كمان — الرسم لوحده مكانش بيسيب مكان
+     لصورة الكابينة، وصفحات كتير بقت من غير «الداخلية» (٢ يناير). */
+  const photoFig = photo
+    ? '<figure class="ap-photo ap-photo-under"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async">'
+      + '<figcaption style="font-size:13px;color:#cfdcd4;margin-top:6px">' + (en ? 'The interior' : 'الداخلية') + '</figcaption></figure>'
+    : '';
   const art = card
-    ? '<figure class="ap-art"><img src="' + esc(card) + '" alt="' + esc(imgAlt) + '" width="2200" height="1400" loading="eager" fetchpriority="high" decoding="async"></figure>'
+    ? '<figure class="ap-art"><img src="' + esc(card) + '" alt="' + esc(imgAlt) + '" width="2200" height="1400" loading="eager" fetchpriority="high" decoding="async"></figure>' + photoFig
     : (model.status === 'no_diagram'
       ? askArt
       : (photo ? '<figure class="ap-photo"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async">' + + '</figure>'
