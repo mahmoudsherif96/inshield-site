@@ -95,13 +95,24 @@
  "aito-m8-2025": {
   "file": "aito-m8-2025.png",
   "parts": [
-   "screen"
+   "screen",
+   "air vents",
+   "center console",
+   "steering wheel button",
+   "door trim",
+   "door trim"
   ]
  },
  "aito-m9-2024": {
   "file": "aito-m9-2024.png",
   "parts": [
-   "screen"
+   "screen",
+   "air vents",
+   "center console",
+   "steering wheel button",
+   "seat controls",
+   "door trim",
+   "door trim"
   ]
  },
  "alfa-romeo-giulia-2016-2024": {
@@ -137,19 +148,37 @@
  "alpine-a110-2018-2024": {
   "file": "alpine-a110-2018-2024.png",
   "parts": [
-   "screen"
+   "screen",
+   "dashboard trim",
+   "center console",
+   "steering wheel button",
+   "door trim"
   ]
  },
  "arcfox-alfa-s-2021-2027": {
   "file": "arcfox-alfa-s-2021-2027.png",
   "parts": [
-   "screen"
+   "screen",
+   "ac control",
+   "center console",
+   "steering wheel button",
+   "start button",
+   "control panel",
+   "door trim",
+   "door trim"
   ]
  },
  "arcfox-alfa-s5-2024-2027": {
   "file": "arcfox-alfa-s5-2024-2027.png",
   "parts": [
-   "screen"
+   "screen",
+   "ac control",
+   "center console",
+   "dashboard trim",
+   "steering wheel button",
+   "air vents",
+   "door trim",
+   "door trim"
   ]
  },
  "arcfox-alfa-t-2024": {
