@@ -2331,7 +2331,7 @@ const SCREENS_JS = String.raw`(function(){
         ((d.img&&d.p)?'':'')+
         (d.p||d.img?'':'<span class="sc-ask" style="'+ask+'">'+esc(T.ask)+'</span>')+
       '</span>'+
-      (d.p?'<span class="sc-photo-row" style="'+phrow+'"><img class="sc-photo" style="'+ph+'" src="'+esc(webpOf(d.p))+'" data-fb="'+esc(d.p)+'" alt="" loading="lazy" decoding="async"></span>':'')+
+      ((d.img&&d.p)?'<span class="sc-photo-row" style="'+phrow+'"><img class="sc-photo" style="'+ph+'" src="'+esc(webpOf(d.p))+'" data-fb="'+esc(d.p)+'" alt="" loading="lazy" decoding="async"></span>':'')+
       '<span class="screens-name">'+esc(d.m)+'</span>'+
       (yearsText(d)?'<span class="screens-years">'+esc(yearsText(d))+'</span>':'')+'</a>';
   }
@@ -2721,7 +2721,7 @@ function screensBody(doc, en, drawFor, photoFor, draws) {
                 وصورة الصالون بترجع بس للموديل اللي لسه من غير رسمة (طلب محمود، ٢ يناير). */
              /* الرسمة الأول دايمًا: المانيفست بيكسب على cards2. cards2 fallback
                 للمفتاح اللي مش في المانيفست بس (طلب محمود، ٢ يناير). */
-             img: (draws && draws[c.modelId] ? (draws[c.modelId].src || (draws[c.modelId].file ? '/assets/img/screens/' + draws[c.modelId].file + '?v=4' : '') || ('/assets/img/screens/' + c.modelId + '.png')) : '') || (drawFor && drawFor(c.modelId)) || c.image || '', p: c.photo ? (c.photo.charAt(0) === '/' ? c.photo : '/' + c.photo) : ((photoFor && photoFor(c.modelId)) || ''), k: c.photoKind || 'none', n: c.piecesN || 1,
+             img: DRAWINGS_ON ? ((draws && draws[c.modelId] ? (draws[c.modelId].src || (draws[c.modelId].file ? '/assets/img/screens/' + draws[c.modelId].file + '?v=4' : '') || ('/assets/img/screens/' + c.modelId + '.png')) : '') || (drawFor && drawFor(c.modelId)) || c.image || '') : '', p: c.photo ? (c.photo.charAt(0) === '/' ? c.photo : '/' + c.photo) : ((photoFor && photoFor(c.modelId)) || ''), k: c.photoKind || 'none', n: c.piecesN || 1,
              cats: Array.isArray(c.cats) ? c.cats : [] };
   });
   /* نفس كارت الرئيسية بالحرف: مربع بحث فوق، وتحته صف واحد ماركة/موديل/فئة/سنة/زر. */
@@ -2789,8 +2789,9 @@ function screenItemBody(card, en, draw, photoFor, draws) {
   const dEntry = draws && card.modelId ? draws[card.modelId] : null;
   /* الرسمة: مسار كامل لو المانيفست قاله (src، لملفات screens2 المولّدة)،
      وإلا ملف PNG في assets/img/screens. */
-  const drawing = (dEntry && dEntry.src) ? dEntry.src
-    : ((dEntry && dEntry.file) ? ('/assets/img/screens/' + dEntry.file + '?v=4') : (card.screenDraw || ''));
+  const drawing = !DRAWINGS_ON ? ''
+    : ((dEntry && dEntry.src) ? dEntry.src
+      : ((dEntry && dEntry.file) ? ('/assets/img/screens/' + dEntry.file + '?v=4') : (card.screenDraw || '')));
   /* الترتيب (طلب محمود، ١ يناير): الاسم، صورة الصالون، الرسمة، المستطيلات،
      إتمام الطلب. الرسمة تتحط بس لما أصلها يوصل، والنسخة الشفافة هي اللي
      بتتعرض على الخلفية الغامقة. غير كده مكانها مخفي — مفيش بلوك فاضي. */
@@ -9954,7 +9955,7 @@ export default {
        HTML أو ملفات JS/CSS كان بيتخدم من الكاش القديم لحد ما وقته يخلص،
        والزائر يشوف النسخة القديمة بعد النشر. بتتزوّد مع كل ديبلوي بيلمس
        صفحات أو أصول. */
-    const PAGE_BUILD = '2027-01-03a';
+    const PAGE_BUILD = '2027-01-03b';
     let edgePageCache = null;
     if (pageCacheKey) {
       try { edgePageCache = caches.default; } catch (e) { edgePageCache = null; }

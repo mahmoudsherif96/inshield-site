@@ -251,7 +251,7 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs, draws) {
      خالص — ١٢٧ مفتاح في المانيفست ملهاش صفحة، وصفحات الموديلات كلها من غير
      رسمة. (٢ يناير) */
   const dEntry = (draws && model.id) ? draws[model.id] : null;
-  const drawSrc = dEntry ? (dEntry.src || (dEntry.file ? '/assets/img/screens/' + dEntry.file : '')) : '';
+  const drawSrc = (DRAWINGS_ON && dEntry) ? (dEntry.src || (dEntry.file ? '/assets/img/screens/' + dEntry.file : '')) : '';
   const drawFig = drawSrc
     ? '<figure class="ap-draw" data-draw="' + esc(model.id) + '">' +
       '<img src="' + esc(drawSrc + (drawSrc.indexOf('?') > -1 ? '&' : '?') + 'v=4') + '" alt="' + esc('رسمة قطع الحماية لـ ' + ar + (yrs ? ' ' + yrs : '')) + '" width="1400" height="900" loading="lazy" decoding="async" onerror="this.closest(\'figure\').style.display=\'none\'">' +
@@ -274,7 +274,7 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs, draws) {
      واحد بنفس نبرة «اسألنا» بيقول السبب، بدل صفحة ساكتة. */
   /* السطر ده كان بيطلع على كل صفحة موديل حتى اللي ليها رسمة، لأن الشرط كان
      على الكارت (اللي بقى فاضي دايمًا) مش على الرسمة نفسها. (٢ يناير) */
-  const noArt = (card || drawSrc || model.status === 'no_diagram') ? '' : '<p class="ap-note">' +
+  const noArt = (!DRAWINGS_ON || card || drawSrc || model.status === 'no_diagram') ? '' : '<p class="ap-note">' +
     esc('الرسم لسه مش منشور للموديل ده، اسألنا عليه على واتساب.') + '</p>';
   /* موديل من غير رسم صح: مفيش بلاطة فاضية ولا صورة عربية تانية. كارت
      «اسألنا» بنفس ستايل الموقع، وفيه زر واتساب. */
@@ -296,7 +296,7 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs, draws) {
     : '';
   const art = card
     ? '<figure class="ap-art"><img src="' + esc(card) + '" alt="' + esc(imgAlt) + '" width="2200" height="1400" loading="eager" fetchpriority="high" decoding="async"></figure>' + photoFig
-    : (model.status === 'no_diagram'
+    : ((DRAWINGS_ON && model.status === 'no_diagram')
       ? askArt
       : (photo ? '<figure class="ap-photo"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async"></figure>'
         : (ext ? '<figure class="ap-photo is-ext"><img src="' + esc(ext) + '" alt="' + esc(extAlt) + '" width="' + (model.exteriorSize ? model.exteriorSize[0] : 1200) + '" height="' + (model.exteriorSize ? model.exteriorSize[1] : 800) + '" loading="lazy" decoding="async"><figcaption>العربية</figcaption></figure>'
