@@ -2710,7 +2710,9 @@ function screensBody(doc, en, drawFor, photoFor, draws) {
                 `<handle>-screen` وده مش اسم كارت في الكتالوج، فالربط بيحصل بالـmodelId. */
              /* الرسمة هي المنتج: صورة الكارت بقت رسمة الموديل من المانيفست،
                 وصورة الصالون بترجع بس للموديل اللي لسه من غير رسمة (طلب محمود، ٢ يناير). */
-             img: (drawFor && drawFor(c.modelId)) || (draws && draws[c.modelId] ? (draws[c.modelId].src || (draws[c.modelId].file ? '/assets/img/screens/' + draws[c.modelId].file : '')) : '') || c.image || '', p: c.photo ? (c.photo.charAt(0) === '/' ? c.photo : '/' + c.photo) : ((photoFor && photoFor(c.modelId)) || ''), k: c.photoKind || 'none', n: c.piecesN || 1,
+             /* الرسمة الأول دايمًا: المانيفست بيكسب على cards2. cards2 fallback
+                للمفتاح اللي مش في المانيفست بس (طلب محمود، ٢ يناير). */
+             img: (draws && draws[c.modelId] ? (draws[c.modelId].src || (draws[c.modelId].file ? '/assets/img/screens/' + draws[c.modelId].file : '') || ('/assets/img/screens/' + c.modelId + '.png')) : '') || (drawFor && drawFor(c.modelId)) || c.image || '', p: c.photo ? (c.photo.charAt(0) === '/' ? c.photo : '/' + c.photo) : ((photoFor && photoFor(c.modelId)) || ''), k: c.photoKind || 'none', n: c.piecesN || 1,
              cats: Array.isArray(c.cats) ? c.cats : [] };
   });
   /* نفس كارت الرئيسية بالحرف: مربع بحث فوق، وتحته صف واحد ماركة/موديل/فئة/سنة/زر. */
