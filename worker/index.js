@@ -8986,7 +8986,7 @@ async function handleRequest(request, env, ctx) {
         if (html === before) return new Response('book shell mismatch', { status: 500, headers: { 'cache-control': 'no-store' } });
         html = html.replace('<html', '<html data-static-page="1"');
         html = shellLang(html, wantsEn(request));
-        if (html.indexOf('/book.js') < 0) html = html.replace('</body>', '<script src="/book.js" defer></script></body>');
+        if (html.indexOf('/book.js') < 0) html = html.replace('</body>', '<script src="/book.js?v=2" defer></script></body>');
         /* الأيام المتاحة والباقات وأماكن التركيب على نفس الفورم (المرحلة و). */
         if (html.indexOf('/assets/js/book-avail.js') < 0) html = html.replace('</body>', '<script src="/assets/js/book-avail.js?v=2" defer></script></body>');
         return new Response(injectHead(html, {
@@ -9954,7 +9954,7 @@ export default {
        HTML أو ملفات JS/CSS كان بيتخدم من الكاش القديم لحد ما وقته يخلص،
        والزائر يشوف النسخة القديمة بعد النشر. بتتزوّد مع كل ديبلوي بيلمس
        صفحات أو أصول. */
-    const PAGE_BUILD = '2027-01-02v';
+    const PAGE_BUILD = '2027-01-02w';
     let edgePageCache = null;
     if (pageCacheKey) {
       try { edgePageCache = caches.default; } catch (e) { edgePageCache = null; }

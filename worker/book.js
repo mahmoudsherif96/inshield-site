@@ -157,36 +157,53 @@ export const BOOK_JS = String.raw`(function(){
     if(nt)lines.push((EN?'Note: ':'ملاحظات: ')+nt);
     wa.href=base+'?text='+encodeURIComponent(lines.join('\n'));
   }
-  if(wa){
-    wa.onclick=buildWa;
-    buildWa();
-    var form=document.getElementById('bkform');
-    if(form){form.addEventListener('input',buildWa);form.addEventListener('change',function(){buildWa();paintDate();});}
-    paintDate();
-  }
-  btn.onclick=function(){
+  /* الطلب بيتسجل في سجل الطلبات في اللوحة قبل/مع فتح واتساب — مش بس لما
+     الزرار الأخضر يتداس. (٢ يناير) */
+  var saved=false;
+  function orderBody(){
     var body={name:q('bk-name'),phone:q('bk-phone'),model:q('bk-model'),service:q('bk-svc'),
       date:q('bk-date'),time:q('bk-time'),place:q('bk-place'),pkg:q('bk-pkg'),note:q('bk-note'),hp:q('bk-hp'),source:'site'};
-    if(!body.name.trim()||!body.phone.trim()){
-      msg.textContent=EN?'Name and phone are required.':'الاسم والتليفون مطلوبين';msg.className='err';return;
-    }
-    /* حقول زيادة: بناخد اللي المستخدم كتبه بس، وبنوقف لو فيه إجباري فاضي */
     var extra={},miss='';
     Array.prototype.forEach.call(document.querySelectorAll('[data-bf]'),function(el){
       var k=el.getAttribute('data-bf'),v=(el.value||'').trim();
       if(el.getAttribute('data-req')==='1'&&!v){if(!miss)miss=el.getAttribute('aria-label')||k;}
       if(v)extra[k]=v;
     });
-    if(miss){
-      msg.textContent=(EN?'Required: ':'مطلوب: ')+miss;msg.className='err';return;
+    return {body:body,extra:extra,miss:miss};
+  }
+  function postOrder(keep){
+    var o=orderBody(),body=o.body;
+    if(!body.name.trim()||!body.phone.trim())
+      return Promise.resolve({ok:false,error:EN?'Name and phone are required.':'الاسم والتليفون مطلوبين'});
+    if(o.miss)return Promise.resolve({ok:false,error:(EN?'Required: ':'مطلوب: ')+o.miss});
+    if(Object.keys(o.extra).length)body.extra=o.extra;
+    return fetch('/api/order',{method:'POST',headers:{'content-type':'application/json'},keepalive:!!keep,body:JSON.stringify(body)})
+      .then(function(r){return r.json();});
+  }
+  if(wa){
+    wa.onclick=function(){
+      buildWa();
+      if(saved)return;
+      postOrder(true).then(function(j){
+        if(j&&j.ok){saved=true;}
+        else if(j&&j.error){msg.textContent=j.error;msg.className='err';}
+      }).catch(function(){});
+    };
+    buildWa();
+    var form=document.getElementById('bkform');
+    if(form){
+      form.addEventListener('input',function(){saved=false;buildWa();});
+      form.addEventListener('change',function(){saved=false;buildWa();paintDate();});
     }
-    if(Object.keys(extra).length)body.extra=extra;
+    paintDate();
+  }
+  btn.onclick=function(){
     btn.disabled=true;msg.textContent=EN?'Sending…':'بيبعت…';msg.className='muted';
-    fetch('/api/order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
-      .then(function(r){return r.json();})
+    postOrder(false)
       .then(function(j){
         btn.disabled=false;
         if(j&&j.ok){
+          saved=true;
           document.getElementById('bkform').innerHTML='<div style="border:1px solid #8CC63E;border-radius:12px;padding:18px"><b style="font-size:17px">'+(EN?'Got it.':'وصلنا.')+'</b><p class="muted" style="margin:8px 0 0">'+(EN?'We will call you back to confirm.':'بنكلمك نأكد.')+'</p></div>';
         }else{
           msg.textContent=(j&&j.error)||(EN?'Could not send.':'مش قادر أبعت.');msg.className='err';
