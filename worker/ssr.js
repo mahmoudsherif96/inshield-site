@@ -370,7 +370,6 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs, draws) {
     '</section>' +
     (sibs.length ? '<section class="block"><div class="m-head"><h2>موديلات تانية من ' + esc(brand.ar || brand.name || '') + '</h2></div>' +
       grid(sibs) + '</section>' : '') +
-    '<p class="ap-scale-note">الرسمة دي مش مقياس. الفئات بتختلف في خامات العربية نفسها، فابعتلنا واعرف تفاصيل أكتر.</p>' +
     jsonld + webpageLd
   );
 }
