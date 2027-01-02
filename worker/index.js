@@ -3518,6 +3518,35 @@ function chromeLinksHtml(list) {
 }
 /* بيبدّل محتوى القائمة (الديسكتوب والموبايل) وقوائم الفوتر. أي قايمة فاضية أو
    ناقصة بتسيب الصفحة زي ما هي — يعني ما فيش خطر إن القائمة تختفي. */
+/* ضمانات القائمة (طلب محمود، ٢ يناير): التلات أقسام لازم يبقوا في المنيو
+   بأسمائهم، وأي تعديل من اللوحة ما يشيلهمش. الباقي بيفضل زي ما اللوحة كتبته. */
+const NAV_REQUIRED = [
+  { href: '/models', label: 'العربيات' },
+  { href: '/electric', label: 'العربيات الكهربائية' },
+  { href: '/screens', label: 'الشاشات والعدادات' }
+];
+function ensureNav(html) {
+  try {
+    const fix = function (inner) {
+      let out = inner;
+      for (const it of NAV_REQUIRED) {
+        const re = new RegExp('<a href="' + it.href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '"[^>]*>[\\s\\S]*?</a>');
+        if (re.test(out)) {
+          out = out.replace(re, '<a href="' + it.href + '">' + it.label + '</a>');
+        } else {
+          /* مش موجود: بيتحط بعد /models أو بعد الرئيسية */
+          const anchorRe = /<a href="\/models"[^>]*>[\s\S]*?<\/a>/;
+          if (anchorRe.test(out)) out = out.replace(anchorRe, function (m) { return m + '<a href="' + it.href + '">' + it.label + '</a>'; });
+          else out = '<a href="' + it.href + '">' + it.label + '</a>' + out;
+        }
+      }
+      return out;
+    };
+    html = html.replace(/(<nav class="nav" aria-label="التنقل">)([\s\S]*?)(<\/nav>)/, function (m, a, inner, c) { return a + fix(inner) + c; });
+    html = html.replace(/(<nav class="nav-panel-in" aria-label="التنقل">)([\s\S]*?)(<\/nav>)/, function (m, a, inner, c) { return a + fix(inner) + c; });
+    return html;
+  } catch (e) { return html; }
+}
 function withChrome(html, doc) {
   if (!doc || typeof html !== 'string') return html;
   try {
@@ -3532,8 +3561,8 @@ function withChrome(html, doc) {
     if (Array.isArray(doc.footGuide) && doc.footGuide.length) {
       html = html.replace(/(<nav class="foot-col" aria-label="دليل الحماية">\s*<h3[^>]*>[\s\S]*?<\/h3>)[\s\S]*?(<\/nav>)/, '$1' + chromeLinksHtml(doc.footGuide) + '$2');
     }
-  } catch (e) { return html; }
-  return html;
+  } catch (e) { return ensureNav(html); }
+  return ensureNav(html);
 }
 
 async function withChromeFor(env, html) {
@@ -8472,7 +8501,29 @@ async function partsGuide(env, request, path) {
   const slug = String(path).replace(/^\/parts\//, '').replace(/\/+$/, '');
   if (!slug) return null;
   let cat = null;
-  try { cat = await assetJson(env, request, '/assets/data/catalogue.json'); } catch (e) { return null; }
+  try { cat = await assetJson(env, request, '/assets/data/catalogue.json'); } catch (e) { cat = null; }
+  /* الموديلات اللي اللوحة ضافتها بتبقى في الكتالوج المدمج مش في ملف الريبو،
+     وصفحة قطعها كانت بترجع ٤٠٤ وهي في الـsitemap. بنقرا المدمج لو الأساسي
+     ما لقاش القطعة. */
+  const findIn = function (doc) {
+    if (!doc || !Array.isArray(doc.brands)) return null;
+    let arN = '', enN = '';
+    for (const b of doc.brands) {
+      for (const m of (b.models || [])) {
+        for (const pc of (m.pieces || [])) {
+          if (partSlug(pc.en || pc.ar) === slug) { if (!arN) { arN = pc.ar || pc.en; enN = pc.en || pc.ar; } }
+        }
+      }
+    }
+    return arN ? doc : null;
+  };
+  if (!findIn(cat)) {
+    try {
+      const res = await mergedCatalogue(env, request, null);
+      const doc = await res.json();
+      if (findIn(doc)) cat = doc;
+    } catch (e) {}
+  }
   if (!cat || !Array.isArray(cat.brands)) return null;
   let arName = '', enName = '', models = [];
   for (const b of cat.brands) {
