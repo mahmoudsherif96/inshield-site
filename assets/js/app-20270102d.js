@@ -6253,6 +6253,3 @@ document.addEventListener('click', function (e) {
   }, { passive: true });
 })();
 
-;(function(){function fix(){try{document.querySelectorAll(".model-card img,.mc-photo img,.mc-body img").forEach(function(i){if(!i.getAttribute("loading")){i.setAttribute("loading","lazy");i.setAttribute("decoding","async");}});}catch(e){}}
-if(document.readyState!=="loading")fix();else document.addEventListener("DOMContentLoaded",fix);
-try{new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}})();
