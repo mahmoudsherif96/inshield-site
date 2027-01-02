@@ -131,7 +131,8 @@ function photoCard(b, m) {
     '<a class="mc-hit" href="' + esc(pathFor(b.id, m.id)) + '" aria-label="' + esc(ar + ' ' + en) + '"></a>' +
     (img ? '<span class="mc-photo"><img width="558" height="370" loading="eager" decoding="async" src="' + esc(img) + '" alt="' + esc(alt) + '"></span>' : '') +
     '<span class="mc-body"><span class="mc-type">' +
-      '<span class="mt-name">' + esc(ar) + '<span class="mt-en" dir="ltr">' + esc(en) + '</span></span>' +
+      '<span class="mt-name"><span class="nm-ar">' + esc(ar) + '</span>' +
+        '<span class="nm-lat" dir="ltr">' + esc(en) + '</span></span>' +
       (yrs ? '<span class="mt-foot"><span class="mt-years"><bdi dir="ltr">' + esc(yrs) + '</bdi></span></span>' : '') +
     '</span></span></div>';
 }
