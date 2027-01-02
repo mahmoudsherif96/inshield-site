@@ -368,6 +368,9 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs, draws) {
         '<p class="ap-back">إيه اللي الكيت بيحميه: <a href="/guides/screens">الشاشة</a> · <a href="/guides/gauges-console">العدادات والكونسول</a> · <a href="/guides/tpu-film">فيلم TPU</a></p>' +
       '</div>' + art + noArt +
     '</section>' +
+    /* سطر التنبيه: الرسمة مش مقياس (طلب محمود، ٢ يناير). بيتحط تحت أزرار
+       التواصل في آخر كل صفحة فيها رسمة. */
+    '<p class="ap-scale-note">الرسمة دي مش مقياس. الفئات بتختلف في خامات العربية نفسها، فابعتلنا واعرف تفاصيل أكتر.</p>' +
     (sibs.length ? '<section class="block"><div class="m-head"><h2>موديلات تانية من ' + esc(brand.ar || brand.name || '') + '</h2></div>' +
       grid(sibs) + '</section>' : '') +
     jsonld + webpageLd

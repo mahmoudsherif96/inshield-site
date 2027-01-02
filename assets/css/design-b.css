@@ -1705,3 +1705,7 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
 .ap-draw img{width:100% !important;height:auto !important;max-width:100% !important;
   border-radius:14px !important;display:block !important;background:#0a1410}
 .ap-draw figcaption{font-size:13px;color:#cfdcd4;margin-top:6px}
+
+/* سطر «الرسمة مش مقياس» تحت أزرار التواصل في صفحات الموديلات (٢ يناير). */
+.ap-scale-note{font-size:12.5px !important;color:rgba(207,220,212,.72) !important;
+  margin:14px 0 4px !important;line-height:1.7;font-weight:400}
