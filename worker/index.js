@@ -2595,13 +2595,18 @@ const SCREENS_JS = String.raw`(function(){
     function place(){
       if(window.innerWidth>760){ pop.style.removeProperty('top'); pop.style.removeProperty('bottom'); pop.style.removeProperty('max-height'); return; }
       var r=btn.getBoundingClientRect(), vh=window.innerHeight;
-      /* البانل لازم يبان كامل جوه الشاشة: لو مفيش مكان تحته، يفتح فوقه،
-         ولو الاتنين مفيش، يتثبّت جوه الشاشة بارتفاع أقل. (٢ يناير) */
-      var maxH=Math.min(Math.round(vh*0.55),420);
-      var top=Math.round(r.bottom+8);
-      if(top+maxH+8>vh){
-        var above=Math.round(r.top-8-maxH);
-        top = above>=8 ? above : Math.max(8, vh-maxH-8);
+      /* البانل لازم يبان كامل جوه الشاشة **من غير ما يغطي الخانة**:
+         الارتفاع بيتحسب من آخر الخانة لآخر الشاشة، ولو مفيش مكان تحته
+         بيفتح فوقه. (٢ يناير) */
+      var fb=Math.round(r.bottom);
+      var space=vh-fb-8;
+      var maxH, top;
+      if(space>=240){
+        top=fb; maxH=Math.min(420, space);
+      }else{
+        maxH=Math.min(420, Math.round(r.top)-16);
+        if(maxH<160) maxH=Math.min(420, vh-16);
+        top=Math.max(8, Math.round(r.top)-8-maxH);
       }
       /* important إلزامي: قاعدة .scr-pick .sel-pop.is-brand{top:calc(100%+6px)
          !important} بتتغلب على الستايل المباشر، وكانت بتحط top = ارتفاع الشاشة+6
