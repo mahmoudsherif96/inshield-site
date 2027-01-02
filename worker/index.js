@@ -8917,7 +8917,7 @@ async function handleRequest(request, env, ctx) {
       /* الرئيسية بتتبني من قايمة الأقسام، والفالباك جواها. */
       /* صفحات الأدلة والصفحات التعريفية: نفس الـshell، عنوان ووصف مكتوبين،
          وبودي ثابت. مفيش أي مسار موجود بيتغير. */
-      if (path.indexOf('/guides/') === 0 || path.indexOf('/parts/') === 0 || path === '/about' || path === '/privacy' || path === '/terms') {
+      if (path.indexOf('/guides/') === 0 || path.indexOf('/parts/') === 0 || path === '/about' || path === '/privacy' || path === '/terms' || /^\/(en\/)?[a-z0-9-]+$/.test(path)) {
         const gm = await guideMapFor(env);
         const to = gm.redirects[path];
         if (to && to !== path) return Response.redirect(url.origin + to, 301);
