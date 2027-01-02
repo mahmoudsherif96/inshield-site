@@ -627,13 +627,25 @@
  "bentley-bentayga-2021-2024": {
   "file": "bentley-bentayga-2021-2024.png",
   "parts": [
-   "screen"
+   "screen",
+   "gauges",
+   "ac control",
+   "center console",
+   "dashboard trim",
+   "air vents",
+   "door trim"
   ]
  },
  "bentley-bentayga-ewb-2023-2027": {
   "file": "bentley-bentayga-ewb-2023-2027.png",
   "parts": [
-   "screen"
+   "screen",
+   "gauges",
+   "ac control",
+   "center console",
+   "dashboard trim",
+   "air vents",
+   "door trim"
   ]
  },
  "bentley-continental-gt-type1-interior-protection-kit-2020-2024": {
