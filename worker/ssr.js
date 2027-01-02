@@ -265,7 +265,7 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs) {
      لصورة الكابينة، وصفحات كتير بقت من غير «الداخلية» (٢ يناير). */
   const photoFig = photo
     ? '<figure class="ap-photo ap-photo-under"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async">'
-      + '<figcaption style="font-size:13px;color:#cfdcd4;margin-top:6px">الداخلية</figcaption></figure>'
+      + '<figcaption data-i18n="kit.interior" style="font-size:13px;color:#cfdcd4;margin-top:6px">الداخلية</figcaption></figure>'
     : '';
   const art = card
     ? '<figure class="ap-art"><img src="' + esc(card) + '" alt="' + esc(imgAlt) + '" width="2200" height="1400" loading="eager" fetchpriority="high" decoding="async"></figure>' + photoFig

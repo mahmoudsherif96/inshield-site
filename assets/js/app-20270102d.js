@@ -294,6 +294,7 @@
     'work.h1': ['شغلنا — إن شيلد', 'Our work | InShield'],
     'work.p': ['صور من شغل إن شيلد: كيتات حماية داخلية على عربيات حقيقية.', "Photos of InShield's work: interior protection kits on real cars."],
     'work.allModels': ['كل الموديلات', 'All models'],
+    'kit.interior': ['الداخلية', 'The interior'],
     'work.allMakes': ['كل الماركات', 'All makes'],
     'credits.sub': ['', ''],
     "guide.protect.h1": ["إيه اللي الكيت بيحميه في عربيتك؟", "What the kit protects in your car"],
