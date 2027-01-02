@@ -34,8 +34,13 @@
     var go = document.getElementById('kpStickyGo'), n = document.getElementById('kpStickyN');
     if (go) go.href = send.href;
     if (n) {
-      var cnt = full.checked ? parts.length : chosen.length;
-      n.textContent = cnt ? ('مختار ' + cnt + ' قطعة') : 'مفيش قطع مختارة';
+      /* مفيش شرائح قطع على صفحات الموديلات (قرار محمود، ٢ يناير): الاختيار
+         الوحيد «الطقم الكامل»، فالعدّاد بيقول اسمه بدل «مفيش قطع مختارة». */
+      if (full.checked && !parts.length) n.textContent = 'مختار: الطقم الكامل';
+      else {
+        var cnt = full.checked ? parts.length : chosen.length;
+        n.textContent = cnt ? ('مختار ' + cnt + ' قطعة') : 'مفيش قطع مختارة';
+      }
     }
   }
   full.addEventListener('change', function () {

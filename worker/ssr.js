@@ -242,7 +242,9 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs, draws) {
   /* كارت الكيت الجديد (ستايل ٣٠ ديسمبر: خلفية سودا، قطع خضرا، لافتات بيضا).
      الكارت بيتعرض بس لو الـhandle بتاعه موجود في assets/data/kit-cards.json،
      فموديل من غير كارت جديد بيفضل على صورته أو على «اسألنا» زي ما هو. */
-  const card = (cards && handle && cards.has(handle)) ? '/assets/img/cards2/' + handle + '.webp' : '';
+  /* كارت الكيت (cards2) اتشال من صفحة الموديل: كان صورة زيادة بين الرسمة
+     وصورة الصالون (بلاغ محمود، ٢ يناير). الترتيب: الرسمة → الصالون → سطر التنبيه. */
+  const card = '';
   /* رسمة الشاشات/العدادات من مانيفست screens-drawings.json، بمفتاح الكتالوج
      (model.id). كانت بتظهر في صفحة /screens بس، وصفحة الموديل مكانت بتعرضها
      خالص — ١٢٧ مفتاح في المانيفست ملهاش صفحة، وصفحات الموديلات كلها من غير
@@ -320,7 +322,9 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs, draws) {
     '<label class="ko-sub" data-sub="home" hidden>التركيب عند البيت (القاهرة والجيزة بس)<select data-val="home">' + opt(['القاهرة', 'الجيزة']) + '</select></label>' +
     '<label class="ko-sub" data-sub="book" hidden>المعاد اللي يناسبك<input type="date" data-val="book"></label>' +
     '<a class="ko-send" data-send href="' + waHref(wa || '201147020100', waText) + '" target="_blank" rel="noopener">إتمام الطلب على واتساب</a>' +
-    '</div><script src="/assets/js/kit-order.js?v=3" defer></script>';
+    /* سطر «الرسمة مش مقياس» تحت زرار الواتساب بالحرف (طلب محمود، ٢ يناير). */
+    '<p class="ap-scale-note">الرسمة دي مش مقياس. الفئات بتختلف في خامات العربية نفسها، فابعتلنا واعرف تفاصيل أكتر.</p>' +
+    '</div><script src="/assets/js/kit-order.js?v=4" defer></script>';
 
   const sibs = siblings(brand, model, 12);
   /* العنوان الإنجليزي موجود في app.js من زمان، بس جوجل مش بيشوفه لأن التبديل
