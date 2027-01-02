@@ -128,7 +128,10 @@ function photoCard(b, m) {
   /* نفس تحويل الـWebP في كروت /models، والرجوع للـjpg في data-jpg. */
   /* مسار الصورة في الكتالوج من غير شرطة أول: assets/img/interiors/x.jpg.
      الـregex القديم كان بيلزم /assets فماكانش بيحوّل حاجة، والكروت فضلت jpg. (٢ يناير) */
-  const img = imgRaw.replace(/^\/?/, '/').replace(/(\/?assets\/img\/interiors\/[^?]+)\.jpe?g(\?|$)/i, '$1.webp$2');
+  /* كارت /models بياخد نفس النسخة اللي الجافاسكريبت بيرسمها: مصغّرة ٤٠٠px
+     في interiors/s. قبل كده كان بياخد الصورة الكبيرة، وبعد ما الـJS يعيد
+     رسم الشبكة كانت الصورة تتنزّل مرتين. (٢ يناير) */
+  const img = imgRaw.replace(/^\/?/, '/').replace(/^\/assets\/img\/interiors\/([^\/?]+)\.(?:jpe?g|png|webp)(\?|$)/i, '/assets/img/interiors/s/$1.webp$2');
   const ar = nameAr(b, m), en = nameEn(b, m);
   const alt = (ar + ' ' + en + ' — صالون').replace(/\s+/g, ' ').trim();
   return '<div class="model-card">' +
