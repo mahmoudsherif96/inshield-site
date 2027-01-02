@@ -1,6 +1,6 @@
 {
  "note": "Slice-A lane, four cabins, 17 Dec 2026. Three photographs and one studio render (Haval Jolion), recorded as such so the caption cannot claim a photograph. Hashes checked against the lane's own manifest before staging.",
- "count": 4,
+ "count": 3,
  "entries": [
   {
    "model": "bmw-3-series-2017-2018",
@@ -28,26 +28,6 @@
    "license": "Audi MediaCenter, S8 press set (image page audi.com/en/images/detail/audi-s8-108010) — D5 A8/S8 (2017-2026), 2022 facelift press set",
    "license_class": "manufacturer-press",
    "interior_kind": "photo"
-  },
-  {
-   "model": "haval-jolion-2021-2027",
-   "file": "assets/img/interiors/haval-jolion-2021-2027.jpg",
-   "title": "2022 Haval Jolion 1.5T Elite.jpg",
-   "artist": "RL GNZLZ",
-   "license": "CC BY-SA 2.0",
-   "license_class": "licensed",
-   "interior_kind": "studio",
-   "provenance_url": "https://commons.wikimedia.org/wiki/File:2022_Haval_Jolion_1.5T_Elite.jpg",
-   "kind": "real exterior photograph",
-   "view": "exterior",
-   "pixels": [
-    1200,
-    800
-   ],
-   "md5": "8c77dfd618bfe643236afa4c045937f5",
-   "bytes": 248474,
-   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
-   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 2.0), cropped to 3:2 and resized to 1200x800 for the model page and its card"
   }
  ]
 }

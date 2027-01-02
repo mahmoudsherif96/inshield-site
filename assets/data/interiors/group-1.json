@@ -9,7 +9,7 @@
   "mg"
  ],
  "note": "interior photos for this lane's brands only; the build lane merges group files into interiors-manifest.json",
- "count": 123,
+ "count": 122,
  "entries": [
   {
    "model": "audi-a3-2021-2027",
@@ -653,10 +653,6 @@
   {
    "model": "chery-tiggo-9x-2026-2027",
    "file": "assets/img/interiors/chery-tiggo-9x-2026-2027.jpg"
-  },
-  {
-   "model": "mg-rx5-max-2022",
-   "file": "assets/img/interiors/mg-rx5-max-2022.jpg"
   },
   {
    "model": "byd-seal-2024-2025",
