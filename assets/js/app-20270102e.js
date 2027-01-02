@@ -6142,7 +6142,9 @@
 { ar: 'شاشات وعدادات', en: 'hs6.h', href: '/screens',
       m: '/assets/img/hero/screens-tile2.webp', d: '/assets/img/hero/screens-tile2.webp' },
 { ar: 'تركيب عند المنزل', en: 'hs4.h', href: '#/models',
-      m: '/assets/img/hero/home-m.jpg', d: '/assets/img/hero/home-d.jpg' },
+      /* ملف الموبايل (home-m) كropsه غامق والتايل بيبان فاضي، فالتايل ده
+         بياخد نسخة الديسكتوب الواضحة (١٢٣ كيلو webp) على كل المقاسات. */
+      m: '/assets/img/hero/home-d.webp', d: '/assets/img/hero/home-d.webp' },
 { ar: 'شحن المحافظات', en: 'hs3.h', href: '#/models',
       /* صورة الشحن القديمة كانت شبه سودة فالتايل بيبان فاضي. دي نفس صورة
          سلايد الشحن الواضحة اللي في السلايدر. */
