@@ -2008,6 +2008,36 @@
    "gauges"
   ]
  },
+ "bmw-x5-2013": {
+  "file": "bmw-x5-2013.png",
+  "parts": []
+ },
+ "bmw-x5-2013-screen": {
+  "file": "bmw-x5-2013-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-x5-2015": {
+  "file": "bmw-x5-2015.png",
+  "parts": []
+ },
+ "bmw-x5-2015-screen": {
+  "file": "bmw-x5-2015-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-x5-2019": {
+  "file": "bmw-x5-2019.png",
+  "parts": []
+ },
+ "bmw-x5-2019-screen": {
+  "file": "bmw-x5-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "bmw-x5-2020-2023": {
   "file": "bmw-x5-2020-2023.png",
   "parts": [
@@ -2033,12 +2063,54 @@
    "door trim"
   ]
  },
+ "bmw-x5-m-sport-2018": {
+  "file": "bmw-x5-m-sport-2018.png",
+  "parts": []
+ },
+ "bmw-x5-m-sport-2018-screen": {
+  "file": "bmw-x5-m-sport-2018-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "bmw-x5-m-sport-2020-2023": {
   "file": "bmw-x5-m-sport-2020-2023.png",
   "parts": []
  },
  "bmw-x5-m-sport-2020-2023-screen": {
   "file": "bmw-x5-m-sport-2020-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-x6-2011": {
+  "file": "bmw-x6-2011.png",
+  "parts": []
+ },
+ "bmw-x6-2013": {
+  "file": "bmw-x6-2013.png",
+  "parts": []
+ },
+ "bmw-x6-2014": {
+  "file": "bmw-x6-2014.png",
+  "parts": []
+ },
+ "bmw-x6-2015": {
+  "file": "bmw-x6-2015.png",
+  "parts": []
+ },
+ "bmw-x6-2015-screen": {
+  "file": "bmw-x6-2015-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-x6-2019": {
+  "file": "bmw-x6-2019.png",
+  "parts": []
+ },
+ "bmw-x6-2019-screen": {
+  "file": "bmw-x6-2019-screen.png",
   "parts": [
    "screen"
   ]
@@ -2066,6 +2138,16 @@
    "door trim"
   ]
  },
+ "bmw-x6-m-2023-screen": {
+  "file": "bmw-x6-m-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "bmw-x6-m-sport-2023-2025": {
+  "file": "bmw-x6-m-sport-2023-2025.png",
+  "parts": []
+ },
  "bmw-x7-2019-2022": {
   "file": "bmw-x7-2019-2022.png",
   "parts": [
@@ -2082,6 +2164,16 @@
    "gauges"
   ]
  },
+ "bmw-x7-m-sport-2020-2023": {
+  "file": "bmw-x7-m-sport-2020-2023.png",
+  "parts": []
+ },
+ "bmw-x7-m-sport-2020-2023-screen": {
+  "file": "bmw-x7-m-sport-2020-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "bmw-xm-2023-2027": {
   "file": "bmw-xm-2023-2027.png",
   "parts": [
@@ -2091,6 +2183,20 @@
    "dashboard trim",
    "seats",
    "door trim"
+  ]
+ },
+ "bmw-z4-2015": {
+  "file": "bmw-z4-2015.png",
+  "parts": []
+ },
+ "bmw-z4-2019": {
+  "file": "bmw-z4-2019.png",
+  "parts": []
+ },
+ "bmw-z4-2019-screen": {
+  "file": "bmw-z4-2019-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "bmw-z4-2020-2025": {
@@ -3370,11 +3476,95 @@
    "gauges"
   ]
  },
+ "geely-atlas-emgrand-x7-2020": {
+  "file": "geely-atlas-emgrand-x7-2020.png",
+  "parts": []
+ },
+ "geely-atlas-emgrand-x7-2025": {
+  "file": "geely-atlas-emgrand-x7-2025.png",
+  "parts": []
+ },
+ "geely-atlas-emgrand-x7-2025-screen": {
+  "file": "geely-atlas-emgrand-x7-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-atlas-pro-2020": {
+  "file": "geely-atlas-pro-2020.png",
+  "parts": []
+ },
+ "geely-atlas-pro-2020-screen": {
+  "file": "geely-atlas-pro-2020-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "geely-atlas-pro-2021-2023": {
   "file": "geely-atlas-pro-2021-2023.png",
   "parts": [
    "screen",
    "gauges"
+  ]
+ },
+ "geely-binrui-cool-2022": {
+  "file": "geely-binrui-cool-2022.png",
+  "parts": []
+ },
+ "geely-binrui-cool-2022-screen": {
+  "file": "geely-binrui-cool-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-borui-base-standard-2017-2018": {
+  "file": "geely-borui-base-standard-2017-2018.png",
+  "parts": []
+ },
+ "geely-borui-gc9-2017": {
+  "file": "geely-borui-gc9-2017.png",
+  "parts": []
+ },
+ "geely-borui-mhev-2020": {
+  "file": "geely-borui-mhev-2020.png",
+  "parts": []
+ },
+ "geely-borui-mhev-2020-screen": {
+  "file": "geely-borui-mhev-2020-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-boyue-2026": {
+  "file": "geely-boyue-2026.png",
+  "parts": []
+ },
+ "geely-boyue-2026-screen": {
+  "file": "geely-boyue-2026-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-boyue-cool-2023": {
+  "file": "geely-boyue-cool-2023.png",
+  "parts": []
+ },
+ "geely-boyue-cool-2023-2025": {
+  "file": "geely-boyue-cool-2023-2025.png",
+  "parts": []
+ },
+ "geely-boyue-l-2025": {
+  "file": "geely-boyue-l-2025.png",
+  "parts": []
+ },
+ "geely-boyue-x-2021": {
+  "file": "geely-boyue-x-2021.png",
+  "parts": []
+ },
+ "geely-boyue-x-2021-screen": {
+  "file": "geely-boyue-x-2021-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "geely-cityray-interior-protection-kit-2025-2027": {
@@ -3385,6 +3575,16 @@
    "center console",
    "steering wheel button",
    "door trim"
+  ]
+ },
+ "geely-coolray-2019": {
+  "file": "geely-coolray-2019.png",
+  "parts": []
+ },
+ "geely-coolray-2019-screen": {
+  "file": "geely-coolray-2019-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "geely-coolray-2023-2026": {
@@ -3403,11 +3603,81 @@
    "gauges"
   ]
  },
+ "geely-coolray-binyue-2019": {
+  "file": "geely-coolray-binyue-2019.png",
+  "parts": []
+ },
+ "geely-coolray-binyue-2019-screen": {
+  "file": "geely-coolray-binyue-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-coolray-binyue-2022": {
+  "file": "geely-coolray-binyue-2022.png",
+  "parts": []
+ },
+ "geely-coolray-binyue-2022-screen": {
+  "file": "geely-coolray-binyue-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-coolray-cool-binyue-cool-2022": {
+  "file": "geely-coolray-cool-binyue-cool-2022.png",
+  "parts": []
+ },
+ "geely-coolray-cool-binyue-cool-2022-screen": {
+  "file": "geely-coolray-cool-binyue-cool-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-coolray-cool-binyue-cool-2024": {
+  "file": "geely-coolray-cool-binyue-cool-2024.png",
+  "parts": []
+ },
+ "geely-coolray-cool-binyue-cool-2024-screen": {
+  "file": "geely-coolray-cool-binyue-cool-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "geely-coolray-interior-protection-kit-2020-2022": {
   "file": "geely-coolray-interior-protection-kit-2020-2022.png",
   "parts": [
    "screen",
    "gauges"
+  ]
+ },
+ "geely-cowboy-2025": {
+  "file": "geely-cowboy-2025.png",
+  "parts": []
+ },
+ "geely-cowboy-2025-screen": {
+  "file": "geely-cowboy-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-emgrand-2020": {
+  "file": "geely-emgrand-2020.png",
+  "parts": []
+ },
+ "geely-emgrand-2020-screen": {
+  "file": "geely-emgrand-2020-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-emgrand-gl-gs-2018-2019": {
+  "file": "geely-emgrand-gl-gs-2018-2019.png",
+  "parts": []
+ },
+ "geely-emgrand-gl-gs-2018-2019-screen": {
+  "file": "geely-emgrand-gl-gs-2018-2019-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "geely-emgrand-interior-protection-kit-2021-2027": {
@@ -3416,6 +3686,36 @@
    "screen",
    "gauges",
    "gauges"
+  ]
+ },
+ "geely-emgrand-l-hip-2024": {
+  "file": "geely-emgrand-l-hip-2024.png",
+  "parts": []
+ },
+ "geely-emgrand-l-hip-2024-screen": {
+  "file": "geely-emgrand-l-hip-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-emgrand-l-thor-hi-p-2022": {
+  "file": "geely-emgrand-l-thor-hi-p-2022.png",
+  "parts": []
+ },
+ "geely-emgrand-l-thor-hi-p-2022-screen": {
+  "file": "geely-emgrand-l-thor-hi-p-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-emgrand-x7-sport-2025": {
+  "file": "geely-emgrand-x7-sport-2025.png",
+  "parts": []
+ },
+ "geely-emgrand-x7-sport-2025-screen": {
+  "file": "geely-emgrand-x7-sport-2025-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "geely-ex2-2024-2027": {
@@ -3441,6 +3741,194 @@
    "screen",
    "gauges"
   ]
+ },
+ "geely-galaxy-a7-2025": {
+  "file": "geely-galaxy-a7-2025.png",
+  "parts": []
+ },
+ "geely-galaxy-a7-2025-screen": {
+  "file": "geely-galaxy-a7-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-galaxy-e5-ex5-2024": {
+  "file": "geely-galaxy-e5-ex5-2024.png",
+  "parts": []
+ },
+ "geely-galaxy-e5-ex5-2024-screen": {
+  "file": "geely-galaxy-e5-ex5-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-galaxy-e8-2024": {
+  "file": "geely-galaxy-e8-2024.png",
+  "parts": []
+ },
+ "geely-galaxy-e8-2024-screen": {
+  "file": "geely-galaxy-e8-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-galaxy-e8-2025": {
+  "file": "geely-galaxy-e8-2025.png",
+  "parts": []
+ },
+ "geely-galaxy-e8-2025-screen": {
+  "file": "geely-galaxy-e8-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-galaxy-l6-2023": {
+  "file": "geely-galaxy-l6-2023.png",
+  "parts": []
+ },
+ "geely-galaxy-l6-2023-screen": {
+  "file": "geely-galaxy-l6-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-galaxy-l7-2023": {
+  "file": "geely-galaxy-l7-2023.png",
+  "parts": []
+ },
+ "geely-galaxy-l7-2023-screen": {
+  "file": "geely-galaxy-l7-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-galaxy-m9-2025": {
+  "file": "geely-galaxy-m9-2025.png",
+  "parts": []
+ },
+ "geely-galaxy-m9-2025-screen": {
+  "file": "geely-galaxy-m9-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-galaxy-starray-em-i-2025": {
+  "file": "geely-galaxy-starray-em-i-2025.png",
+  "parts": []
+ },
+ "geely-galaxy-starray-em-i-2025-screen": {
+  "file": "geely-galaxy-starray-em-i-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-galaxy-stellar-6-2026": {
+  "file": "geely-galaxy-stellar-6-2026.png",
+  "parts": []
+ },
+ "geely-galaxy-stellar-6-2026-screen": {
+  "file": "geely-galaxy-stellar-6-2026-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-galaxy-v900-2026": {
+  "file": "geely-galaxy-v900-2026.png",
+  "parts": []
+ },
+ "geely-galaxy-v900-2026-screen": {
+  "file": "geely-galaxy-v900-2026-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-galaxy-xingyao-6-2026": {
+  "file": "geely-galaxy-xingyao-6-2026.png",
+  "parts": []
+ },
+ "geely-galaxy-xingyao-6-2026-screen": {
+  "file": "geely-galaxy-xingyao-6-2026-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-galaxy-xingyao-7-2026": {
+  "file": "geely-galaxy-xingyao-7-2026.png",
+  "parts": []
+ },
+ "geely-galaxy-xingyao-7-2026-screen": {
+  "file": "geely-galaxy-xingyao-7-2026-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-galaxy-xingyao-8-2025": {
+  "file": "geely-galaxy-xingyao-8-2025.png",
+  "parts": []
+ },
+ "geely-galaxy-xingyao-8-2025-screen": {
+  "file": "geely-galaxy-xingyao-8-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-geometry-a-c-2019": {
+  "file": "geely-geometry-a-c-2019.png",
+  "parts": []
+ },
+ "geely-geometry-a-pro-2024-screen": {
+  "file": "geely-geometry-a-pro-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-geometry-e-2023": {
+  "file": "geely-geometry-e-2023.png",
+  "parts": []
+ },
+ "geely-geometry-e-2023-screen": {
+  "file": "geely-geometry-e-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-geometry-e-2024": {
+  "file": "geely-geometry-e-2024.png",
+  "parts": []
+ },
+ "geely-geometry-e-2024-screen": {
+  "file": "geely-geometry-e-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-geometry-ex3-2022": {
+  "file": "geely-geometry-ex3-2022.png",
+  "parts": []
+ },
+ "geely-geometry-ex3-2022-screen": {
+  "file": "geely-geometry-ex3-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-geometry-m6-2023": {
+  "file": "geely-geometry-m6-2023.png",
+  "parts": []
+ },
+ "geely-geometry-m6-2023-screen": {
+  "file": "geely-geometry-m6-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-global-2020": {
+  "file": "geely-global-2020.png",
+  "parts": []
+ },
+ "geely-global-pro-2020": {
+  "file": "geely-global-pro-2020.png",
+  "parts": []
  },
  "geely-monjaro-2022-2027": {
   "file": "geely-monjaro-2022-2027.png",

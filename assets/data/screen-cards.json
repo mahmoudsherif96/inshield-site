@@ -2,7 +2,7 @@
   "version": 5,
   "updated": "2027-01-02",
   "note": "كروت الشاشات والعدادات. cats: s=شاشة، g=عدادات، s+g=الاتنين، p=بيانو بلاك. image = رسمة فيها قطع الشاشة/العدادات بس (لو الكيت كله شاشات وعدادات ومفيهوش نص ولا واترمارك). لو مفيش: صورة صالون الموديل نفسه + «اسألنا». | نسخة مستقلة: صورة الكارت (image) وصورة الصالون (photo/interior) والرسمة بقت جوه الكارت نفسه.",
-  "count": 920,
+  "count": 964,
   "cards": [
     {
       "handle": "acura-adx-2025-2027-screen",
@@ -24762,6 +24762,1227 @@
         "s"
       ],
       "trim": "M Sport"
+    },
+    {
+      "handle": "bmw-x5-2019-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "X5",
+      "modelId": "bmw-x5-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "bmw-x5-m-sport-2018-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "X5",
+      "modelId": "bmw-x5-m-sport-2018-screen",
+      "years": [
+        [
+          2018,
+          2018
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "M Sport"
+    },
+    {
+      "handle": "bmw-x5-2015-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "X5",
+      "modelId": "bmw-x5-2015-screen",
+      "years": [
+        [
+          2015,
+          2015
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "bmw-x5-2013-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "X5",
+      "modelId": "bmw-x5-2013-screen",
+      "years": [
+        [
+          2013,
+          2013
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "bmw-x6-m-2023-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "X6",
+      "modelId": "bmw-x6-m-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "M"
+    },
+    {
+      "handle": "bmw-x6-2019-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "X6",
+      "modelId": "bmw-x6-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "bmw-x6-2015-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "X6",
+      "modelId": "bmw-x6-2015-screen",
+      "years": [
+        [
+          2015,
+          2015
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "bmw-x7-m-sport-2020-2023-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "X7",
+      "modelId": "bmw-x7-m-sport-2020-2023-screen",
+      "years": [
+        [
+          2020,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "M Sport"
+    },
+    {
+      "handle": "bmw-z4-2019-screen",
+      "brand": "bmw",
+      "brandName": "BMW",
+      "model": "Z4",
+      "modelId": "bmw-z4-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "geely-atlas-emgrand-x7-2025-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Atlas",
+      "modelId": "geely-atlas-emgrand-x7-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Emgrand X7"
+    },
+    {
+      "handle": "geely-atlas-pro-2020-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Atlas",
+      "modelId": "geely-atlas-pro-2020-screen",
+      "years": [
+        [
+          2020,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "PRO"
+    },
+    {
+      "handle": "geely-binrui-cool-2022-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Binrui Cool",
+      "modelId": "geely-binrui-cool-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "geely-borui-mhev-2020-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Borui",
+      "modelId": "geely-borui-mhev-2020-screen",
+      "years": [
+        [
+          2020,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "MHEV"
+    },
+    {
+      "handle": "geely-boyue-2026-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Boyue",
+      "modelId": "geely-boyue-2026-screen",
+      "years": [
+        [
+          2026,
+          2026
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "geely-boyue-x-2021-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Boyue",
+      "modelId": "geely-boyue-x-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "X"
+    },
+    {
+      "handle": "geely-coolray-cool-binyue-cool-2024-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Coolray",
+      "modelId": "geely-coolray-cool-binyue-cool-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Cool Binyue Cool"
+    },
+    {
+      "handle": "geely-coolray-binyue-2022-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Coolray",
+      "modelId": "geely-coolray-binyue-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "BinYue"
+    },
+    {
+      "handle": "geely-coolray-cool-binyue-cool-2022-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Coolray",
+      "modelId": "geely-coolray-cool-binyue-cool-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Cool Binyue Cool"
+    },
+    {
+      "handle": "geely-coolray-binyue-2019-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Coolray",
+      "modelId": "geely-coolray-binyue-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "BinYue"
+    },
+    {
+      "handle": "geely-coolray-2019-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Coolray",
+      "modelId": "geely-coolray-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "geely-cowboy-2025-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Cowboy",
+      "modelId": "geely-cowboy-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "geely-emgrand-x7-sport-2025-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Emgrand",
+      "modelId": "geely-emgrand-x7-sport-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "X7 Sport"
+    },
+    {
+      "handle": "geely-emgrand-l-hip-2024-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Emgrand",
+      "modelId": "geely-emgrand-l-hip-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "L HiP"
+    },
+    {
+      "handle": "geely-emgrand-l-thor-hi-p-2022-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Emgrand",
+      "modelId": "geely-emgrand-l-thor-hi-p-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "L Thor Hi·P"
+    },
+    {
+      "handle": "geely-emgrand-2020-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Emgrand",
+      "modelId": "geely-emgrand-2020-screen",
+      "years": [
+        [
+          2020,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "geely-emgrand-gl-gs-2018-2019-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Emgrand",
+      "modelId": "geely-emgrand-gl-gs-2018-2019-screen",
+      "years": [
+        [
+          2018,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "GL GS"
+    },
+    {
+      "handle": "geely-galaxy-stellar-6-2026-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Galaxy",
+      "modelId": "geely-galaxy-stellar-6-2026-screen",
+      "years": [
+        [
+          2026,
+          2026
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Stellar 6"
+    },
+    {
+      "handle": "geely-galaxy-v900-2026-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Galaxy",
+      "modelId": "geely-galaxy-v900-2026-screen",
+      "years": [
+        [
+          2026,
+          2026
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "V900"
+    },
+    {
+      "handle": "geely-galaxy-xingyao-6-2026-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Galaxy",
+      "modelId": "geely-galaxy-xingyao-6-2026-screen",
+      "years": [
+        [
+          2026,
+          2026
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "XingYao 6"
+    },
+    {
+      "handle": "geely-galaxy-xingyao-7-2026-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Galaxy",
+      "modelId": "geely-galaxy-xingyao-7-2026-screen",
+      "years": [
+        [
+          2026,
+          2026
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "XingYao 7"
+    },
+    {
+      "handle": "geely-galaxy-a7-2025-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Galaxy",
+      "modelId": "geely-galaxy-a7-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "A7"
+    },
+    {
+      "handle": "geely-galaxy-e8-2025-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Galaxy",
+      "modelId": "geely-galaxy-e8-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "E8"
+    },
+    {
+      "handle": "geely-galaxy-m9-2025-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Galaxy",
+      "modelId": "geely-galaxy-m9-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "M9"
+    },
+    {
+      "handle": "geely-galaxy-starray-em-i-2025-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Galaxy",
+      "modelId": "geely-galaxy-starray-em-i-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Starray EM i"
+    },
+    {
+      "handle": "geely-galaxy-xingyao-8-2025-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Galaxy",
+      "modelId": "geely-galaxy-xingyao-8-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "XingYao 8"
+    },
+    {
+      "handle": "geely-galaxy-e5-ex5-2024-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Galaxy",
+      "modelId": "geely-galaxy-e5-ex5-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "E5 EX5"
+    },
+    {
+      "handle": "geely-galaxy-e8-2024-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Galaxy",
+      "modelId": "geely-galaxy-e8-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "E8"
+    },
+    {
+      "handle": "geely-galaxy-l6-2023-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Galaxy",
+      "modelId": "geely-galaxy-l6-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "L6"
+    },
+    {
+      "handle": "geely-galaxy-l7-2023-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Galaxy",
+      "modelId": "geely-galaxy-l7-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "L7"
+    },
+    {
+      "handle": "geely-geometry-a-pro-2024-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Geometry",
+      "modelId": "geely-geometry-a-pro-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "A PRO"
+    },
+    {
+      "handle": "geely-geometry-e-2024-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Geometry",
+      "modelId": "geely-geometry-e-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "E"
+    },
+    {
+      "handle": "geely-geometry-e-2023-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Geometry",
+      "modelId": "geely-geometry-e-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "E"
+    },
+    {
+      "handle": "geely-geometry-m6-2023-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Geometry",
+      "modelId": "geely-geometry-m6-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "M6"
+    },
+    {
+      "handle": "geely-geometry-ex3-2022-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Geometry",
+      "modelId": "geely-geometry-ex3-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "EX3"
     }
   ]
 }

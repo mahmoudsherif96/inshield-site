@@ -277,7 +277,7 @@
  ],
  "electric": {
   "note": "battery-electric rows only. A row is here when the nameplate itself is electric, or when the row name marks the EV version (\"Seal EV\", \"SeaLion 06 EV\"). Nameplates that also sell a petrol or range-extender engine under the same name (BYD DM-i, Seal U, Han L, Tang L, Song L, Leopard 8, Shark, Yangwang U8; Deepal; AITO; IM; Avatr 06/07; Zeekr 9X/8X; iCar; Exeed ET; Lynk 08/900/07/06; Dongfeng 008) are left out on purpose: a petrol car on this page is worse than a missing electric one. Reviewed row by row on 16 Dec 2026.",
-  "count": 123,
+  "count": 128,
   "models": [
    "tesla/tesla-model-s-plaid-protection-kit-2021-2023",
    "tesla/tesla-model-s-protection-kit-2016-2021",
@@ -687,7 +687,12 @@
    "bmw/bmw-i7-2023-2026-interior-protection-kit",
    "bmw/bmw-i8-2020-interior-protection-kit",
    "bmw/bmw-ix3-2022-2025-interior-protection-kit",
-   "bmw/bmw-ix3-2021-interior-protection-kit"
+   "bmw/bmw-ix3-2021-interior-protection-kit",
+   "geely/geely-geometry-e-2024-interior-protection-kit",
+   "geely/geely-geometry-e-2023-interior-protection-kit",
+   "geely/geely-geometry-m6-2023-interior-protection-kit",
+   "geely/geely-geometry-ex3-2022-interior-protection-kit",
+   "geely/geely-geometry-a-c-2019-interior-protection-kit"
   ]
  },
  "featuredNote": "قايمة مختارة بإيد العميل، بالترتيب اللي كتبها بيه، 15 ديسمبر. سطر واحد لكل عربية بشكل brand/model. Jolione و Reev مستنيين تأكيد الاسم منه، فمكانهم فاضي دلوقتي. مفيش سعر على الكارت، والتواصل أيقونات بس.",
@@ -7401,6 +7406,272 @@
      "interiorKind": "none",
      "pieces": [],
      "batch": "b06"
+    },
+    {
+     "id": "bmw-x5-2019",
+     "name": "X5",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X5 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-x5-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "bmw-x5-m-sport-2018",
+     "name": "X5",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X5 M Sport 2018",
+     "years": [
+      [
+       2018,
+       2018
+      ]
+     ],
+     "trims": [
+      "M Sport"
+     ],
+     "handle": "bmw-x5-m-sport-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "bmw-x5-2015",
+     "name": "X5",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X5 2015",
+     "years": [
+      [
+       2015,
+       2015
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-x5-2015-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "bmw-x5-2013",
+     "name": "X5",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X5 2013",
+     "years": [
+      [
+       2013,
+       2013
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-x5-2013-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "bmw-x6-m-sport-2023-2025",
+     "name": "X6",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X6 M Sport 2023-2025",
+     "years": [
+      [
+       2023,
+       2025
+      ]
+     ],
+     "trims": [
+      "M Sport"
+     ],
+     "handle": "bmw-x6-m-sport-2023-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "bmw-x6-2019",
+     "name": "X6",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X6 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-x6-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "bmw-x6-2015",
+     "name": "X6",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X6 2015",
+     "years": [
+      [
+       2015,
+       2015
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-x6-2015-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "bmw-x6-2014",
+     "name": "X6",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X6 2014",
+     "years": [
+      [
+       2014,
+       2014
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-x6-2014-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "bmw-x6-2013",
+     "name": "X6",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X6 2013",
+     "years": [
+      [
+       2013,
+       2013
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-x6-2013-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "bmw-x6-2011",
+     "name": "X6",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X6 2011",
+     "years": [
+      [
+       2011,
+       2011
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-x6-2011-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "bmw-x7-m-sport-2020-2023",
+     "name": "X7",
+     "ar": "طقم الحماية الداخلية بي إم دبليو X7 M Sport 2020-2023",
+     "years": [
+      [
+       2020,
+       2023
+      ]
+     ],
+     "trims": [
+      "M Sport"
+     ],
+     "handle": "bmw-x7-m-sport-2020-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "bmw-z4-2019",
+     "name": "Z4",
+     "ar": "طقم الحماية الداخلية بي إم دبليو Z4 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-z4-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "bmw-z4-2015",
+     "name": "Z4",
+     "ar": "طقم الحماية الداخلية بي إم دبليو Z4 2015",
+     "years": [
+      [
+       2015,
+       2015
+      ]
+     ],
+     "trims": [],
+     "handle": "bmw-z4-2015-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
     }
    ]
   },
@@ -39698,6 +39969,938 @@
      "exteriorNote": "Geely's own model page for the Atlas Pro (geely-motors.com, Russian market site), studio/lifestyle press set. Silver Atlas Pro, front three-quarter, parked, whole car in frame, no people. Manufacturer material, correct generation for the 2021-2023 row (Atlas Pro is the 2021-on facelifted Atlas). 3000x1346 source, 3:2 centre crop.",
      "interiorKind": "photo",
      "interiorCaption": ""
+    },
+    {
+     "id": "geely-atlas-emgrand-x7-2025",
+     "name": "Atlas",
+     "ar": "طقم الحماية الداخلية جيلي Atlas Emgrand X7 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "Emgrand X7"
+     ],
+     "handle": "geely-atlas-emgrand-x7-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-atlas-emgrand-x7-2020",
+     "name": "Atlas",
+     "ar": "طقم الحماية الداخلية جيلي Atlas Emgrand X7 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [
+      "Emgrand X7"
+     ],
+     "handle": "geely-atlas-emgrand-x7-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-atlas-pro-2020",
+     "name": "Atlas",
+     "ar": "طقم الحماية الداخلية جيلي Atlas PRO 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [
+      "PRO"
+     ],
+     "handle": "geely-atlas-pro-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-binrui-cool-2022",
+     "name": "Binrui Cool",
+     "ar": "طقم الحماية الداخلية جيلي Binrui Cool 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-binrui-cool-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-borui-mhev-2020",
+     "name": "Borui",
+     "ar": "طقم الحماية الداخلية جيلي Borui MHEV 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [
+      "MHEV"
+     ],
+     "handle": "geely-borui-mhev-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-borui-base-standard-2017-2018",
+     "name": "Borui",
+     "ar": "طقم الحماية الداخلية جيلي Borui Base, Standard 2017-2018",
+     "years": [
+      [
+       2017,
+       2018
+      ]
+     ],
+     "trims": [
+      "Base, Standard"
+     ],
+     "handle": "geely-borui-base-standard-2017-2018-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-borui-gc9-2017",
+     "name": "Borui",
+     "ar": "طقم الحماية الداخلية جيلي Borui GC9 2017",
+     "years": [
+      [
+       2017,
+       2017
+      ]
+     ],
+     "trims": [
+      "GC9"
+     ],
+     "handle": "geely-borui-gc9-2017-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-boyue-2026",
+     "name": "Boyue",
+     "ar": "طقم الحماية الداخلية جيلي Boyue 2026",
+     "years": [
+      [
+       2026,
+       2026
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-boyue-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-boyue-cool-2023-2025",
+     "name": "Boyue",
+     "ar": "طقم الحماية الداخلية جيلي Boyue Cool 2023-2025",
+     "years": [
+      [
+       2023,
+       2025
+      ]
+     ],
+     "trims": [
+      "Cool"
+     ],
+     "handle": "geely-boyue-cool-2023-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-boyue-l-2025",
+     "name": "Boyue",
+     "ar": "طقم الحماية الداخلية جيلي Boyue L 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "L"
+     ],
+     "handle": "geely-boyue-l-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-boyue-cool-2023",
+     "name": "Boyue",
+     "ar": "طقم الحماية الداخلية جيلي Boyue Cool 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [
+      "Cool"
+     ],
+     "handle": "geely-boyue-cool-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-boyue-x-2021",
+     "name": "Boyue",
+     "ar": "طقم الحماية الداخلية جيلي Boyue X 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "X"
+     ],
+     "handle": "geely-boyue-x-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-coolray-cool-binyue-cool-2024",
+     "name": "Coolray",
+     "ar": "طقم الحماية الداخلية جيلي Coolray Cool Binyue Cool 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "Cool Binyue Cool"
+     ],
+     "handle": "geely-coolray-cool-binyue-cool-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-coolray-binyue-2022",
+     "name": "Coolray",
+     "ar": "طقم الحماية الداخلية جيلي Coolray BinYue 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "BinYue"
+     ],
+     "handle": "geely-coolray-binyue-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-coolray-cool-binyue-cool-2022",
+     "name": "Coolray",
+     "ar": "طقم الحماية الداخلية جيلي Coolray Cool Binyue Cool 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "Cool Binyue Cool"
+     ],
+     "handle": "geely-coolray-cool-binyue-cool-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-coolray-binyue-2019",
+     "name": "Coolray",
+     "ar": "طقم الحماية الداخلية جيلي Coolray BinYue 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "BinYue"
+     ],
+     "handle": "geely-coolray-binyue-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-coolray-2019",
+     "name": "Coolray",
+     "ar": "طقم الحماية الداخلية جيلي Coolray 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-coolray-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-cowboy-2025",
+     "name": "Cowboy",
+     "ar": "طقم الحماية الداخلية جيلي Cowboy 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-cowboy-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-emgrand-x7-sport-2025",
+     "name": "Emgrand",
+     "ar": "طقم الحماية الداخلية جيلي Emgrand X7 Sport 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "X7 Sport"
+     ],
+     "handle": "geely-emgrand-x7-sport-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-emgrand-l-hip-2024",
+     "name": "Emgrand",
+     "ar": "طقم الحماية الداخلية جيلي Emgrand L HiP 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "L HiP"
+     ],
+     "handle": "geely-emgrand-l-hip-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-emgrand-l-thor-hi-p-2022",
+     "name": "Emgrand",
+     "ar": "طقم الحماية الداخلية جيلي Emgrand L Thor Hi·P 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "L Thor Hi·P"
+     ],
+     "handle": "geely-emgrand-l-thor-hi-p-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-emgrand-2020",
+     "name": "Emgrand",
+     "ar": "طقم الحماية الداخلية جيلي Emgrand 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-emgrand-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-emgrand-gl-gs-2018-2019",
+     "name": "Emgrand",
+     "ar": "طقم الحماية الداخلية جيلي Emgrand GL GS 2018-2019",
+     "years": [
+      [
+       2018,
+       2019
+      ]
+     ],
+     "trims": [
+      "GL GS"
+     ],
+     "handle": "geely-emgrand-gl-gs-2018-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-galaxy-stellar-6-2026",
+     "name": "Galaxy",
+     "ar": "طقم الحماية الداخلية جيلي Galaxy Stellar 6 2026",
+     "years": [
+      [
+       2026,
+       2026
+      ]
+     ],
+     "trims": [
+      "Stellar 6"
+     ],
+     "handle": "geely-galaxy-stellar-6-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-galaxy-v900-2026",
+     "name": "Galaxy",
+     "ar": "طقم الحماية الداخلية جيلي Galaxy V900 2026",
+     "years": [
+      [
+       2026,
+       2026
+      ]
+     ],
+     "trims": [
+      "V900"
+     ],
+     "handle": "geely-galaxy-v900-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-galaxy-xingyao-6-2026",
+     "name": "Galaxy",
+     "ar": "طقم الحماية الداخلية جيلي Galaxy XingYao 6 2026",
+     "years": [
+      [
+       2026,
+       2026
+      ]
+     ],
+     "trims": [
+      "XingYao 6"
+     ],
+     "handle": "geely-galaxy-xingyao-6-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-galaxy-xingyao-7-2026",
+     "name": "Galaxy",
+     "ar": "طقم الحماية الداخلية جيلي Galaxy XingYao 7 2026",
+     "years": [
+      [
+       2026,
+       2026
+      ]
+     ],
+     "trims": [
+      "XingYao 7"
+     ],
+     "handle": "geely-galaxy-xingyao-7-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-galaxy-a7-2025",
+     "name": "Galaxy",
+     "ar": "طقم الحماية الداخلية جيلي Galaxy A7 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "A7"
+     ],
+     "handle": "geely-galaxy-a7-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-galaxy-e8-2025",
+     "name": "Galaxy",
+     "ar": "طقم الحماية الداخلية جيلي Galaxy E8 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "E8"
+     ],
+     "handle": "geely-galaxy-e8-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-galaxy-m9-2025",
+     "name": "Galaxy",
+     "ar": "طقم الحماية الداخلية جيلي Galaxy M9 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "M9"
+     ],
+     "handle": "geely-galaxy-m9-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-galaxy-starray-em-i-2025",
+     "name": "Galaxy",
+     "ar": "طقم الحماية الداخلية جيلي Galaxy Starray EM i 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "Starray EM i"
+     ],
+     "handle": "geely-galaxy-starray-em-i-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-galaxy-xingyao-8-2025",
+     "name": "Galaxy",
+     "ar": "طقم الحماية الداخلية جيلي Galaxy XingYao 8 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "XingYao 8"
+     ],
+     "handle": "geely-galaxy-xingyao-8-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-galaxy-e5-ex5-2024",
+     "name": "Galaxy",
+     "ar": "طقم الحماية الداخلية جيلي Galaxy E5 EX5 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "E5 EX5"
+     ],
+     "handle": "geely-galaxy-e5-ex5-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-galaxy-e8-2024",
+     "name": "Galaxy",
+     "ar": "طقم الحماية الداخلية جيلي Galaxy E8 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "E8"
+     ],
+     "handle": "geely-galaxy-e8-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-galaxy-l6-2023",
+     "name": "Galaxy",
+     "ar": "طقم الحماية الداخلية جيلي Galaxy L6 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [
+      "L6"
+     ],
+     "handle": "geely-galaxy-l6-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-galaxy-l7-2023",
+     "name": "Galaxy",
+     "ar": "طقم الحماية الداخلية جيلي Galaxy L7 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [
+      "L7"
+     ],
+     "handle": "geely-galaxy-l7-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-geometry-e-2024",
+     "name": "Geometry",
+     "ar": "طقم الحماية الداخلية جيلي Geometry E 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "E"
+     ],
+     "handle": "geely-geometry-e-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-geometry-e-2023",
+     "name": "Geometry",
+     "ar": "طقم الحماية الداخلية جيلي Geometry E 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [
+      "E"
+     ],
+     "handle": "geely-geometry-e-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-geometry-m6-2023",
+     "name": "Geometry",
+     "ar": "طقم الحماية الداخلية جيلي Geometry M6 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [
+      "M6"
+     ],
+     "handle": "geely-geometry-m6-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-geometry-ex3-2022",
+     "name": "Geometry",
+     "ar": "طقم الحماية الداخلية جيلي Geometry EX3 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "EX3"
+     ],
+     "handle": "geely-geometry-ex3-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-geometry-a-c-2019",
+     "name": "Geometry",
+     "ar": "طقم الحماية الداخلية جيلي Geometry A C 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "A C"
+     ],
+     "handle": "geely-geometry-a-c-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-global-2020",
+     "name": "Global",
+     "ar": "طقم الحماية الداخلية جيلي Global 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-global-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
+    },
+    {
+     "id": "geely-global-pro-2020",
+     "name": "Global Pro",
+     "ar": "طقم الحماية الداخلية جيلي Global Pro 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-global-pro-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b07"
     }
    ]
   },
