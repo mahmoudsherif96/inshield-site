@@ -1602,3 +1602,8 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
     max-height:none !important;height:auto !important;overflow:visible !important;
     -webkit-line-clamp:unset !important}
 }
+
+/* ٢ يناير: صورة الصالون تحت الرسم — بعرض الكارت كامل بنسبة الصورة،
+   مش صورة صغيرة في النص. */
+.ap-photo,.ap-photo-under{display:block;width:100%;max-width:100%;margin:18px 0 0}
+.ap-photo img,.ap-photo-under img{display:block;width:100%;height:auto;border-radius:14px;object-fit:cover}
