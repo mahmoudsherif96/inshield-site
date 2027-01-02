@@ -1581,3 +1581,14 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
 .ko a.ko-send{background:#8CC63E !important;color:#06140a !important}
 .ko-sub select,.ko-sub input{background:#12241a !important;color:#e8f2ea !important;
   border-color:rgba(255,255,255,.2) !important}
+
+/* ٢ يناير (تاني): كروت الأقسام على الموبايل — كانت ٥٦px والليبل ٣-٤ سطور
+   جوه الكارت. أربعة في الصف، وليبل سطرين مقصوص جوه الكارت. */
+@media (max-width:760px){
+  #catGrid{gap:6px !important}
+  #catGrid > *{flex:0 0 calc((100% - 18px)/4) !important;width:calc((100% - 18px)/4) !important;
+    min-height:64px !important}
+  #catGrid > * .cat-name{font-size:8px !important;line-height:1.1 !important;padding:9px 2px 3px !important;
+    display:-webkit-box !important;-webkit-box-orient:vertical !important;-webkit-line-clamp:2 !important;
+    overflow:hidden !important;max-height:2.4em !important;white-space:normal !important}
+}
