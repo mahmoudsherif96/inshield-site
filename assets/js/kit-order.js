@@ -8,6 +8,14 @@
   var parts = all('[data-part]');
   var opts = all('[data-opt]');
   var send = box.querySelector('[data-send]');
+  /* شريط «ابعت اختيارك على واتساب»: لاصق تحت على الموبايل، وعادي تحت بلوك
+     الطلب على الديسكتوب (طلب ٢ يناير). بيتبني بس في صفحة فيها بلوك طلب،
+     فمستحيل يظهر على صفحات الأقسام. */
+  var bar = document.createElement('div');
+  bar.className = 'kp-sticky'; bar.id = 'kpSticky';
+  bar.innerHTML = '<span class="kp-sticky-n" id="kpStickyN"></span>' +
+    '<a class="kp-sticky-go" id="kpStickyGo" href="#" rel="noopener" target="_blank">ابعت اختيارك على واتساب</a>';
+  if (box.parentNode) box.parentNode.insertBefore(bar, box.nextSibling);
   function val(name) { var e = box.querySelector('[data-val="' + name + '"]'); return e ? e.value : ''; }
   function on(name) { var e = box.querySelector('[data-opt="' + name + '"]'); return !!e && e.checked; }
   function update() {
@@ -23,6 +31,12 @@
     if (on('home')) lines.push('تركيب عند البيت' + (val('home') ? ': ' + val('home') : ''));
     if (on('book')) lines.push('حجز معاد' + (val('book') ? ': ' + val('book') : ''));
     send.href = 'https://wa.me/' + box.getAttribute('data-wa') + '?text=' + encodeURIComponent(lines.join('\n'));
+    var go = document.getElementById('kpStickyGo'), n = document.getElementById('kpStickyN');
+    if (go) go.href = send.href;
+    if (n) {
+      var cnt = full.checked ? parts.length : chosen.length;
+      n.textContent = cnt ? ('مختار ' + cnt + ' قطعة') : 'مفيش قطع مختارة';
+    }
   }
   full.addEventListener('change', function () {
     parts.forEach(function (p) { p.checked = full.checked; });
