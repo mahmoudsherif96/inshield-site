@@ -351,7 +351,10 @@
  "audi-q3-2026-2027": {
   "file": "audi-q3-2026-2027.png",
   "parts": [
-   "screen"
+   "screen",
+   "center console",
+   "steering wheel button",
+   "door trim"
   ]
  },
  "audi-q4-e-tron-2023-2027": {
@@ -420,7 +423,10 @@
  "audi-rs5-interior-protection-kit-2021-2024": {
   "file": "audi-rs5-interior-protection-kit-2021-2024.png",
   "parts": [
-   "screen"
+   "screen",
+   "center console",
+   "dashboard trim",
+   "door trim"
   ]
  },
  "audi-rs5-sportback-2025": {
@@ -561,7 +567,10 @@
  "avatr-11-2023-2025": {
   "file": "avatr-11-2023-2025.png",
   "parts": [
-   "screen"
+   "screen",
+   "dashboard trim",
+   "steering wheel button",
+   "door trim"
   ]
  },
  "avatr-12-2024-2025": {
@@ -625,7 +634,9 @@
  "baic-u5-plus-2023-2027": {
   "file": "baic-u5-plus-2023-2027.png",
   "parts": [
-   "screen"
+   "screen",
+   "center console",
+   "door trim"
   ]
  },
  "baic-x55-2023-2027": {
@@ -661,7 +672,10 @@
  "baojun-yep-plus-2024": {
   "file": "baojun-yep-plus-2024.png",
   "parts": [
-   "screen"
+   "screen",
+   "gauges",
+   "steering wheel button",
+   "door trim"
   ]
  },
  "baojun-yunhai-2024": {
