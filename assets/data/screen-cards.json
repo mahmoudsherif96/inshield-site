@@ -17817,6 +17817,91 @@
       "cats": [
         "s"
       ]
+    },
+    {
+      "handle": "dongfeng-box-2025-2027-interior-protection-kit",
+      "brand": "dongfeng",
+      "brandName": "Dongfeng",
+      "model": "BOX",
+      "modelId": "dongfeng-box-2025-2027",
+      "years": [
+        [
+          2025,
+          2027
+        ]
+      ],
+      "image": "",
+      "interior": "assets/img/interiors/dongfeng-box-2025-2027.jpg",
+      "parts": [
+        "gauges",
+        "center console",
+        "steering wheel button"
+      ],
+      "photo": "assets/img/interiors/dongfeng-box-2025-2027.jpg",
+      "photoKind": "interior",
+      "piecesN": 4,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "soueast-s08-2026-2027-interior-protection-kit",
+      "brand": "soueast",
+      "brandName": "Soueast",
+      "model": "S08",
+      "modelId": "soueast-s08-2026-2027",
+      "years": [
+        [
+          2026,
+          2027
+        ]
+      ],
+      "image": "",
+      "interior": "assets/img/interiors/soueast-s08-2026-2027.jpg?v=3",
+      "parts": [
+        "screen",
+        "gauges",
+        "steering wheel button",
+        "center console",
+        "door trim",
+        "door trim"
+      ],
+      "photo": "assets/img/interiors/soueast-s08-2026-2027.jpg?v=3",
+      "photoKind": "interior",
+      "piecesN": 7,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "soueast-s05-2027-2024-interior-protection-kit",
+      "brand": "soueast",
+      "brandName": "Soueast",
+      "model": "S05",
+      "modelId": "soueast-s05-2024-2027",
+      "years": [
+        [
+          2024,
+          2027
+        ]
+      ],
+      "image": "",
+      "interior": "assets/img/interiors/soueast-s05-2024-2027.jpg?v=3",
+      "parts": [
+        "screen",
+        "ac control",
+        "dashboard trim",
+        "steering wheel button",
+        "center console",
+        "door trim",
+        "door trim"
+      ],
+      "photo": "assets/img/interiors/soueast-s05-2024-2027.jpg?v=3",
+      "photoKind": "interior",
+      "piecesN": 6,
+      "cats": [
+        "s"
+      ]
     }
   ]
 }

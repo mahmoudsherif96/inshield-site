@@ -4697,6 +4697,37 @@
       "steering wheel button"
     ]
   },
+  "dongfeng-box-2025-2027": {
+    "file": "dongfeng-box-2025-2027.png",
+    "parts": [
+      "gauges",
+      "center console",
+      "steering wheel button"
+    ]
+  },
+  "soueast-s08-2026-2027": {
+    "file": "soueast-s08-2026-2027.png",
+    "parts": [
+      "screen",
+      "gauges",
+      "steering wheel button",
+      "center console",
+      "door trim",
+      "door trim"
+    ]
+  },
+  "soueast-s05-2024-2027": {
+    "file": "soueast-s05-2024-2027.png",
+    "parts": [
+      "screen",
+      "ac control",
+      "dashboard trim",
+      "steering wheel button",
+      "center console",
+      "door trim",
+      "door trim"
+    ]
+  },
   "land-rover-range-rover-sport-2018-2022": {
     "file": "land-rover-range-rover-sport-2018-2022.png",
     "parts": [
