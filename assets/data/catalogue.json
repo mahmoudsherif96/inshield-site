@@ -277,7 +277,7 @@
  ],
  "electric": {
   "note": "battery-electric rows only. A row is here when the nameplate itself is electric, or when the row name marks the EV version (\"Seal EV\", \"SeaLion 06 EV\"). Nameplates that also sell a petrol or range-extender engine under the same name (BYD DM-i, Seal U, Han L, Tang L, Song L, Leopard 8, Shark, Yangwang U8; Deepal; AITO; IM; Avatr 06/07; Zeekr 9X/8X; iCar; Exeed ET; Lynk 08/900/07/06; Dongfeng 008) are left out on purpose: a petrol car on this page is worse than a missing electric one. Reviewed row by row on 16 Dec 2026.",
-  "count": 128,
+  "count": 146,
   "models": [
    "tesla/tesla-model-s-plaid-protection-kit-2021-2023",
    "tesla/tesla-model-s-protection-kit-2016-2021",
@@ -692,7 +692,25 @@
    "geely/geely-geometry-e-2023-interior-protection-kit",
    "geely/geely-geometry-m6-2023-interior-protection-kit",
    "geely/geely-geometry-ex3-2022-interior-protection-kit",
-   "geely/geely-geometry-a-c-2019-interior-protection-kit"
+   "geely/geely-geometry-a-c-2019-interior-protection-kit",
+   "byd/byd-atto-3-2026-interior-protection-kit",
+   "byd/byd-atto-2-yuan-up-ev-2025-interior-protection-kit",
+   "byd/byd-atto-3-yuan-plus-ev-2025-interior-protection-kit",
+   "byd/byd-atto-8-tang-l-sealion-8-2025-interior-protection-kit",
+   "byd/byd-atto-2-yuan-up-ev-2024-interior-protection-kit",
+   "byd/byd-atto-3-yuan-plus-ev-2024-interior-protection-kit",
+   "byd/byd-atto-3-2022-interior-protection-kit",
+   "byd/byd-dolphin-2021-interior-protection-kit",
+   "byd/byd-e2-2021-interior-protection-kit",
+   "byd/byd-e9-2022-interior-protection-kit",
+   "byd/byd-han-2026-interior-protection-kit",
+   "byd/byd-han-2020-2025-interior-protection-kit",
+   "byd/byd-seagull-2023-2026-interior-protection-kit",
+   "byd/byd-seagull-dolphin-mini-2025-interior-protection-kit",
+   "byd/byd-seagull-dolphin-mini-2023-interior-protection-kit",
+   "byd/byd-seal-07-2024-interior-protection-kit",
+   "byd/byd-seal-2022-interior-protection-kit",
+   "byd/byd-seal-06-china-ev-2025-interior-protection-kit"
   ]
  },
  "featuredNote": "قايمة مختارة بإيد العميل، بالترتيب اللي كتبها بيه، 15 ديسمبر. سطر واحد لكل عربية بشكل brand/model. Jolione و Reev مستنيين تأكيد الاسم منه، فمكانهم فاضي دلوقتي. مفيش سعر على الكارت، والتواصل أيقونات بس.",
@@ -11716,6 +11734,646 @@
      "interiorKind": "photo",
      "plateBandStatus": "band_exact",
      "plateSource": "redrawn for this row (batch A)"
+    },
+    {
+     "id": "byd-atto-3-2026",
+     "name": "Atto",
+     "ar": "طقم الحماية الداخلية بي واي دي Atto 3 2026",
+     "years": [
+      [
+       2026,
+       2026
+      ]
+     ],
+     "trims": [
+      "3"
+     ],
+     "handle": "byd-atto-3-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-atto-2-yuan-up-ev-2025",
+     "name": "Atto",
+     "ar": "طقم الحماية الداخلية بي واي دي Atto 2 Yuan UP EV 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "2 Yuan UP EV"
+     ],
+     "handle": "byd-atto-2-yuan-up-ev-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-atto-3-yuan-plus-ev-2025",
+     "name": "Atto",
+     "ar": "طقم الحماية الداخلية بي واي دي Atto 3 Yuan Plus EV 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "3 Yuan Plus EV"
+     ],
+     "handle": "byd-atto-3-yuan-plus-ev-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-atto-8-tang-l-sealion-8-2025",
+     "name": "Atto",
+     "ar": "طقم الحماية الداخلية بي واي دي Atto 8 Tang L Sealion 8 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "8 Tang L Sealion 8"
+     ],
+     "handle": "byd-atto-8-tang-l-sealion-8-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-atto-2-yuan-up-ev-2024",
+     "name": "Atto",
+     "ar": "طقم الحماية الداخلية بي واي دي Atto 2 Yuan UP EV 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "2 Yuan UP EV"
+     ],
+     "handle": "byd-atto-2-yuan-up-ev-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-atto-3-yuan-plus-ev-2024",
+     "name": "Atto",
+     "ar": "طقم الحماية الداخلية بي واي دي Atto 3 Yuan Plus EV 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "3 Yuan Plus EV"
+     ],
+     "handle": "byd-atto-3-yuan-plus-ev-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-atto-3-2022",
+     "name": "Atto",
+     "ar": "طقم الحماية الداخلية بي واي دي Atto 3 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "3"
+     ],
+     "handle": "byd-atto-3-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-datang-2026",
+     "name": "Datang",
+     "ar": "طقم الحماية الداخلية بي واي دي Datang 2026",
+     "years": [
+      [
+       2026,
+       2026
+      ]
+     ],
+     "trims": [],
+     "handle": "byd-datang-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-dolphin-2021",
+     "name": "Dolphin",
+     "ar": "طقم الحماية الداخلية بي واي دي Dolphin 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "byd-dolphin-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-e2-2021",
+     "name": "E2",
+     "ar": "طقم الحماية الداخلية بي واي دي E2 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "byd-e2-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-e9-2022",
+     "name": "E9",
+     "ar": "طقم الحماية الداخلية بي واي دي E9 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [],
+     "handle": "byd-e9-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-f3-2021",
+     "name": "F3",
+     "ar": "طقم الحماية الداخلية بي واي دي F3 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "byd-f3-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-han-2026",
+     "name": "Han",
+     "ar": "طقم الحماية الداخلية بي واي دي Han 2026",
+     "years": [
+      [
+       2026,
+       2026
+      ]
+     ],
+     "trims": [],
+     "handle": "byd-han-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-han-2020-2025",
+     "name": "Han",
+     "ar": "طقم الحماية الداخلية بي واي دي Han 2020-2025",
+     "years": [
+      [
+       2020,
+       2025
+      ]
+     ],
+     "trims": [],
+     "handle": "byd-han-2020-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-m6-2024",
+     "name": "M6",
+     "ar": "طقم الحماية الداخلية بي واي دي M6 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [],
+     "handle": "byd-m6-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-qin-plus-2021-2023",
+     "name": "Qin",
+     "ar": "طقم الحماية الداخلية بي واي دي Qin Plus 2021-2023",
+     "years": [
+      [
+       2021,
+       2023
+      ]
+     ],
+     "trims": [
+      "Plus"
+     ],
+     "handle": "byd-qin-plus-2021-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-qin-new-energy-2022",
+     "name": "Qin",
+     "ar": "طقم الحماية الداخلية بي واي دي Qin New Energy 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "New Energy"
+     ],
+     "handle": "byd-qin-new-energy-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-qin-plus-2022",
+     "name": "Qin",
+     "ar": "طقم الحماية الداخلية بي واي دي Qin PLUS 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [
+      "PLUS"
+     ],
+     "handle": "byd-qin-plus-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-seagull-2023-2026",
+     "name": "Seagull",
+     "ar": "طقم الحماية الداخلية بي واي دي Seagull 2023-2026",
+     "years": [
+      [
+       2023,
+       2026
+      ]
+     ],
+     "trims": [],
+     "handle": "byd-seagull-2023-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-seagull-dolphin-mini-2025",
+     "name": "Seagull",
+     "ar": "طقم الحماية الداخلية بي واي دي Seagull Dolphin Mini 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "Dolphin Mini"
+     ],
+     "handle": "byd-seagull-dolphin-mini-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-seagull-dolphin-mini-2023",
+     "name": "Seagull",
+     "ar": "طقم الحماية الداخلية بي واي دي Seagull Dolphin Mini 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [
+      "Dolphin Mini"
+     ],
+     "handle": "byd-seagull-dolphin-mini-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-seal-07-2024",
+     "name": "Seal",
+     "ar": "طقم الحماية الداخلية بي واي دي Seal 07 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "07"
+     ],
+     "handle": "byd-seal-07-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-seal-dm-i-2023",
+     "name": "Seal",
+     "ar": "طقم الحماية الداخلية بي واي دي Seal DM i 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [
+      "DM i"
+     ],
+     "handle": "byd-seal-dm-i-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-seal-2022",
+     "name": "Seal",
+     "ar": "طقم الحماية الداخلية بي واي دي Seal 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [],
+     "handle": "byd-seal-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-seal-06-sealion-2027",
+     "name": "Seal 06",
+     "ar": "طقم الحماية الداخلية بي واي دي Seal 06 Sealion 2027",
+     "years": [
+      [
+       2027,
+       2027
+      ]
+     ],
+     "trims": [
+      "Sealion"
+     ],
+     "handle": "byd-seal-06-sealion-2027-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-seal-06-china-ev-2025",
+     "name": "Seal 06",
+     "ar": "طقم الحماية الداخلية بي واي دي Seal 06 China EV 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "China EV"
+     ],
+     "handle": "byd-seal-06-china-ev-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-seal-06-gt-2025",
+     "name": "Seal 06",
+     "ar": "طقم الحماية الداخلية بي واي دي Seal 06 GT 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "GT"
+     ],
+     "handle": "byd-seal-06-gt-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-seal-06-touring-2025",
+     "name": "Seal 06",
+     "ar": "طقم الحماية الداخلية بي واي دي Seal 06 Touring 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "Touring"
+     ],
+     "handle": "byd-seal-06-touring-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-seal-06-china-dm-i-2024",
+     "name": "Seal 06",
+     "ar": "طقم الحماية الداخلية بي واي دي Seal 06 China DM i 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "China DM i"
+     ],
+     "handle": "byd-seal-06-china-dm-i-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "byd-seal-06-song-plus-2021",
+     "name": "Seal 06",
+     "ar": "طقم الحماية الداخلية بي واي دي Seal 06 Song Plus 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [
+      "Song Plus"
+     ],
+     "handle": "byd-seal-06-song-plus-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
     }
    ]
   },
@@ -40901,6 +41559,440 @@
      "interiorKind": "none",
      "pieces": [],
      "batch": "b07"
+    },
+    {
+     "id": "geely-globel-l-2022",
+     "name": "Globel-L",
+     "ar": "طقم الحماية الداخلية جيلي Globel-L 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-globel-l-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "geely-globel-x-2022",
+     "name": "Globel-X",
+     "ar": "طقم الحماية الداخلية جيلي Globel-X 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-globel-x-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "geely-haoyue-2021-2022",
+     "name": "Haoyue",
+     "ar": "طقم الحماية الداخلية جيلي Haoyue 2021-2022",
+     "years": [
+      [
+       2021,
+       2022
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-haoyue-2021-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "geely-happiness-no-2025",
+     "name": "Happiness-No",
+     "ar": "طقم الحماية الداخلية جيلي Happiness-No 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-happiness-no-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "geely-icon-2021",
+     "name": "Icon",
+     "ar": "طقم الحماية الداخلية جيلي Icon 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-icon-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "geely-jiaji-vf11-2025",
+     "name": "Jiaji",
+     "ar": "طقم الحماية الداخلية جيلي Jiaji VF11 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [
+      "VF11"
+     ],
+     "handle": "geely-jiaji-vf11-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "geely-jiaji-2019",
+     "name": "Jiaji",
+     "ar": "طقم الحماية الداخلية جيلي Jiaji 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-jiaji-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "geely-monjaro-xingyue-l-2026",
+     "name": "Monjaro",
+     "ar": "طقم الحماية الداخلية جيلي Monjaro Xingyue L 2026",
+     "years": [
+      [
+       2026,
+       2026
+      ]
+     ],
+     "trims": [
+      "Xingyue L"
+     ],
+     "handle": "geely-monjaro-xingyue-l-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "geely-monjaro-2021-2023",
+     "name": "Monjaro",
+     "ar": "طقم الحماية الداخلية جيلي Monjaro 2021-2023",
+     "years": [
+      [
+       2021,
+       2023
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-monjaro-2021-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "geely-monjaro-2021",
+     "name": "Monjaro",
+     "ar": "طقم الحماية الداخلية جيلي Monjaro 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-monjaro-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "geely-okavango-l-2024",
+     "name": "Okavango",
+     "ar": "طقم الحماية الداخلية جيلي Okavango L 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "L"
+     ],
+     "handle": "geely-okavango-l-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "geely-okavango-pro-2024",
+     "name": "Okavango",
+     "ar": "طقم الحماية الداخلية جيلي Okavango PRO 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "PRO"
+     ],
+     "handle": "geely-okavango-pro-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "geely-okavango-l-2023",
+     "name": "Okavango",
+     "ar": "طقم الحماية الداخلية جيلي Okavango L 2023",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ],
+     "trims": [
+      "L"
+     ],
+     "handle": "geely-okavango-l-2023-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "geely-preface-2026",
+     "name": "Preface",
+     "ar": "طقم الحماية الداخلية جيلي Preface 2026",
+     "years": [
+      [
+       2026,
+       2026
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-preface-2026-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "geely-preface-2025",
+     "name": "Preface",
+     "ar": "طقم الحماية الداخلية جيلي Preface 2025",
+     "years": [
+      [
+       2025,
+       2025
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-preface-2025-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "geely-preface-l-2024",
+     "name": "Preface",
+     "ar": "طقم الحماية الداخلية جيلي Preface L 2024",
+     "years": [
+      [
+       2024,
+       2024
+      ]
+     ],
+     "trims": [
+      "L"
+     ],
+     "handle": "geely-preface-l-2024-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "geely-preface-2021",
+     "name": "Preface",
+     "ar": "طقم الحماية الداخلية جيلي Preface 2021",
+     "years": [
+      [
+       2021,
+       2021
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-preface-2021-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "geely-starray-2022",
+     "name": "Starray",
+     "ar": "طقم الحماية الداخلية جيلي Starray 2022",
+     "years": [
+      [
+       2022,
+       2022
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-starray-2022-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "geely-tugella-2020",
+     "name": "Tugella",
+     "ar": "طقم الحماية الداخلية جيلي Tugella 2020",
+     "years": [
+      [
+       2020,
+       2020
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-tugella-2020-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "geely-tugella-2019",
+     "name": "Tugella",
+     "ar": "طقم الحماية الداخلية جيلي Tugella 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [],
+     "handle": "geely-tugella-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
+    },
+    {
+     "id": "geely-tugella-xingyue-2019",
+     "name": "Tugella",
+     "ar": "طقم الحماية الداخلية جيلي Tugella XingYue 2019",
+     "years": [
+      [
+       2019,
+       2019
+      ]
+     ],
+     "trims": [
+      "XingYue"
+     ],
+     "handle": "geely-tugella-xingyue-2019-interior-protection-kit",
+     "status": "has_diagram",
+     "gap": "",
+     "kitRows": [],
+     "interior": "",
+     "interiorKind": "none",
+     "pieces": [],
+     "batch": "b08"
     }
    ]
   },

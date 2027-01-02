@@ -2,7 +2,7 @@
   "version": 5,
   "updated": "2027-01-02",
   "note": "كروت الشاشات والعدادات. cats: s=شاشة، g=عدادات، s+g=الاتنين، p=بيانو بلاك. image = رسمة فيها قطع الشاشة/العدادات بس (لو الكيت كله شاشات وعدادات ومفيهوش نص ولا واترمارك). لو مفيش: صورة صالون الموديل نفسه + «اسألنا». | نسخة مستقلة: صورة الكارت (image) وصورة الصالون (photo/interior) والرسمة بقت جوه الكارت نفسه.",
-  "count": 964,
+  "count": 1013,
   "cards": [
     {
       "handle": "acura-adx-2025-2027-screen",
@@ -25983,6 +25983,1356 @@
         "s"
       ],
       "trim": "EX3"
+    },
+    {
+      "handle": "geely-global-pro-2020-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Global Pro",
+      "modelId": "geely-global-pro-2020-screen",
+      "years": [
+        [
+          2020,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "geely-globel-x-2022-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Globel-X",
+      "modelId": "geely-globel-x-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "geely-happiness-no-2025-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Happiness-No",
+      "modelId": "geely-happiness-no-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "geely-icon-2021-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Icon",
+      "modelId": "geely-icon-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "geely-jiaji-vf11-2025-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Jiaji",
+      "modelId": "geely-jiaji-vf11-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "VF11"
+    },
+    {
+      "handle": "geely-jiaji-2019-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Jiaji",
+      "modelId": "geely-jiaji-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "geely-monjaro-xingyue-l-2026-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Monjaro",
+      "modelId": "geely-monjaro-xingyue-l-2026-screen",
+      "years": [
+        [
+          2026,
+          2026
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Xingyue L"
+    },
+    {
+      "handle": "geely-monjaro-2021-2023-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Monjaro",
+      "modelId": "geely-monjaro-2021-2023-screen",
+      "years": [
+        [
+          2021,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "geely-monjaro-2021-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Monjaro",
+      "modelId": "geely-monjaro-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "geely-okavango-l-2024-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Okavango",
+      "modelId": "geely-okavango-l-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "L"
+    },
+    {
+      "handle": "geely-okavango-pro-2024-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Okavango",
+      "modelId": "geely-okavango-pro-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "PRO"
+    },
+    {
+      "handle": "geely-okavango-l-2023-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Okavango",
+      "modelId": "geely-okavango-l-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "L"
+    },
+    {
+      "handle": "geely-panda-mini-2023-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Panda",
+      "modelId": "geely-panda-mini-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Mini"
+    },
+    {
+      "handle": "geely-preface-2026-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Preface",
+      "modelId": "geely-preface-2026-screen",
+      "years": [
+        [
+          2026,
+          2026
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "geely-preface-2025-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Preface",
+      "modelId": "geely-preface-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "geely-preface-l-2024-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Preface",
+      "modelId": "geely-preface-l-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "L"
+    },
+    {
+      "handle": "geely-preface-2021-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Preface",
+      "modelId": "geely-preface-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "geely-remote-super-van-2025-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Remote Super Van",
+      "modelId": "geely-remote-super-van-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "geely-starray-2022-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Starray",
+      "modelId": "geely-starray-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "geely-tugella-2020-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Tugella",
+      "modelId": "geely-tugella-2020-screen",
+      "years": [
+        [
+          2020,
+          2020
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "geely-tugella-2019-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Tugella",
+      "modelId": "geely-tugella-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "geely-tugella-xingyue-2019-screen",
+      "brand": "geely",
+      "brandName": "Geely",
+      "model": "Tugella",
+      "modelId": "geely-tugella-xingyue-2019-screen",
+      "years": [
+        [
+          2019,
+          2019
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "XingYue"
+    },
+    {
+      "handle": "byd-atto-3-2026-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Atto",
+      "modelId": "byd-atto-3-2026-screen",
+      "years": [
+        [
+          2026,
+          2026
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "3"
+    },
+    {
+      "handle": "byd-atto-2-yuan-up-ev-2025-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Atto",
+      "modelId": "byd-atto-2-yuan-up-ev-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "2 Yuan UP EV"
+    },
+    {
+      "handle": "byd-atto-3-yuan-plus-ev-2025-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Atto",
+      "modelId": "byd-atto-3-yuan-plus-ev-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "3 Yuan Plus EV"
+    },
+    {
+      "handle": "byd-atto-8-tang-l-sealion-8-2025-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Atto",
+      "modelId": "byd-atto-8-tang-l-sealion-8-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "8 Tang L Sealion 8"
+    },
+    {
+      "handle": "byd-atto-2-yuan-up-ev-2024-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Atto",
+      "modelId": "byd-atto-2-yuan-up-ev-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "2 Yuan UP EV"
+    },
+    {
+      "handle": "byd-atto-3-yuan-plus-ev-2024-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Atto",
+      "modelId": "byd-atto-3-yuan-plus-ev-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "3 Yuan Plus EV"
+    },
+    {
+      "handle": "byd-atto-3-2022-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Atto",
+      "modelId": "byd-atto-3-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "3"
+    },
+    {
+      "handle": "byd-datang-2026-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Datang",
+      "modelId": "byd-datang-2026-screen",
+      "years": [
+        [
+          2026,
+          2026
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "byd-dolphin-2021-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Dolphin",
+      "modelId": "byd-dolphin-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "byd-e2-2021-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "E2",
+      "modelId": "byd-e2-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "byd-e9-2022-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "E9",
+      "modelId": "byd-e9-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "byd-han-2026-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Han",
+      "modelId": "byd-han-2026-screen",
+      "years": [
+        [
+          2026,
+          2026
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "byd-han-2020-2022-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Han",
+      "modelId": "byd-han-2020-2022-screen",
+      "years": [
+        [
+          2020,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "byd-m6-2024-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "M6",
+      "modelId": "byd-m6-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "byd-qin-plus-2021-2023-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Qin",
+      "modelId": "byd-qin-plus-2021-2023-screen",
+      "years": [
+        [
+          2021,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Plus"
+    },
+    {
+      "handle": "byd-qin-new-energy-2022-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Qin",
+      "modelId": "byd-qin-new-energy-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "New Energy"
+    },
+    {
+      "handle": "byd-qin-plus-2022-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Qin",
+      "modelId": "byd-qin-plus-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "PLUS"
+    },
+    {
+      "handle": "byd-seagull-dolphin-mini-2025-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Seagull",
+      "modelId": "byd-seagull-dolphin-mini-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Dolphin Mini"
+    },
+    {
+      "handle": "byd-seagull-dolphin-mini-2023-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Seagull",
+      "modelId": "byd-seagull-dolphin-mini-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Dolphin Mini"
+    },
+    {
+      "handle": "byd-seal-07-2024-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Seal",
+      "modelId": "byd-seal-07-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "07"
+    },
+    {
+      "handle": "byd-seal-dm-i-2023-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Seal",
+      "modelId": "byd-seal-dm-i-2023-screen",
+      "years": [
+        [
+          2023,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "DM i"
+    },
+    {
+      "handle": "byd-seal-2022-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Seal",
+      "modelId": "byd-seal-2022-screen",
+      "years": [
+        [
+          2022,
+          2022
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "byd-seal-06-china-ev-2025-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Seal 06",
+      "modelId": "byd-seal-06-china-ev-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "China EV"
+    },
+    {
+      "handle": "byd-seal-06-gt-2025-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Seal 06",
+      "modelId": "byd-seal-06-gt-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "GT"
+    },
+    {
+      "handle": "byd-seal-06-touring-2025-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Seal 06",
+      "modelId": "byd-seal-06-touring-2025-screen",
+      "years": [
+        [
+          2025,
+          2025
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Touring"
+    },
+    {
+      "handle": "byd-seal-06-china-dm-i-2024-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Seal 06",
+      "modelId": "byd-seal-06-china-dm-i-2024-screen",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "China DM i"
+    },
+    {
+      "handle": "byd-seal-06-song-plus-2021-screen",
+      "brand": "byd",
+      "brandName": "BYD",
+      "model": "Seal 06",
+      "modelId": "byd-seal-06-song-plus-2021-screen",
+      "years": [
+        [
+          2021,
+          2021
+        ]
+      ],
+      "image": "",
+      "interior": "",
+      "parts": [
+        {
+          "ar": "الشاشة",
+          "en": "Screen"
+        }
+      ],
+      "photo": "",
+      "photoKind": "none",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ],
+      "trim": "Song Plus"
     }
   ]
 }

@@ -2234,6 +2234,36 @@
    "gauges"
   ]
  },
+ "byd-atto-2-yuan-up-ev-2024": {
+  "file": "byd-atto-2-yuan-up-ev-2024.png",
+  "parts": []
+ },
+ "byd-atto-2-yuan-up-ev-2024-screen": {
+  "file": "byd-atto-2-yuan-up-ev-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "byd-atto-2-yuan-up-ev-2025": {
+  "file": "byd-atto-2-yuan-up-ev-2025.png",
+  "parts": []
+ },
+ "byd-atto-2-yuan-up-ev-2025-screen": {
+  "file": "byd-atto-2-yuan-up-ev-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "byd-atto-3-2022": {
+  "file": "byd-atto-3-2022.png",
+  "parts": []
+ },
+ "byd-atto-3-2022-screen": {
+  "file": "byd-atto-3-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "byd-atto-3-2023-2025": {
   "file": "byd-atto-3-2023-2025.png",
   "parts": [
@@ -2242,8 +2272,58 @@
    "gauges"
   ]
  },
+ "byd-atto-3-2026": {
+  "file": "byd-atto-3-2026.png",
+  "parts": []
+ },
+ "byd-atto-3-2026-screen": {
+  "file": "byd-atto-3-2026-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "byd-atto-3-yuan-plus-ev-2024": {
+  "file": "byd-atto-3-yuan-plus-ev-2024.png",
+  "parts": []
+ },
+ "byd-atto-3-yuan-plus-ev-2024-screen": {
+  "file": "byd-atto-3-yuan-plus-ev-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "byd-atto-3-yuan-plus-ev-2025": {
+  "file": "byd-atto-3-yuan-plus-ev-2025.png",
+  "parts": []
+ },
+ "byd-atto-3-yuan-plus-ev-2025-screen": {
+  "file": "byd-atto-3-yuan-plus-ev-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "byd-atto-8-2025": {
   "file": "byd-atto-8-2025.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "byd-atto-8-tang-l-sealion-8-2025": {
+  "file": "byd-atto-8-tang-l-sealion-8-2025.png",
+  "parts": []
+ },
+ "byd-atto-8-tang-l-sealion-8-2025-screen": {
+  "file": "byd-atto-8-tang-l-sealion-8-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "byd-datang-2026": {
+  "file": "byd-datang-2026.png",
+  "parts": []
+ },
+ "byd-datang-2026-screen": {
+  "file": "byd-datang-2026-screen.png",
   "parts": [
    "screen"
   ]
@@ -2253,6 +2333,16 @@
   "parts": [
    "screen",
    "gauges"
+  ]
+ },
+ "byd-dolphin-2021": {
+  "file": "byd-dolphin-2021.png",
+  "parts": []
+ },
+ "byd-dolphin-2021-screen": {
+  "file": "byd-dolphin-2021-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "byd-dolphin-2025": {
@@ -2271,8 +2361,28 @@
    "gauges"
   ]
  },
+ "byd-e2-2021": {
+  "file": "byd-e2-2021.png",
+  "parts": []
+ },
+ "byd-e2-2021-screen": {
+  "file": "byd-e2-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "byd-e2-2023": {
   "file": "byd-e2-2023.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "byd-e9-2022": {
+  "file": "byd-e9-2022.png",
+  "parts": []
+ },
+ "byd-e9-2022-screen": {
+  "file": "byd-e9-2022-screen.png",
   "parts": [
    "screen"
   ]
@@ -2284,6 +2394,10 @@
    "gauges"
   ]
  },
+ "byd-f3-2021": {
+  "file": "byd-f3-2021.png",
+  "parts": []
+ },
  "byd-frigate-07-2023": {
   "file": "byd-frigate-07-2023.png",
   "parts": [
@@ -2291,6 +2405,26 @@
    "gauges",
    "gauges",
    "gauges"
+  ]
+ },
+ "byd-han-2020-2022-screen": {
+  "file": "byd-han-2020-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "byd-han-2020-2025": {
+  "file": "byd-han-2020-2025.png",
+  "parts": []
+ },
+ "byd-han-2026": {
+  "file": "byd-han-2026.png",
+  "parts": []
+ },
+ "byd-han-2026-screen": {
+  "file": "byd-han-2026-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "byd-han-l-interior-protection-kit-2025": {
@@ -2307,6 +2441,16 @@
    "screen",
    "gauges",
    "gauges"
+  ]
+ },
+ "byd-m6-2024": {
+  "file": "byd-m6-2024.png",
+  "parts": []
+ },
+ "byd-m6-2024-screen": {
+  "file": "byd-m6-2024-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "byd-m9-2025": {
@@ -2334,6 +2478,36 @@
    "screen"
   ]
  },
+ "byd-qin-new-energy-2022": {
+  "file": "byd-qin-new-energy-2022.png",
+  "parts": []
+ },
+ "byd-qin-new-energy-2022-screen": {
+  "file": "byd-qin-new-energy-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "byd-qin-plus-2021-2023": {
+  "file": "byd-qin-plus-2021-2023.png",
+  "parts": []
+ },
+ "byd-qin-plus-2021-2023-screen": {
+  "file": "byd-qin-plus-2021-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "byd-qin-plus-2022": {
+  "file": "byd-qin-plus-2022.png",
+  "parts": []
+ },
+ "byd-qin-plus-2022-screen": {
+  "file": "byd-qin-plus-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "byd-qin-plus-2023-2025": {
   "file": "byd-qin-plus-2023-2025.png",
   "parts": [
@@ -2357,6 +2531,30 @@
    "gauges"
   ]
  },
+ "byd-seagull-2023-2026": {
+  "file": "byd-seagull-2023-2026.png",
+  "parts": []
+ },
+ "byd-seagull-dolphin-mini-2023": {
+  "file": "byd-seagull-dolphin-mini-2023.png",
+  "parts": []
+ },
+ "byd-seagull-dolphin-mini-2023-screen": {
+  "file": "byd-seagull-dolphin-mini-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "byd-seagull-dolphin-mini-2025": {
+  "file": "byd-seagull-dolphin-mini-2025.png",
+  "parts": []
+ },
+ "byd-seagull-dolphin-mini-2025-screen": {
+  "file": "byd-seagull-dolphin-mini-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "byd-seal-05-2025": {
   "file": "byd-seal-05-2025.png",
   "parts": [
@@ -2365,8 +2563,38 @@
    "gauges"
   ]
  },
+ "byd-seal-06-china-dm-i-2024": {
+  "file": "byd-seal-06-china-dm-i-2024.png",
+  "parts": []
+ },
+ "byd-seal-06-china-dm-i-2024-screen": {
+  "file": "byd-seal-06-china-dm-i-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "byd-seal-06-china-ev-2025": {
+  "file": "byd-seal-06-china-ev-2025.png",
+  "parts": []
+ },
+ "byd-seal-06-china-ev-2025-screen": {
+  "file": "byd-seal-06-china-ev-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "byd-seal-06-dm-i-2024": {
   "file": "byd-seal-06-dm-i-2024.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "byd-seal-06-gt-2025": {
+  "file": "byd-seal-06-gt-2025.png",
+  "parts": []
+ },
+ "byd-seal-06-gt-2025-screen": {
+  "file": "byd-seal-06-gt-2025-screen.png",
   "parts": [
    "screen"
   ]
@@ -2378,8 +2606,52 @@
    "gauges"
   ]
  },
+ "byd-seal-06-sealion-2027": {
+  "file": "byd-seal-06-sealion-2027.png",
+  "parts": []
+ },
+ "byd-seal-06-song-plus-2021": {
+  "file": "byd-seal-06-song-plus-2021.png",
+  "parts": []
+ },
+ "byd-seal-06-song-plus-2021-screen": {
+  "file": "byd-seal-06-song-plus-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "byd-seal-06-touring-2025": {
+  "file": "byd-seal-06-touring-2025.png",
+  "parts": []
+ },
+ "byd-seal-06-touring-2025-screen": {
+  "file": "byd-seal-06-touring-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "byd-seal-07-2024": {
+  "file": "byd-seal-07-2024.png",
+  "parts": []
+ },
+ "byd-seal-07-2024-screen": {
+  "file": "byd-seal-07-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "byd-seal-07-2026-2027": {
   "file": "byd-seal-07-2026-2027.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "byd-seal-2022": {
+  "file": "byd-seal-2022.png",
+  "parts": []
+ },
+ "byd-seal-2022-screen": {
+  "file": "byd-seal-2022-screen.png",
   "parts": [
    "screen"
   ]
@@ -2390,6 +2662,16 @@
    "screen",
    "gauges",
    "gauges"
+  ]
+ },
+ "byd-seal-dm-i-2023": {
+  "file": "byd-seal-dm-i-2023.png",
+  "parts": []
+ },
+ "byd-seal-dm-i-2023-screen": {
+  "file": "byd-seal-dm-i-2023-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "byd-seal-ev-2025": {
@@ -3930,8 +4212,102 @@
   "file": "geely-global-pro-2020.png",
   "parts": []
  },
+ "geely-global-pro-2020-screen": {
+  "file": "geely-global-pro-2020-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-globel-l-2022": {
+  "file": "geely-globel-l-2022.png",
+  "parts": []
+ },
+ "geely-globel-x-2022": {
+  "file": "geely-globel-x-2022.png",
+  "parts": []
+ },
+ "geely-globel-x-2022-screen": {
+  "file": "geely-globel-x-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-haoyue-2021-2022": {
+  "file": "geely-haoyue-2021-2022.png",
+  "parts": []
+ },
+ "geely-happiness-no-2025": {
+  "file": "geely-happiness-no-2025.png",
+  "parts": []
+ },
+ "geely-happiness-no-2025-screen": {
+  "file": "geely-happiness-no-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-icon-2021": {
+  "file": "geely-icon-2021.png",
+  "parts": []
+ },
+ "geely-icon-2021-screen": {
+  "file": "geely-icon-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-jiaji-2019": {
+  "file": "geely-jiaji-2019.png",
+  "parts": []
+ },
+ "geely-jiaji-2019-screen": {
+  "file": "geely-jiaji-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-jiaji-vf11-2025": {
+  "file": "geely-jiaji-vf11-2025.png",
+  "parts": []
+ },
+ "geely-jiaji-vf11-2025-screen": {
+  "file": "geely-jiaji-vf11-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-monjaro-2021": {
+  "file": "geely-monjaro-2021.png",
+  "parts": []
+ },
+ "geely-monjaro-2021-2023": {
+  "file": "geely-monjaro-2021-2023.png",
+  "parts": []
+ },
+ "geely-monjaro-2021-2023-screen": {
+  "file": "geely-monjaro-2021-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-monjaro-2021-screen": {
+  "file": "geely-monjaro-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "geely-monjaro-2022-2027": {
   "file": "geely-monjaro-2022-2027.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-monjaro-xingyue-l-2026": {
+  "file": "geely-monjaro-xingyue-l-2026.png",
+  "parts": []
+ },
+ "geely-monjaro-xingyue-l-2026-screen": {
+  "file": "geely-monjaro-xingyue-l-2026-screen.png",
   "parts": [
    "screen"
   ]
@@ -3951,11 +4327,133 @@
    "gauges"
   ]
  },
+ "geely-okavango-l-2023": {
+  "file": "geely-okavango-l-2023.png",
+  "parts": []
+ },
+ "geely-okavango-l-2023-screen": {
+  "file": "geely-okavango-l-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-okavango-l-2024": {
+  "file": "geely-okavango-l-2024.png",
+  "parts": []
+ },
+ "geely-okavango-l-2024-screen": {
+  "file": "geely-okavango-l-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-okavango-pro-2024": {
+  "file": "geely-okavango-pro-2024.png",
+  "parts": []
+ },
+ "geely-okavango-pro-2024-screen": {
+  "file": "geely-okavango-pro-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-panda-mini-2023-screen": {
+  "file": "geely-panda-mini-2023-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-preface-2021": {
+  "file": "geely-preface-2021.png",
+  "parts": []
+ },
+ "geely-preface-2021-screen": {
+  "file": "geely-preface-2021-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-preface-2025": {
+  "file": "geely-preface-2025.png",
+  "parts": []
+ },
+ "geely-preface-2025-screen": {
+  "file": "geely-preface-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-preface-2026": {
+  "file": "geely-preface-2026.png",
+  "parts": []
+ },
+ "geely-preface-2026-screen": {
+  "file": "geely-preface-2026-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-preface-l-2024": {
+  "file": "geely-preface-l-2024.png",
+  "parts": []
+ },
+ "geely-preface-l-2024-screen": {
+  "file": "geely-preface-l-2024-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-remote-super-van-2025-screen": {
+  "file": "geely-remote-super-van-2025-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-starray-2022": {
+  "file": "geely-starray-2022.png",
+  "parts": []
+ },
+ "geely-starray-2022-screen": {
+  "file": "geely-starray-2022-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
  "geely-starray-interior-protection-kit-2023-2025": {
   "file": "geely-starray-interior-protection-kit-2023-2025.png",
   "parts": [
    "screen",
    "gauges"
+  ]
+ },
+ "geely-tugella-2019": {
+  "file": "geely-tugella-2019.png",
+  "parts": []
+ },
+ "geely-tugella-2019-screen": {
+  "file": "geely-tugella-2019-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-tugella-2020": {
+  "file": "geely-tugella-2020.png",
+  "parts": []
+ },
+ "geely-tugella-2020-screen": {
+  "file": "geely-tugella-2020-screen.png",
+  "parts": [
+   "screen"
+  ]
+ },
+ "geely-tugella-xingyue-2019": {
+  "file": "geely-tugella-xingyue-2019.png",
+  "parts": []
+ },
+ "geely-tugella-xingyue-2019-screen": {
+  "file": "geely-tugella-xingyue-2019-screen.png",
+  "parts": [
+   "screen"
   ]
  },
  "great-wall-poer-2022": {
