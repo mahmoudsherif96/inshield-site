@@ -8181,9 +8181,14 @@ async function serveRoute(env, request, url, memo) {
     html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app">' + block + '</section>');
   }
   const canonical = url.origin + path;
+  /* صفحة /models بتتبني من الكتالوج: أي نشر لازم يبان فورًا، فمافيش كاش
+     على الحافة ولا في المتصفح. (٢ يناير) */
+  const pageCache = path === '/models'
+    ? 'no-store'
+    : 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400';
   return new Response(injectHead(html, head, canonical, !!head.noindex), {
     status: 200,
-    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400' }
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': pageCache }
   });
 }
 
