@@ -124,12 +124,14 @@ function grid(list) {
    ثانية قبل ما الجافاسكريبت يبني الشبكة الكاملة. (٢ يناير) */
 function photoCard(b, m) {
   const yrs = yearsText(m);
-  const img = String(m.interior || '').trim();
+  const imgRaw = String(m.interior || '').trim();
+  /* نفس تحويل الـWebP في كروت /models، والرجوع للـjpg في data-jpg. */
+  const img = imgRaw.replace(/(\/assets\/img\/interiors\/[^?]+)\.jpe?g(\?|$)/i, '$1.webp$2');
   const ar = nameAr(b, m), en = nameEn(b, m);
   const alt = (ar + ' ' + en + ' — صالون').replace(/\s+/g, ' ').trim();
   return '<div class="model-card">' +
     '<a class="mc-hit" href="' + esc(pathFor(b.id, m.id)) + '" aria-label="' + esc(ar + ' ' + en) + '"></a>' +
-    (img ? '<span class="mc-photo"><img width="558" height="370" loading="eager" decoding="async" src="' + esc(img) + '" alt="' + esc(alt) + '"></span>' : '') +
+    (img ? '<span class="mc-photo"><img width="558" height="370" loading="eager" decoding="async" src="' + esc(img) + '" data-jpg="' + esc(imgRaw) + '" alt="' + esc(alt) + '"></span>' : '') +
     '<span class="mc-body"><span class="mc-type">' +
       '<span class="mt-name"><span class="nm-ar">' + esc(ar) + '</span>' +
         '<span class="nm-lat" dir="ltr">' + esc(en) + '</span></span>' +
@@ -263,8 +265,12 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs) {
     '</div></figure>';
   /* صورة الصالون بتتحط تحت الرسم كمان — الرسم لوحده مكانش بيسيب مكان
      لصورة الكابينة، وصفحات كتير بقت من غير «الداخلية» (٢ يناير). */
+  /* صورة الصالون بقت WebP (نفس المقاس، ٤٠٪ أخف). الـjpg الأصلي بيتحفظ في
+     data-jpg، ومعالج الأخطاء بيرجع له لو الـwebp ما نزلش — مفيش صورة مكسورة.
+     (٢ يناير) */
+  const photoWebp = String(photo || '').replace(/(\/assets\/img\/interiors\/[^?]+)\.jpe?g(\?|$)/i, '$1.webp$2');
   const photoFig = photo
-    ? '<figure class="ap-photo ap-photo-under"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async">'
+    ? '<figure class="ap-photo ap-photo-under"><img src="' + esc(photoWebp) + '" data-jpg="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async">'
       + '<figcaption data-i18n="kit.interior" style="font-size:13px;color:#cfdcd4;margin-top:6px">الداخلية</figcaption></figure>'
     : '';
   const art = card

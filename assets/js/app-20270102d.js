@@ -3429,7 +3429,16 @@
       var img = ev.target;
       if (!img || img.tagName !== 'IMG' || img.__fbTried) return;
       var card = img.closest ? img.closest('.model-card') : null;
-      if (!card) return;
+      /* صور صفحات الموديل: لو الـWebP ما نزلش، نرجع للـJPEG الأصلي مرة واحدة. */
+      if (!card) {
+        var jpg = img.getAttribute('data-jpg');
+        if (jpg) {
+          img.__fbTried = 1;
+          img.removeAttribute('data-jpg');
+          img.src = jpg;
+        }
+        return;
+      }
       img.__fbTried = 1;
       var h = card.getAttribute('data-h') || '';
       /* المعالج التاني (اللي بيقرا data-full) بيخفي الصورة ويضيف is-nocard
