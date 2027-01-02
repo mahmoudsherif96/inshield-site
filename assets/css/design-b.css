@@ -1592,3 +1592,13 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
     display:-webkit-box !important;-webkit-box-orient:vertical !important;-webkit-line-clamp:2 !important;
     overflow:hidden !important;max-height:2.4em !important;white-space:normal !important}
 }
+
+/* ٢ يناير (تالت): أسماء الموديلات الطويلة على الموبايل كانت بتتقص
+   (GLC-Class Electric · Teramont / Atlas · Highlander · AMG GT). الاسم بيلف
+   ويكسر الكلمة الطويلة بدل ما يتقص. */
+@media (max-width:760px){
+  .mc-nm,.mc-nm .nm-ar,.mc-nm .nm-en,.mc-body{white-space:normal !important;
+    overflow-wrap:anywhere !important;word-break:break-word !important;
+    max-height:none !important;height:auto !important;overflow:visible !important;
+    -webkit-line-clamp:unset !important}
+}
