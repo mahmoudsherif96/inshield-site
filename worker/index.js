@@ -7485,12 +7485,56 @@ const NOT_FOUND_BODY = '<div class="wrap page nf-page" style="padding:56px 0 72p
   + '<a class="btn" href="tel:+201147020100">اتصال</a>'
   + '</div></div>';
 
+/* صفحة فهرس الأدلة: /guides كانت بترجع 404 مع إن المقالات موجودة. */
+const GUIDES_INDEX = [
+  ['/guides/interior-protection', 'الكيت بيحمي إيه', 'الأجزاء اللي بيغطيها فيلم الحماية جوه العربية.'],
+  ['/guides/screens', 'الشاشات والعدادات', 'حماية شاشة اللمس والعدادات الرقمية والبيانو بلاك.'],
+  ['/guides/gauges-console', 'العدادات والكونسول', 'الكونسول الوسطى والعدادات: إيه اللي بيتغطى وإيه اللي لأ.'],
+  ['/guides/tpu-film', 'فيلم TPU', 'الفيلم اللي بنشتغل بيه، وليه مش بيسيب أثر.'],
+  ['/guides/which-kit-fits', 'كيت عربيتك', 'إزاي تعرف الكيت المناسب لعربيتك وسنتها.'],
+  ['/guides/pre-cut-vs-hand-cut-ppf', 'مقصوص ولا مقصوص بالإيد', 'الفرق بين الكيت المقصوص مسبقًا والقص اليدوي.'],
+  ['/guides/warranty-system', 'الضمان', 'إزاي تسجّل ضمانك وتتحقق منه.']
+];
+
+async function guidesIndexShell(env, request, url) {
+  try {
+    const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString(), { headers: request.headers }));
+    let html = await assetRes.text();
+    const before = html;
+    const body = '<div class="wrap page" style="padding:48px 0 72px">'
+      + '<h1 style="font-size:26px;margin:0 0 8px">أدلة الحماية</h1>'
+      + '<p class="muted" style="font-size:15px;line-height:1.8;margin:0 0 24px;max-width:640px">كل اللي بيتعلق بالكيت والفيلم والضمان، مشروح بالتفصيل.</p>'
+      + '<div style="display:grid;gap:12px;max-width:760px">'
+      + GUIDES_INDEX.map(function (g) {
+          return '<a class="btn" style="display:block;text-align:right;padding:16px 18px" href="' + g[0] + '">'
+            + '<strong style="display:block;margin-bottom:4px">' + g[1] + '</strong>'
+            + '<span class="muted" style="font-size:13px">' + g[2] + '</span></a>';
+        }).join('')
+      + '</div></div>';
+    html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
+    html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
+    html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + body + '</section>');
+    if (html === before) return new Response(null, { status: 302, headers: { location: '/', 'cache-control': 'no-store' } });
+    html = html.replace('<html', '<html data-static-page="1"');
+    html = shellLang(html, wantsEn(request));
+    const out = injectHead(html, {
+      title: wantsEn(request) ? 'Protection guides - InShield' : 'أدلة الحماية — إن شيلد InShield',
+      desc: wantsEn(request) ? 'Guides on interior protection kits, TPU film and warranty.' : 'أدلة عن كيتات الحماية الداخلية وفيلم TPU والضمان.',
+      canonical: url.origin + '/guides'
+    }, url.origin + '/guides', false);
+    return new Response(out, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, no-store' } });
+  } catch (e) {
+    return new Response(null, { status: 302, headers: { location: '/', 'cache-control': 'no-store' } });
+  }
+}
+
 async function notFoundShell(env, request, url) {
   try {
     const assetRes = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url).toString(), { headers: request.headers }));
     let html = await assetRes.text();
     const before = html;
     html = html.replace('<section id="view-home">', '<section id="view-home" hidden>');
+    html = html.replace(/<h1(\s[^>]*data-i18n-html="hero\.h1"[^>]*)>([\s\S]*?)<\/h1>/, '<div$1>$2</div>');
     html = html.replace('<section id="view-app" hidden></section>', '<section id="view-app" class="guide-page">' + NOT_FOUND_BODY + '</section>');
     if (html === before) return new Response(notFoundPage(), { status: 404, headers: NOT_FOUND_HEADERS });
     html = html.replace('<html', '<html data-static-page="1"');
@@ -8412,6 +8456,9 @@ async function handleRequest(request, env, ctx) {
     try { flushUsage(env, ctx); } catch (e) { /* never break a page */ }
     /* ذاكرة الطلب الواحد: نفس المستند بيتقرا مرة واحدة مهما اتطلب كام مرة. */
     const memo = {};
+    /* مسارات قديمة أو قصيرة: /cars هي نفس صفحة الموديلات، و/guides فهرس الأدلة. */
+    if (path === '/cars' || path === '/cars/') return new Response(null, { status: 301, headers: { location: '/models', 'cache-control': 'no-store' } });
+    if (path === '/guides' || path === '/guides/') return guidesIndexShell(env, request, url);
     /* وضع الصيانة: الزوار بيشوفوا رسالة، واللوحة والـAPI والأصول شغالين عادي
        عشان صاحب الموقع يقدر يطفي الوضع من جوه. */
     if (!/^\/(admin|api|assets|admin-[A-Za-z0-9-]+\.js|track\.js|book\.js|screens\.js|robots\.txt|sitemap\.xml|favicon)/.test(path)) {
