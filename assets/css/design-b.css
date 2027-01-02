@@ -1644,7 +1644,13 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
 .scr-pick .sel-pop .sel-list li.is-on{background:rgba(47,180,90,.18) !important;font-weight:800 !important}
 .scr-pick .sel-pop .sel-list li.is-empty{grid-column:1/-1 !important;background:transparent !important;
   color:rgba(13,26,19,.55) !important;cursor:default !important}
+/* على الموبايل البانل شيت من تحت: ما بيتقصّش ولا بيطلع بره الشاشة */
+@media (max-width:760px){
+  .scr-pick .sel-pop.is-brand{position:fixed !important;left:10px !important;right:10px !important;
+    top:auto !important;bottom:10px !important;width:auto !important;max-height:65vh !important}
+  .scr-pick .bp-btn{font-size:11px !important;padding:9px 8px !important;
+    white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}
+}
 @media (max-width:430px){
-  .scr-pick .sel-pop.is-brand{width:calc(100vw - 24px) !important;inset-inline-start:0 !important}
   .scr-pick .sel-pop .sel-list{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
 }
