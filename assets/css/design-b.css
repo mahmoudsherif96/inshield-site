@@ -1744,3 +1744,25 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
 @media (max-width:899px){
   .ko label.ko-chip{flex:1 1 100% !important;min-height:56px !important;font-size:16px !important}
 }
+
+/* ============================================================
+   PASS 39 — أزرار إتمام الطلب على صفحات القطع/الموديلات (طلب محمود، ٢ يناير):
+   «كان شكلها أحسن وهي أزرار جوه بلاطات شفافة». كل زر بقى جوه بلاطة شفافة
+   بحدود خفيفة، كبير وواضح، وعلى الموبايل بعرض السطر.
+   ============================================================ */
+.scr-order .scr-modes{display:flex !important;flex-wrap:wrap !important;gap:10px !important;align-items:stretch !important}
+.scr-order .scr-mode{min-height:54px !important;padding:14px 20px !important;font-size:15px !important;
+  font-weight:600 !important;border-radius:14px !important;
+  background:rgba(255,255,255,.06) !important;border:1px solid rgba(255,255,255,.18) !important;
+  color:#eef7f1 !important;box-shadow:none !important;flex:0 1 auto !important}
+.scr-order .scr-mode.on,.scr-order .scr-mode[aria-pressed="true"]{
+  background:rgba(47,180,90,.18) !important;border-color:#2fb45a !important;color:#fff !important}
+.scr-order .scr-order-p{font-size:13px !important;color:rgba(207,220,212,.75) !important;margin:10px 0 0 !important}
+#scrParts .scr-modes{display:flex !important;flex-wrap:wrap !important;gap:10px !important}
+#scrParts .scr-mode{min-height:54px !important;padding:14px 20px !important;font-size:15px !important;
+  font-weight:600 !important;border-radius:14px !important;
+  background:rgba(255,255,255,.06) !important;border:1px solid rgba(255,255,255,.18) !important;color:#eef7f1 !important}
+#scrParts .scr-mode.on{background:rgba(47,180,90,.18) !important;border-color:#2fb45a !important;color:#fff !important}
+@media (max-width:899px){
+  .scr-order .scr-mode,#scrParts .scr-mode{flex:1 1 100% !important;min-height:58px !important;font-size:16px !important}
+}

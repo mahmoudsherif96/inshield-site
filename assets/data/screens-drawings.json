@@ -539,13 +539,6 @@
       "gauges"
     ]
   },
-  "baic-beijing-bj40-2024": {
-    "file": "baic-beijing-bj40-2024.png",
-    "parts": [
-      "screen",
-      "gauges"
-    ]
-  },
   "baic-beijing-bj60-2022-2027": {
     "file": "baic-beijing-bj60-2022-2027.png",
     "parts": [
@@ -4739,7 +4732,7 @@
       "door trim"
     ]
   },
-  "jac-j7-2023-2024": {
+  "jac-j7-2023-2024-interior-protection-kit-pre-cut-film": {
     "file": "jac-j7-2023-2024.png",
     "parts": [
       "screen",
@@ -4758,6 +4751,41 @@
       "center console",
       "door trim",
       "door trim"
+    ]
+  },
+  "chevrolet-camaro-interior-protection-kit-2023-2024": {
+    "file": "chevrolet-camaro-2023-2024.png",
+    "parts": [
+      "screen",
+      "center console"
+    ]
+  },
+  "bugatti-chiron-interior-protection-kit-2020-2024": {
+    "file": "bugatti-chiron-2020-2024.png",
+    "parts": [
+      "door trim"
+    ]
+  },
+  "subaru-impreza-protection-kit-2020-2023": {
+    "file": "subaru-impreza-2020-2023.png",
+    "parts": [
+      "data screen",
+      "screen",
+      "gauges",
+      "dashboard trim",
+      "door trim",
+      "center console"
+    ]
+  },
+  "roewe-d5x-2024": {
+    "file": "roewe-d5x-2024.png",
+    "parts": [
+      "screen",
+      "ac control",
+      "dashboard trim",
+      "steering wheel button",
+      "door trim",
+      "center console"
     ]
   },
   "land-rover-range-rover-sport-2018-2022": {

@@ -13937,27 +13937,6 @@
       ]
     },
     {
-      "handle": "beijing-212-2024-interior-protection-kit-copy-copy",
-      "brand": "baic",
-      "brandName": "BAIC",
-      "model": "Beijing BJ40",
-      "modelId": "baic-beijing-bj40-2024",
-      "years": [
-        [
-          2024,
-          2024
-        ]
-      ],
-      "image": "",
-      "photo": "assets/img/interiors/baic-beijing-bj40-2024.jpg",
-      "photoKind": "interior",
-      "piecesN": 2,
-      "cats": [
-        "s+g",
-        "p"
-      ]
-    },
-    {
       "handle": "beijing-212-2024-interior-protection-kit-copy",
       "brand": "baic",
       "brandName": "BAIC",
@@ -17926,6 +17905,137 @@
         "door trim"
       ],
       "photo": "assets/img/interiors/soueast-s09-2025-2027.jpg?v=3",
+      "photoKind": "interior",
+      "piecesN": 7,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "jac-j7-2023-2024-interior-protection-kit-pre-cut-film",
+      "brand": "jac",
+      "brandName": "JAC",
+      "model": "J7",
+      "modelId": "jac-j7-2023-2024-interior-protection-kit-pre-cut-film",
+      "years": [],
+      "image": "",
+      "interior": "assets/img/interiors/jac-j7-2023-2024-pre-cut-film.jpg",
+      "parts": [
+        "screen",
+        "gauges",
+        "steering wheel button",
+        "dashboard trim",
+        "center console",
+        "door trim"
+      ],
+      "photo": "assets/img/interiors/jac-j7-2023-2024-pre-cut-film.jpg",
+      "photoKind": "interior",
+      "piecesN": 6,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "chevrolet-camaro-interior-protection-kit-2023-2024",
+      "brand": "chevrolet",
+      "brandName": "Chevrolet",
+      "model": "Camaro",
+      "modelId": "chevrolet-camaro-interior-protection-kit-2023-2024",
+      "years": [
+        [
+          2023,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "assets/img/interiors/chevrolet-camaro-interior-protection-kit-2023-2024.jpg?v=2",
+      "parts": [
+        "screen",
+        "center console"
+      ],
+      "photo": "assets/img/interiors/chevrolet-camaro-interior-protection-kit-2023-2024.jpg?v=2",
+      "photoKind": "interior",
+      "piecesN": 2,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "bugatti-chiron-interior-protection-kit-2020-2023",
+      "brand": "bugatti",
+      "brandName": "Bugatti",
+      "model": "Chiron",
+      "modelId": "bugatti-chiron-interior-protection-kit-2020-2024",
+      "years": [
+        [
+          2020,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "assets/img/interiors/bugatti-chiron-interior-protection-kit-2020-2024.jpg",
+      "parts": [
+        "door trim"
+      ],
+      "photo": "assets/img/interiors/bugatti-chiron-interior-protection-kit-2020-2024.jpg",
+      "photoKind": "interior",
+      "piecesN": 1,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "subaru-impreza-protection-kit-2020-2023",
+      "brand": "subaru",
+      "brandName": "Subaru",
+      "model": "Impreza",
+      "modelId": "subaru-impreza-protection-kit-2020-2023",
+      "years": [
+        [
+          2020,
+          2023
+        ]
+      ],
+      "image": "",
+      "interior": "assets/img/interiors/subaru-impreza-protection-kit-2020-2023.jpg?v=3",
+      "parts": [
+        "data screen",
+        "screen",
+        "gauges",
+        "dashboard trim",
+        "door trim",
+        "center console"
+      ],
+      "photo": "assets/img/interiors/subaru-impreza-protection-kit-2020-2023.jpg?v=3",
+      "photoKind": "interior",
+      "piecesN": 6,
+      "cats": [
+        "s"
+      ]
+    },
+    {
+      "handle": "mg-d5x-2024-interior-protection-kit-pre-cut-film",
+      "brand": "roewe",
+      "brandName": "Roewe",
+      "model": "D5X",
+      "modelId": "roewe-d5x-2024",
+      "years": [
+        [
+          2024,
+          2024
+        ]
+      ],
+      "image": "",
+      "interior": "assets/img/interiors/roewe-d5x-2024.jpg?v=3",
+      "parts": [
+        "screen",
+        "ac control",
+        "dashboard trim",
+        "steering wheel button",
+        "door trim",
+        "center console"
+      ],
+      "photo": "assets/img/interiors/roewe-d5x-2024.jpg?v=3",
       "photoKind": "interior",
       "piecesN": 7,
       "cats": [

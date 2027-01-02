@@ -2810,8 +2810,9 @@ function screenItemBody(card, en, draw, photoFor, draws) {
   const mparts = (dEntry && Array.isArray(dEntry.parts)) ? dEntry.parts : null;
   const hasG = mparts ? mparts.indexOf('gauges') >= 0
                       : (cats.indexOf('g') >= 0 || cats.indexOf('s+g') >= 0);
-  const pieceOpts = [{ id: 's', ar: 'الشاشة', en: 'Screen' }];
-  if (hasG) pieceOpts.push({ id: 'g', ar: 'العدادات', en: 'Gauges' });
+  /* قرار محمود (٢ يناير): اختيار واحد بس على كل صفحات القطع والموديلات —
+     «الطقم الكامل». الشاشة/العدادات مش اختيارات، القطع بتتعرض في الرسمة. */
+  const pieceOpts = [{ id: 'full', ar: 'الطقم الكامل', en: 'Full kit' }];
   h += '<div class="screens-pick" id="scrParts"><h2>' + (en ? 'Pieces' : 'القطع') + '</h2><div class="scr-modes">' +
     pieceOpts.map(function (p) {
       return '<button type="button" class="scr-mode scr-piece" data-piece="' + p.id + '" data-label="' + esc(en ? p.en : p.ar) + '">' + esc(en ? p.en : p.ar) + '</button>';
@@ -2826,16 +2827,19 @@ function screenItemBody(card, en, draw, photoFor, draws) {
     : { h: 'إتمام الطلب', p: 'اختار طريقة الاستلام، والاختيار بيدخل في رسالة واتساب.',
         branch: 'تركيب في الفرع', ship: 'شحن لجميع المحافظات', home: 'تركيب عند البيت', go: 'إتمام الطلب على واتساب' };
   h += '<div class="scr-order" id="scrOrder">' +
-    '<h2>' + M.h + '</h2><p>' + M.p + '</p>' +
+    '<h2>' + M.h + '</h2>' +
     '<div class="scr-modes" id="scrModes">' +
       '<button type="button" class="scr-mode" data-mode="branch" data-label="' + esc(M.branch) + '">' + esc(M.branch) + '</button>' +
       '<button type="button" class="scr-mode" data-mode="ship" data-label="' + esc(M.ship) + '">' + esc(M.ship) + '</button>' +
       '<button type="button" class="scr-mode" data-mode="home" data-label="' + esc(M.home) + '">' + esc(M.home) + '</button>' +
     '</div>' +
+    '<p class="scr-order-p">' + M.p + '</p>' +
     '<a class="scr-go" id="scrwa" data-base="' + esc(wa) + '" data-model="' + esc(brand + ' ' + card.model + (yrs ? ' ' + yrs : '')) + '" href="' + wa + '" target="_blank" rel="noopener">' + M.go + '</a>' +
     /* «احجز معاد» جانب زرار إتمام الطلب (طلب محمود، ١ يناير): بيروح /book
        ومعه اسم العربية عشان الحقل يتكتب لوحده. */
     '<a class="scr-book" href="/book?model=' + encodeURIComponent(brand + ' ' + card.model + (yrs ? ' ' + yrs : '')) + '">' + (en ? 'Book an appointment' : 'احجز معاد') + '</a>' +
+    /* سطر «الرسمة مش مقياس»: آخر حاجة تحت الأزرار بالحرف (طلب محمود، ٢ يناير). */
+    '<p class="ap-scale-note">' + (en ? 'This drawing is not to scale. Trims differ in the car\'s own materials, so message us for details.' : 'الرسمة دي مش مقياس. الفئات بتختلف في خامات العربية نفسها، فابعتلنا واعرف تفاصيل أكتر.') + '</p>' +
     '</div>';
   return h + '</article>';
 }
