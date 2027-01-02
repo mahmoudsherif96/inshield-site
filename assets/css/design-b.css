@@ -1905,3 +1905,24 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
     min-height:2.5em !important;word-break:break-word !important}
   #view-app .m-card{min-width:0 !important}
 }
+
+/* ===== pass 18 (٢ يناير): بطاقة الاختيار في /screens على الموبايل =====
+   ١) خانات الماركة/الموديل/الفئة/السنة كانت أربعة في سطر واحد بعرض ٥٥px،
+      فالكلام جواها بيتقص («المويل»). بقت شبكة ٢×٢ والخانة بتاخد نص العرض.
+   ٢) صف الماركات الأخير كان بينزل تحت الشريط الثابت (mobile-bar 61px).
+      ضيّقنا المسافات فوقه (بحث + شريط الحروف + الأقراص) عشان يطلع فوقه. */
+@media (max-width:640px){
+  #view-app .scr-pick{margin-top:10px !important;padding:14px !important}
+  #view-app .scr-pick .screens-search{padding:8px 12px !important;border-radius:14px !important}
+  #view-app .scr-pick .screens-search input{padding:4px 2px !important}
+  #view-app .scr-pick .screens-az .az{height:19px !important;font-size:.62rem !important;line-height:1 !important}
+  #view-app .scr-pick .sel-row{display:grid !important;grid-template-columns:1fr 1fr !important;gap:10px !important;align-items:end !important}
+  #view-app .scr-pick .sel-row > .sel-f{flex:none !important;width:100% !important;min-width:0 !important;grid-column:auto !important}
+  #view-app .scr-pick .sel-row > #selGo,
+  #view-app .scr-pick .sel-row > #rGo{grid-column:1 / -1 !important;width:100% !important}
+  #view-app .scr-pick .sel-row select,
+  #view-app .scr-pick .sel-row .sel-inp{width:100% !important;max-width:100% !important;font-size:13px !important;padding:9px 10px !important;text-overflow:ellipsis !important}
+  #view-app .scr-pick .scr-chips{gap:6px !important;margin-top:8px !important}
+  #view-app .scr-pick .scr-chip{padding:6px 11px !important;font-size:12.5px !important}
+  #view-app .scr-pick{padding-bottom:18px !important}
+}
