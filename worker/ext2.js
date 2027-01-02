@@ -1292,6 +1292,24 @@ export async function ext2Api(request, env, path, method, url, session) {
 
   if (p === 'notifs' && M === 'GET') {
     const d = await notifList(env);
+    /* إشعارات حجوزات اتمسحت من «الطلبات» بتتنضف هنا لوحدها: الجرس كان
+       بيفضل فيه إشعارات لحجوزات مش موجودة. بنمسح بس لما نقرا الطلبات
+       بنجاح — لو القراية وقعت منمسحش حاجة. */
+    try {
+      const store = kv(env);
+      let ordersDoc = null;
+      if (store) ordersDoc = await store.get(K_ORDERS, { type: 'json' });
+      if (ordersDoc && Array.isArray(ordersDoc.items)) {
+        const live = {};
+        ordersDoc.items.forEach(function (x) { live[String(x.id)] = 1; });
+        const before = (d.items || []).length;
+        d.items = (d.items || []).filter(function (n) {
+          if (!n || n.kind !== 'order') return true;
+          return live[String(n.ref || '')] === 1;
+        });
+        if (d.items.length !== before) { d.updatedAt = nowIso(); await writeJson(env, K_NOTIF, d); }
+      }
+    } catch (e) { /* الفلترة محاولة زيادة: الجرس بيعرض زي ما هو */ }
     return json({ ok: true, items: (d.items || []).slice(0, 100), unread: (d.items || []).filter(function (n) { return !n.read; }).length });
   }
   if (p === 'notifs/read' && M === 'POST') {
