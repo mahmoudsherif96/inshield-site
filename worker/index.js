@@ -2315,14 +2315,18 @@ const SCREENS_JS = String.raw`(function(){
     var full='width:100%;height:100%;object-fit:contain;display:block;background:#0b0b0b';
     var bd='position:absolute;left:6px;top:6px;background:rgba(6,33,15,.82);color:#8ef0b0;font-size:11px;padding:3px 8px;border-radius:999px';
     var ask='position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#8CC63E;color:#06140a;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap';
+    /* كارت الجريد (قرار محمود، ٢ يناير): الرسمة فوق وصورة الصالون تحتها،
+       زي صفحة العربية بالظبط. البادج بيفضل على الرسمة. */
+    var phrow='display:block;border-radius:10px;overflow:hidden;background:#0b0b0b;aspect-ratio:16/9;margin-top:6px';
     return '<a class="screens-card has-photo" href="/screens/'+encodeURIComponent(d.b)+'/'+encodeURIComponent(screenSlug(d.b, d.id))+'">'+
       '<span class="sc-img" style="'+box+'">'+
-        /* كارت الجريد = صورة الصالون بتاعة العربية. الرسمة مكانها صفحة الكارت
-           بس، ومش بنحطها بدل صورة ناقصة. */
-        (d.p?'<img class="sc-photo" style="'+ph+'" src="'+esc(webpOf(d.p))+'" data-fb="'+esc(d.p)+'" alt="" loading="lazy" decoding="async">':'<span class="sc-nophoto" style="display:grid;place-items:center;height:100%;color:#8fa39a;font-size:12px">'+esc(T.needPhoto)+'</span>')+
+        (d.img?'<img class="sc-draw" style="'+full+'" src="'+esc(d.img)+'" alt="" loading="lazy" decoding="async">':
+          (d.p?'<img class="sc-photo" style="'+ph+'" src="'+esc(webpOf(d.p))+'" data-fb="'+esc(d.p)+'" alt="" loading="lazy" decoding="async">':'<span class="sc-nophoto" style="display:grid;place-items:center;height:100%;color:#8fa39a;font-size:12px">'+esc(T.needPhoto)+'</span>'))+
         '<span class="sc-badge" style="'+bd+'">'+esc(label)+'</span>'+
-        (d.p?'':'<span class="sc-ask" style="'+ask+'">'+esc(T.ask)+'</span>')+
+        ((d.img&&d.p)?'':'')+
+        (d.p||d.img?'':'<span class="sc-ask" style="'+ask+'">'+esc(T.ask)+'</span>')+
       '</span>'+
+      (d.p?'<span class="sc-photo-row" style="'+phrow+'"><img class="sc-photo" style="'+ph+'" src="'+esc(webpOf(d.p))+'" data-fb="'+esc(d.p)+'" alt="" loading="lazy" decoding="async"></span>':'')+
       '<span class="screens-name">'+esc(d.m)+'</span>'+
       (yearsText(d)?'<span class="screens-years">'+esc(yearsText(d))+'</span>':'')+'</a>';
   }
