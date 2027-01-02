@@ -8146,7 +8146,8 @@ function jsonLdFor(kind, cat, hit, url) {
     if (kind.kind === 'brand' && hit && hit.brand) {
       const b = hit.brand;
       const ar = b.ar || b.name || '';
-      const models = (b.models || []).filter((m) => m && m.id);
+      /* الكهربا مش بتتعدّد في بيانات الماركة (طلب محمود، ٢ يناير): مكانها /electric. */
+      const models = (b.models || []).filter((m) => m && m.id && !m.electric);
       return ldScript({
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
@@ -9970,7 +9971,7 @@ export default {
        HTML أو ملفات JS/CSS كان بيتخدم من الكاش القديم لحد ما وقته يخلص،
        والزائر يشوف النسخة القديمة بعد النشر. بتتزوّد مع كل ديبلوي بيلمس
        صفحات أو أصول. */
-    const PAGE_BUILD = '2027-01-03m';
+    const PAGE_BUILD = '2027-01-03n';
     let edgePageCache = null;
     if (pageCacheKey) {
       try { edgePageCache = caches.default; } catch (e) { edgePageCache = null; }
