@@ -460,7 +460,8 @@
     800
    ],
    "md5": "6c96ff901b35e030e18fec9d8056cc29",
-   "bytes": 150083
+   "bytes": 150083,
+   "serve_as": "assets/img/interiors/soueast-s09-2025-2027.jpg?v=3"
   },
   {
    "model": "ssangyong-torres-2023-2025",
@@ -789,7 +790,8 @@
    "license_class": "commons",
    "evidence": "commons-file",
    "years_hit": [],
-   "note": "photograph from Wikimedia Commons"
+   "note": "photograph from Wikimedia Commons",
+   "serve_as": "assets/img/interiors/lamborghini-aventador-2019-2023.jpg?v=3"
   },
   {
    "model": "nissan-qashqai-type1-protection-kit-2017-2020",

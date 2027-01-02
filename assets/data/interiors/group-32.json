@@ -111,7 +111,8 @@
    "license_class": "own-photo",
    "source_url": "",
    "evidence": "No free-licensed interior of this model exists; the model's own exterior photograph is placed in the interior slot as the owner instructed (a real photo of the car, never a look-alike).",
-   "note": "Car photo, not a cabin. interiorKind set to car."
+   "note": "Car photo, not a cabin. interiorKind set to car.",
+   "serve_as": "assets/img/interiors/aston-martin-dbx-2021.jpg?v=3"
   },
   {
    "model": "saic-h5-2026",
@@ -944,7 +945,7 @@
   {
    "model": "soueast-s05-2024-2027",
    "file": "assets/img/interiors/soueast-s05-2024-2027.jpg",
-   "serve_as": "assets/img/interiors/soueast-s05-2024-2027.jpg?v=2",
+   "serve_as": "assets/img/interiors/soueast-s05-2024-2027.jpg?v=3",
    "supersedes": true,
    "title": "Soueast S05 exterior (launch photo)",
    "artist": "",
@@ -957,7 +958,7 @@
   {
    "model": "soueast-s08-2026-2027",
    "file": "assets/img/interiors/soueast-s08-2026-2027.jpg",
-   "serve_as": "assets/img/interiors/soueast-s08-2026-2027.jpg?v=2",
+   "serve_as": "assets/img/interiors/soueast-s08-2026-2027.jpg?v=3",
    "supersedes": true,
    "title": "Soueast S08 DM exterior (DriveMiddle East review photo)",
    "artist": "",
