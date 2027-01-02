@@ -2593,7 +2593,7 @@ const SCREENS_JS = String.raw`(function(){
        ما يغطّيش صف الفلاتر ولا زرار الماركة (كان بيبدأ قبل نهاية الخانة
        بـ٢٨ بكسل على ٣٩٠). (٢ يناير) */
     function place(){
-      if(window.innerWidth>760){ pop.style.top=''; pop.style.bottom=''; pop.style.maxHeight=''; return; }
+      if(window.innerWidth>760){ pop.style.removeProperty('top'); pop.style.removeProperty('bottom'); pop.style.removeProperty('max-height'); return; }
       var r=btn.getBoundingClientRect(), vh=window.innerHeight;
       /* البانل لازم يبان كامل جوه الشاشة: لو مفيش مكان تحته، يفتح فوقه،
          ولو الاتنين مفيش، يتثبّت جوه الشاشة بارتفاع أقل. (٢ يناير) */
@@ -2603,7 +2603,12 @@ const SCREENS_JS = String.raw`(function(){
         var above=Math.round(r.top-8-maxH);
         top = above>=8 ? above : Math.max(8, vh-maxH-8);
       }
-      pop.style.top=top+'px'; pop.style.bottom='auto'; pop.style.maxHeight=maxH+'px';
+      /* important إلزامي: قاعدة .scr-pick .sel-pop.is-brand{top:calc(100%+6px)
+         !important} بتتغلب على الستايل المباشر، وكانت بتحط top = ارتفاع الشاشة+6
+         (يعني البانل بره الشاشة على الموبايل). (٢ يناير) */
+      pop.style.setProperty('top', top+'px', 'important');
+      pop.style.setProperty('bottom', 'auto', 'important');
+      pop.style.setProperty('max-height', maxH+'px', 'important');
     }
     function open(){ pop.hidden=false; btn.setAttribute('aria-expanded','true'); place(); paintRail(); paintList(); }
     window.addEventListener('resize',function(){ if(!pop.hidden) place(); });
