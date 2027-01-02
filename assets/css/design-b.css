@@ -1669,3 +1669,19 @@ body.has-pagebg #view-app.guide-page .guide .btn-wa *{color:#8ee3ac !important}
   #chooserBar .sel-pop.is-brand .sel-rail::-webkit-scrollbar{display:none !important}
   #chooserBar .sel-pop.is-brand .sel-rail button{flex:0 0 auto !important}
 }
+
+/* البانل بيترسم مباشرة تحت <body> مش جوه #chooserBar، فالقواعد اللي
+   كانت مقيّدة بـ#chooserBar ما كانتش بتوصل له. دي نسخة عامة: شريط الحروف
+   فوق القايمة وبيسكرول أفقيًا. (٢ يناير) */
+@media (max-width:760px){
+  .sel-pop.is-brand{display:flex !important;flex-direction:column !important}
+  .sel-pop.is-brand .sel-rail{
+    order:-1 !important;display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;
+    direction:ltr !important;width:100% !important;height:auto !important;min-height:0 !important;max-height:none !important;
+    justify-content:flex-start !important;align-items:center !important;gap:4px !important;
+    padding:8px !important;overflow-x:auto !important;overflow-y:hidden !important;
+    -webkit-overflow-scrolling:touch !important;scrollbar-width:none !important;
+    border-bottom:1px solid rgba(13,26,19,.08) !important;background:#f4f6f3 !important}
+  .sel-pop.is-brand .sel-rail::-webkit-scrollbar{display:none !important}
+  .sel-pop.is-brand .sel-rail button{flex:0 0 auto !important}
+}
