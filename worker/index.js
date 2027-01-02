@@ -2525,11 +2525,60 @@ const SCREENS_JS = String.raw`(function(){
       btn.classList.toggle('has-val',!!(o&&o.value));
     }
     function initial(n){ var c=String(n||'').trim().charAt(0).toUpperCase(); return /[A-Z]/.test(c)?c:'#'; }
+    /* كارت الماركة في البانل ده لازم يبقى نفس كارت بانل الرئيسية بالحرف:
+       لوجو + اسم لاتيني + اسم عربي + عدد الموديلات. اللوجوهات والأسماء
+       بتتجاب من نفس ملفات الموقع، وبتتحمّل مرة واحدة أول ما البانل يتفتح. */
+    var LOGOS=null, BNAMES=null, metaAsked=false, metaWait=[];
+    function meta(cb){
+      if(LOGOS!==null&&BNAMES!==null){cb();return;}
+      metaWait.push(cb);
+      if(metaAsked) return;
+      metaAsked=true;
+      var left=2;
+      function done(){ if(--left>0) return; var q=metaWait; metaWait=[]; q.forEach(function(f){try{f();}catch(e){}}); }
+      fetch('/assets/data/brand-logos.json').then(function(r){return r.json()})
+        .then(function(j){LOGOS=(j&&j.brands)||{};}).catch(function(){LOGOS={};}).then(done);
+      fetch('/assets/data/brand-names.json').then(function(r){return r.json()})
+        .then(function(j){BNAMES=(j&&j.names)||{};}).catch(function(){BNAMES={};}).then(done);
+    }
+    var BRANDCOUNT=null;
+    function brandCount(id){
+      if(BRANDCOUNT===null){
+        BRANDCOUNT={};
+        try{
+          var raw=document.getElementById('scrData');
+          var rows=raw?JSON.parse(raw.textContent||'[]'):[];
+          for(var i=0;i<rows.length;i++){ var k=rows[i].b; BRANDCOUNT[k]=(BRANDCOUNT[k]||0)+1; }
+        }catch(e){}
+      }
+      return BRANDCOUNT[id]||0;
+    }
+    function cardHTML(o){
+      var L=(LOGOS&&LOGOS[o.v])||null;
+      var nm=(BNAMES&&BNAMES[o.v])||{};
+      var latin=nm.en||nm.latin||nm.name||'';
+      var mark=L&&L.file
+        ? '<span class="bl'+(L.plate==='dark'?' is-dark':'')+'"><img src="/'+String(L.file).replace(/^\//,'')+'" alt="" loading="lazy" decoding="async"></span>'
+        : '<span class="bl is-empty'+(latin?' has-name':'')+'">'+(latin?'<span class="bl-name" dir="ltr">'+esc(latin)+'</span>':'')+'</span>';
+      var n=brandCount(o.v);
+      return '<li role="option" data-b="'+esc(o.v)+'"'+(o.v===SB.value?' class="is-on" aria-selected="true"':'')+'>'+
+        mark+'<span class="t-txt">'+
+          (latin?'<span class="t-en" dir="ltr">'+esc(latin)+'</span>':'')+
+          '<span class="t-ar">'+esc(o.n)+'</span>'+
+          (n?'<span class="t-n">'+n+' '+(en?'models':'موديل')+'</span>':'')+
+        '</span></li>';
+    }
     function paintList(){
       var list=opts().filter(function(o){ return !railLetter || initial(o.n)===railLetter; });
-      document.getElementById('scrBrandList').innerHTML=list.length
-        ? list.map(function(o){ return '<li role="option" data-b="'+esc(o.v)+'"'+(o.v===SB.value?' class="is-on" aria-selected="true"':'')+'><span class="t-ar">'+esc(o.n)+'</span></li>'; }).join('')
-        : '<li class="is-empty" aria-disabled="true">'+(en?'No make here':'مفيش ماركة بالحرف ده')+'</li>';
+      var box=document.getElementById('scrBrandList');
+      if(!box) return;
+      if(!list.length){ box.innerHTML='<li class="is-empty" aria-disabled="true">'+(en?'No make here':'مفيش ماركة بالحرف ده')+'</li>'; return; }
+      if(LOGOS===null||BNAMES===null){
+        meta(paintList);
+        box.innerHTML=list.map(function(o){ return '<li role="option" data-b="'+esc(o.v)+'"><span class="t-ar">'+esc(o.n)+'</span></li>'; }).join('');
+        return;
+      }
+      box.innerHTML=list.map(cardHTML).join('');
     }
     function paintRail(){
       var have={};
