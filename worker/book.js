@@ -2,12 +2,22 @@
    الفورم بيشتغل من غير جافاسكريبت؟ لأ — الموقع كله بيعتمد على ملفات JS خارجية
    بسبب سياسة الأمان، فالفورم بيتبعت بـfetch من /book.js. */
 
+/* رقم واتساب المحل: نفس الرقم اللي في الفوتر والزرار العايم. */
+const WA_NUM = '201147020100';
+const WA_TEXT = {
+  ar: 'أهلاً، عايز أحجز تركيب — عربيتي: ',
+  en: 'Hi, I want to book a fitting - my car: '
+};
+
 export function bookBody(en, extra) {
+  const WA_LINK = 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent((en ? WA_TEXT.en : WA_TEXT.ar));
   const t = en ? {
     h1: 'Book a fitting',
     p: 'Send us the car and your number, and we will call you back to confirm the day and the price.',
     name: 'Your name', phone: 'Your phone', model: 'Car (brand and model)', service: 'What you need',
     date: 'Preferred day', note: 'Anything else (optional)', send: 'Send the request',
+    place: 'Where', atBranch: 'At the branch', atHome: 'Fitting at home',
+    wa: 'Or message us on WhatsApp',
     ok: 'Got it. We will call you back to confirm.',
     err: 'Could not send. Try again, or message us on WhatsApp.',
     req: 'Name and phone are required.'
@@ -16,6 +26,8 @@ export function bookBody(en, extra) {
     p: 'اكتب عربيتك ورقمك، وإحنا بنكلمك نأكد اليوم والسعر.',
     name: 'اسمك', phone: 'تليفونك', model: 'العربية (ماركة وموديل)', service: 'محتاج إيه',
     date: 'اليوم اللي يناسبك', note: 'أي حاجة تانية (اختياري)', send: 'ابعت الطلب',
+    place: 'مكان التركيب', atBranch: 'في الفرع', atHome: 'التركيب عند البيت',
+    wa: 'أو كلّمنا على واتساب',
     ok: 'وصلنا. بنكلمك نأكد.',
     err: 'مش قادر أبعت. جرّب تاني أو كلّمنا على واتساب.',
     req: 'الاسم والتليفون مطلوبين.'
@@ -33,10 +45,16 @@ export function bookBody(en, extra) {
     + '<input id="bk-model" placeholder="' + t.model + '" style="min-height:48px;padding:12px;border:1px solid #d8d8d8;border-radius:10px;font:inherit">'
     + '<select id="bk-svc" style="min-height:48px;padding:12px;border:1px solid #d8d8d8;border-radius:10px;font:inherit">' + opts + '</select>'
     + '<input id="bk-date" type="date" aria-label="' + t.date + '" style="min-height:48px;padding:12px;border:1px solid #d8d8d8;border-radius:10px;font:inherit">'
+    + '<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#444"><span>' + t.place + '</span>'
+    + '<select id="bk-place" style="min-height:48px;padding:12px;border:1px solid #d8d8d8;border-radius:10px;font:inherit">'
+    + '<option value="center">' + t.atBranch + '</option>'
+    + '<option value="home">' + t.atHome + '</option>'
+    + '</select></label>'
     + '<textarea id="bk-note" rows="3" placeholder="' + t.note + '" style="padding:12px;border:1px solid #d8d8d8;border-radius:10px;font:inherit"></textarea>'
     + extraFields(en, extra)
     + '<input id="bk-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'
     + '<button id="bk-send" type="button" style="min-height:52px;border:0;border-radius:10px;background:#8CC63E;color:#111;font:inherit;font-size:17px;font-weight:700;cursor:pointer">' + t.send + '</button>'
+    + '<a id="bk-wa" href="' + WA_LINK + '" target="_blank" rel="noopener" style="min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #8CC63E;border-radius:10px;color:#111;text-decoration:none;font-weight:600">' + t.wa + '</a>'
     + '<p id="bk-msg" class="muted" style="margin:0;min-height:22px"></p>'
     + '</div></div>';
 }
@@ -82,9 +100,30 @@ export const BOOK_JS = String.raw`(function(){
     var p=new URLSearchParams(location.search).get('model');
     if(p&&document.getElementById('bk-model'))document.getElementById('bk-model').value=p;
   }catch(e){}
+  /* زرار واتساب: بياخد كل اللي المستخدم اختاره في الفورم ويكتبه في رسالة واحدة
+     جاهزة، عشان الطلب يوصل بالتفاصيل بدل «عايز أحجز». */
+  var wa=document.getElementById('bk-wa');
+  if(wa){
+    wa.onclick=function(){
+      var base=String(wa.getAttribute('href')||'').split('?')[0];
+      var lines=[EN?'I want to book a fitting':'عايز أحجز تركيب'];
+      function lbl(id){var e=document.getElementById(id);return e&&e.options&&e.selectedIndex>-1?e.options[e.selectedIndex].text:'';}
+      var md=q('bk-model'),sv=lbl('bk-svc'),pk=q('bk-pkg'),pl=lbl('bk-place'),dt=q('bk-date'),
+          nm=q('bk-name'),ph=q('bk-phone'),nt=q('bk-note');
+      if(md)lines.push((EN?'Car: ':'العربية: ')+md);
+      if(sv)lines.push((EN?'Service: ':'الخدمة: ')+sv);
+      if(pk)lines.push((EN?'Package: ':'الباقة: ')+pk);
+      if(pl)lines.push((EN?'Place: ':'المكان: ')+pl);
+      if(dt)lines.push((EN?'Day: ':'اليوم: ')+dt);
+      if(nm)lines.push((EN?'Name: ':'الاسم: ')+nm);
+      if(ph)lines.push((EN?'Phone: ':'التليفون: ')+ph);
+      if(nt)lines.push((EN?'Note: ':'ملاحظات: ')+nt);
+      wa.href=base+'?text='+encodeURIComponent(lines.join('\n'));
+    };
+  }
   btn.onclick=function(){
     var body={name:q('bk-name'),phone:q('bk-phone'),model:q('bk-model'),service:q('bk-svc'),
-      date:q('bk-date'),note:q('bk-note'),hp:q('bk-hp'),source:'site'};
+      date:q('bk-date'),place:q('bk-place'),pkg:q('bk-pkg'),note:q('bk-note'),hp:q('bk-hp'),source:'site'};
     if(!body.name.trim()||!body.phone.trim()){
       msg.textContent=EN?'Name and phone are required.':'الاسم والتليفون مطلوبين';msg.className='err';return;
     }

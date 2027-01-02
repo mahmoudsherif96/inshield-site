@@ -63,6 +63,7 @@
     'alt.why5': ['ضمان خمس سنين على التركيب والخامة', 'Five-year warranty on the fitting and the film'],
     'alt.why6': ['تركيب عند البيت في القاهرة والجيزة', 'Fitted at your home in Cairo and Giza'],
     'alt.why7': ['فنيين متخصصين في التركيب', 'Technicians who specialise in fitting'],
+    'alt.pagebg': ['داخلية سيارة بحماية إن شيلد', 'A car cabin protected by InShield'],
     'alt.slide1': ['إن شيلد — حماية داخلية للسيارات', 'InShield - interior protection for cars'],
     'alt.slide2': ['شحن كيتات الحماية لكل محافظات مصر', 'Protection kits shipped to every governorate in Egypt'],
     'alt.slide3': ['تركيب كيت الحماية قدام البيت', 'Fitting a protection kit at your door'],
