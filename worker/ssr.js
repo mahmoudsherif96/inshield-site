@@ -296,7 +296,7 @@ function modelBlock(brand, model, cards, wa, price, trim, shipGovs, draws) {
     ? '<figure class="ap-art"><img src="' + esc(card) + '" alt="' + esc(imgAlt) + '" width="2200" height="1400" loading="eager" fetchpriority="high" decoding="async"></figure>' + photoFig
     : (model.status === 'no_diagram'
       ? askArt
-      : (photo ? '<figure class="ap-photo"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async">' + + '</figure>'
+      : (photo ? '<figure class="ap-photo"><img src="' + esc(photo) + '" alt="' + esc(imgAlt) + '" width="1200" height="800" loading="lazy" decoding="async"></figure>'
         : (ext ? '<figure class="ap-photo is-ext"><img src="' + esc(ext) + '" alt="' + esc(extAlt) + '" width="' + (model.exteriorSize ? model.exteriorSize[0] : 1200) + '" height="' + (model.exteriorSize ? model.exteriorSize[1] : 800) + '" loading="lazy" decoding="async"><figcaption>العربية</figcaption></figure>'
         : '')));
 
