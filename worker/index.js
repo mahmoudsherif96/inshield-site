@@ -8803,7 +8803,7 @@ async function handleRequest(request, env, ctx) {
         html = shellLang(html, wantsEn(request));
         if (html.indexOf('/book.js') < 0) html = html.replace('</body>', '<script src="/book.js" defer></script></body>');
         /* الأيام المتاحة والباقات وأماكن التركيب على نفس الفورم (المرحلة و). */
-        if (html.indexOf('/assets/js/book-avail.js') < 0) html = html.replace('</body>', '<script src="/assets/js/book-avail.js" defer></script></body>');
+        if (html.indexOf('/assets/js/book-avail.js') < 0) html = html.replace('</body>', '<script src="/assets/js/book-avail.js?v=2" defer></script></body>');
         return new Response(injectHead(html, {
           title: wantsEn(request) ? 'Book a fitting - InShield' : 'احجز تركيب - InShield',
           desc: wantsEn(request) ? 'Send the car and your number and we call you back to confirm.' : 'اكتب عربيتك ورقمك وإحنا بنكلمك نأكد اليوم والسعر.',
