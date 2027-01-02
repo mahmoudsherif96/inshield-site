@@ -1976,7 +1976,7 @@ let TRACK_HOSTS = [];
    بـ301، عشان اللينك القديم ما يفضلش 404. الحتة دي بتتحوّل لصفحة الموديل
    الصح في خطوة واحدة، لأن المسار الصح هو نفسه المسار القانوني. */
 const BRAND_ALIASES = { avartr: 'avatr' };
-const RESERVED_PATHS = ['brands', 'models', 'electric', 'material', 'work', 'search', 'credits', 'admin', 'api', 'assets', 'years', 'about', 'privacy', 'terms', 'guides', 'fonts', 'theme', 'warranty', 'garage', 'favicon.ico', 'robots.txt', 'sitemap.xml'];
+const RESERVED_PATHS = ['brands', 'models', 'electric', 'material', 'work', 'search', 'credits', 'admin', 'api', 'assets', 'years', 'about', 'privacy', 'terms', 'guides', 'parts', 'fonts', 'theme', 'warranty', 'garage', 'favicon.ico', 'robots.txt', 'sitemap.xml'];
 let SECTIONS_FROM_MEMO = false;
 async function readSections(env) {
   try {
@@ -7767,6 +7767,16 @@ function sitemapRoutes(data, base, sections, guidePaths, screenCards) {
     }
   }
   Object.keys(years).map(Number).sort().forEach((y) => routes.push('/years/' + y));
+  /* صفحة لكل نوع قطعة (طلب محمود، ٢ يناير): /parts/<slug> من الكتالوج نفسه. */
+  const partSeen = {};
+  for (const b of (data.brands || [])) {
+    for (const m of (b.models || [])) {
+      for (const pc of (m.pieces || [])) {
+        const sl = partSlug(pc && (pc.en || pc.ar));
+        if (sl && !partSeen[sl]) { partSeen[sl] = 1; routes.push('/parts/' + sl); }
+      }
+    }
+  }
   /* الأقسام اللي بتتضاف من اللوحة وصفحات عناصرها: من غيرهم جوجل ما بيعرفش
      إنهم موجودين أصلًا، وكانوا بيفضلوا بره الخريطة للأبد. */
   for (const sec of (sections || [])) {
@@ -8437,9 +8447,77 @@ async function sectionPage(env, request, url, path, sec) {
   });
 }
 
+
+/* ---------- صفحات القطع: /parts/<slug> ----------
+   كل قطعة في الكتالوج ليها صفحة (طلب محمود، ٢ يناير: «كل قطعة لها صفحة»).
+   الصفحة بتتبني من بيانات الكتالوج نفسها: الاسم، عدد الموديلات اللي فيها
+   القطعة، وبتقول بتتحمي من إيه وفين بتتركب. النص الجاهز للقطع الأساسية،
+   والباقي بياخد سطر عام من نفس النبرة. */
+const PART_COPY = {
+  'screen': ['الشاشة', 'أكتر جزء بيتلمس في العربية وأول جزء بيبان فيه الخدش. الفيلم بيغطيها بشفاف من غير ما يغيّر شكلها.'],
+  'gauges': ['العدادات', 'العدادات ورا الطارة بتاخد الشمس والتراب طول النهار، وأول مسحة بتحرّك التراب على السطح.'],
+  'center-console': ['الكونسول الوسطى', 'المفتاح والفنجان والموبايل بيتحطوا ويشالوا من هنا كل يوم، والبيانو بلاك بيورّي كل علامة.'],
+  'door-trim': ['البيانو بلاك في الأبواب', 'كل مرة تفتح الباب إيدك بتروح على نفس البقعة الصغيرة، والخدش بيتراكم فيها.'],
+  'steering-wheel-button': ['أزرار التحكم في الطارة', 'الإبهام على الأزرار طول السواقة، والظفر والخاتم بيسيبوا علامات على السطح اللامع.'],
+  'dashboard-trim': ['التابلوه', 'التابلوه بيتعرض للشمس والتراب أكتر من أي جزء، والخدوش بتتراكم من غير ما تاخد بالك.'],
+  'rear-ac': ['فتحة التكييف الخلفية', 'الفتحة في نص الكابينة، وبيتحدف عليها حاجات وبتتلمس بإيد وأحذية وأكياس.'],
+  'cabin-light': ['إضاءة الكابينة', 'الأسطح اللامعة حوالين الإضاءة بتورّي أي علامة من أول لمسة.'],
+  'ac-control': ['مفاتيح التكييف', 'مفاتيح التكييف بتتلمس كل مرة تظبط الهوا، والسطح اللامع بيبان فيه الخدش.'],
+  'console': ['الكونسول', 'منطقة الكونسول هي اللي بتستقبل كل حاجة بتتحط وتتشال في العربية.']
+};
+function partSlug(s) {
+  return String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+}
+async function partsGuide(env, request, path) {
+  const slug = String(path).replace(/^\/parts\//, '').replace(/\/+$/, '');
+  if (!slug) return null;
+  let cat = null;
+  try { cat = await assetJson(env, request, '/assets/data/catalogue.json'); } catch (e) { return null; }
+  if (!cat || !Array.isArray(cat.brands)) return null;
+  let arName = '', enName = '', models = [];
+  for (const b of cat.brands) {
+    for (const m of (b.models || [])) {
+      for (const pc of (m.pieces || [])) {
+        if (partSlug(pc.en || pc.ar) !== slug) continue;
+        if (!arName) { arName = pc.ar || pc.en; enName = pc.en || pc.ar; }
+        models.push({ b: b, m: m });
+      }
+    }
+  }
+  if (!arName) return null;
+  const copy = PART_COPY[slug];
+  const line = copy ? copy[1] : 'قطعة من قطع الحماية الداخلية اللي بتركب على المقاس، والقطع بتختلف من موديل لموديل.';
+  const uniq = [];
+  const seen = {};
+  for (const x of models) { if (seen[x.m.id]) continue; seen[x.m.id] = 1; uniq.push(x); }
+  const sample = uniq.slice(0, 12).map(function (x) {
+    return '<li><a href="/brands/' + encodeURIComponent(x.b.id) + '/' + encodeURIComponent(x.m.id) + '">' +
+      esc((x.b.ar || x.b.name || '') + ' ' + (x.m.name || '')) + '</a></li>';
+  }).join('');
+  const body = '<article class="guide"><h1>' + esc(arName) + '</h1>' +
+    '<p>' + esc(line) + '</p>' +
+    '<h2>بتتحمي من إيه؟</h2>' +
+    '<p>القطعة دي بتتحمي بفيلم TPU شفاف، ١٨٠ ميكرون، بمعالجة ذاتية للخدوش السطحية: الخدش الخفيف بيرجع يختفي مع الوقت والحرارة. الفيلم مقصوص بالماكينة على الموديل والسنة، ومش بيغيّر شكل الجزء.</p>' +
+    '<h2>فين بتتركب؟</h2>' +
+    '<p>' + esc(arName) + ' من الأجزاء اللي بتتلمس كل يوم جوه الكابينة. صفحة موديلك في الكتالوج بتقولك القطع اللي بتتركب على عربيتك بالظبط.</p>' +
+    '<h2>موجودة في كام موديل؟</h2>' +
+    '<p>القطعة دي موجودة في <b>' + uniq.length + '</b> موديل من الكتالوج.</p>' +
+    (sample ? '<ul class="part-models">' + sample + '</ul>' : '') +
+    '<p><a class="btn btn-primary" href="/models">شوف الكتالوج كله</a> <a class="btn" href="/screens">كل صفحات القطع</a></p>' +
+    '</article>';
+  return {
+    title: arName + ' — حماية داخلية مقصوصة | إن شيلد',
+    desc: 'حماية ' + arName + ' بفيلم TPU مقصوص على مقاس الموديل. موجودة في ' + uniq.length + ' موديل في كتالوج إن شيلد.',
+    titleEn: enName + ' protection — InShield',
+    descEn: 'Pre-cut TPU protection for the ' + enName + ', available for ' + uniq.length + ' models.',
+    body: body
+  };
+}
+
 async function guidePage(env, request, url, path) {
   const gm = await guideMapFor(env);
-  const base = gm.map[path.replace(/^\//, '')];
+  let base = gm.map[path.replace(/^\//, '')];
+  if (!base && path.indexOf('/parts/') === 0) base = await partsGuide(env, request, path);
   if (!base) return new Response('Not found', { status: 404 });
   /* الميتا (العنوان والوصف) اللي بتتعدّل من اللوحة بتغلب اللي مكتوب في الكود. */
   const g = Object.assign({}, base);
@@ -8775,7 +8853,7 @@ async function handleRequest(request, env, ctx) {
       /* الرئيسية بتتبني من قايمة الأقسام، والفالباك جواها. */
       /* صفحات الأدلة والصفحات التعريفية: نفس الـshell، عنوان ووصف مكتوبين،
          وبودي ثابت. مفيش أي مسار موجود بيتغير. */
-      if (path.indexOf('/guides/') === 0 || path === '/about' || path === '/privacy' || path === '/terms') {
+      if (path.indexOf('/guides/') === 0 || path.indexOf('/parts/') === 0 || path === '/about' || path === '/privacy' || path === '/terms') {
         const gm = await guideMapFor(env);
         const to = gm.redirects[path];
         if (to && to !== path) return Response.redirect(url.origin + to, 301);
