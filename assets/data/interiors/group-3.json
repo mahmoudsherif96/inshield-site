@@ -1,6 +1,6 @@
 {
  "note": "group 3 (Hongqi…KGM): one cabin photo per generation; entries list the rows each photo serves",
- "count": 184,
+ "count": 194,
  "entries": [
   {
    "model": "acura-integra-2023-2027",
@@ -2120,6 +2120,173 @@
    "placed_at": "2026-12-17",
    "resolution_note": "house card, photo 984x656 at (108,72)",
    "serve_as": "assets/img/interiors/mercedes-benz-vito-2024-2025.jpg"
+  },
+  {
+   "model": "acura-nsx-2022-2025",
+   "file": "assets/img/interiors/acura-nsx-2022-2025.jpg",
+   "title": "Acura-NSX-interior.jpg",
+   "artist": "Iamjosemom",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "commons-category-title",
+   "years_hit": []
+  },
+  {
+   "model": "exeed-vx-2024-2027",
+   "file": "assets/img/interiors/exeed-vx-2024-2027.jpg",
+   "title": "Exeed Lanyue facelift 001.jpg",
+   "artist": "Zoerides",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
+   "years_hit": [],
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 4.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:Exeed_Lanyue_facelift_001.jpg",
+   "kind": "real exterior photograph",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "md5": "847bc7eb459deb4f6daedc87838fa043",
+   "bytes": 237407
+  },
+  {
+   "model": "hongqi-hs3-2024-2027",
+   "file": "assets/img/interiors/hongqi-hs3-2024-2027.jpg",
+   "title": "2024 Hongqi HS3, front right.jpg",
+   "artist": "Ethan Llamas",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
+   "years_hit": [],
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 4.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:2024_Hongqi_HS3,_front_right.jpg",
+   "kind": "real exterior photograph",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "md5": "ac5e8e562788c1b235224efc5521b9af",
+   "bytes": 252859
+  },
+  {
+   "model": "hongqi-hs5-2020",
+   "file": "assets/img/interiors/hongqi-hs5-2020.jpg",
+   "title": "2019 FAW Hongqi HS5 40TD (front).jpg",
+   "artist": "User3204",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
+   "years_hit": [],
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 4.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:2019_FAW_Hongqi_HS5_40TD_(front).jpg",
+   "kind": "real exterior photograph",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "md5": "459a5373cc647688d68221fd659c0e36",
+   "bytes": 187042
+  },
+  {
+   "model": "lynk-co-03-2023-2027",
+   "file": "assets/img/interiors/lynk-co-03-2023-2027.jpg",
+   "title": "2023 Lynk & Co 03 (facelift).jpg",
+   "artist": "User3204",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
+   "years_hit": [],
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 4.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:2023_Lynk_%26_Co_03_(facelift).jpg",
+   "kind": "real exterior photograph",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "md5": "116c8518da8243648f48c24aaeb36d42",
+   "bytes": 196284
+  },
+  {
+   "model": "lynk-co-08-2024-2027",
+   "file": "assets/img/interiors/lynk-co-08-2024-2027.jpg",
+   "title": "Lynk & Co 08 EM-P Raw Zircon.jpg",
+   "artist": "Ethan Llamas",
+   "license": "CC BY-SA 4.0",
+   "license_class": "licensed",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
+   "years_hit": [],
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC BY-SA 4.0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:Lynk_%26_Co_08_EM-P_Raw_Zircon.jpg",
+   "kind": "real exterior photograph",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "md5": "2d74b02f9d8b2bcbda442347950f0549",
+   "bytes": 223522
+  },
+  {
+   "model": "maserati-quattroporte-2022-2023",
+   "file": "assets/img/interiors/maserati-quattroporte-2022-2023.jpg",
+   "title": "总裁 interior (autohome official gallery)",
+   "artist": "Manufacturer",
+   "license": "Manufacturer press image",
+   "license_class": "official-press",
+   "evidence": "manufacturer-press-gallery",
+   "years_hit": [],
+   "note": "manufacturer official interior photograph, via autohome.com.cn"
+  },
+  {
+   "model": "baojun-xiangjing-2025",
+   "file": "assets/img/interiors/baojun-xiangjing-2025.jpg",
+   "md5": "51c4728db6a60761502b3699ea58d230",
+   "title": "Baojun Xiangjing 003.jpg",
+   "artist": "JustAnotherCarDesigner",
+   "license": "CC0",
+   "license_class": "licensed",
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
+   "years_hit": [],
+   "kind": "real exterior photograph",
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC0), cropped to 3:2 and resized to 1200x800 for the model page and its card",
+   "placed_at": "2026-12-17",
+   "serve_as": "assets/img/interiors/baojun-xiangjing-2025.jpg?v=2",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:Baojun_Xiangjing_003.jpg",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "bytes": 241534
+  },
+  {
+   "model": "haval-cool-dog-2023",
+   "file": "assets/img/interiors/haval-cool-dog-2023.jpg",
+   "title": "Haval Cool Dog 003.jpg",
+   "artist": "JustAnotherCarDesigner",
+   "license": "CC0",
+   "license_class": "licensed",
+   "provenance_url": "https://commons.wikimedia.org/wiki/File:Haval_Cool_Dog_003.jpg",
+   "kind": "real exterior photograph",
+   "view": "exterior",
+   "pixels": [
+    1200,
+    800
+   ],
+   "md5": "12ffbf58a630806b1ce16d090be12710",
+   "bytes": 160773,
+   "evidence": "Wikimedia Commons file of the real car; cropped to 3:2 and resized to 1200x800, credit line on the model page",
+   "note": "real exterior photograph of the car from Wikimedia Commons (CC0), cropped to 3:2 and resized to 1200x800 for the model page and its card"
+  },
+  {
+   "model": "mg-cloud-2023-2027",
+   "file": "assets/img/interiors/mg-cloud-2023-2027.jpg",
+   "title": "MG Cloud (Windsor) 2023-2027"
   }
  ],
  "pulled": [

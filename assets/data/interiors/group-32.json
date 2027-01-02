@@ -1,7 +1,7 @@
 {
  "group": "group-32",
  "note": "Interiors sourced 31 December 2026: licence read on each Commons file page, image inspected by eye, no watermark and no other company's name in frame. Credit lines are written where the licence requires one.",
- "count": 75,
+ "count": 76,
  "entries": [
   {
    "model": "alfa-romeo-giulia-2025",
@@ -966,6 +966,18 @@
    "source_url": "https://drivemeonline.com/soueast-s08-dm-review-2026-hybrid-identity/",
    "evidence": "No real cabin photograph of the S08 exists in any source reachable (maker art and dealer art are CGI; review cabin shots are watermarked or under 500 px). Per Mahmoud's rule, the row carries a real photograph of the car itself: UAE road-test car, rear three-quarter, no watermark.",
    "note": "Exterior photograph of the car itself, used because no real cabin photo exists; source page recorded here."
+  },
+  {
+   "model": "changan-cs75-2018",
+   "file": "assets/img/interiors/changan-cs75-2018.jpg",
+   "supersedes": true,
+   "title": "Changan CS75 exterior (own photo already on the page)",
+   "artist": "",
+   "license": "",
+   "license_class": "own-photo",
+   "source_url": "",
+   "evidence": "No free-licensed interior of this model exists; the model's own exterior photograph is placed in the interior slot as the owner instructed (a real photo of the car, never a look-alike).",
+   "note": "Car photo, not a cabin. interiorKind set to car."
   }
  ]
 }
