@@ -191,13 +191,19 @@
  "arcfox-alfa-t1-2025-2027": {
   "file": "arcfox-alfa-t1-2025-2027.png",
   "parts": [
-   "screen"
+   "screen",
+   "dashboard trim",
+   "center console",
+   "steering wheel button"
   ]
  },
  "arcfox-alfa-t5-2023-2027": {
   "file": "arcfox-alfa-t5-2023-2027.png",
   "parts": [
-   "screen"
+   "screen",
+   "center console",
+   "steering wheel button",
+   "door trim"
   ]
  },
  "arcfox-kaola-2023": {
@@ -285,7 +291,12 @@
  "audi-a4-2019-2024": {
   "file": "audi-a4-2019-2024.png",
   "parts": [
-   "screen"
+   "screen",
+   "ac control",
+   "center console",
+   "dashboard trim",
+   "steering wheel button",
+   "door trim"
   ]
  },
  "audi-a5-2025-2027": {
@@ -306,7 +317,9 @@
  "audi-a6-2025-2027": {
   "file": "audi-a6-2025-2027.png",
   "parts": [
-   "screen"
+   "screen",
+   "passenger screen",
+   "center console"
   ]
  },
  "audi-a8-2019-2027": {
@@ -320,7 +333,12 @@
  "audi-e5-2026-2027": {
   "file": "audi-e5-2026-2027.png",
   "parts": [
-   "screen"
+   "screen",
+   "dashboard screen",
+   "center console",
+   "steering wheel button",
+   "door trim",
+   "door trim"
   ]
  },
  "audi-q2-2017-2026": {
