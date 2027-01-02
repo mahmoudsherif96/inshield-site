@@ -1089,11 +1089,7 @@
  "byd-atto-8-2025": {
   "file": "byd-atto-8-2025.png",
   "parts": [
-   "screen",
-   "screen",
-   "screen",
-   "screen",
-   "gauges"
+   "screen"
   ],
   "src": "/assets/img/screens2/byd-atto-8-2025-screen.webp"
  },
@@ -1168,21 +1164,14 @@
  "byd-qin-l-dm-i-2024": {
   "file": "byd-qin-l-dm-i-2024.png",
   "parts": [
-   "screen",
-   "screen",
-   "gauges",
-   "gauges"
+   "screen"
   ],
   "src": "/assets/img/screens2/byd-qin-l-dm-i-2024-screen.webp"
  },
  "byd-qin-l-dm-i-2026-2027": {
   "file": "byd-qin-l-dm-i-2026-2027.png",
   "parts": [
-   "screen",
-   "screen",
-   "screen",
-   "gauges",
-   "gauges"
+   "screen"
   ],
   "src": "/assets/img/screens2/byd-qin-l-dm-i-2026-2027-screen.webp"
  },
@@ -1241,10 +1230,7 @@
  "byd-seal-07-2026-2027": {
   "file": "byd-seal-07-2026-2027.png",
   "parts": [
-   "screen",
-   "screen",
-   "gauges",
-   "gauges"
+   "screen"
   ],
   "src": "/assets/img/screens2/byd-seal-07-2026-2027-screen.webp"
  },
