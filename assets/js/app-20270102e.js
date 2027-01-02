@@ -2602,11 +2602,13 @@
     var combos = [comboFor(sb), comboFor(sm), comboFor(st), comboFor(sy)].filter(Boolean);
     /* نوع آخر مؤشر: اللمس بيتعامل غير الماوس (شوف تحت عند focus) */
     var lastPointer = 'mouse';
+    var pointerSeq = 0;
     try {
       document.addEventListener('pointerdown', function (e) {
         lastPointer = (e && e.pointerType) ? e.pointerType : 'mouse';
+        pointerSeq++;
       }, true);
-      document.addEventListener('touchstart', function () { lastPointer = 'touch'; }, { capture: true, passive: true });
+      document.addEventListener('touchstart', function () { lastPointer = 'touch'; pointerSeq++; }, { capture: true, passive: true });
     } catch (e) {}
     function labelFor(selEl, v) {
       for (var i = 0; i < selEl.options.length; i++) if (selEl.options[i].value === v) return (searchContext && selEl === sy && !v) ? '' : selEl.options[i].textContent;
@@ -2836,10 +2838,14 @@
             '</span></li>';
         }).join('');
       }
+      var wasHidden = c.pop.hidden;
       paintRail(c, typed);
       portalPop(c);
       c.pop.hidden = false;
-      c.lockUntil = Date.now() + 300;   /* القايمة اتغيرت: اللمسة الجاية مش اختيار */
+      /* القايمة اتفتحت في نفس اللمسة: أي لمسة في الـ٣٠٠ مللي دي مش اختيار.
+         إعادة الرسم وقت الكتابة ما بتقفلش الاختيار - العميل بيكتب وبعدها
+         بيدوس على الصف على طول. */
+      if (wasHidden) c.lockUntil = Date.now() + 300;
       if (!c.pop.classList.contains('is-sheet')) placePop(c, c.list.scrollHeight + 14);
       c.inp.setAttribute('aria-expanded', 'true'); c.at = -1;
     }
@@ -2854,8 +2860,8 @@
             (o.v === c.sel.value ? ' aria-selected="true" class="is-on"' : '') + '>' + esc(o.t) + (o.count === null ? '' : ' <span class="chip-n">' + o.count + '</span>') + '</li>';
         }).join('');
       }
+      if (c.pop.hidden) c.lockUntil = Date.now() + 300;
       c.pop.hidden = false; c.inp.setAttribute('aria-expanded', 'true'); c.at = -1;
-      c.lockUntil = Date.now() + 300;
     }
     /* الاختيار بيكتب الحالة في العنوان زي ما الزرار بيعمل، فالصفحة بترسم
        الشبكة والعدد على طول، واللينك بيفضل قابل للمشاركة زي الأول. */
@@ -2880,16 +2886,17 @@
          تفتح ماركة وهو لسه بيحاول يكتب. الماوس بيفتح القايمة زي ما هو. */
       c.inp.addEventListener('focus', function () {
         if (c.sel.disabled) return;
-        c.focusAt = Date.now();
+        /* رقم اللمسة اللي عملت التركيز: الـclick اللي جاي من نفس اللمسة
+           بيتجاهله، فاللمسة الأولى بتركز بس والقايمة ما تفتحش تحتها. */
+        c.focusSeq = pointerSeq;
         if (lastPointer === 'touch') return;
         openList(c, '');
       });
-      /* اللمسة التانية على خانة مفتوحة/مركّزة هي اللي بتفتح القايمة */
+      /* اللمسة التانية على الخانة (لمسة جديدة، والخانة مركّزة) هي اللي بتفتح */
       c.inp.addEventListener('click', function () {
         if (c.sel.disabled || lastPointer !== 'touch') return;
-        if (Date.now() - (c.focusAt || 0) < 400) return;
+        if (c.focusSeq === pointerSeq) return;
         if (c.pop && !c.pop.hidden) return;
-        if (Date.now() < (c.lockUntil || 0)) return;
         openList(c, '');
       });
       c.inp.addEventListener('input', function () {
